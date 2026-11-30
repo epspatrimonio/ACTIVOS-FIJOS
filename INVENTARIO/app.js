@@ -1806,6 +1806,26 @@
     });
   }
 
+  function loadSelloBase64() {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        try {
+          const c = document.createElement("canvas");
+          c.width = img.naturalWidth;
+          c.height = img.naturalHeight;
+          c.getContext("2d").drawImage(img, 0, 0);
+          resolve(c.toDataURL("image/png"));
+        } catch (e) {
+          resolve(null);
+        }
+      };
+      img.onerror = () => resolve(null);
+      img.src = "./Sello Post Firma - CP1.png";
+    });
+  }
+
   async function exportVerificationPDF() {
     if (!window.jspdf || !window.jspdf.jsPDF) {
       showToast("Librería PDF no cargada.");
@@ -1823,7 +1843,7 @@
     const pageH = doc.internal.pageSize.getHeight();
     const marginX = 10;
 
-    const logoData = await loadLogoBase64();
+    const [logoData, selloData] = await Promise.all([loadLogoBase64(), loadSelloBase64()]);
     const sucObj = state.activeSucursalId !== "ALL" ? state.sucursalById.get(Number(state.activeSucursalId)) : null;
     const sucTitle = sucObj ? formatSucursalTitle(sucObj.sucursal) : "Todas las Sucursales";
     const modCount = filtered.filter((x) => x._isModified).length;
@@ -1986,6 +2006,17 @@
 
     for (let i = 1; i <= totalPages; i++) {
       doc.setPage(i);
+
+      // Sello CP sobre la firma de CONTROL PATRIMONIAL
+      if (selloData) {
+        const selloW = 36; // mm ancho
+        const selloH = selloW * (216 / 391); // aspect ratio ~19.9mm
+        const selloX = x1 + (sigWidth - selloW) / 2;
+        const selloY = sigY - selloH - 1; // 1mm sobre la línea
+        try {
+          doc.addImage(selloData, "PNG", selloX, selloY, selloW, selloH);
+        } catch (e) { /* imagen no disponible */ }
+      }
 
       // Líneas de firma
       doc.setDrawColor(100, 116, 139);
