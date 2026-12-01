@@ -84,9 +84,9 @@
     .hidden {
       display: none !important;
     }
-    /* Forzar visibilidad de filtros en desktop (md+) cuando no tenga .hidden */
+    /* En escritorio, md:flex prevalece sobre el estado oculto inicial móvil. */
     @media (min-width: 768px) {
-      #filters-content:not(.hidden) {
+      #filters-content.md\:flex {
         display: flex !important;
       }
     }
