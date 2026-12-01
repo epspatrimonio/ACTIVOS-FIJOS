@@ -373,7 +373,7 @@
                   propietario_manual: entry.propietario_manual || "",
                   estado_activo: entry.estado_activo || "REGULAR",
                   observaciones: entry.observaciones || "",
-                  observaciones_inventario: entry.observaciones_inventario || "",
+                  observaciones_inventario: entry.observaciones_inventario ?? entry.observaciones ?? "",
                   verificado: Boolean(entry.verificado),
                   marca: entry.marca || "",
                   modelo: entry.modelo || "",
@@ -452,7 +452,7 @@
 
   function getColFilterValue(it, key) {
     if (key === "observaciones") {
-      return String(it.observaciones_inventario || "").trim();
+      return String(it.observaciones_inventario ?? it.observaciones ?? "").trim();
     }
     return String(it[key] || "").trim();
   }
@@ -1031,7 +1031,7 @@
     const changedFields = [];
     trackedKeys.forEach((k) => {
       if (k in nextDraft) {
-        const origVal = base[k] ?? (k === "verificado" ? false : "");
+        const origVal = base[k] ?? (k === "verificado" ? false : (k === "observaciones_inventario" ? (base.observaciones || "") : ""));
         const newVal = nextDraft[k] ?? "";
         if (String(origVal).trim() !== String(newVal).trim()) {
           changedFields.push(k);
@@ -1298,7 +1298,7 @@
     else if (it.sub_modulo === "FALTANTE" || it.estado_activo === "FALTANTE") originClass = "origin-FALT";
 
     const obsFieldKey = "observaciones_inventario";
-    const obsValue = it.observaciones_inventario || "";
+    const obsValue = it.observaciones_inventario ?? it.observaciones ?? "";
 
     const respNorm = normText(it.responsable);
     const respValid = !respNorm || respNorm === "SIN ASIGNAR" || respNorm === "PENDIENTE DE UBICACION" || state.personalLookup.has(respNorm);
@@ -1544,7 +1544,7 @@
       propietario_manual: n.propietario_manual || "",
       estado_activo: n.estado_activo || "REGULAR",
       observaciones: n.observaciones || "",
-      observaciones_inventario: n.observaciones_inventario || "",
+      observaciones_inventario: n.observaciones_inventario ?? n.observaciones ?? "",
       verificado: Boolean(n.verificado),
       marca: n.marca || "",
       modelo: n.modelo || "",
@@ -1912,7 +1912,7 @@
       "RESPONSABLE": it.responsable || "",
       "ESTADO": it.estado_activo || "",
       "VERIFICADO": it.verificado ? "SÍ" : "NO",
-      "OBSERVACIONES": it.observaciones_inventario || "",
+      "OBSERVACIONES": it.observaciones_inventario ?? it.observaciones ?? "",
       "MODIFICADO": it._isNew ? "NUEVO" : (it._isModified ? "SI" : "NO"),
       "CAMPOS MODIFICADOS": (it._changedFields || []).join(", "),
     }));
@@ -2021,7 +2021,7 @@
         it.puesto ? it.puesto : "—",
       ];
 
-      const rawObs = it.observaciones_inventario || "";
+      const rawObs = it.observaciones_inventario ?? it.observaciones ?? "";
       const prefixTag = it._isNew ? "[NUEVO] " : "";
       const obsText = `${prefixTag}${rawObs}`;
 
