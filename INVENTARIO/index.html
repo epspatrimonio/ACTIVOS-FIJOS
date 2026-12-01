@@ -1147,6 +1147,7 @@
                     <button type="button" class="th-filter-btn" data-colfilter="estado_activo" data-collabel="Estado" title="Filtrar por Estado">▾<span class="th-filter-badge hidden"></span></button>
                   </div>
                 </th>
+                <th style="width:88px; text-align:center;" title="Marcado: encontrado en campo. Sin marcar: no encontrado.">Verificación</th>
                 <th style="min-width:180px;">
                   <div class="th-inner">
                     <span>Observaciones</span>
@@ -1157,7 +1158,7 @@
             </thead>
             <tbody id="tableBody">
               <tr>
-                <td colspan="10" style="text-align:center; padding:40px; color:#64748b;">
+                <td colspan="11" style="text-align:center; padding:40px; color:#64748b;">
                   Cargando datos de inventario...
                 </td>
               </tr>
@@ -1166,6 +1167,7 @@
         </div>
 
         <div class="table-footer-bar">
+          <span style="font-size:11px; color:#475569;">Verificación: marcada = encontrado; sin marcar = no encontrado.</span>
           <span id="tableCountInfo">Mostrando 0 de 0 registros</span>
           <div class="pg-btns">
             <button id="btnLoadAllRows" type="button" class="pg-btn hidden">⬇ Cargar todos los restantes</button>
@@ -1359,6 +1361,6 @@
   <script src="./vendor/xlsx.full.min.js"></script>
   <script src="./vendor/jspdf.umd.min.js"></script>
   <script src="./vendor/jspdf.plugin.autotable.min.js"></script>
-  <script src="./app.js?v=13"></script>
+  <script src="./app.js?v=14"></script>
 </body>
 </html>

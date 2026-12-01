@@ -311,7 +311,7 @@
     } catch (err) {
       const tbody = document.getElementById("tableBody");
       if (tbody) {
-        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:40px; color:#e11d48; font-weight:700;">Error al cargar inventario: ${escapeHtml(err.message)}. Ejecute Sincronizar en el APP Activos Fijos.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:40px; color:#e11d48; font-weight:700;">Error al cargar inventario: ${escapeHtml(err.message)}. Ejecute Sincronizar en el APP Activos Fijos.</td></tr>`;
       }
     }
   }
@@ -331,7 +331,8 @@
       const files = await res.json();
       if (!Array.isArray(files) || files.length === 0) return;
 
-      const jsonFiles = files.filter((f) => f.name && f.name.toLowerCase().endsWith(".json"));
+      const jsonFiles = files.filter((f) => f.name && f.name.toLowerCase().endsWith(".json"))
+        .sort((a, b) => ((a.name.match(/_(\d{14})/) || [])[1] || "").localeCompare((b.name.match(/_(\d{14})/) || [])[1] || ""));
       if (jsonFiles.length === 0) return;
 
       let appliedModCount = 0;
@@ -372,6 +373,8 @@
                   propietario_manual: entry.propietario_manual || "",
                   estado_activo: entry.estado_activo || "REGULAR",
                   observaciones: entry.observaciones || "",
+                  observaciones_inventario: entry.observaciones_inventario || "",
+                  verificado: Boolean(entry.verificado),
                   marca: entry.marca || "",
                   modelo: entry.modelo || "",
                   numero_serie: entry.numero_serie || "",
@@ -392,7 +395,7 @@
                 const updatable = [
                   "marca", "modelo", "numero_serie", "color", "placa",
                   "id_sucursal", "sucursal", "unidad", "puesto", "puesto_id",
-                  "cod_personal", "responsable", "estado_activo", "observaciones", "caracteristicas_accesorios"
+                  "cod_personal", "responsable", "estado_activo", "observaciones", "caracteristicas_accesorios", "observaciones_inventario", "verificado"
                 ];
                 updatable.forEach((f) => {
                   if (entry[f] !== undefined && !localFields.has(f)) {
@@ -449,7 +452,7 @@
 
   function getColFilterValue(it, key) {
     if (key === "observaciones") {
-      return String(((it.origen_tabla === "REGULARIZACION" || it.origen_tabla === "NUEVO_CAMPO") ? it.observaciones : it.caracteristicas_accesorios) || "").trim();
+      return String(it.observaciones_inventario || "").trim();
     }
     return String(it[key] || "").trim();
   }
@@ -1004,6 +1007,7 @@
       persistDrafts();
       renderHeaderAndTabs();
       renderBatchBar();
+      triggerAutoSyncIfAvailable();
       return;
     }
 
@@ -1022,12 +1026,12 @@
     const trackedKeys = [
       "id_sucursal", "sucursal", "unidad", "puesto_id", "puesto",
       "cod_personal", "responsable", "estado_activo", "observaciones",
-      "caracteristicas_accesorios", "marca", "modelo", "numero_serie", "color"
+      "caracteristicas_accesorios", "marca", "modelo", "numero_serie", "color", "observaciones_inventario", "verificado"
     ];
     const changedFields = [];
     trackedKeys.forEach((k) => {
       if (k in nextDraft) {
-        const origVal = base[k] ?? "";
+        const origVal = base[k] ?? (k === "verificado" ? false : "");
         const newVal = nextDraft[k] ?? "";
         if (String(origVal).trim() !== String(newVal).trim()) {
           changedFields.push(k);
@@ -1284,7 +1288,7 @@
     const unidades = getUnidadesForContext(ctx);
     const currUni = (it.unidad || "").trim();
     const unitList = currUni && !unidades.includes(currUni) ? [currUni, ...unidades] : unidades;
-    const puestos = getPuestosFor(ctx, currUni || null);
+    const puestos = currUni ? getPuestosFor(ctx, currUni) : [];
 
     let originClass = "origin-ACTIVO";
     if (isNew) originClass = "origin-NUEVO";
@@ -1293,8 +1297,8 @@
     else if (it.sub_modulo === "SOBRANTE") originClass = "origin-SOB";
     else if (it.sub_modulo === "FALTANTE" || it.estado_activo === "FALTANTE") originClass = "origin-FALT";
 
-    const obsFieldKey = (it.origen_tabla === "REGULARIZACION" || it.origen_tabla === "NUEVO_CAMPO") ? "observaciones" : "caracteristicas_accesorios";
-    const obsValue = it[obsFieldKey] || it.observaciones || "";
+    const obsFieldKey = "observaciones_inventario";
+    const obsValue = it.observaciones_inventario || "";
 
     const respNorm = normText(it.responsable);
     const respValid = !respNorm || respNorm === "SIN ASIGNAR" || respNorm === "PENDIENTE DE UBICACION" || state.personalLookup.has(respNorm);
@@ -1384,6 +1388,9 @@
           </select>
         </td>
         <td>
+          <input type="checkbox" class="verification-check" data-field="verificado" ${it.verificado ? "checked" : ""} ${isPendingDeletion ? "disabled" : ""} aria-label="Bien encontrado en campo" />
+        </td>
+        <td>
           <input
             type="text"
             class="cell-input ${chSet.has(obsFieldKey) ? "cell-changed" : ""}"
@@ -1432,7 +1439,7 @@
 
     if (state.filteredCache.length === 0) {
       state.renderedCount = 0;
-      tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:42px; color:#64748b; font-weight:600;">No se encontraron bienes con los filtros actuales.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:42px; color:#64748b; font-weight:600;">No se encontraron bienes con los filtros actuales.</td></tr>`;
       updateFooterInfo();
       return;
     }
@@ -1537,6 +1544,8 @@
       propietario_manual: n.propietario_manual || "",
       estado_activo: n.estado_activo || "REGULAR",
       observaciones: n.observaciones || "",
+      observaciones_inventario: n.observaciones_inventario || "",
+      verificado: Boolean(n.verificado),
       marca: n.marca || "",
       modelo: n.modelo || "",
       numero_serie: n.numero_serie || "",
@@ -1570,9 +1579,14 @@
   }
 
   function clearSentChanges(targetDrafts, targetNews, targetDeletions) {
-    targetDrafts.forEach((d) => { delete state.drafts[d.uid]; });
+    targetDrafts.forEach((d) => {
+      const item = state.items.find((it) => it.uid === d.uid);
+      if (item) (d.campos_modificados || []).forEach((key) => { item[key] = d[key]; });
+      delete state.drafts[d.uid];
+    });
     if (targetNews.length > 0) {
       const sentNewsUids = new Set(targetNews.map((n) => n.uid));
+      targetNews.forEach((n) => { if (!state.items.some((it) => it.uid === n.uid)) state.items.push({ ...n }); });
       state.newItems = state.newItems.filter((n) => !sentNewsUids.has(n.uid));
     }
     if (targetDeletions.length > 0) {
@@ -1758,26 +1772,33 @@
         throw new Error(errData.message || `Error HTTP ${res.status}`);
       }
 
-      // Actualizar directamente INVENTARIO/inventario_unificado.json en GitHub para sincronización global instantánea
-      try {
+      // Fusionar solo los cambios enviados sobre la última versión compartida.
         const fileRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/INVENTARIO/inventario_unificado.json?ref=${GH_BRANCH}&_t=${Date.now()}`, {
           headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
         });
         if (fileRes.ok) {
           const fileData = await fileRes.json();
           const currentSha = fileData.sha;
-          const workingAll = getAllWorkingItems().filter((it) => !it._isPendingDeletion).map((it) => {
-            const copy = { ...it };
-            delete copy._isModified;
-            delete copy._changedFields;
-            delete copy._isNew;
-            delete copy._remoteSync;
-            delete copy._remoteFile;
-            delete copy._isRemoteSync;
-            return copy;
+          if (!fileData.download_url) throw new Error("GitHub no devolvió la dirección del inventario compartido.");
+          const latestRes = await fetch(`${fileData.download_url}${fileData.download_url.includes('?') ? '&' : '?'}_t=${Date.now()}`, { cache: "no-store" });
+          if (!latestRes.ok) throw new Error("No se pudo leer el inventario compartido.");
+          let workingAll = await latestRes.json();
+          if (!Array.isArray(workingAll)) throw new Error("El inventario compartido tiene un formato inválido.");
+          targetDrafts.forEach((draft) => {
+            const target = workingAll.find((it) => it.uid === draft.uid);
+            if (!target) throw new Error(`El bien ${draft.cod_patrimonial || draft.uid} no está en el inventario compartido.`);
+            (draft.campos_modificados || []).forEach((key) => { target[key] = draft[key]; });
           });
+          targetNews.forEach((item) => {
+            if (workingAll.some((it) => it.uid === item.uid)) throw new Error("El bien nuevo ya existe en el inventario compartido.");
+            const copy = { ...item };
+            delete copy._isModified; delete copy._changedFields; delete copy._isNew;
+            workingAll.push(copy);
+          });
+          const removed = new Set(targetDeletions.map((d) => d.uid));
+          workingAll = workingAll.filter((it) => !removed.has(it.uid));
           const cleanJsonB64 = utf8ToBase64(JSON.stringify(workingAll, null, 2));
-          await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/INVENTARIO/inventario_unificado.json`, {
+          const updateRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/INVENTARIO/inventario_unificado.json`, {
             method: "PUT",
             headers: {
               Authorization: `Bearer ${token}`,
@@ -1791,10 +1812,8 @@
               branch: GH_BRANCH,
             })
           });
-        }
-      } catch (errJson) {
-        console.warn("Aviso: el paquete fue guardado pero no se pudo actualizar el archivo unificado:", errJson);
-      }
+          if (!updateRes.ok) throw new Error("El inventario compartido cambió o no se pudo actualizar; vuelve a intentar.");
+        } else throw new Error("No se pudo consultar el inventario compartido.");
 
       // Limpiar borrador local tras éxito comprobado
       clearSentChanges(targetDrafts, targetNews, targetDeletions);
@@ -1892,7 +1911,8 @@
       "PUESTO": it.puesto || "",
       "RESPONSABLE": it.responsable || "",
       "ESTADO": it.estado_activo || "",
-      "OBSERVACIONES": ((it.origen_tabla === "REGULARIZACION" || it.origen_tabla === "NUEVO_CAMPO") ? it.observaciones : it.caracteristicas_accesorios) || "",
+      "VERIFICADO": it.verificado ? "SÍ" : "NO",
+      "OBSERVACIONES": it.observaciones_inventario || "",
       "MODIFICADO": it._isNew ? "NUEVO" : (it._isModified ? "SI" : "NO"),
       "CAMPOS MODIFICADOS": (it._changedFields || []).join(", "),
     }));
@@ -2001,7 +2021,7 @@
         it.puesto ? it.puesto : "—",
       ];
 
-      const rawObs = ((it.origen_tabla === "REGULARIZACION" || it.origen_tabla === "NUEVO_CAMPO") ? it.observaciones : it.caracteristicas_accesorios) || "";
+      const rawObs = it.observaciones_inventario || "";
       const prefixTag = it._isNew ? "[NUEVO] " : "";
       const obsText = `${prefixTag}${rawObs}`;
 
@@ -2014,6 +2034,7 @@
         resp: it.responsable || "Sin Asignar",
         est: it.estado_activo || "—",
         check: "",
+        _verificado: Boolean(it.verificado),
         obs: obsText,
         _isModified: Boolean(it._isModified),
       };
@@ -2063,8 +2084,8 @@
         ubic: { cellWidth: 42 },
         resp: { cellWidth: 36 },
         est: { cellWidth: 16, halign: "center", fontStyle: "bold" },
-        check: { cellWidth: 21, halign: "center" },
-        obs: { cellWidth: 33 },
+        check: { cellWidth: 19, halign: "center" },
+        obs: { cellWidth: 35 },
       },
       didParseCell: (data) => {
         if (data.section === "body") {
@@ -2081,20 +2102,19 @@
       },
       didDrawCell: (data) => {
         if (data.section === "body" && data.column.dataKey === "check") {
-          const boxSize = 3.5;
-          const x = data.cell.x + 1.3;
+          const boxSize = 4;
+          const x = data.cell.x + (data.cell.width - boxSize) / 2;
           const y = data.cell.y + (data.cell.height - boxSize) / 2;
           doc.setDrawColor(100, 116, 139);
           doc.setLineWidth(0.3);
           doc.rect(x, y, boxSize, boxSize);
-          doc.rect(x + 9.3, y, boxSize, boxSize);
           if (window.jspdf.AcroFormCheckBox) {
-            for (const [offset, answer] of [[0, "si"], [9.3, "no"]]) {
+            for (const [offset, answer] of [[0, "encontrado"]]) {
               const checkbox = new window.jspdf.AcroFormCheckBox();
               checkbox.fieldName = `verificacion_${data.row.index + 1}_${answer}`;
               checkbox.Rect = [x + offset, y, boxSize, boxSize];
-              checkbox.value = "Off";
-              checkbox.appearanceState = "Off";
+              checkbox.value = data.row.raw._verificado ? "On" : "Off";
+              checkbox.appearanceState = data.row.raw._verificado ? "On" : "Off";
               const appearance = window.jspdf.AcroFormAppearance;
               if (appearance && appearance.CheckBox && appearance.internal) {
                 const makeAppearance = (field, checked) => {
@@ -2112,12 +2132,10 @@
               }
               doc.addField(checkbox);
             }
+          } else if (data.row.raw._verificado) {
+            doc.line(x + 0.7, y + 2, x + 1.7, y + 3.2);
+            doc.line(x + 1.7, y + 3.2, x + 3.4, y + 0.7);
           }
-          doc.setFont("helvetica", "normal");
-          doc.setFontSize(6.2);
-          doc.setTextColor(15, 23, 42);
-          doc.text("Sí", x + 4, y + 2.9);
-          doc.text("No", x + 13.3, y + 2.9);
         }
       },
       didDrawPage: () => {
@@ -2367,6 +2385,11 @@
 
       const eff = findWorkingItemByUid(uid);
       if (!eff) return;
+      if (field === "verificado") {
+        updateField(uid, { verificado: e.target.checked });
+        rerenderSingleRow(uid);
+        return;
+      }
       const val = e.target.value;
 
       if (field === "id_sucursal") {
