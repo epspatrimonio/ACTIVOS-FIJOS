@@ -910,9 +910,15 @@
       cmpText(a.unidad, b.unidad) ||
       cmpText(a.puesto, b.puesto) ||
       cmpText(a.responsable, b.responsable) ||
-      cmpText(a.denominacion, b.denominacion) ||
+      compareDenominacion(a, b) ||
       cmpText(a.cod_patrimonial, b.cod_patrimonial)
     );
+  }
+
+  function compareDenominacion(a, b) {
+    return cmpText(a.categoria, b.categoria) ||
+      cmpText(a.subcategoria, b.subcategoria) ||
+      cmpText(a.denominacion, b.denominacion);
   }
 
   function sortItems(list) {
@@ -921,7 +927,7 @@
       const k = state.colSortKey;
       const dir = state.colSortDir === "desc" ? -1 : 1;
       arr.sort((a, b) => {
-        const c = cmpText(a[k], b[k], true);
+        const c = k === "denominacion" ? compareDenominacion(a, b) : cmpText(a[k], b[k], true);
         if (c !== 0) return c * dir;
         return compareJerarquico(a, b);
       });
@@ -933,7 +939,7 @@
         arr.sort((a, b) =>
           cmpText(a.unidad, b.unidad) ||
           cmpText(a.puesto, b.puesto) ||
-          cmpText(a.denominacion, b.denominacion) ||
+          compareDenominacion(a, b) ||
           cmpText(a.cod_patrimonial, b.cod_patrimonial)
         );
         break;
@@ -941,7 +947,7 @@
         arr.sort((a, b) =>
           cmpText(a.responsable, b.responsable) ||
           cmpText(a.puesto, b.puesto) ||
-          cmpText(a.denominacion, b.denominacion)
+          compareDenominacion(a, b)
         );
         break;
       case "CODIGO_ASC":
@@ -951,7 +957,7 @@
         arr.sort((a, b) => -cmpText(a.cod_patrimonial, b.cod_patrimonial));
         break;
       case "DENOMINACION":
-        arr.sort((a, b) => cmpText(a.denominacion, b.denominacion) || cmpText(a.cod_patrimonial, b.cod_patrimonial));
+        arr.sort((a, b) => compareDenominacion(a, b) || cmpText(a.cod_patrimonial, b.cod_patrimonial));
         break;
       case "ESTADO":
         arr.sort((a, b) => cmpText(a.estado_activo, b.estado_activo) || compareJerarquico(a, b));
@@ -1308,9 +1314,7 @@
             ? `<div><span class="mod-tag" style="background:#c7d2fe; color:#312e81; border-color:#818cf8;">NUEVO</span> <button type="button" class="undo-btn" data-delnew="${escapeHtml(it.uid)}" title="Eliminar este registro nuevo">🗑 Eliminar</button></div>`
             : (draft
               ? `<div><span class="mod-tag">MODIFICADO</span> <button type="button" class="undo-btn" data-undo="${escapeHtml(it.uid)}" title="Deshacer cambios de esta fila">↺</button></div>`
-              : (it._isRemoteSync || it._remoteSync
-                ? `<div><span class="mod-tag" style="background:#e0f2fe; color:#0369a1; border-color:#7dd3fc;" title="Modificación sincronizada desde GitHub">☁️ GITHUB</span></div>`
-                : "")
+              : ""
             )}
           ${!isPendingDeletion && isSobranteDeletable(it)
             ? `<div><button type="button" class="undo-btn" data-delete-sobrante="${escapeHtml(it.uid)}" title="Solicitar eliminación de este sobrante">🗑 Eliminar sobrante</button></div>`
@@ -1318,9 +1322,10 @@
         </td>
         <td>
           <div style="font-weight:800; color:#0f172a; line-height:1.28;">${escapeHtml(it.denominacion)}</div>
+          <div style="font-size:10px; color:#64748b; margin-top:3px;">${escapeHtml(it.subcategoria || "Sin subcategoría")}</div>
+          <div style="font-size:10px; color:#64748b;">${escapeHtml(it.categoria || "Sin categoría")}</div>
           <div style="font-size:10px; color:#64748b; margin-top:3px; display:flex; flex-wrap:wrap; align-items:center; gap:5px;">
             ${it.placa ? `<span style="background:#fef3c7; padding:1px 5px; border-radius:4px; font-weight:800; color:#92400e; border:1px solid #fde68a;">PLACA: ${escapeHtml(it.placa)}</span>` : ""}
-            ${it.subcategoria ? `<span>${escapeHtml(it.subcategoria)}</span>` : ""}
             ${it.propietario_manual ? `<span style="color:#4338ca; font-weight:700;">Prop: ${escapeHtml(it.propietario_manual)}</span>` : ""}
           </div>
         </td>
@@ -1982,7 +1987,7 @@
     };
 
     const bodyRows = filtered.map((it, idx) => {
-      const denomText = `${it.denominacion || "—"}${it.placa ? `\nPlaca: ${it.placa}` : ""}`;
+      const denomText = `${it.denominacion || "—"}\n${it.subcategoria || "Sin subcategoría"}\n${it.categoria || "Sin categoría"}${it.placa ? `\nPlaca: ${it.placa}` : ""}`;
       const specsText = [
         `Marca: ${it.marca || "—"}`,
         `Modelo: ${it.modelo || "—"}`,
@@ -1997,7 +2002,7 @@
       ];
 
       const rawObs = ((it.origen_tabla === "REGULARIZACION" || it.origen_tabla === "NUEVO_CAMPO") ? it.observaciones : it.caracteristicas_accesorios) || "";
-      const prefixTag = it._isNew ? "[NUEVO] " : (it._isModified ? "[MOD] " : "");
+      const prefixTag = it._isNew ? "[NUEVO] " : "";
       const obsText = `${prefixTag}${rawObs}`;
 
       return {
@@ -2026,7 +2031,7 @@
         { header: "Sucursal / Unidad / Puesto", dataKey: "ubic" },
         { header: "Responsable", dataKey: "resp" },
         { header: "Estado", dataKey: "est" },
-        { header: "Verif.", dataKey: "check" },
+        { header: "Verificación", dataKey: "check" },
         { header: "Observaciones", dataKey: "obs" },
       ],
       body: bodyRows,
@@ -2053,13 +2058,13 @@
       columnStyles: {
         num: { cellWidth: 8, halign: "center", fontStyle: "bold" },
         cod: { cellWidth: 26, halign: "center", fontStyle: "bold" },
-        denom: { cellWidth: 46, fontStyle: "bold" },
-        specs: { cellWidth: 54 },
-        ubic: { cellWidth: 44 },
+        denom: { cellWidth: 44, fontStyle: "bold" },
+        specs: { cellWidth: 51 },
+        ubic: { cellWidth: 42 },
         resp: { cellWidth: 36 },
         est: { cellWidth: 16, halign: "center", fontStyle: "bold" },
-        check: { cellWidth: 12, halign: "center" },
-        obs: { cellWidth: 35 },
+        check: { cellWidth: 21, halign: "center" },
+        obs: { cellWidth: 33 },
       },
       didParseCell: (data) => {
         if (data.section === "body") {
@@ -2076,12 +2081,43 @@
       },
       didDrawCell: (data) => {
         if (data.section === "body" && data.column.dataKey === "check") {
-          const boxSize = 3.6;
-          const x = data.cell.x + (data.cell.width - boxSize) / 2;
+          const boxSize = 3.5;
+          const x = data.cell.x + 1.3;
           const y = data.cell.y + (data.cell.height - boxSize) / 2;
           doc.setDrawColor(100, 116, 139);
           doc.setLineWidth(0.3);
           doc.rect(x, y, boxSize, boxSize);
+          doc.rect(x + 9.3, y, boxSize, boxSize);
+          if (window.jspdf.AcroFormCheckBox) {
+            for (const [offset, answer] of [[0, "si"], [9.3, "no"]]) {
+              const checkbox = new window.jspdf.AcroFormCheckBox();
+              checkbox.fieldName = `verificacion_${data.row.index + 1}_${answer}`;
+              checkbox.Rect = [x + offset, y, boxSize, boxSize];
+              checkbox.value = "Off";
+              checkbox.appearanceState = "Off";
+              const appearance = window.jspdf.AcroFormAppearance;
+              if (appearance && appearance.CheckBox && appearance.internal) {
+                const makeAppearance = (field, checked) => {
+                  const form = appearance.CheckBox.OffPushDown(field);
+                  const w = appearance.internal.getWidth(field);
+                  const h = appearance.internal.getHeight(field);
+                  form.stream = `q 1 1 1 rg 0 0 ${w} ${h} re f 0.35 0.42 0.52 RG 0.8 w 0.4 0.4 ${w - 0.8} ${h - 0.8} re S` +
+                    (checked ? ` 0 0 0 RG 1.2 w ${w * 0.18} ${h * 0.5} m ${w * 0.42} ${h * 0.2} l ${w * 0.84} ${h * 0.8} l S` : "") + " Q";
+                  return form;
+                };
+                checkbox.appearanceStreamContent.N.Off = field => makeAppearance(field, false);
+                checkbox.appearanceStreamContent.N.On = field => makeAppearance(field, true);
+                checkbox.appearanceStreamContent.D.Off = field => makeAppearance(field, false);
+                checkbox.appearanceStreamContent.D.On = field => makeAppearance(field, true);
+              }
+              doc.addField(checkbox);
+            }
+          }
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(6.2);
+          doc.setTextColor(15, 23, 42);
+          doc.text("Sí", x + 4, y + 2.9);
+          doc.text("No", x + 13.3, y + 2.9);
         }
       },
       didDrawPage: () => {
