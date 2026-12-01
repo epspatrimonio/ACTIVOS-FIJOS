@@ -61,6 +61,8 @@
     items: [],
     newItems: [], // Bienes nuevos agregados en campo (SOBRANTE / CONTROL / TERCERO)
     drafts: {}, // uid -> { uid, origen_tabla, id_regularizacion, cod_patrimonial, ..., campos_modificados: [] }
+    // Operaciones de eliminación pendientes. Solo se permiten SOBRANTES de Regularización.
+    deletions: {},
     selectedUids: new Set(),
     filteredCache: [],
     renderedCount: 0,
@@ -146,11 +148,13 @@
         if (parsed && typeof parsed === "object") {
           state.drafts = (parsed.drafts && typeof parsed.drafts === "object") ? parsed.drafts : {};
           state.newItems = Array.isArray(parsed.newItems) ? parsed.newItems : [];
+          state.deletions = (parsed.deletions && typeof parsed.deletions === "object") ? parsed.deletions : {};
         }
       }
     } catch (e) {
       state.drafts = {};
       state.newItems = [];
+      state.deletions = {};
     }
   }
 
@@ -158,7 +162,12 @@
     try {
       localStorage.setItem(
         DRAFT_STORAGE_KEY,
-        JSON.stringify({ saved_at: new Date().toISOString(), drafts: state.drafts, newItems: state.newItems })
+        JSON.stringify({
+          saved_at: new Date().toISOString(),
+          drafts: state.drafts,
+          newItems: state.newItems,
+          deletions: state.deletions,
+        })
       );
     } catch (e) {
       showToast("Aviso: No se pudo guardar en localStorage.");
@@ -166,6 +175,16 @@
   }
 
   function getEffectiveItem(baseItem) {
+    const deletion = state.deletions[baseItem.uid];
+    if (deletion) {
+      return {
+        ...baseItem,
+        ...deletion,
+        _isPendingDeletion: true,
+        _isModified: true,
+        _changedFields: [],
+      };
+    }
     const draft = state.drafts[baseItem.uid];
     if (!draft) {
       if (baseItem._remoteSync) {
@@ -187,6 +206,7 @@
   }
 
   function findWorkingItemByUid(uid) {
+    if (state.deletions[uid]) return null;
     const n = state.newItems.find((x) => x.uid === uid);
     if (n) return { ...n, _isNew: true, _isModified: true, _changedFields: n._changedFields || [] };
     const b = state.items.find((x) => x.uid === uid);
@@ -244,6 +264,18 @@
         generado_en: catData.generado_en || null,
       };
       state.items = Array.isArray(invData) ? invData : [];
+
+      // Descarta solicitudes locales que no correspondan a un sobrante vigente.
+      // Esto también invalida cualquier borrador generado por una versión anterior.
+      let cleanedDeletionDrafts = false;
+      Object.keys(state.deletions).forEach((uid) => {
+        const item = state.items.find((it) => it.uid === uid);
+        if (!item || !isSobranteDeletable(item)) {
+          delete state.deletions[uid];
+          cleanedDeletionDrafts = true;
+        }
+      });
+      if (cleanedDeletionDrafts) persistDrafts();
 
       state.sucursalById.clear();
       state.catalogos.sucursales.forEach((s) => state.sucursalById.set(Number(s.id_sucursal), s));
@@ -953,6 +985,7 @@
 
   // ── Mutación de Borradores ─────────────────────────────────────────────────
   function updateField(uid, fieldUpdates) {
+    if (state.deletions[uid]) return;
     const newIdx = state.newItems.findIndex((x) => x.uid === uid);
     if (newIdx !== -1) {
       const target = { ...state.newItems[newIdx], ...fieldUpdates, updated_at: new Date().toISOString() };
@@ -1029,11 +1062,54 @@
     showToast("Bien nuevo eliminado del borrador.");
   }
 
+  function isSobranteDeletable(item) {
+    return Boolean(
+      item &&
+      item.origen_tabla === "REGULARIZACION" &&
+      normText(item.sub_modulo) === "SOBRANTE" &&
+      item.id_regularizacion !== undefined &&
+      item.id_regularizacion !== null
+    );
+  }
+
+  function queueSobranteDeletion(uid) {
+    const base = state.items.find((x) => x.uid === uid);
+    if (!isSobranteDeletable(base)) {
+      showToast("Solo se pueden eliminar registros de Sobrantes.");
+      return;
+    }
+
+    delete state.drafts[uid];
+    state.deletions[uid] = {
+      uid: base.uid,
+      origen_tabla: "REGULARIZACION",
+      sub_modulo: "SOBRANTE",
+      id_regularizacion: base.id_regularizacion,
+      cod_patrimonial: base.cod_patrimonial,
+      denominacion: base.denominacion || "",
+      deleted_at: new Date().toISOString(),
+    };
+    state.selectedUids.delete(uid);
+    persistDrafts();
+    renderAll();
+    triggerAutoSyncIfAvailable();
+    showToast("Sobrante marcado para eliminación. Falta sincronizar y aprobar en Activos Fijos.");
+  }
+
+  function cancelSobranteDeletion(uid) {
+    if (!state.deletions[uid]) return;
+    delete state.deletions[uid];
+    persistDrafts();
+    renderAll();
+    showToast("Eliminación de sobrante cancelada.");
+  }
+
   // ── Renderizado ────────────────────────────────────────────────────────────
   function renderHeaderAndTabs() {
     const allDrafts = Object.values(state.drafts);
     const allNew = state.newItems;
-    const totalMod = allDrafts.length + allNew.length;
+    const allDeletions = Object.values(state.deletions);
+    const totalMod = allDrafts.length + allNew.length + allDeletions.length;
 
     const branchModCount = (sucId) => {
       if (sucId === "ALL") return totalMod;
@@ -1048,7 +1124,11 @@
         if (String(n.id_sucursal || "") === String(sucId)) return acc + 1;
         return acc;
       }, 0);
-      return editCnt + newCnt;
+      const delCnt = allDeletions.reduce((acc, d) => {
+        const base = state.items.find((it) => it.uid === d.uid);
+        return base && String(base.id_sucursal || "") === String(sucId) ? acc + 1 : acc;
+      }, 0);
+      return editCnt + newCnt + delCnt;
     };
 
     const currentSucMod = branchModCount(state.activeSucursalId);
@@ -1056,7 +1136,9 @@
     const statusPill = document.getElementById("statusPill");
     if (totalMod > 0) {
       statusPill.className = "pill-status dirty";
-      if (allNew.length > 0 && allDrafts.length > 0) {
+      if (allDeletions.length > 0) {
+        statusPill.textContent = `✏️ ${allDrafts.length} editado(s) · ➕ ${allNew.length} nuevo(s) · 🗑️ ${allDeletions.length} eliminación(es)`;
+      } else if (allNew.length > 0 && allDrafts.length > 0) {
         statusPill.textContent = `✏️ ${allDrafts.length} editado(s) · ➕ ${allNew.length} nuevo(s)`;
       } else if (allNew.length > 0) {
         statusPill.textContent = `➕ ${allNew.length} bien(es) nuevo(s) (Guardado automático)`;
@@ -1100,7 +1182,7 @@
         banner.classList.remove("hidden");
         const tEl = document.getElementById("pendingBannerTitle");
         const sEl = document.getElementById("pendingBannerSub");
-        if (tEl) tEl.textContent = `⚠️ Se detectaron ${totalMod} modificación(es) guardadas en esta computadora`;
+        if (tEl) tEl.textContent = `⚠️ Se detectaron ${totalMod} cambio(s) guardados en esta computadora`;
         if (sEl) {
           sEl.textContent = hasToken
             ? `Están guardadas en este navegador. Haz clic en "Sincronizar a GitHub Ahora" para enviarlas a la nube y que se actualicen en todas partes.`
@@ -1187,6 +1269,7 @@
 
   function renderRowHtml(it, buildSucOpts, buildEstOpts) {
     const isNew = Boolean(it._isNew);
+    const isPendingDeletion = Boolean(it._isPendingDeletion);
     const draft = state.drafts[it.uid];
     const chSet = new Set(it._changedFields || []);
     const isSelected = state.selectedUids.has(it.uid);
@@ -1212,21 +1295,26 @@
     const estClass = getEstadoSelectClass(it.estado_activo);
 
     return `
-      <tr data-uid="${escapeHtml(it.uid)}" class="${isNew ? "row-new" : (draft ? "row-modified" : "")} ${isSelected ? "row-selected" : ""}">
+      <tr data-uid="${escapeHtml(it.uid)}" class="${isPendingDeletion ? "row-pending-delete" : (isNew ? "row-new" : (draft ? "row-modified" : ""))} ${isSelected ? "row-selected" : ""}">
         <td style="text-align:center;">
-          <input type="checkbox" class="row-check" data-uid="${escapeHtml(it.uid)}" ${isSelected ? "checked" : ""} />
+          <input type="checkbox" class="row-check" data-uid="${escapeHtml(it.uid)}" ${isSelected ? "checked" : ""} ${isPendingDeletion ? "disabled" : ""} />
         </td>
         <td>
           <span class="code-badge">${escapeHtml(it.cod_patrimonial)}</span><br/>
           <span class="origin-tag ${originClass}">${escapeHtml(it.tipo_origen || it.origen_tabla)}</span>
-          ${isNew
-            ? `<div><span class="mod-tag" style="background:#c7d2fe; color:#312e81; border-color:#818cf8;">NUEVO</span> <button type="button" class="undo-btn" data-delnew="${escapeHtml(it.uid)}" title="Eliminar registro nuevo">✕</button></div>`
+          ${isPendingDeletion
+            ? `<div><span class="mod-tag" style="background:#fee2e2; color:#b91c1c; border-color:#fca5a5;">ELIMINACIÓN PENDIENTE</span> <button type="button" class="undo-btn" data-cancel-delete="${escapeHtml(it.uid)}" title="Cancelar eliminación">↺ Cancelar</button></div>`
+            : isNew
+            ? `<div><span class="mod-tag" style="background:#c7d2fe; color:#312e81; border-color:#818cf8;">NUEVO</span> <button type="button" class="undo-btn" data-delnew="${escapeHtml(it.uid)}" title="Eliminar este registro nuevo">🗑 Eliminar</button></div>`
             : (draft
               ? `<div><span class="mod-tag">MODIFICADO</span> <button type="button" class="undo-btn" data-undo="${escapeHtml(it.uid)}" title="Deshacer cambios de esta fila">↺</button></div>`
               : (it._isRemoteSync || it._remoteSync
                 ? `<div><span class="mod-tag" style="background:#e0f2fe; color:#0369a1; border-color:#7dd3fc;" title="Modificación sincronizada desde GitHub">☁️ GITHUB</span></div>`
                 : "")
             )}
+          ${!isPendingDeletion && isSobranteDeletable(it)
+            ? `<div><button type="button" class="undo-btn" data-delete-sobrante="${escapeHtml(it.uid)}" title="Solicitar eliminación de este sobrante">🗑 Eliminar sobrante</button></div>`
+            : ""}
         </td>
         <td>
           <div style="font-weight:800; color:#0f172a; line-height:1.28;">${escapeHtml(it.denominacion)}</div>
@@ -1240,35 +1328,35 @@
           <div class="spec-grid">
             <div class="spec-field">
               <span class="spec-lbl">Marca</span>
-              <input type="text" class="cell-input spec-input ${chSet.has("marca") ? "cell-changed" : ""}" data-field="marca" value="${escapeHtml(it.marca || "")}" placeholder="S/M" />
+              <input type="text" class="cell-input spec-input ${chSet.has("marca") ? "cell-changed" : ""}" data-field="marca" value="${escapeHtml(it.marca || "")}" placeholder="S/M" ${isPendingDeletion ? "disabled" : ""} />
             </div>
             <div class="spec-field">
               <span class="spec-lbl">Modelo</span>
-              <input type="text" class="cell-input spec-input ${chSet.has("modelo") ? "cell-changed" : ""}" data-field="modelo" value="${escapeHtml(it.modelo || "")}" placeholder="S/M" />
+              <input type="text" class="cell-input spec-input ${chSet.has("modelo") ? "cell-changed" : ""}" data-field="modelo" value="${escapeHtml(it.modelo || "")}" placeholder="S/M" ${isPendingDeletion ? "disabled" : ""} />
             </div>
             <div class="spec-field">
               <span class="spec-lbl">Serie</span>
-              <input type="text" class="cell-input spec-input spec-mono ${chSet.has("numero_serie") ? "cell-changed" : ""}" data-field="numero_serie" value="${escapeHtml(it.numero_serie || "")}" placeholder="S/S" />
+              <input type="text" class="cell-input spec-input spec-mono ${chSet.has("numero_serie") ? "cell-changed" : ""}" data-field="numero_serie" value="${escapeHtml(it.numero_serie || "")}" placeholder="S/S" ${isPendingDeletion ? "disabled" : ""} />
             </div>
             <div class="spec-field">
               <span class="spec-lbl">Color</span>
-              <input type="text" class="cell-input spec-input ${chSet.has("color") ? "cell-changed" : ""}" data-field="color" value="${escapeHtml(it.color || "")}" placeholder="Color" />
+              <input type="text" class="cell-input spec-input ${chSet.has("color") ? "cell-changed" : ""}" data-field="color" value="${escapeHtml(it.color || "")}" placeholder="Color" ${isPendingDeletion ? "disabled" : ""} />
             </div>
           </div>
         </td>
         <td>
-          <select class="cell-select ${chSet.has("id_sucursal") ? "cell-changed" : ""}" data-field="id_sucursal">
+          <select class="cell-select ${chSet.has("id_sucursal") ? "cell-changed" : ""}" data-field="id_sucursal" ${isPendingDeletion ? "disabled" : ""}>
             ${buildSucOpts(it.id_sucursal)}
           </select>
         </td>
         <td>
-          <select class="cell-select ${chSet.has("unidad") ? "cell-changed" : ""}" data-field="unidad">
+          <select class="cell-select ${chSet.has("unidad") ? "cell-changed" : ""}" data-field="unidad" ${isPendingDeletion ? "disabled" : ""}>
             <option value="">— Seleccionar Unidad —</option>
             ${unitList.map((u) => `<option value="${escapeHtml(u)}" ${u === currUni ? "selected" : ""}>${escapeHtml(u)}</option>`).join("")}
           </select>
         </td>
         <td>
-          <select class="cell-select ${chSet.has("puesto_id") ? "cell-changed" : ""}" data-field="puesto_id">
+          <select class="cell-select ${chSet.has("puesto_id") ? "cell-changed" : ""}" data-field="puesto_id" ${isPendingDeletion ? "disabled" : ""}>
             <option value="">— Seleccionar Puesto —</option>
             ${puestos.map((p) => `<option value="${p.puesto_id}" ${String(p.puesto_id) === String(it.puesto_id || "") ? "selected" : ""}>${currUni ? escapeHtml(p.puesto) : `${escapeHtml(p.departamento)} · ${escapeHtml(p.puesto)}`}</option>`).join("")}
           </select>
@@ -1282,10 +1370,11 @@
             value="${escapeHtml(it.responsable || "")}"
             placeholder="Buscar personal..."
             title="${respValid ? "Seleccione del padrón oficial" : "Nombre no coincide exactamente con el padrón oficial"}"
+            ${isPendingDeletion ? "disabled" : ""}
           />
         </td>
         <td>
-          <select class="cell-select ${estClass} ${chSet.has("estado_activo") ? "cell-changed" : ""}" data-field="estado_activo">
+          <select class="cell-select ${estClass} ${chSet.has("estado_activo") ? "cell-changed" : ""}" data-field="estado_activo" ${isPendingDeletion ? "disabled" : ""}>
             ${buildEstOpts(it.estado_activo)}
           </select>
         </td>
@@ -1296,6 +1385,7 @@
             data-field="${obsFieldKey}"
             value="${escapeHtml(obsValue)}"
             placeholder="Observación..."
+            ${isPendingDeletion ? "disabled" : ""}
           />
         </td>
       </tr>
@@ -1395,8 +1485,10 @@
   // ── Exportaciones y Envío Seguro a GitHub ─────────────────────────────────
   function buildChangesPayload(onlyActiveSucursal, extraMeta = {}) {
     const allDrafts = Object.values(state.drafts);
+    const allDeletions = Object.values(state.deletions);
     let targetDrafts = allDrafts;
     let targetNews = [...state.newItems];
+    let targetDeletions = allDeletions;
     let sucLabel = "TODAS";
     if (onlyActiveSucursal && state.activeSucursalId !== "ALL") {
       const sucObj = state.sucursalById.get(Number(state.activeSucursalId));
@@ -1408,8 +1500,12 @@
         return String(effSuc) === String(state.activeSucursalId) || String(base.id_sucursal) === String(state.activeSucursalId);
       });
       targetNews = state.newItems.filter((n) => String(n.id_sucursal || "") === String(state.activeSucursalId));
+      targetDeletions = allDeletions.filter((d) => {
+        const base = state.items.find((it) => it.uid === d.uid);
+        return base && String(base.id_sucursal || "") === String(state.activeSucursalId);
+      });
     }
-    const totalCount = targetDrafts.length + targetNews.length;
+    const totalCount = targetDrafts.length + targetNews.length + targetDeletions.length;
     if (totalCount === 0) return null;
 
     const mappedDrafts = targetDrafts.map((d) => {
@@ -1442,19 +1538,48 @@
       color: n.color || "",
       placa: n.placa || "",
     }));
+    const mappedDeletions = targetDeletions.map((d) => ({
+      uid: d.uid,
+      tipo_operacion: "ELIMINACION_SOBRANTE",
+      sub_modulo: "SOBRANTE",
+      origen_tabla: "REGULARIZACION",
+      id_regularizacion: d.id_regularizacion,
+      cod_patrimonial: d.cod_patrimonial,
+      denominacion: d.denominacion || "",
+      deleted_at: d.deleted_at,
+    }));
 
     const payload = {
-      version: "1.1",
+      version: "1.2",
       origen: "PORTAL_INVENTARIO_CAMPO",
       generado_en: new Date().toISOString(),
       sucursal_origen_paquete: sucLabel,
       total_cambios: totalCount,
       total_modificaciones: mappedDrafts.length,
       total_altas_nuevas: mappedNews.length,
+      total_eliminaciones_sobrantes: mappedDeletions.length,
       ...extraMeta,
-      cambios: [...mappedDrafts, ...mappedNews],
+      cambios: [...mappedDrafts, ...mappedNews, ...mappedDeletions],
     };
-    return { payload, sucLabel, targetDrafts, targetNews, totalCount };
+    return { payload, sucLabel, targetDrafts, targetNews, targetDeletions, totalCount };
+  }
+
+  function clearSentChanges(targetDrafts, targetNews, targetDeletions) {
+    targetDrafts.forEach((d) => { delete state.drafts[d.uid]; });
+    if (targetNews.length > 0) {
+      const sentNewsUids = new Set(targetNews.map((n) => n.uid));
+      state.newItems = state.newItems.filter((n) => !sentNewsUids.has(n.uid));
+    }
+    if (targetDeletions.length > 0) {
+      const sentDeletionUids = new Set(targetDeletions.map((d) => d.uid));
+      targetDeletions.forEach((d) => { delete state.deletions[d.uid]; });
+      // La copia compartida se actualiza con la eliminación; reflejarla también
+      // en esta sesión para que el sobrante no reaparezca hasta recargar datos.
+      state.items = state.items.filter((it) => !sentDeletionUids.has(it.uid));
+      sentDeletionUids.forEach((uid) => state.selectedUids.delete(uid));
+    }
+    persistDrafts();
+    renderAll();
   }
 
   function downloadJsonPackage(onlyActiveSucursal) {
@@ -1547,11 +1672,11 @@
       showToast("No hay cambios ni altas en esta vista para enviar.");
       return;
     }
-    const { sucLabel, targetDrafts, targetNews, totalCount } = built;
+    const { sucLabel, targetDrafts, targetNews, targetDeletions, totalCount } = built;
     const summaryBox = document.getElementById("pushSummaryBox");
     summaryBox.innerHTML =
       `<strong>Sucursal / Vista:</strong> ${escapeHtml(sucLabel)}<br/>` +
-      `<strong>Registros a enviar:</strong> ${totalCount} (${targetDrafts.length} edición(es), ${targetNews.length} alta(s) nueva(s))<br/>` +
+      `<strong>Registros a enviar:</strong> ${totalCount} (${targetDrafts.length} edición(es), ${targetNews.length} alta(s) nueva(s), ${targetDeletions.length} eliminación(es) de sobrante)<br/>` +
       `<strong>Destino seguro:</strong> <code>INVENTARIO/pendientes/</code> en GitHub (no sobreescribe datos oficiales hasta que Sede Central revise el comparador).`;
     const fb = document.getElementById("pushFeedback");
     fb.className = "hidden";
@@ -1563,7 +1688,7 @@
   let autoSyncDebounceTimer = null;
   function triggerAutoSyncIfAvailable() {
     if (!getGhToken()) return;
-    const totalMod = Object.keys(state.drafts).length + state.newItems.length;
+    const totalMod = Object.keys(state.drafts).length + state.newItems.length + Object.keys(state.deletions).length;
     if (totalMod === 0) return;
 
     if (autoSyncDebounceTimer) clearTimeout(autoSyncDebounceTimer);
@@ -1587,7 +1712,7 @@
       return;
     }
 
-    const { payload, sucLabel, targetDrafts, targetNews, totalCount } = built;
+    const { payload, sucLabel, targetDrafts, targetNews, targetDeletions, totalCount } = built;
     const slug = normText(sucLabel).replace(/[^A-Z0-9]+/g, "_") || "CAMPO";
     const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 15);
     const filename = `cambios_${slug}_${stamp}.json`;
@@ -1636,7 +1761,7 @@
         if (fileRes.ok) {
           const fileData = await fileRes.json();
           const currentSha = fileData.sha;
-          const workingAll = getAllWorkingItems().map((it) => {
+          const workingAll = getAllWorkingItems().filter((it) => !it._isPendingDeletion).map((it) => {
             const copy = { ...it };
             delete copy._isModified;
             delete copy._changedFields;
@@ -1667,13 +1792,7 @@
       }
 
       // Limpiar borrador local tras éxito comprobado
-      targetDrafts.forEach((d) => { delete state.drafts[d.uid]; });
-      if (targetNews.length > 0) {
-        const sentNewsUids = new Set(targetNews.map((n) => n.uid));
-        state.newItems = state.newItems.filter((n) => !sentNewsUids.has(n.uid));
-      }
-      persistDrafts();
-      renderAll();
+      clearSentChanges(targetDrafts, targetNews, targetDeletions);
       showToast(`✓ ¡Éxito! ${totalCount} registro(s) sincronizados en GitHub. Ya están disponibles para cualquier equipo.`);
     } catch (e) {
       showToast(`Error al sincronizar con GitHub: ${e.message}`);
@@ -1696,7 +1815,7 @@
     const built = buildChangesPayload(true, note ? { nota_envio: note } : {});
     if (!built) { showToast("No hay cambios para enviar."); return; }
 
-    const { payload, sucLabel, targetDrafts, targetNews, totalCount } = built;
+    const { payload, sucLabel, targetDrafts, targetNews, targetDeletions, totalCount } = built;
     const slug = normText(sucLabel).replace(/[^A-Z0-9]+/g, "_") || "CAMPO";
     const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 15);
     const filename = `cambios_${slug}_${stamp}.json`;
@@ -1728,13 +1847,7 @@
       }
 
       if (clearAfter) {
-        targetDrafts.forEach((d) => { delete state.drafts[d.uid]; });
-        if (targetNews.length > 0) {
-          const sentNewsUids = new Set(targetNews.map((n) => n.uid));
-          state.newItems = state.newItems.filter((n) => !sentNewsUids.has(n.uid));
-        }
-        persistDrafts();
-        renderAll();
+        clearSentChanges(targetDrafts, targetNews, targetDeletions);
       }
       fb.className = "ok-box";
       fb.innerHTML = `✓ Enviado a GitHub: <code>${escapeHtml(filename)}</code> (${totalCount} registro(s)). Ya puedes importarlo en la pestaña Inventario del APP Activos Fijos.`;
@@ -2199,6 +2312,11 @@
     // Edición inline en tabla (delegación de eventos)
     const tbody = document.getElementById("tableBody");
     tbody.addEventListener("click", (e) => {
+      const cancelDeleteBtn = e.target.closest("[data-cancel-delete]");
+      if (cancelDeleteBtn) {
+        cancelSobranteDeletion(cancelDeleteBtn.dataset.cancelDelete);
+        return;
+      }
       const undoBtn = e.target.closest("[data-undo]");
       if (undoBtn) {
         revertItem(undoBtn.dataset.undo);
@@ -2208,6 +2326,18 @@
       if (delBtn) {
         if (confirm("¿Eliminar este bien nuevo del borrador local?")) {
           deleteNewItem(delBtn.dataset.delnew);
+        }
+        return;
+      }
+      const deleteSobranteBtn = e.target.closest("[data-delete-sobrante]");
+      if (deleteSobranteBtn) {
+        const item = state.items.find((it) => it.uid === deleteSobranteBtn.dataset.deleteSobrante);
+        const name = item ? `${item.cod_patrimonial || "sin código"} — ${item.denominacion || "Sobrante"}` : "este sobrante";
+        if (confirm(
+          `¿Solicitar la eliminación de ${name}?\n\n` +
+          "Solo se enviará una solicitud para este Sobrante. Los Activos Fijos no se pueden eliminar desde Inventario y no serán modificados."
+        )) {
+          queueSobranteDeletion(deleteSobranteBtn.dataset.deleteSobrante);
         }
       }
     });
@@ -2447,11 +2577,12 @@
     document.getElementById("btnExportPdf").addEventListener("click", exportVerificationPDF);
     document.getElementById("btnExportExcel").addEventListener("click", exportExcelTable);
     document.getElementById("btnClearDraft").addEventListener("click", () => {
-      const cnt = Object.keys(state.drafts).length + state.newItems.length;
+      const cnt = Object.keys(state.drafts).length + state.newItems.length + Object.keys(state.deletions).length;
       if (cnt === 0) return;
-      if (!confirm(`¿Descartar los ${cnt} registro(s) pendientes (ediciones y bienes nuevos) guardados en este navegador?`)) return;
+      if (!confirm(`¿Descartar los ${cnt} registro(s) pendientes (ediciones, bienes nuevos y eliminaciones) guardados en este navegador?`)) return;
       state.drafts = {};
       state.newItems = [];
+      state.deletions = {};
       persistDrafts();
       renderAll();
       showToast("Borrador local limpiado.");
