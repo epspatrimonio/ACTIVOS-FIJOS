@@ -507,6 +507,11 @@
     tbody tr.row-modified,
     tbody tr.row-modified:nth-child(even) { background: #fffbeb !important; }
     tbody tr.row-modified:hover { background: #fef3c7 !important; }
+    tbody tr.row-pending-delete,
+    tbody tr.row-pending-delete:nth-child(even) { background: #fff1f2 !important; }
+    tbody tr.row-pending-delete:hover { background: #ffe4e6 !important; }
+    tbody tr.row-pending-delete input:disabled,
+    tbody tr.row-pending-delete select:disabled { opacity: 0.62; cursor: not-allowed; }
     tbody tr.row-selected { outline: 2px solid var(--sky); outline-offset: -2px; }
 
     .spec-grid {
