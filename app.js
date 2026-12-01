@@ -5204,7 +5204,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const [year, month, day] = parts[0].length === 4 ? parts : [parts[2], parts[1], parts[0]];
       return year.length === 4 ? `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}` : '';
     };
-    return dateKey(b).localeCompare(dateKey(a));
+    const dateOrder = dateKey(b).localeCompare(dateKey(a));
+    if (dateOrder) return dateOrder;
+    for (const key of [item => item.responsable, item => item.puesto]) {
+      const left = String(key(a) || '').trim();
+      const right = String(key(b) || '').trim();
+      if (!left !== !right) return left ? -1 : 1;
+      const order = left.localeCompare(right, 'es', { sensitivity: 'base', numeric: true });
+      if (order) return order;
+    }
+    return 0;
   }
 
   function getFinanciadoText(v) {
