@@ -3046,6 +3046,10 @@ document.addEventListener('DOMContentLoaded', () => {
       ? data
       : data.slice((safePage - 1) * pageSize, safePage * pageSize);
 
+    const numberedBodies = { activos: 'assets-tbody', obras: 'obras-tbody', vehiculos: 'vehiculos-tbody', soat: 'soat-tbody', celulares: 'celulares-tbody', inventario: 'inventario-tbody', terceros: 'terceros-tbody' };
+    const numberedBody = document.getElementById(numberedBodies[currentTab] || '');
+    if (numberedBody) numberedBody.style.setProperty('--inicio-registros', String(pageSize === 0 ? 0 : (safePage - 1) * pageSize));
+
     if (currentTab === 'activos') {
       renderActivosRows(pageSlice);
     } else if (currentTab === 'obras') {

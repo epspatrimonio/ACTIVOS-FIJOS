@@ -1660,9 +1660,10 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
       {/* Tabla Unificada de Inventario (Modelo Activos Fijos) */}
       <div className="glass-panel rounded-xl border border-slate-200 overflow-hidden w-full max-w-full flex-1 min-h-0 flex flex-col bg-white">
         <div className="overflow-x-auto overflow-y-auto w-full flex-1 min-h-0">
-          <table className="min-w-[1490px] w-full divide-y divide-slate-200 border-collapse">
+          <table className="numeracion-propia min-w-[1490px] w-full divide-y divide-slate-200 border-collapse">
             <thead className="sticky top-0 bg-[#00B0F0] text-white z-20 shadow-md">
               <tr>
+                <th scope="col" className="px-2 py-1.5 text-center text-[10px] font-bold w-10">N°</th>
                 <th scope="col" className="px-2 py-1.5 text-center w-8 min-w-[32px]">
                   <input
                     type="checkbox"
@@ -1920,7 +1921,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
             <tbody className="bg-white divide-y divide-slate-100 text-xs">
               {loading ? (
                 <tr>
-                  <td colSpan={15} className="px-5 py-12 text-center text-slate-400">
+                  <td colSpan={16} className="px-5 py-12 text-center text-slate-400">
                     <div className="flex flex-col items-center justify-center space-y-2">
                       <div className="w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full animate-spin"></div>
                       <span className="text-xs font-semibold">Cargando inventario general de bienes...</span>
@@ -1929,7 +1930,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                 </tr>
               ) : filteredAndSortedItems.length === 0 ? (
                 <tr>
-                  <td colSpan={15} className="px-5 py-12 text-center text-slate-400">
+                  <td colSpan={16} className="px-5 py-12 text-center text-slate-400">
                     <div className="flex flex-col items-center justify-center space-y-2">
                       <Package className="w-10 h-10 text-slate-300" />
                       <span className="text-sm font-semibold">No se encontraron bienes en el inventario.</span>
@@ -1972,6 +1973,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
 
                   return (
                     <tr key={item._uid || `${item.cod_patrimonial}_${idx}`} className={`${isInline ? 'bg-amber-50/80' : isSelected ? 'bg-sky-50/70' : (idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/60')} hover:bg-blue-50/75 transition-colors duration-150 text-slate-700`}>
+                      <td className="px-2 py-1 text-center font-bold text-slate-500">{(pageSize === 0 ? 0 : (safePage - 1) * pageSize) + idx + 1}</td>
                       {/* Checkbox */}
                       <td className="px-2 py-1 text-center align-middle">
                         {isEditableSource ? (

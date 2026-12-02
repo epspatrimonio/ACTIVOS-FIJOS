@@ -332,7 +332,7 @@
     } catch (err) {
       const tbody = document.getElementById("tableBody");
       if (tbody) {
-        tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:40px; color:#e11d48; font-weight:700;">Error al cargar inventario: ${escapeHtml(err.message)}. Ejecute Sincronizar en el APP Activos Fijos.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:40px; color:#e11d48; font-weight:700;">Error al cargar inventario: ${escapeHtml(err.message)}. Ejecute Sincronizar en el APP Activos Fijos.</td></tr>`;
       }
     }
   }
@@ -1299,7 +1299,7 @@
     return cachedOptionBuilders;
   }
 
-  function renderRowHtml(it, buildSucOpts, buildEstOpts) {
+  function renderRowHtml(it, buildSucOpts, buildEstOpts, index) {
     const isNew = Boolean(it._isNew);
     const isPendingDeletion = Boolean(it._isPendingDeletion);
     const draft = state.drafts[it.uid];
@@ -1329,6 +1329,7 @@
 
     return `
       <tr data-uid="${escapeHtml(it.uid)}" class="${isPendingDeletion ? "row-pending-delete" : (isNew ? "row-new" : (draft ? "row-modified" : ""))} ${isSelected ? "row-selected" : ""}">
+        <td style="text-align:center; font-weight:700; color:#475569;">${index + 1}</td>
         <td style="text-align:center;">
           <input type="checkbox" class="row-check" data-uid="${escapeHtml(it.uid)}" ${isSelected ? "checked" : ""} ${isPendingDeletion ? "disabled" : ""} />
         </td>
@@ -1464,7 +1465,7 @@
 
     if (state.filteredCache.length === 0) {
       state.renderedCount = 0;
-      tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:42px; color:#64748b; font-weight:600;">No se encontraron bienes con los filtros actuales.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:42px; color:#64748b; font-weight:600;">No se encontraron bienes con los filtros actuales.</td></tr>`;
       updateFooterInfo();
       return;
     }
@@ -1472,7 +1473,7 @@
     const { buildSucOpts, buildEstOpts } = getOptionBuilders();
     const firstChunk = state.filteredCache.slice(0, INITIAL_CHUNK);
     state.renderedCount = firstChunk.length;
-    tbody.innerHTML = firstChunk.map((it) => renderRowHtml(it, buildSucOpts, buildEstOpts)).join("");
+    tbody.innerHTML = firstChunk.map((it, index) => renderRowHtml(it, buildSucOpts, buildEstOpts, index)).join("");
     updateFooterInfo();
   }
 
@@ -1485,7 +1486,7 @@
     if (slice.length === 0) return;
     const { buildSucOpts, buildEstOpts } = getOptionBuilders();
     const tbody = document.getElementById("tableBody");
-    tbody.insertAdjacentHTML("beforeend", slice.map((it) => renderRowHtml(it, buildSucOpts, buildEstOpts)).join(""));
+    tbody.insertAdjacentHTML("beforeend", slice.map((it, index) => renderRowHtml(it, buildSucOpts, buildEstOpts, state.renderedCount + index)).join(""));
     state.renderedCount = nextEnd;
     updateFooterInfo();
   }
@@ -1494,7 +1495,8 @@
     const eff = findWorkingItemByUid(uid);
     if (!eff) return;
     const idx = state.filteredCache.findIndex((x) => x.uid === uid);
-    if (idx !== -1) state.filteredCache[idx] = eff;
+    if (idx === -1) { renderTable(); return; }
+    state.filteredCache[idx] = eff;
 
     const tbody = document.getElementById("tableBody");
     const tr = Array.from(tbody.querySelectorAll("tr[data-uid]")).find((el) => el.dataset.uid === uid);
@@ -1504,7 +1506,7 @@
     }
     const { buildSucOpts, buildEstOpts } = getOptionBuilders();
     const tmp = document.createElement("tbody");
-    tmp.innerHTML = renderRowHtml(eff, buildSucOpts, buildEstOpts).trim();
+    tmp.innerHTML = renderRowHtml(eff, buildSucOpts, buildEstOpts, idx).trim();
     if (tmp.firstElementChild) {
       tr.replaceWith(tmp.firstElementChild);
     }
