@@ -2070,7 +2070,7 @@
 
     doc.autoTable({
       startY: 26,
-      margin: { top: 26, left: marginX, right: marginX, bottom: 38 },
+      margin: { top: 26, left: marginX, right: marginX, bottom: 41 },
       rowPageBreak: "avoid",
       columns: [
         { header: "N°", dataKey: "num" },
@@ -2088,7 +2088,7 @@
       styles: {
         font: "helvetica",
         fontSize: 7.0,
-        cellPadding: { top: 2, right: 2, bottom: 2, left: 2 },
+        cellPadding: { top: 1.8, right: 2, bottom: 1.8, left: 2 },
         lineColor: [203, 213, 225],
         lineWidth: 0.2,
         textColor: [15, 23, 42],
@@ -2183,7 +2183,7 @@
       doc.setPage(i);
 
       if (selloData) {
-        const selloW = 43.2;
+        const selloW = 46.8;
         const selloH = selloW * (216 / 391);
         const selloX = x1 + (sigWidth - selloW) / 2;
         const selloY = sigY - selloH;
