@@ -1944,6 +1944,26 @@
     });
   }
 
+  function loadSelloBase64() {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          canvas.getContext("2d").drawImage(img, 0, 0);
+          resolve(canvas.toDataURL("image/png"));
+        } catch (e) {
+          resolve(null);
+        }
+      };
+      img.onerror = () => resolve(null);
+      img.src = "./Sello Post Firma - CP1.png";
+    });
+  }
+
   async function exportVerificationPDF() {
     if (!window.jspdf || !window.jspdf.jsPDF) {
       showToast("Librería PDF no cargada.");
@@ -1961,7 +1981,7 @@
     const pageH = doc.internal.pageSize.getHeight();
     const marginX = 10;
 
-    const logoData = await loadLogoBase64();
+    const [logoData, selloData] = await Promise.all([loadLogoBase64(), loadSelloBase64()]);
     const sucObj = state.activeSucursalId !== "ALL" ? state.sucursalById.get(Number(state.activeSucursalId)) : null;
     const sucTitle = sucObj ? formatSucursalTitle(sucObj.sucursal) : "Todas las Sucursales";
     const modCount = filtered.filter((x) => x._isModified).length;
@@ -2042,7 +2062,7 @@
 
     doc.autoTable({
       startY: 26,
-      margin: { top: 26, left: marginX, right: marginX, bottom: 33 },
+      margin: { top: 26, left: marginX, right: marginX, bottom: 38 },
       rowPageBreak: "avoid",
       columns: [
         { header: "N°", dataKey: "num" },
@@ -2153,6 +2173,14 @@
 
     for (let i = 1; i <= totalPages; i++) {
       doc.setPage(i);
+
+      if (selloData) {
+        const selloW = 36;
+        const selloH = selloW * (216 / 391);
+        const selloX = x1 + (sigWidth - selloW) / 2;
+        const selloY = sigY - selloH - 1;
+        try { doc.addImage(selloData, "PNG", selloX, selloY, selloW, selloH); } catch (e) {}
+      }
 
       // Líneas de firma
       doc.setDrawColor(100, 116, 139);
