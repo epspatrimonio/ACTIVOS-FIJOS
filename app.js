@@ -2400,6 +2400,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    if (currentTab === 'inventario' && !colSort.key) {
+      finalData.sort(compareInventoryGroups);
+    }
+
     updateColFilterIndicators();
     updateDashboardKpis(finalData);
     renderActiveFilterChips();
@@ -3041,6 +3045,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageSlice = (pageSize === 0 || data.length <= pageSize)
       ? data
       : data.slice((safePage - 1) * pageSize, safePage * pageSize);
+
+    const numberedBodies = { activos: 'assets-tbody', obras: 'obras-tbody', vehiculos: 'vehiculos-tbody', soat: 'soat-tbody', celulares: 'celulares-tbody', inventario: 'inventario-tbody', terceros: 'terceros-tbody' };
+    const numberedBody = document.getElementById(numberedBodies[currentTab] || '');
+    if (numberedBody) numberedBody.style.setProperty('--inicio-registros', String(pageSize === 0 ? 0 : (safePage - 1) * pageSize));
 
     if (currentTab === 'activos') {
       renderActivosRows(pageSlice);
@@ -5181,6 +5189,35 @@ document.addEventListener('DOMContentLoaded', () => {
       updateTransfCodigoBadge();
       if (btnSubtabHistory) btnSubtabHistory.click();
     });
+  }
+
+  function compareInventoryGroups(a, b) {
+    const keys = [item => item.sucursal, item => item.localidad,
+      item => getFinanciadoText(item) || item.fuente, item => item.categoria, item => item.subcategoria];
+    for (const key of keys) {
+      const left = String(key(a) || '').trim();
+      const right = String(key(b) || '').trim();
+      if (!left !== !right) return left ? -1 : 1;
+      const order = left.localeCompare(right, 'es', { sensitivity: 'base', numeric: true });
+      if (order) return order;
+    }
+    const dateKey = item => {
+      const raw = String(item.fecha_alta_factura || item.fecha_registro_contable || item.fecha_ingreso || item.fecha_alta || '').split('T')[0];
+      const parts = raw.split(/[-/]/);
+      if (parts.length !== 3) return '';
+      const [year, month, day] = parts[0].length === 4 ? parts : [parts[2], parts[1], parts[0]];
+      return year.length === 4 ? `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}` : '';
+    };
+    const dateOrder = dateKey(b).localeCompare(dateKey(a));
+    if (dateOrder) return dateOrder;
+    for (const key of [item => item.responsable, item => item.puesto]) {
+      const left = String(key(a) || '').trim();
+      const right = String(key(b) || '').trim();
+      if (!left !== !right) return left ? -1 : 1;
+      const order = left.localeCompare(right, 'es', { sensitivity: 'base', numeric: true });
+      if (order) return order;
+    }
+    return 0;
   }
 
   function getFinanciadoText(v) {

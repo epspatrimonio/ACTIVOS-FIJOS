@@ -54,6 +54,16 @@
   </script>
 
   <style>
+    /* Las tablas de registros mantienen una numeración continua por página. */
+    table:has(> tbody:is(#assets-tbody,#obras-tbody,#vehiculos-tbody,#soat-tbody,#celulares-tbody,#inventario-tbody,#terceros-tbody,#salidas-tbody,#transf-tbody,#asignacion-tbody,#contable-tbody)) > thead > tr::before {
+      content: 'N°'; display: table-cell; padding: .5rem; text-align: center; vertical-align: middle; font-size: 10px; font-weight: 800;
+    }
+    tbody:is(#assets-tbody,#obras-tbody,#vehiculos-tbody,#soat-tbody,#celulares-tbody,#inventario-tbody,#terceros-tbody,#salidas-tbody,#transf-tbody,#asignacion-tbody,#contable-tbody) { counter-reset: registro var(--inicio-registros, 0); }
+    tbody:is(#assets-tbody,#obras-tbody,#vehiculos-tbody,#soat-tbody,#celulares-tbody,#inventario-tbody,#terceros-tbody,#salidas-tbody,#transf-tbody,#asignacion-tbody,#contable-tbody) > tr:not(:has(> td[colspan])) { counter-increment: registro; }
+    tbody:is(#assets-tbody,#obras-tbody,#vehiculos-tbody,#soat-tbody,#celulares-tbody,#inventario-tbody,#terceros-tbody,#salidas-tbody,#transf-tbody,#asignacion-tbody,#contable-tbody) > tr::before {
+      content: counter(registro); display: table-cell; padding: .5rem; text-align: center; vertical-align: middle; color: #475569; font-size: 11px; font-weight: 700;
+    }
+    tbody:is(#assets-tbody,#obras-tbody,#vehiculos-tbody,#soat-tbody,#celulares-tbody,#inventario-tbody,#terceros-tbody,#salidas-tbody,#transf-tbody,#asignacion-tbody,#contable-tbody) > tr:has(> td[colspan])::before { content: ''; }
     :root {
       color-scheme: light;
       font-size: 16px;
@@ -84,9 +94,9 @@
     .hidden {
       display: none !important;
     }
-    /* Forzar visibilidad de filtros en desktop (md+) cuando no tenga .hidden */
+    /* En escritorio, md:flex prevalece sobre el estado oculto inicial móvil. */
     @media (min-width: 768px) {
-      #filters-content:not(.hidden) {
+      #filters-content.md\:flex {
         display: flex !important;
       }
     }
@@ -2060,6 +2070,6 @@
   <!-- Popover flotante universal de filtros de columna tipo Excel -->
   <div id="excel-col-filter-popover" class="hidden fixed z-[9999] w-72 bg-white border border-slate-200 rounded-xl shadow-2xl text-slate-800 text-xs overflow-hidden"></div>
 
-  <script src="app.js?v=14"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>

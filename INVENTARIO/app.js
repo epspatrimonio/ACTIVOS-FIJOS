@@ -99,6 +99,21 @@
     return clean.toLowerCase().replace(/(^|\s)\S/g, (l) => l.toUpperCase());
   }
 
+  function esObraEnCurso(item) {
+    if (item.documento_tipo) return normText(item.documento_tipo) === "OBRA";
+    return item.origen_tabla === "ACTIVO" && normText(item.tipo_origen) === "OBRA EN CURSO";
+  }
+
+  function responsableVisible(item) {
+    return esObraEnCurso(item) ? "OAD" : (item.responsable || "Sin Asignar");
+  }
+
+  function custodioObra(item) {
+    if (!esObraEnCurso(item)) return "";
+    const value = String(item.custodio || item.responsable || "").trim();
+    return value && !["SIN ASIGNAR", "OAD"].includes(normText(value)) ? value : "";
+  }
+
   function getEstadoSelectClass(est) {
     const k = normText(est);
     if (k === "BUENO") return "est-bueno";
@@ -174,6 +189,12 @@
     }
   }
 
+  function normalizeItemUnit(item) {
+    const puesto = state.puestoById.get(Number(item.puesto_id));
+    if (!puesto || !puesto.departamento || puesto.tipo_contexto !== getContextForSucursal(item.id_sucursal)) return item;
+    return item.unidad === puesto.departamento ? item : { ...item, unidad: puesto.departamento };
+  }
+
   function getEffectiveItem(baseItem) {
     const deletion = state.deletions[baseItem.uid];
     if (deletion) {
@@ -188,15 +209,15 @@
     const draft = state.drafts[baseItem.uid];
     if (!draft) {
       if (baseItem._remoteSync) {
-        return { ...baseItem, _isRemoteSync: true, _remoteFile: baseItem._remoteFile };
+        return normalizeItemUnit({ ...baseItem, _isRemoteSync: true, _remoteFile: baseItem._remoteFile });
       }
-      return baseItem;
+      return normalizeItemUnit(baseItem);
     }
-    return { ...baseItem, ...draft, _isModified: true, _changedFields: draft.campos_modificados || [] };
+    return normalizeItemUnit({ ...baseItem, ...draft, _isModified: true, _changedFields: draft.campos_modificados || [] });
   }
 
   function getAllWorkingItems() {
-    const news = state.newItems.map((n) => ({
+    const news = state.newItems.map((n) => normalizeItemUnit({
       ...n,
       _isNew: true,
       _isModified: true,
@@ -311,7 +332,7 @@
     } catch (err) {
       const tbody = document.getElementById("tableBody");
       if (tbody) {
-        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:40px; color:#e11d48; font-weight:700;">Error al cargar inventario: ${escapeHtml(err.message)}. Ejecute Sincronizar en el APP Activos Fijos.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:40px; color:#e11d48; font-weight:700;">Error al cargar inventario: ${escapeHtml(err.message)}. Ejecute Sincronizar en el APP Activos Fijos.</td></tr>`;
       }
     }
   }
@@ -331,7 +352,8 @@
       const files = await res.json();
       if (!Array.isArray(files) || files.length === 0) return;
 
-      const jsonFiles = files.filter((f) => f.name && f.name.toLowerCase().endsWith(".json"));
+      const jsonFiles = files.filter((f) => f.name && f.name.toLowerCase().endsWith(".json"))
+        .sort((a, b) => ((a.name.match(/_(\d{14})/) || [])[1] || "").localeCompare((b.name.match(/_(\d{14})/) || [])[1] || ""));
       if (jsonFiles.length === 0) return;
 
       let appliedModCount = 0;
@@ -372,6 +394,8 @@
                   propietario_manual: entry.propietario_manual || "",
                   estado_activo: entry.estado_activo || "REGULAR",
                   observaciones: entry.observaciones || "",
+                  observaciones_inventario: entry.observaciones_inventario ?? entry.observaciones ?? "",
+                  verificado: Boolean(entry.verificado),
                   marca: entry.marca || "",
                   modelo: entry.modelo || "",
                   numero_serie: entry.numero_serie || "",
@@ -392,7 +416,7 @@
                 const updatable = [
                   "marca", "modelo", "numero_serie", "color", "placa",
                   "id_sucursal", "sucursal", "unidad", "puesto", "puesto_id",
-                  "cod_personal", "responsable", "estado_activo", "observaciones", "caracteristicas_accesorios"
+                  "cod_personal", "responsable", "estado_activo", "observaciones", "caracteristicas_accesorios", "observaciones_inventario", "verificado"
                 ];
                 updatable.forEach((f) => {
                   if (entry[f] !== undefined && !localFields.has(f)) {
@@ -448,8 +472,9 @@
   const EMPTY_FILTER = "__EMPTY__";
 
   function getColFilterValue(it, key) {
+    if (key === "responsable") return responsableVisible(it);
     if (key === "observaciones") {
-      return String(((it.origen_tabla === "REGULARIZACION" || it.origen_tabla === "NUEVO_CAMPO") ? it.observaciones : it.caracteristicas_accesorios) || "").trim();
+      return String(it.observaciones_inventario ?? it.observaciones ?? "").trim();
     }
     return String(it[key] || "").trim();
   }
@@ -471,7 +496,7 @@
           if (state.activePill === "CONCILIACION" && it.sub_modulo !== "CONCILIACION") return false;
           if (state.activePill === "SOBRANTE" && it.sub_modulo !== "SOBRANTE") return false;
           if (state.activePill === "SIN_RESP") {
-            const resp = normText(it.responsable);
+            const resp = normText(responsableVisible(it));
             if (resp && resp !== "SIN ASIGNAR" && resp !== "PENDIENTE DE UBICACION") return false;
           }
           if (state.activePill === "MODIFICADOS" && !it._isModified && !it._remoteSync) return false;
@@ -498,7 +523,7 @@
         if (qTokens.length > 0) {
           const blob = normText([
             it.cod_patrimonial, it.denominacion, it.marca, it.modelo, it.numero_serie,
-            it.color, it.placa, it.responsable, it.unidad, it.puesto, it.sucursal,
+            it.color, it.placa, responsableVisible(it), it.responsable, it.unidad, it.puesto, it.sucursal,
             it.observaciones, it.caracteristicas_accesorios
           ].join(" "));
           if (!qTokens.every((t) => blob.includes(t))) return false;
@@ -859,7 +884,7 @@
       if (it.tipo_origen === "OBRA EN CURSO") pillCounts.OBRA += 1;
       if (it.sub_modulo === "CONCILIACION") pillCounts.CONCILIACION += 1;
       if (it.sub_modulo === "SOBRANTE") pillCounts.SOBRANTE += 1;
-      const resp = normText(it.responsable);
+      const resp = normText(responsableVisible(it));
       if (!resp || resp === "SIN ASIGNAR" || resp === "PENDIENTE DE UBICACION") pillCounts.SIN_RESP += 1;
       if (it._isModified) pillCounts.MODIFICADOS += 1;
     });
@@ -909,10 +934,16 @@
       cmpText(a.sucursal, b.sucursal) ||
       cmpText(a.unidad, b.unidad) ||
       cmpText(a.puesto, b.puesto) ||
-      cmpText(a.responsable, b.responsable) ||
-      cmpText(a.denominacion, b.denominacion) ||
+      cmpText(responsableVisible(a), responsableVisible(b)) ||
+      compareDenominacion(a, b) ||
       cmpText(a.cod_patrimonial, b.cod_patrimonial)
     );
+  }
+
+  function compareDenominacion(a, b) {
+    return cmpText(a.categoria, b.categoria) ||
+      cmpText(a.subcategoria, b.subcategoria) ||
+      cmpText(a.denominacion, b.denominacion);
   }
 
   function sortItems(list) {
@@ -921,7 +952,7 @@
       const k = state.colSortKey;
       const dir = state.colSortDir === "desc" ? -1 : 1;
       arr.sort((a, b) => {
-        const c = cmpText(a[k], b[k], true);
+        const c = k === "denominacion" ? compareDenominacion(a, b) : cmpText(a[k], b[k], true);
         if (c !== 0) return c * dir;
         return compareJerarquico(a, b);
       });
@@ -933,15 +964,15 @@
         arr.sort((a, b) =>
           cmpText(a.unidad, b.unidad) ||
           cmpText(a.puesto, b.puesto) ||
-          cmpText(a.denominacion, b.denominacion) ||
+          compareDenominacion(a, b) ||
           cmpText(a.cod_patrimonial, b.cod_patrimonial)
         );
         break;
       case "RESPONSABLE":
         arr.sort((a, b) =>
-          cmpText(a.responsable, b.responsable) ||
+          cmpText(responsableVisible(a), responsableVisible(b)) ||
           cmpText(a.puesto, b.puesto) ||
-          cmpText(a.denominacion, b.denominacion)
+          compareDenominacion(a, b)
         );
         break;
       case "CODIGO_ASC":
@@ -951,7 +982,7 @@
         arr.sort((a, b) => -cmpText(a.cod_patrimonial, b.cod_patrimonial));
         break;
       case "DENOMINACION":
-        arr.sort((a, b) => cmpText(a.denominacion, b.denominacion) || cmpText(a.cod_patrimonial, b.cod_patrimonial));
+        arr.sort((a, b) => compareDenominacion(a, b) || cmpText(a.cod_patrimonial, b.cod_patrimonial));
         break;
       case "ESTADO":
         arr.sort((a, b) => cmpText(a.estado_activo, b.estado_activo) || compareJerarquico(a, b));
@@ -998,6 +1029,7 @@
       persistDrafts();
       renderHeaderAndTabs();
       renderBatchBar();
+      triggerAutoSyncIfAvailable();
       return;
     }
 
@@ -1016,12 +1048,12 @@
     const trackedKeys = [
       "id_sucursal", "sucursal", "unidad", "puesto_id", "puesto",
       "cod_personal", "responsable", "estado_activo", "observaciones",
-      "caracteristicas_accesorios", "marca", "modelo", "numero_serie", "color"
+      "caracteristicas_accesorios", "marca", "modelo", "numero_serie", "color", "observaciones_inventario", "verificado"
     ];
     const changedFields = [];
     trackedKeys.forEach((k) => {
       if (k in nextDraft) {
-        const origVal = base[k] ?? "";
+        const origVal = base[k] ?? (k === "verificado" ? false : (k === "observaciones_inventario" ? (base.observaciones || "") : ""));
         const newVal = nextDraft[k] ?? "";
         if (String(origVal).trim() !== String(newVal).trim()) {
           changedFields.push(k);
@@ -1267,7 +1299,7 @@
     return cachedOptionBuilders;
   }
 
-  function renderRowHtml(it, buildSucOpts, buildEstOpts) {
+  function renderRowHtml(it, buildSucOpts, buildEstOpts, index) {
     const isNew = Boolean(it._isNew);
     const isPendingDeletion = Boolean(it._isPendingDeletion);
     const draft = state.drafts[it.uid];
@@ -1278,7 +1310,8 @@
     const unidades = getUnidadesForContext(ctx);
     const currUni = (it.unidad || "").trim();
     const unitList = currUni && !unidades.includes(currUni) ? [currUni, ...unidades] : unidades;
-    const puestos = getPuestosFor(ctx, currUni || null);
+    const puestos = currUni ? getPuestosFor(ctx, currUni) : [];
+    const puestoRegistradoFueraCatalogo = it.puesto && !puestos.some((p) => String(p.puesto_id) === String(it.puesto_id || ""));
 
     let originClass = "origin-ACTIVO";
     if (isNew) originClass = "origin-NUEVO";
@@ -1287,8 +1320,8 @@
     else if (it.sub_modulo === "SOBRANTE") originClass = "origin-SOB";
     else if (it.sub_modulo === "FALTANTE" || it.estado_activo === "FALTANTE") originClass = "origin-FALT";
 
-    const obsFieldKey = (it.origen_tabla === "REGULARIZACION" || it.origen_tabla === "NUEVO_CAMPO") ? "observaciones" : "caracteristicas_accesorios";
-    const obsValue = it[obsFieldKey] || it.observaciones || "";
+    const obsFieldKey = "observaciones_inventario";
+    const obsValue = it.observaciones_inventario ?? it.observaciones ?? "";
 
     const respNorm = normText(it.responsable);
     const respValid = !respNorm || respNorm === "SIN ASIGNAR" || respNorm === "PENDIENTE DE UBICACION" || state.personalLookup.has(respNorm);
@@ -1296,6 +1329,7 @@
 
     return `
       <tr data-uid="${escapeHtml(it.uid)}" class="${isPendingDeletion ? "row-pending-delete" : (isNew ? "row-new" : (draft ? "row-modified" : ""))} ${isSelected ? "row-selected" : ""}">
+        <td style="text-align:center; font-weight:700; color:#475569;">${index + 1}</td>
         <td style="text-align:center;">
           <input type="checkbox" class="row-check" data-uid="${escapeHtml(it.uid)}" ${isSelected ? "checked" : ""} ${isPendingDeletion ? "disabled" : ""} />
         </td>
@@ -1308,9 +1342,7 @@
             ? `<div><span class="mod-tag" style="background:#c7d2fe; color:#312e81; border-color:#818cf8;">NUEVO</span> <button type="button" class="undo-btn" data-delnew="${escapeHtml(it.uid)}" title="Eliminar este registro nuevo">🗑 Eliminar</button></div>`
             : (draft
               ? `<div><span class="mod-tag">MODIFICADO</span> <button type="button" class="undo-btn" data-undo="${escapeHtml(it.uid)}" title="Deshacer cambios de esta fila">↺</button></div>`
-              : (it._isRemoteSync || it._remoteSync
-                ? `<div><span class="mod-tag" style="background:#e0f2fe; color:#0369a1; border-color:#7dd3fc;" title="Modificación sincronizada desde GitHub">☁️ GITHUB</span></div>`
-                : "")
+              : ""
             )}
           ${!isPendingDeletion && isSobranteDeletable(it)
             ? `<div><button type="button" class="undo-btn" data-delete-sobrante="${escapeHtml(it.uid)}" title="Solicitar eliminación de este sobrante">🗑 Eliminar sobrante</button></div>`
@@ -1318,9 +1350,10 @@
         </td>
         <td>
           <div style="font-weight:800; color:#0f172a; line-height:1.28;">${escapeHtml(it.denominacion)}</div>
+          <div style="font-size:10px; color:#64748b; margin-top:3px;">${escapeHtml(it.subcategoria || "Sin subcategoría")}</div>
+          <div style="font-size:10px; color:#64748b;">${escapeHtml(it.categoria || "Sin categoría")}</div>
           <div style="font-size:10px; color:#64748b; margin-top:3px; display:flex; flex-wrap:wrap; align-items:center; gap:5px;">
             ${it.placa ? `<span style="background:#fef3c7; padding:1px 5px; border-radius:4px; font-weight:800; color:#92400e; border:1px solid #fde68a;">PLACA: ${escapeHtml(it.placa)}</span>` : ""}
-            ${it.subcategoria ? `<span>${escapeHtml(it.subcategoria)}</span>` : ""}
             ${it.propietario_manual ? `<span style="color:#4338ca; font-weight:700;">Prop: ${escapeHtml(it.propietario_manual)}</span>` : ""}
           </div>
         </td>
@@ -1358,18 +1391,20 @@
         <td>
           <select class="cell-select ${chSet.has("puesto_id") ? "cell-changed" : ""}" data-field="puesto_id" ${isPendingDeletion ? "disabled" : ""}>
             <option value="">— Seleccionar Puesto —</option>
+            ${puestoRegistradoFueraCatalogo ? `<option value="${escapeHtml(String(it.puesto_id || ""))}" selected disabled>${escapeHtml(it.puesto)} (registrado)</option>` : ""}
             ${puestos.map((p) => `<option value="${p.puesto_id}" ${String(p.puesto_id) === String(it.puesto_id || "") ? "selected" : ""}>${currUni ? escapeHtml(p.puesto) : `${escapeHtml(p.departamento)} · ${escapeHtml(p.puesto)}`}</option>`).join("")}
           </select>
         </td>
         <td>
+          ${esObraEnCurso(it) ? '<div style="font-weight:800;color:#075985;">OAD</div><div style="font-size:10px;color:#64748b;">Gerencia Operacional · Custodio (opcional)</div>' : ''}
           <input
             type="text"
             list="dl-personal"
             class="cell-input ${chSet.has("cod_personal") || chSet.has("responsable") ? "cell-changed" : ""} ${!respValid ? "cell-warn" : ""}"
             data-field="responsable"
             value="${escapeHtml(it.responsable || "")}"
-            placeholder="Buscar personal..."
-            title="${respValid ? "Seleccione del padrón oficial" : "Nombre no coincide exactamente con el padrón oficial"}"
+            placeholder="${esObraEnCurso(it) ? 'Buscar custodio...' : 'Buscar personal...'}"
+            title="${respValid ? (esObraEnCurso(it) ? 'Custodio, si corresponde' : 'Seleccione del padrón oficial') : 'Nombre no coincide exactamente con el padrón oficial'}"
             ${isPendingDeletion ? "disabled" : ""}
           />
         </td>
@@ -1377,6 +1412,9 @@
           <select class="cell-select ${estClass} ${chSet.has("estado_activo") ? "cell-changed" : ""}" data-field="estado_activo" ${isPendingDeletion ? "disabled" : ""}>
             ${buildEstOpts(it.estado_activo)}
           </select>
+        </td>
+        <td>
+          <input type="checkbox" class="verification-check" data-field="verificado" ${it.verificado ? "checked" : ""} ${isPendingDeletion ? "disabled" : ""} aria-label="Bien encontrado en campo" />
         </td>
         <td>
           <input
@@ -1427,7 +1465,7 @@
 
     if (state.filteredCache.length === 0) {
       state.renderedCount = 0;
-      tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:42px; color:#64748b; font-weight:600;">No se encontraron bienes con los filtros actuales.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:42px; color:#64748b; font-weight:600;">No se encontraron bienes con los filtros actuales.</td></tr>`;
       updateFooterInfo();
       return;
     }
@@ -1435,7 +1473,7 @@
     const { buildSucOpts, buildEstOpts } = getOptionBuilders();
     const firstChunk = state.filteredCache.slice(0, INITIAL_CHUNK);
     state.renderedCount = firstChunk.length;
-    tbody.innerHTML = firstChunk.map((it) => renderRowHtml(it, buildSucOpts, buildEstOpts)).join("");
+    tbody.innerHTML = firstChunk.map((it, index) => renderRowHtml(it, buildSucOpts, buildEstOpts, index)).join("");
     updateFooterInfo();
   }
 
@@ -1448,7 +1486,7 @@
     if (slice.length === 0) return;
     const { buildSucOpts, buildEstOpts } = getOptionBuilders();
     const tbody = document.getElementById("tableBody");
-    tbody.insertAdjacentHTML("beforeend", slice.map((it) => renderRowHtml(it, buildSucOpts, buildEstOpts)).join(""));
+    tbody.insertAdjacentHTML("beforeend", slice.map((it, index) => renderRowHtml(it, buildSucOpts, buildEstOpts, state.renderedCount + index)).join(""));
     state.renderedCount = nextEnd;
     updateFooterInfo();
   }
@@ -1457,7 +1495,8 @@
     const eff = findWorkingItemByUid(uid);
     if (!eff) return;
     const idx = state.filteredCache.findIndex((x) => x.uid === uid);
-    if (idx !== -1) state.filteredCache[idx] = eff;
+    if (idx === -1) { renderTable(); return; }
+    state.filteredCache[idx] = eff;
 
     const tbody = document.getElementById("tableBody");
     const tr = Array.from(tbody.querySelectorAll("tr[data-uid]")).find((el) => el.dataset.uid === uid);
@@ -1467,7 +1506,7 @@
     }
     const { buildSucOpts, buildEstOpts } = getOptionBuilders();
     const tmp = document.createElement("tbody");
-    tmp.innerHTML = renderRowHtml(eff, buildSucOpts, buildEstOpts).trim();
+    tmp.innerHTML = renderRowHtml(eff, buildSucOpts, buildEstOpts, idx).trim();
     if (tmp.firstElementChild) {
       tr.replaceWith(tmp.firstElementChild);
     }
@@ -1532,6 +1571,8 @@
       propietario_manual: n.propietario_manual || "",
       estado_activo: n.estado_activo || "REGULAR",
       observaciones: n.observaciones || "",
+      observaciones_inventario: n.observaciones_inventario ?? n.observaciones ?? "",
+      verificado: Boolean(n.verificado),
       marca: n.marca || "",
       modelo: n.modelo || "",
       numero_serie: n.numero_serie || "",
@@ -1565,9 +1606,14 @@
   }
 
   function clearSentChanges(targetDrafts, targetNews, targetDeletions) {
-    targetDrafts.forEach((d) => { delete state.drafts[d.uid]; });
+    targetDrafts.forEach((d) => {
+      const item = state.items.find((it) => it.uid === d.uid);
+      if (item) (d.campos_modificados || []).forEach((key) => { item[key] = d[key]; });
+      delete state.drafts[d.uid];
+    });
     if (targetNews.length > 0) {
       const sentNewsUids = new Set(targetNews.map((n) => n.uid));
+      targetNews.forEach((n) => { if (!state.items.some((it) => it.uid === n.uid)) state.items.push({ ...n }); });
       state.newItems = state.newItems.filter((n) => !sentNewsUids.has(n.uid));
     }
     if (targetDeletions.length > 0) {
@@ -1753,26 +1799,33 @@
         throw new Error(errData.message || `Error HTTP ${res.status}`);
       }
 
-      // Actualizar directamente INVENTARIO/inventario_unificado.json en GitHub para sincronización global instantánea
-      try {
+      // Fusionar solo los cambios enviados sobre la última versión compartida.
         const fileRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/INVENTARIO/inventario_unificado.json?ref=${GH_BRANCH}&_t=${Date.now()}`, {
           headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
         });
         if (fileRes.ok) {
           const fileData = await fileRes.json();
           const currentSha = fileData.sha;
-          const workingAll = getAllWorkingItems().filter((it) => !it._isPendingDeletion).map((it) => {
-            const copy = { ...it };
-            delete copy._isModified;
-            delete copy._changedFields;
-            delete copy._isNew;
-            delete copy._remoteSync;
-            delete copy._remoteFile;
-            delete copy._isRemoteSync;
-            return copy;
+          if (!fileData.download_url) throw new Error("GitHub no devolvió la dirección del inventario compartido.");
+          const latestRes = await fetch(`${fileData.download_url}${fileData.download_url.includes('?') ? '&' : '?'}_t=${Date.now()}`, { cache: "no-store" });
+          if (!latestRes.ok) throw new Error("No se pudo leer el inventario compartido.");
+          let workingAll = await latestRes.json();
+          if (!Array.isArray(workingAll)) throw new Error("El inventario compartido tiene un formato inválido.");
+          targetDrafts.forEach((draft) => {
+            const target = workingAll.find((it) => it.uid === draft.uid);
+            if (!target) throw new Error(`El bien ${draft.cod_patrimonial || draft.uid} no está en el inventario compartido.`);
+            (draft.campos_modificados || []).forEach((key) => { target[key] = draft[key]; });
           });
+          targetNews.forEach((item) => {
+            if (workingAll.some((it) => it.uid === item.uid)) throw new Error("El bien nuevo ya existe en el inventario compartido.");
+            const copy = { ...item };
+            delete copy._isModified; delete copy._changedFields; delete copy._isNew;
+            workingAll.push(copy);
+          });
+          const removed = new Set(targetDeletions.map((d) => d.uid));
+          workingAll = workingAll.filter((it) => !removed.has(it.uid));
           const cleanJsonB64 = utf8ToBase64(JSON.stringify(workingAll, null, 2));
-          await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/INVENTARIO/inventario_unificado.json`, {
+          const updateRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/INVENTARIO/inventario_unificado.json`, {
             method: "PUT",
             headers: {
               Authorization: `Bearer ${token}`,
@@ -1786,10 +1839,8 @@
               branch: GH_BRANCH,
             })
           });
-        }
-      } catch (errJson) {
-        console.warn("Aviso: el paquete fue guardado pero no se pudo actualizar el archivo unificado:", errJson);
-      }
+          if (!updateRes.ok) throw new Error("El inventario compartido cambió o no se pudo actualizar; vuelve a intentar.");
+        } else throw new Error("No se pudo consultar el inventario compartido.");
 
       // Limpiar borrador local tras éxito comprobado
       clearSentChanges(targetDrafts, targetNews, targetDeletions);
@@ -1885,9 +1936,11 @@
       "SUCURSAL": it.sucursal || "",
       "UNIDAD ORGÁNICA": it.unidad || "",
       "PUESTO": it.puesto || "",
-      "RESPONSABLE": it.responsable || "",
+      "RESPONSABLE": responsableVisible(it),
+      "CUSTODIO": custodioObra(it),
       "ESTADO": it.estado_activo || "",
-      "OBSERVACIONES": ((it.origen_tabla === "REGULARIZACION" || it.origen_tabla === "NUEVO_CAMPO") ? it.observaciones : it.caracteristicas_accesorios) || "",
+      "VERIFICADO": it.verificado ? "SÍ" : "NO",
+      "OBSERVACIONES": it.observaciones_inventario ?? it.observaciones ?? "",
       "MODIFICADO": it._isNew ? "NUEVO" : (it._isModified ? "SI" : "NO"),
       "CAMPOS MODIFICADOS": (it._changedFields || []).join(", "),
     }));
@@ -2002,7 +2055,7 @@
     };
 
     const bodyRows = filtered.map((it, idx) => {
-      const denomText = `${it.denominacion || "—"}${it.placa ? `\nPlaca: ${it.placa}` : ""}`;
+      const denomText = `${it.denominacion || "—"}\n${it.subcategoria || "Sin subcategoría"}\n${it.categoria || "Sin categoría"}${it.placa ? `\nPlaca: ${it.placa}` : ""}`;
       const specsText = [
         `Marca: ${it.marca || "—"}`,
         `Modelo: ${it.modelo || "—"}`,
@@ -2016,8 +2069,8 @@
         it.puesto ? it.puesto : "—",
       ];
 
-      const rawObs = ((it.origen_tabla === "REGULARIZACION" || it.origen_tabla === "NUEVO_CAMPO") ? it.observaciones : it.caracteristicas_accesorios) || "";
-      const prefixTag = it._isNew ? "[NUEVO] " : (it._isModified ? "[MOD] " : "");
+      const rawObs = it.observaciones_inventario ?? it.observaciones ?? "";
+      const prefixTag = it._isNew ? "[NUEVO] " : "";
       const obsText = `${prefixTag}${rawObs}`;
 
       return {
@@ -2026,9 +2079,10 @@
         denom: denomText,
         specs: specsText,
         ubic: ubicLines.join("\n"),
-        resp: it.responsable || "Sin Asignar",
+        resp: `${responsableVisible(it)}${custodioObra(it) ? `\nCustodio: ${custodioObra(it)}` : ""}`,
         est: it.estado_activo || "—",
         check: "",
+        _verificado: Boolean(it.verificado),
         obs: obsText,
         _isModified: Boolean(it._isModified),
       };
@@ -2036,7 +2090,7 @@
 
     doc.autoTable({
       startY: 26,
-      margin: { top: 26, left: marginX, right: marginX, bottom: 33 },
+      margin: { top: 26, left: marginX, right: marginX, bottom: 41 },
       rowPageBreak: "avoid",
       columns: [
         { header: "N°", dataKey: "num" },
@@ -2046,7 +2100,7 @@
         { header: "Sucursal / Unidad / Puesto", dataKey: "ubic" },
         { header: "Responsable", dataKey: "resp" },
         { header: "Estado", dataKey: "est" },
-        { header: "Verif.", dataKey: "check" },
+        { header: "Verificación", dataKey: "check" },
         { header: "Observaciones", dataKey: "obs" },
       ],
       body: bodyRows,
@@ -2054,7 +2108,7 @@
       styles: {
         font: "helvetica",
         fontSize: 7.0,
-        cellPadding: { top: 2, right: 2, bottom: 2, left: 2 },
+        cellPadding: { top: 1.8, right: 2, bottom: 1.8, left: 2 },
         lineColor: [203, 213, 225],
         lineWidth: 0.2,
         textColor: [15, 23, 42],
@@ -2073,12 +2127,12 @@
       columnStyles: {
         num: { cellWidth: 8, halign: "center", fontStyle: "bold" },
         cod: { cellWidth: 26, halign: "center", fontStyle: "bold" },
-        denom: { cellWidth: 46, fontStyle: "bold" },
-        specs: { cellWidth: 54 },
-        ubic: { cellWidth: 44 },
+        denom: { cellWidth: 44, fontStyle: "bold" },
+        specs: { cellWidth: 51 },
+        ubic: { cellWidth: 42 },
         resp: { cellWidth: 36 },
         est: { cellWidth: 16, halign: "center", fontStyle: "bold" },
-        check: { cellWidth: 12, halign: "center" },
+        check: { cellWidth: 19, halign: "center" },
         obs: { cellWidth: 35 },
       },
       didParseCell: (data) => {
@@ -2096,12 +2150,40 @@
       },
       didDrawCell: (data) => {
         if (data.section === "body" && data.column.dataKey === "check") {
-          const boxSize = 3.6;
+          const boxSize = 4;
           const x = data.cell.x + (data.cell.width - boxSize) / 2;
           const y = data.cell.y + (data.cell.height - boxSize) / 2;
           doc.setDrawColor(100, 116, 139);
           doc.setLineWidth(0.3);
           doc.rect(x, y, boxSize, boxSize);
+          if (window.jspdf.AcroFormCheckBox) {
+            for (const [offset, answer] of [[0, "encontrado"]]) {
+              const checkbox = new window.jspdf.AcroFormCheckBox();
+              checkbox.fieldName = `verificacion_${data.row.index + 1}_${answer}`;
+              checkbox.Rect = [x + offset, y, boxSize, boxSize];
+              checkbox.value = data.row.raw._verificado ? "On" : "Off";
+              checkbox.appearanceState = data.row.raw._verificado ? "On" : "Off";
+              const appearance = window.jspdf.AcroFormAppearance;
+              if (appearance && appearance.CheckBox && appearance.internal) {
+                const makeAppearance = (field, checked) => {
+                  const form = appearance.CheckBox.OffPushDown(field);
+                  const w = appearance.internal.getWidth(field);
+                  const h = appearance.internal.getHeight(field);
+                  form.stream = `q 1 1 1 rg 0 0 ${w} ${h} re f 0.35 0.42 0.52 RG 0.8 w 0.4 0.4 ${w - 0.8} ${h - 0.8} re S` +
+                    (checked ? ` 0 0 0 RG 1.2 w ${w * 0.18} ${h * 0.5} m ${w * 0.42} ${h * 0.2} l ${w * 0.84} ${h * 0.8} l S` : "") + " Q";
+                  return form;
+                };
+                checkbox.appearanceStreamContent.N.Off = field => makeAppearance(field, false);
+                checkbox.appearanceStreamContent.N.On = field => makeAppearance(field, true);
+                checkbox.appearanceStreamContent.D.Off = field => makeAppearance(field, false);
+                checkbox.appearanceStreamContent.D.On = field => makeAppearance(field, true);
+              }
+              doc.addField(checkbox);
+            }
+          } else if (data.row.raw._verificado) {
+            doc.line(x + 0.7, y + 2, x + 1.7, y + 3.2);
+            doc.line(x + 1.7, y + 3.2, x + 3.4, y + 0.7);
+          }
         }
       },
       didDrawPage: () => {
@@ -2122,10 +2204,10 @@
 
       // Sello CP sobre la firma de CONTROL PATRIMONIAL
       if (selloData) {
-        const selloW = 36; // mm ancho
-        const selloH = selloW * (216 / 391); // aspect ratio ~19.9mm
+        const selloW = 46.8; // 1,3 veces el tamaño original de 36 mm
+        const selloH = selloW * (216 / 391);
         const selloX = x1 + (sigWidth - selloW) / 2;
-        const selloY = sigY - selloH - 1; // 1mm sobre la línea
+        const selloY = sigY - selloH;
         try {
           doc.addImage(selloData, "PNG", selloX, selloY, selloW, selloH);
         } catch (e) { /* imagen no disponible */ }
@@ -2362,6 +2444,11 @@
 
       const eff = findWorkingItemByUid(uid);
       if (!eff) return;
+      if (field === "verificado") {
+        updateField(uid, { verificado: e.target.checked });
+        rerenderSingleRow(uid);
+        return;
+      }
       const val = e.target.value;
 
       if (field === "id_sucursal") {
