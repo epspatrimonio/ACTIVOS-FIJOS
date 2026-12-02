@@ -99,6 +99,21 @@
     return clean.toLowerCase().replace(/(^|\s)\S/g, (l) => l.toUpperCase());
   }
 
+  function esObraEnCurso(item) {
+    if (item.documento_tipo) return normText(item.documento_tipo) === "OBRA";
+    return item.origen_tabla === "ACTIVO" && normText(item.tipo_origen) === "OBRA EN CURSO";
+  }
+
+  function responsableVisible(item) {
+    return esObraEnCurso(item) ? "OAD" : (item.responsable || "Sin Asignar");
+  }
+
+  function custodioObra(item) {
+    if (!esObraEnCurso(item)) return "";
+    const value = String(item.custodio || item.responsable || "").trim();
+    return value && !["SIN ASIGNAR", "OAD"].includes(normText(value)) ? value : "";
+  }
+
   function getEstadoSelectClass(est) {
     const k = normText(est);
     if (k === "BUENO") return "est-bueno";
@@ -457,6 +472,7 @@
   const EMPTY_FILTER = "__EMPTY__";
 
   function getColFilterValue(it, key) {
+    if (key === "responsable") return responsableVisible(it);
     if (key === "observaciones") {
       return String(it.observaciones_inventario ?? it.observaciones ?? "").trim();
     }
@@ -480,7 +496,7 @@
           if (state.activePill === "CONCILIACION" && it.sub_modulo !== "CONCILIACION") return false;
           if (state.activePill === "SOBRANTE" && it.sub_modulo !== "SOBRANTE") return false;
           if (state.activePill === "SIN_RESP") {
-            const resp = normText(it.responsable);
+            const resp = normText(responsableVisible(it));
             if (resp && resp !== "SIN ASIGNAR" && resp !== "PENDIENTE DE UBICACION") return false;
           }
           if (state.activePill === "MODIFICADOS" && !it._isModified && !it._remoteSync) return false;
@@ -507,7 +523,7 @@
         if (qTokens.length > 0) {
           const blob = normText([
             it.cod_patrimonial, it.denominacion, it.marca, it.modelo, it.numero_serie,
-            it.color, it.placa, it.responsable, it.unidad, it.puesto, it.sucursal,
+            it.color, it.placa, responsableVisible(it), it.responsable, it.unidad, it.puesto, it.sucursal,
             it.observaciones, it.caracteristicas_accesorios
           ].join(" "));
           if (!qTokens.every((t) => blob.includes(t))) return false;
@@ -868,7 +884,7 @@
       if (it.tipo_origen === "OBRA EN CURSO") pillCounts.OBRA += 1;
       if (it.sub_modulo === "CONCILIACION") pillCounts.CONCILIACION += 1;
       if (it.sub_modulo === "SOBRANTE") pillCounts.SOBRANTE += 1;
-      const resp = normText(it.responsable);
+      const resp = normText(responsableVisible(it));
       if (!resp || resp === "SIN ASIGNAR" || resp === "PENDIENTE DE UBICACION") pillCounts.SIN_RESP += 1;
       if (it._isModified) pillCounts.MODIFICADOS += 1;
     });
@@ -918,7 +934,7 @@
       cmpText(a.sucursal, b.sucursal) ||
       cmpText(a.unidad, b.unidad) ||
       cmpText(a.puesto, b.puesto) ||
-      cmpText(a.responsable, b.responsable) ||
+      cmpText(responsableVisible(a), responsableVisible(b)) ||
       compareDenominacion(a, b) ||
       cmpText(a.cod_patrimonial, b.cod_patrimonial)
     );
@@ -954,7 +970,7 @@
         break;
       case "RESPONSABLE":
         arr.sort((a, b) =>
-          cmpText(a.responsable, b.responsable) ||
+          cmpText(responsableVisible(a), responsableVisible(b)) ||
           cmpText(a.puesto, b.puesto) ||
           compareDenominacion(a, b)
         );
@@ -1379,14 +1395,15 @@
           </select>
         </td>
         <td>
+          ${esObraEnCurso(it) ? '<div style="font-weight:800;color:#075985;">OAD</div><div style="font-size:10px;color:#64748b;">Gerencia Operacional · Custodio (opcional)</div>' : ''}
           <input
             type="text"
             list="dl-personal"
             class="cell-input ${chSet.has("cod_personal") || chSet.has("responsable") ? "cell-changed" : ""} ${!respValid ? "cell-warn" : ""}"
             data-field="responsable"
             value="${escapeHtml(it.responsable || "")}"
-            placeholder="Buscar personal..."
-            title="${respValid ? "Seleccione del padrón oficial" : "Nombre no coincide exactamente con el padrón oficial"}"
+            placeholder="${esObraEnCurso(it) ? 'Buscar custodio...' : 'Buscar personal...'}"
+            title="${respValid ? (esObraEnCurso(it) ? 'Custodio, si corresponde' : 'Seleccione del padrón oficial') : 'Nombre no coincide exactamente con el padrón oficial'}"
             ${isPendingDeletion ? "disabled" : ""}
           />
         </td>
@@ -1917,7 +1934,8 @@
       "SUCURSAL": it.sucursal || "",
       "UNIDAD ORGÁNICA": it.unidad || "",
       "PUESTO": it.puesto || "",
-      "RESPONSABLE": it.responsable || "",
+      "RESPONSABLE": responsableVisible(it),
+      "CUSTODIO": custodioObra(it),
       "ESTADO": it.estado_activo || "",
       "VERIFICADO": it.verificado ? "SÍ" : "NO",
       "OBSERVACIONES": it.observaciones_inventario ?? it.observaciones ?? "",
@@ -1958,11 +1976,11 @@
       img.crossOrigin = "anonymous";
       img.onload = () => {
         try {
-          const canvas = document.createElement("canvas");
-          canvas.width = img.naturalWidth;
-          canvas.height = img.naturalHeight;
-          canvas.getContext("2d").drawImage(img, 0, 0);
-          resolve(canvas.toDataURL("image/png"));
+          const c = document.createElement("canvas");
+          c.width = img.naturalWidth;
+          c.height = img.naturalHeight;
+          c.getContext("2d").drawImage(img, 0, 0);
+          resolve(c.toDataURL("image/png"));
         } catch (e) {
           resolve(null);
         }
@@ -2059,7 +2077,7 @@
         denom: denomText,
         specs: specsText,
         ubic: ubicLines.join("\n"),
-        resp: it.responsable || "Sin Asignar",
+        resp: `${responsableVisible(it)}${custodioObra(it) ? `\nCustodio: ${custodioObra(it)}` : ""}`,
         est: it.estado_activo || "—",
         check: "",
         _verificado: Boolean(it.verificado),
@@ -2182,12 +2200,15 @@
     for (let i = 1; i <= totalPages; i++) {
       doc.setPage(i);
 
+      // Sello CP sobre la firma de CONTROL PATRIMONIAL
       if (selloData) {
-        const selloW = 46.8;
+        const selloW = 46.8; // 1,3 veces el tamaño original de 36 mm
         const selloH = selloW * (216 / 391);
         const selloX = x1 + (sigWidth - selloW) / 2;
         const selloY = sigY - selloH;
-        try { doc.addImage(selloData, "PNG", selloX, selloY, selloW, selloH); } catch (e) {}
+        try {
+          doc.addImage(selloData, "PNG", selloX, selloY, selloW, selloH);
+        } catch (e) { /* imagen no disponible */ }
       }
 
       // Líneas de firma
