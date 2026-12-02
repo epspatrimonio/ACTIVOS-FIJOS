@@ -2070,7 +2070,7 @@
 
     doc.autoTable({
       startY: 26,
-      margin: { top: 26, left: marginX, right: marginX, bottom: 55 },
+      margin: { top: 26, left: marginX, right: marginX, bottom: 38 },
       rowPageBreak: "avoid",
       columns: [
         { header: "N°", dataKey: "num" },
@@ -2183,10 +2183,10 @@
       doc.setPage(i);
 
       if (selloData) {
-        const selloW = 66;
+        const selloW = 43.2;
         const selloH = selloW * (216 / 391);
         const selloX = x1 + (sigWidth - selloW) / 2;
-        const selloY = sigY - selloH - 1;
+        const selloY = sigY - selloH;
         try { doc.addImage(selloData, "PNG", selloX, selloY, selloW, selloH); } catch (e) {}
       }
 
