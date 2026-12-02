@@ -174,6 +174,12 @@
     }
   }
 
+  function normalizeItemUnit(item) {
+    const puesto = state.puestoById.get(Number(item.puesto_id));
+    if (!puesto || !puesto.departamento || puesto.tipo_contexto !== getContextForSucursal(item.id_sucursal)) return item;
+    return item.unidad === puesto.departamento ? item : { ...item, unidad: puesto.departamento };
+  }
+
   function getEffectiveItem(baseItem) {
     const deletion = state.deletions[baseItem.uid];
     if (deletion) {
@@ -188,15 +194,15 @@
     const draft = state.drafts[baseItem.uid];
     if (!draft) {
       if (baseItem._remoteSync) {
-        return { ...baseItem, _isRemoteSync: true, _remoteFile: baseItem._remoteFile };
+        return normalizeItemUnit({ ...baseItem, _isRemoteSync: true, _remoteFile: baseItem._remoteFile });
       }
-      return baseItem;
+      return normalizeItemUnit(baseItem);
     }
-    return { ...baseItem, ...draft, _isModified: true, _changedFields: draft.campos_modificados || [] };
+    return normalizeItemUnit({ ...baseItem, ...draft, _isModified: true, _changedFields: draft.campos_modificados || [] });
   }
 
   function getAllWorkingItems() {
-    const news = state.newItems.map((n) => ({
+    const news = state.newItems.map((n) => normalizeItemUnit({
       ...n,
       _isNew: true,
       _isModified: true,
@@ -1289,6 +1295,7 @@
     const currUni = (it.unidad || "").trim();
     const unitList = currUni && !unidades.includes(currUni) ? [currUni, ...unidades] : unidades;
     const puestos = currUni ? getPuestosFor(ctx, currUni) : [];
+    const puestoRegistradoFueraCatalogo = it.puesto && !puestos.some((p) => String(p.puesto_id) === String(it.puesto_id || ""));
 
     let originClass = "origin-ACTIVO";
     if (isNew) originClass = "origin-NUEVO";
@@ -1367,6 +1374,7 @@
         <td>
           <select class="cell-select ${chSet.has("puesto_id") ? "cell-changed" : ""}" data-field="puesto_id" ${isPendingDeletion ? "disabled" : ""}>
             <option value="">— Seleccionar Puesto —</option>
+            ${puestoRegistradoFueraCatalogo ? `<option value="${escapeHtml(String(it.puesto_id || ""))}" selected disabled>${escapeHtml(it.puesto)} (registrado)</option>` : ""}
             ${puestos.map((p) => `<option value="${p.puesto_id}" ${String(p.puesto_id) === String(it.puesto_id || "") ? "selected" : ""}>${currUni ? escapeHtml(p.puesto) : `${escapeHtml(p.departamento)} · ${escapeHtml(p.puesto)}`}</option>`).join("")}
           </select>
         </td>
