@@ -2070,7 +2070,7 @@
 
     doc.autoTable({
       startY: 26,
-      margin: { top: 26, left: marginX, right: marginX, bottom: 38 },
+      margin: { top: 26, left: marginX, right: marginX, bottom: 55 },
       rowPageBreak: "avoid",
       columns: [
         { header: "N°", dataKey: "num" },
@@ -2183,7 +2183,7 @@
       doc.setPage(i);
 
       if (selloData) {
-        const selloW = 36;
+        const selloW = 66;
         const selloH = selloW * (216 / 391);
         const selloX = x1 + (sigWidth - selloW) / 2;
         const selloY = sigY - selloH - 1;
