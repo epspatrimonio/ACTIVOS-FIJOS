@@ -56,8 +56,9 @@
     return btoa(bin);
   }
 
+  const ESTADOS_INVENTARIO = ["BUENO", "REGULAR", "MALO", "PARA BAJA", "BAJA", "FALTANTE"];
   const state = {
-    catalogos: { sucursales: [], puestos: [], personal: [], categorias: [], estados: ["BUENO", "REGULAR", "MALO", "PARA BAJA", "BAJA"] },
+    catalogos: { sucursales: [], puestos: [], personal: [], categorias: [], estados: ESTADOS_INVENTARIO },
     items: [],
     newItems: [], // Bienes nuevos agregados en campo (SOBRANTE / CONTROL / TERCERO)
     drafts: {}, // uid -> { uid, origen_tabla, id_regularizacion, cod_patrimonial, ..., campos_modificados: [] }
@@ -288,7 +289,7 @@
         puestos: Array.isArray(catData.puestos) ? catData.puestos : [],
         personal: Array.isArray(catData.personal) ? catData.personal : [],
         categorias: Array.isArray(catData.categorias) ? catData.categorias : [],
-        estados: Array.isArray(catData.estados) && catData.estados.length ? catData.estados : ["BUENO", "REGULAR", "MALO", "PARA BAJA", "BAJA"],
+        estados: [...new Set([...ESTADOS_INVENTARIO, ...(Array.isArray(catData.estados) ? catData.estados : [])])],
         generado_en: catData.generado_en || null,
       };
       state.items = Array.isArray(invData) ? invData : [];
@@ -2624,7 +2625,7 @@
         ).join("");
 
       const estSel = document.getElementById("newEstado");
-      estSel.innerHTML = state.catalogos.estados.map(
+      estSel.innerHTML = state.catalogos.estados.filter((estado) => estado !== "FALTANTE").map(
         (e) => `<option value="${escapeHtml(e)}" ${e === "REGULAR" ? "selected" : ""}>${escapeHtml(e)}</option>`
       ).join("");
 
