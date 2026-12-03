@@ -56,8 +56,13 @@
     return btoa(bin);
   }
 
+  const ESTADOS_INVENTARIO = ["BUENO", "REGULAR", "MALO", "PARA BAJA", "BAJA", "FALTANTE"];
+  const LOCATION_FIELDS = ["id_sucursal", "sucursal", "unidad", "puesto_id", "puesto"];
+  const PERSON_FIELDS = ["cod_personal", "responsable"];
+  const EDITABLE_FIELDS = [...LOCATION_FIELDS, ...PERSON_FIELDS, "estado_activo", "observaciones",
+    "caracteristicas_accesorios", "marca", "modelo", "numero_serie", "color", "observaciones_inventario", "verificado"];
   const state = {
-    catalogos: { sucursales: [], puestos: [], personal: [], categorias: [], estados: ["BUENO", "REGULAR", "MALO", "PARA BAJA", "BAJA"] },
+    catalogos: { sucursales: [], puestos: [], personal: [], categorias: [], estados: ESTADOS_INVENTARIO },
     items: [],
     newItems: [], // Bienes nuevos agregados en campo (SOBRANTE / CONTROL / TERCERO)
     drafts: {}, // uid -> { uid, origen_tabla, id_regularizacion, cod_patrimonial, ..., campos_modificados: [] }
@@ -98,6 +103,12 @@
     const clean = String(name || "").trim();
     if (!clean) return "—";
     return clean.toLowerCase().replace(/(^|\s)\S/g, (l) => l.toUpperCase());
+  }
+
+  function formatFechaIngreso(value) {
+    const iso = String(value ?? "").slice(0, 10);
+    const match = /^(\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.exec(iso);
+    return match && match[1] !== "0000" ? `${match[3]}/${match[2]}/${match[1]}` : "—";
   }
 
   function esObraEnCurso(item) {
@@ -156,6 +167,9 @@
   }
 
   // ── Persistencia de Borradores en localStorage ─────────────────────────────
+  let sentDrafts = {};
+  let sendingChanges = false;
+
   function loadDrafts() {
     try {
       const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
@@ -165,9 +179,11 @@
           state.drafts = (parsed.drafts && typeof parsed.drafts === "object") ? parsed.drafts : {};
           state.newItems = Array.isArray(parsed.newItems) ? parsed.newItems : [];
           state.deletions = (parsed.deletions && typeof parsed.deletions === "object") ? parsed.deletions : {};
+          sentDrafts = parsed.sentDrafts || {};
         }
       }
     } catch (e) {
+      sentDrafts = {};
       state.drafts = {};
       state.newItems = [];
       state.deletions = {};
@@ -183,6 +199,7 @@
           drafts: state.drafts,
           newItems: state.newItems,
           deletions: state.deletions,
+          sentDrafts,
         })
       );
     } catch (e) {
@@ -207,14 +224,11 @@
         _changedFields: [],
       };
     }
-    const draft = state.drafts[baseItem.uid];
-    if (!draft) {
-      if (baseItem._remoteSync) {
-        return normalizeItemUnit({ ...baseItem, _isRemoteSync: true, _remoteFile: baseItem._remoteFile });
-      }
-      return normalizeItemUnit(baseItem);
-    }
-    return normalizeItemUnit({ ...baseItem, ...draft, _isModified: true, _changedFields: draft.campos_modificados || [] });
+    const shared = sharedItem(baseItem);
+    const draft = editableDraft(baseItem.uid);
+    if (!draft) return shared;
+    const fields = new Set([...(shared._changedFields || []), ...(draft.campos_modificados || [])]);
+    return normalizeItemUnit({ ...shared, ...draft, _isModified: true, _changedFields: [...fields] });
   }
 
   function getAllWorkingItems() {
@@ -225,6 +239,10 @@
       _changedFields: Array.isArray(n._changedFields) ? n._changedFields : [],
     }));
     return news.concat(state.items.map(getEffectiveItem));
+  }
+
+  function isPreviousInventoryRecord(item) {
+    return item.origen_tabla === "INVENTARIO_FISICO" || item.origen_tabla === "BIENES_TERCEROS";
   }
 
   function findWorkingItemByUid(uid) {
@@ -270,35 +288,18 @@
     throw new Error(`No se pudo cargar ${filename}`);
   }
 
-  async function initData() {
-    loadDrafts();
-    try {
-      const [catData, invData] = await Promise.all([
-        fetchJsonWithFallback("catalogos_inventario.json"),
-        fetchJsonWithFallback("inventario_unificado.json"),
-      ]);
+  function setPublishedInventory(catData, invData) {
+    if (!Array.isArray(invData)) throw new Error("La base de Inventario no está disponible.");
+    state.items = invData;
+    if (catData) {
       state.catalogos = {
         sucursales: Array.isArray(catData.sucursales) ? catData.sucursales : [],
         puestos: Array.isArray(catData.puestos) ? catData.puestos : [],
         personal: Array.isArray(catData.personal) ? catData.personal : [],
         categorias: Array.isArray(catData.categorias) ? catData.categorias : [],
-        estados: Array.isArray(catData.estados) && catData.estados.length ? catData.estados : ["BUENO", "REGULAR", "MALO", "PARA BAJA", "BAJA"],
+        estados: [...new Set([...ESTADOS_INVENTARIO, ...(Array.isArray(catData.estados) ? catData.estados : [])])],
         generado_en: catData.generado_en || null,
       };
-      state.items = Array.isArray(invData) ? invData : [];
-
-      // Descarta solicitudes locales que no correspondan a un sobrante vigente.
-      // Esto también invalida cualquier borrador generado por una versión anterior.
-      let cleanedDeletionDrafts = false;
-      Object.keys(state.deletions).forEach((uid) => {
-        const item = state.items.find((it) => it.uid === uid);
-        if (!item || !isSobranteDeletable(item)) {
-          delete state.deletions[uid];
-          cleanedDeletionDrafts = true;
-        }
-      });
-      if (cleanedDeletionDrafts) persistDrafts();
-
       state.sucursalById.clear();
       state.catalogos.sucursales.forEach((s) => state.sucursalById.set(Number(s.id_sucursal), s));
 
@@ -319,16 +320,37 @@
           .join("");
       }
 
-      const metaEl = document.getElementById("catalogMeta");
-      if (metaEl) {
-        const fechaTxt = state.catalogos.generado_en
-          ? new Date(state.catalogos.generado_en).toLocaleString("es-PE")
-          : "actualizado";
-        metaEl.textContent = `${state.items.length} bienes inventariados · ${state.catalogos.sucursales.length} sucursales activas · Corte: ${fechaTxt}`;
-      }
-
-      await loadAcknowledgedChanges();
       populateStaticSelects();
+    }
+
+    // Descarta solicitudes locales que ya no correspondan a un sobrante vigente.
+    let cleanedDeletionDrafts = false;
+    for (const uid of Object.keys(state.deletions)) {
+      const item = state.items.find((it) => it.uid === uid);
+      if (!isSobranteDeletable(item)) {
+        delete state.deletions[uid];
+        cleanedDeletionDrafts = true;
+      }
+    }
+    if (cleanedDeletionDrafts) persistDrafts();
+
+    const metaEl = document.getElementById("catalogMeta");
+    if (metaEl) {
+      const cutoff = state.catalogos.generado_en;
+      const fechaTxt = cutoff ? new Date(cutoff).toLocaleString("es-PE", { timeZone: "America/Lima" }) : "actualizado";
+      metaEl.textContent = `${state.items.length} bienes inventariados · ${state.catalogos.sucursales.length} sucursales activas · Corte: ${fechaTxt}`;
+    }
+  }
+
+  async function initData() {
+    loadDrafts();
+    try {
+      const [catData, invData] = await Promise.all([
+        fetchJsonWithFallback("catalogos_inventario.json"),
+        fetchJsonWithFallback("inventario_unificado.json"),
+      ]);
+      setPublishedInventory(catData, invData);
+      await loadAcknowledgedChanges();
       renderAll();
       loadRemotePendingFromGitHub();
     } catch (err) {
@@ -340,7 +362,13 @@
   }
 
   const remotePending = new Map();
+  const remoteProposals = new Map();
+  const remoteWorkingFields = new Map();
+  const remoteRevisions = new Set();
+  const remotePackages = new Map();
   let acknowledgments = {};
+  let remotePendingRequest;
+  let refreshAfterEdit = false;
 
   function stableChange(value) {
     if (Array.isArray(value)) return value.map(stableChange);
@@ -357,19 +385,61 @@
     return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
   }
 
+  function revisionText(change) {
+    return JSON.stringify(stableChange(change));
+  }
+
+  function modificationEntry(draft) {
+    const { sucursal_original, ...fields } = draft;
+    return { ...fields, tipo_operacion: "MODIFICACION" };
+  }
+
+  function editableDraft(uid) {
+    const draft = state.drafts[uid];
+    if (!draft) return null;
+    const revision = revisionText(modificationEntry(draft));
+    return revision === sentDrafts[uid] || remoteRevisions.has(revision) ? null : draft;
+  }
+
+  function sharedItem(base) {
+    const fields = remoteWorkingFields.get(base.uid);
+    const sent = state.drafts[base.uid];
+    if (sent && !editableDraft(base.uid) && !remoteProposals.has(base.uid)) {
+      return normalizeItemUnit({ ...base, ...sent, _changedFields: sent.campos_modificados || [] });
+    }
+    return normalizeItemUnit(fields ? { ...base, ...fields, _changedFields: Object.keys(fields) } : base);
+  }
+
+  function unsentChanges(built) {
+    return (built?.payload.cambios || []).filter((change) => {
+      const revision = revisionText(change);
+      return sentDrafts[change.uid] !== revision && !remoteRevisions.has(revision);
+    });
+  }
+
   async function loadAcknowledgedChanges() {
     try {
-      acknowledgments = await fetchJsonWithFallback("sincronizacion_campo.json");
+      await applyAcknowledgedChanges(await fetchJsonWithFallback("sincronizacion_campo.json"));
     } catch (error) {
       return;
     }
-    const processed = acknowledgments.operaciones || {};
+  }
+
+  async function applyAcknowledgedChanges(receipts) {
+    acknowledgments = receipts;
+    const processed = receipts.operaciones || {};
     const built = buildChangesPayload(false);
     if (!built) return;
-    const fingerprints = await Promise.all(built.payload.cambios.map(changeFingerprint));
+    const fingerprints = await Promise.all(built.payload.cambios.map(async (entry) => {
+      const fingerprint = await changeFingerprint(entry);
+      if (processed[fingerprint] || !entry.tipo_operacion.startsWith("ALTA_")) return fingerprint;
+      const { created_at, updated_at, ...legacy } = entry;
+      return changeFingerprint(legacy);
+    }));
     let changed = false;
     built.payload.cambios.forEach((entry, index) => {
       if (!processed[fingerprints[index]]) return;
+      delete sentDrafts[entry.uid];
       const draft = state.drafts[entry.uid];
       if (entry.tipo_operacion === "MODIFICACION" && draft && draft.updated_at === entry.updated_at) {
         delete state.drafts[entry.uid];
@@ -387,41 +457,226 @@
     if (changed) persistDrafts();
   }
 
-  async function loadRemotePendingFromGitHub() {
+  async function fetchGitHubFieldJson(path, accept = "application/vnd.github+json") {
+    const token = getGhToken();
+    const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/${path}`;
+    const headers = { Accept: accept };
+    const options = { headers, cache: "no-store", signal: AbortSignal.timeout(12000) };
+    let response = await fetch(url, {
+      ...options,
+      headers: token ? { ...headers, Authorization: `Bearer ${token}` } : headers,
+    });
+    if (token && [401, 403, 404].includes(response.status)) response = await fetch(url, options);
+    if (!response.ok) throw Object.assign(new Error(`GitHub respondió ${response.status}.`), { status: response.status });
+    return response.json();
+  }
+
+  async function listRemotePendingFiles() {
     try {
-      const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/INVENTARIO/pendientes?ref=${GH_BRANCH}`;
-      const response = await fetch(apiUrl, { cache: "no-store" });
-      if (!response.ok) return;
-      const files = await response.json();
-      if (!Array.isArray(files)) return;
-      const pending = files.filter((file) => file.download_url && file.name?.endsWith(".json") &&
-        acknowledgments.paquetes?.[file.name] !== file.sha);
-      const currentItems = new Map(state.items.map((item) => [item.uid, item]));
-      await Promise.allSettled(pending.map(async (file) => {
-        const result = await fetch(file.download_url, { cache: "no-store" });
-        if (!result.ok) return;
-        const payload = await result.json();
-        if (!Array.isArray(payload.cambios)) return;
-        await Promise.all(payload.cambios.map(async (entry) => {
-          if (!entry?.uid || acknowledgments.operaciones?.[await changeFingerprint(entry)]) return;
-          const branches = remotePending.get(entry.uid) || new Set();
-          const current = currentItems.get(entry.uid);
-          [entry.id_sucursal, current?.id_sucursal].filter(Boolean).forEach((id) => branches.add(String(id)));
-          remotePending.set(entry.uid, branches);
-        }));
-      }));
-      const banner = document.getElementById("remoteChangesBanner");
-      const label = document.getElementById("remoteBannerText");
-      if (banner && label && remotePending.size) {
-        label.textContent = `${remotePending.size} bien(es) enviados y pendientes de conciliación en Activos Fijos.`;
-        banner.classList.remove("hidden");
+      return await fetchGitHubFieldJson(`contents/INVENTARIO/pendientes?ref=${GH_BRANCH}`);
+    } catch (error) {
+      if (error.status !== 404) throw error;
+      const inventory = await fetchGitHubFieldJson(`contents/INVENTARIO?ref=${GH_BRANCH}`);
+      if (!Array.isArray(inventory) || inventory.some((file) => file.name === "pendientes")) throw error;
+      return [];
+    }
+  }
+
+  function loadRemotePendingFromGitHub() {
+    if (!remotePendingRequest) {
+      const button = document.getElementById("btnRefreshRemoteChanges");
+      button.disabled = true;
+      remotePendingRequest = refreshRemotePending().finally(() => {
+        remotePendingRequest = null;
+        button.disabled = false;
+      });
+    }
+    return remotePendingRequest;
+  }
+
+  async function refreshRemotePending() {
+    const banner = document.getElementById("remoteChangesBanner");
+    const label = document.getElementById("remoteBannerText");
+    try {
+      const [files, catalogs, receipts] = await Promise.all([
+        listRemotePendingFiles().catch((error) => {
+          console.warn("No se pudieron consultar los envíos de GitHub:", error);
+          return null;
+        }),
+        fetchJsonWithFallback("catalogos_inventario.json").catch(() => null),
+        fetchJsonWithFallback("sincronizacion_campo.json").catch(() => acknowledgments),
+      ]);
+      const listingAvailable = Array.isArray(files);
+      const pending = (listingAvailable ? files : []).filter((file) => file.type === "file" &&
+        file.name?.endsWith(".json") && /^[0-9a-f]{40}$/.test(file.sha) && receipts.paquetes?.[file.name] !== file.sha);
+      const receivedConfirmation = revisionText(receipts) !== revisionText(acknowledgments);
+      const publishedCutoff = Date.parse(catalogs?.generado_en);
+      const currentCutoff = Date.parse(state.catalogos.generado_en) || 0;
+      const newCutoff = publishedCutoff > currentCutoff;
+      const [updatedItems, packages] = await Promise.all([
+        newCutoff || receivedConfirmation ? fetchJsonWithFallback("inventario_unificado.json") : null,
+        Promise.allSettled(pending.map(async ({ name, sha }) => {
+          if (!remotePackages.has(sha)) {
+            const payload = await fetchGitHubFieldJson(`git/blobs/${sha}`, "application/vnd.github.raw+json");
+            if (!Array.isArray(payload.cambios)) throw new Error("El envío no contiene una lista de cambios.");
+            const proposals = await Promise.all(payload.cambios.filter((entry) => entry?.uid).map(async (entry) => ({
+              entry, sentAt: payload.generado_en, fingerprint: await changeFingerprint(entry),
+            })));
+            remotePackages.set(sha, proposals);
+          }
+          return remotePackages.get(sha).map((proposal) => ({ ...proposal, name, sha }));
+        })),
+      ]);
+      if (document.activeElement?.closest("#tableBody input, #tableBody select, #tableBody textarea")) {
+        refreshAfterEdit = true;
+        return "deferred";
       }
+      if (newCutoff || receivedConfirmation) {
+        setPublishedInventory(newCutoff ? catalogs : null, updatedItems);
+        if (receivedConfirmation) await applyAcknowledgedChanges(receipts);
+      }
+      if (listingAvailable) {
+        const activeShas = new Set(pending.map((file) => file.sha));
+        for (const sha of remotePackages.keys()) if (!activeShas.has(sha)) remotePackages.delete(sha);
+      }
+      const currentItems = new Map(state.items.map((item) => [item.uid, item]));
+      const unavailable = packages.filter((result) => result.status === "rejected").length;
+      const previousProposals = new Map(remoteProposals);
+      remotePending.clear();
+      remoteProposals.clear();
+      remoteWorkingFields.clear();
+      remoteRevisions.clear();
+      const availableProposals = listingAvailable
+        ? packages.flatMap((result) => result.value || [])
+        : [...previousProposals.values()].flat();
+      for (const proposal of availableProposals) {
+        const { entry, fingerprint, name, sha } = proposal;
+        if (receipts.operaciones?.[fingerprint] || receipts.paquetes?.[name] === sha) continue;
+        const revision = revisionText(entry);
+        if (remoteRevisions.has(revision)) continue;
+        remoteRevisions.add(revision);
+        const current = currentItems.get(entry.uid);
+        const changes = remoteProposals.get(entry.uid) || [];
+        changes.push({ ...proposal, current });
+        remoteProposals.set(entry.uid, changes);
+        const branches = remotePending.get(entry.uid) || new Set();
+        [entry.id_sucursal, current?.id_sucursal].filter(Boolean).forEach((id) => branches.add(String(id)));
+        remotePending.set(entry.uid, branches);
+      }
+      let conflictingAssets = 0;
+      for (const [uid, proposals] of remoteProposals) {
+        const base = currentItems.get(uid);
+        if (!base) continue;
+        const { values, conflicts } = projectRemoteFields(base, proposals);
+        if (conflicts.size) conflictingAssets++;
+        if (Object.keys(values).length) remoteWorkingFields.set(uid, values);
+      }
+      label.textContent = [remotePending.size
+        ? `${remotePending.size} bien(es) con cambios enviados, pendientes de revisión en Activos Fijos.`
+        : "", conflictingAssets ? `${conflictingAssets} bien(es) con propuestas incompatibles. Consulta los envíos pendientes.` : "",
+        !catalogs ? "No se pudo comprobar el último corte de la base maestra." : "",
+        !listingAvailable ? "No se pudo consultar los envíos de GitHub." : "",
+        unavailable ? `${unavailable} envío(s) sin cargar. Vuelve a consultar GitHub.` : ""].filter(Boolean).join(" ");
+      const partial = !catalogs || !listingAvailable || unavailable > 0;
+      banner.classList.toggle("hidden", !remotePending.size && !partial);
+      document.getElementById("btnViewRemoteChanges").classList.toggle("hidden", !remotePending.size);
       renderHeaderAndTabs();
       refreshDynamicFilters();
-      if (state.filterModified || state.sortMode === "MODIFICADOS") renderTable();
+      const proposalsChanged = previousProposals.size !== remoteProposals.size ||
+        [...remoteProposals].some(([uid, proposals]) =>
+          proposals.length !== previousProposals.get(uid)?.length ||
+          proposals.some((proposal, index) => proposal.entry !== previousProposals.get(uid)[index].entry));
+      if (updatedItems || proposalsChanged) renderTable(true);
+      return partial ? "partial" : "ok";
     } catch (error) {
       console.warn("No se pudo consultar la cola de Inventario de Campo:", error);
+      label.textContent = "No se pudo actualizar el inventario. Vuelve a intentar con Actualizar cambios.";
+      banner.classList.remove("hidden");
+      document.getElementById("btnViewRemoteChanges").classList.toggle("hidden", !remotePending.size);
+      return "error";
     }
+  }
+
+  const remoteFieldLabels = {
+    id_sucursal: "Sucursal", sucursal: "Sucursal", unidad: "Unidad", puesto_id: "Puesto", puesto: "Puesto",
+    cod_personal: "Responsable", responsable: "Responsable", estado_activo: "Estado", marca: "Marca",
+    modelo: "Modelo", numero_serie: "Serie", color: "Color", placa: "Placa", denominacion: "Denominación",
+    categoria: "Categoría", subcategoria: "Subcategoría",
+    observaciones_inventario: "Observaciones", observaciones: "Observaciones",
+    caracteristicas_accesorios: "Características", verificado: "Verificado",
+  };
+
+  function remoteFields({ entry, current }) {
+    if (entry.tipo_operacion === "ELIMINACION_SOBRANTE") return [];
+    const keys = Array.isArray(entry.campos_modificados) ? entry.campos_modificados : Object.keys(remoteFieldLabels);
+    const preferred = { sucursal: "id_sucursal", puesto_id: "puesto", cod_personal: "responsable", observaciones: "observaciones_inventario" };
+    const format = (key, value) => {
+      if (key === "id_sucursal") value = state.sucursalById.get(Number(value))?.sucursal ?? value;
+      if (key === "puesto_id") value = state.puestoById.get(Number(value))?.puesto ?? value;
+      if (key === "cod_personal" && value) {
+        const personnel = state.catalogos?.personal || [];
+        value = personnel.find((person) => String(person.cod_personal) === String(value))?.personal ?? value;
+      }
+      if (typeof value === "boolean") return value ? "Sí" : "No";
+      return value == null || value === "" ? "—" : String(value);
+    };
+    return keys.filter((key) => Object.hasOwn(remoteFieldLabels, key) && Object.hasOwn(entry, key) &&
+      !(Object.hasOwn(preferred, key) && keys.includes(preferred[key]) && Object.hasOwn(entry, preferred[key])))
+      .map((key) => ({
+        label: remoteFieldLabels[key],
+        before: format(key, current?.[key] ?? (key === "observaciones_inventario" ? current?.observaciones : undefined)),
+        after: format(key, entry[key]),
+      }));
+  }
+
+  function projectRemoteFields(base, proposals) {
+    const original = normalizeItemUnit(base);
+    const values = {};
+    const conflicts = new Set();
+    const ordered = proposals.filter(({ entry }) => entry.tipo_operacion === "MODIFICACION")
+      .sort((a, b) => String(a.sentAt || "").localeCompare(String(b.sentAt || "")));
+    for (const { entry } of ordered) {
+      const changed = Array.isArray(entry.campos_modificados) ? entry.campos_modificados : EDITABLE_FIELDS;
+      for (const key of EDITABLE_FIELDS) {
+        if (!changed.includes(key) || !Object.hasOwn(entry, key)) continue;
+        const field = key === "observaciones" ? "observaciones_inventario" : key;
+        if (key !== field && changed.includes(field) && Object.hasOwn(entry, field)) continue;
+        const initial = draftFieldValue(original, field);
+        const pending = Object.hasOwn(values, field) ? values[field] : initial;
+        const before = entry.valores_base && Object.hasOwn(entry.valores_base, key) ? entry.valores_base[key] : initial;
+        if (normalizedDraftValue(field, pending) === normalizedDraftValue(field, entry[key])) continue;
+        if (normalizedDraftValue(field, pending) !== normalizedDraftValue(field, before)) {
+          conflicts.add(field);
+        } else {
+          values[field] = entry[key];
+        }
+      }
+    }
+    for (const group of [LOCATION_FIELDS, PERSON_FIELDS]) {
+      if (group.some((field) => conflicts.has(field))) group.forEach((field) => delete values[field]);
+    }
+    for (const field of conflicts) delete values[field];
+    return { values, conflicts };
+  }
+
+  function showRemoteChanges() {
+    const proposals = [...remoteProposals.values()].flat();
+    const rows = [...proposals].sort((a, b) => String(b.sentAt || "").localeCompare(String(a.sentAt || "")));
+    document.getElementById("remoteChangesList").innerHTML = rows.map(({ entry, current, sentAt }) => {
+      const fieldDate = entry.updated_at || entry.deleted_at || entry.created_at;
+      const date = new Date(fieldDate || sentAt || "");
+      const when = Number.isNaN(date.getTime()) ? "Sin fecha registrada" :
+        `${fieldDate ? "Cambio" : "Envío"} ${date.toLocaleString("es-PE", { timeZone: "America/Lima" })}`;
+      const description = entry.denominacion || current?.denominacion || "";
+      const details = remoteFields({ entry, current }).map(({ label, before, after }) =>
+        `<li><strong>${escapeHtml(label)}</strong> · ${current ? `Vigente: ${escapeHtml(before)} · ` : ""}Propuesto: ${escapeHtml(after)}</li>`).join("");
+      const operation = entry.tipo_operacion === "ELIMINACION_SOBRANTE" ? "Baja solicitada" :
+        entry.tipo_operacion?.startsWith("ALTA_") ? "Alta solicitada" : "Modificación";
+      const branch = state.sucursalById.get(Number(entry.id_sucursal || current?.id_sucursal))?.sucursal;
+      return `<details class="info-box"><summary><strong>${escapeHtml(description || entry.uid)}</strong> · ${escapeHtml(entry.cod_patrimonial || "")} · ${escapeHtml(operation)} · ${escapeHtml(branch || "")} · ${escapeHtml(when)}</summary>${details ? `<ul>${details}</ul>` : ""}</details>`;
+    }).join("") || "<p>Este envío ya no figura como pendiente.</p>";
+    document.getElementById("remoteChangesModal").classList.remove("hidden");
+    document.getElementById("btnCloseRemoteChanges").focus();
   }
 
   function populateStaticSelects() {
@@ -991,10 +1246,24 @@
   }
 
   // ── Mutación de Borradores ─────────────────────────────────────────────────
+  function normalizedDraftValue(key, value) {
+    if (key === "verificado") return Boolean(value);
+    if (key === "responsable" && normText(value) === "SIN ASIGNAR") return "";
+    return String(value ?? "").trim();
+  }
+
+  function draftFieldValue(item, field) {
+    if (field === "verificado") return item.verificado ?? false;
+    if (field === "observaciones_inventario") return item.observaciones_inventario ?? item.observaciones ?? "";
+    return item[field] ?? "";
+  }
+
   function updateField(uid, fieldUpdates) {
     if (state.deletions[uid]) return;
     const newIdx = state.newItems.findIndex((x) => x.uid === uid);
     if (newIdx !== -1) {
+      if (Object.entries(fieldUpdates).every(([key, value]) =>
+        normalizedDraftValue(key, state.newItems[newIdx][key]) === normalizedDraftValue(key, value))) return;
       const target = { ...state.newItems[newIdx], ...fieldUpdates, updated_at: new Date().toISOString() };
       const chSet = new Set(target._changedFields || []);
       Object.keys(fieldUpdates).forEach((k) => {
@@ -1005,13 +1274,15 @@
       persistDrafts();
       renderHeaderAndTabs();
       renderBatchBar();
-      triggerAutoSyncIfAvailable();
+
       return;
     }
 
     const base = state.items.find((x) => x.uid === uid);
-    if (!base) return;
-    const prevDraft = state.drafts[uid] || {
+    if (!base || isPreviousInventoryRecord(base)) return;
+    const original = sharedItem(base);
+    const editing = editableDraft(uid);
+    const prevDraft = editing || {
       uid: base.uid,
       origen_tabla: base.origen_tabla,
       id_regularizacion: base.id_regularizacion || null,
@@ -1019,43 +1290,37 @@
       sucursal_original: base.sucursal || "",
     };
 
-    const nextDraft = { ...prevDraft, ...fieldUpdates, updated_at: new Date().toISOString() };
+    const nextDraft = { ...prevDraft };
     const previousValues = { ...prevDraft.valores_base };
-
-    const trackedKeys = [
-      "id_sucursal", "sucursal", "unidad", "puesto_id", "puesto",
-      "cod_personal", "responsable", "estado_activo", "observaciones",
-      "caracteristicas_accesorios", "marca", "modelo", "numero_serie", "color", "observaciones_inventario", "verificado"
-    ];
-    const changedFields = [];
-    trackedKeys.forEach((k) => {
-      if (k in nextDraft) {
-        const origVal = base[k] ?? (k === "verificado" ? false : (k === "observaciones_inventario" ? (base.observaciones || "") : ""));
-        const newVal = nextDraft[k] ?? "";
-        if (String(origVal).trim() !== String(newVal).trim()) {
-          changedFields.push(k);
-          if (!Object.hasOwn(previousValues, k) && !(prevDraft.campos_modificados || []).includes(k)) {
-            previousValues[k] = origVal;
-          }
-        } else {
-          delete nextDraft[k];
-          delete previousValues[k];
-        }
+    for (const key of EDITABLE_FIELDS) {
+      if (!Object.hasOwn(fieldUpdates, key)) continue;
+      const before = draftFieldValue(original, key);
+      const current = Object.hasOwn(nextDraft, key) ? nextDraft[key] : before;
+      const after = fieldUpdates[key];
+      if (normalizedDraftValue(key, current) === normalizedDraftValue(key, after)) continue;
+      if (normalizedDraftValue(key, before) === normalizedDraftValue(key, after)) {
+        delete nextDraft[key];
+        delete previousValues[key];
+      } else {
+        if (!Object.hasOwn(nextDraft, key)) previousValues[key] = before;
+        nextDraft[key] = after;
       }
-    });
-
+    }
+    const changedFields = EDITABLE_FIELDS.filter((key) => Object.hasOwn(nextDraft, key));
     if (changedFields.length === 0) {
+      if (!editing) return;
       delete state.drafts[uid];
     } else {
       nextDraft.campos_modificados = changedFields;
       if (Object.keys(previousValues).length) nextDraft.valores_base = previousValues;
       else delete nextDraft.valores_base;
+      if (revisionText(nextDraft) !== revisionText(prevDraft)) nextDraft.updated_at = new Date().toISOString();
       state.drafts[uid] = nextDraft;
     }
     persistDrafts();
     renderHeaderAndTabs();
     renderBatchBar();
-    triggerAutoSyncIfAvailable();
+
   }
 
   function revertItem(uid) {
@@ -1063,7 +1328,9 @@
       delete state.drafts[uid];
       persistDrafts();
       renderAll();
-      showToast("Registro restaurado a su valor original.");
+      showToast(sentDrafts[uid] || remotePending.has(uid)
+        ? "Borrador local descartado. El envío sigue pendiente de revisión en Activos Fijos."
+        : "Registro restaurado a su valor original.");
     }
   }
 
@@ -1107,7 +1374,7 @@
     state.selectedUids.delete(uid);
     persistDrafts();
     renderAll();
-    triggerAutoSyncIfAvailable();
+
     showToast("Sobrante marcado para eliminación. Falta sincronizar y aprobar en Activos Fijos.");
   }
 
@@ -1132,7 +1399,7 @@
       const editCnt = state.items.reduce((acc, base) => {
         const d = state.drafts[base.uid];
         if (!d) return acc;
-        const effSuc = d.id_sucursal !== undefined ? d.id_sucursal : base.id_sucursal;
+        const effSuc = d.id_sucursal !== undefined ? d.id_sucursal : sharedItem(base).id_sucursal;
         const original = state.sucursalById.get(Number(sucId))?.sucursal;
         if (String(effSuc) === String(sucId) || String(base.id_sucursal) === String(sucId) ||
             (original && normText(d.sucursal_original) === normText(original))) return acc + 1;
@@ -1150,32 +1417,6 @@
       return editCnt + newCnt + delCnt + remoteCount;
     };
 
-    const currentSucMod = buildChangesPayload(true)?.totalCount || 0;
-
-    const statusPill = document.getElementById("statusPill");
-    if (totalMod > 0) {
-      statusPill.className = "pill-status dirty";
-      if (allDeletions.length > 0) {
-        statusPill.textContent = `✏️ ${allDrafts.length} editado(s) · ➕ ${allNew.length} nuevo(s) · 🗑️ ${allDeletions.length} eliminación(es)`;
-      } else if (allNew.length > 0 && allDrafts.length > 0) {
-        statusPill.textContent = `✏️ ${allDrafts.length} editado(s) · ➕ ${allNew.length} nuevo(s)`;
-      } else if (allNew.length > 0) {
-        statusPill.textContent = `➕ ${allNew.length} bien(es) nuevo(s) (Guardado automático)`;
-      } else {
-        statusPill.textContent = `✏️ ${totalMod} bien(es) modificado(s) (Guardado automático)`;
-      }
-    } else {
-      statusPill.className = "pill-status";
-      statusPill.textContent = "💾 Sin cambios pendientes";
-    }
-
-    document.getElementById("btnDownloadBranchJson").disabled = currentSucMod === 0;
-    document.getElementById("btnDownloadBranchJson").textContent =
-      state.activeSucursalId === "ALL"
-        ? `📥 Descargar Cambios (${totalMod}) (.json)`
-        : `📥 Descargar Cambios Sucursal (${currentSucMod}) (.json)`;
-    document.getElementById("btnDownloadAllJson").disabled = totalMod === 0;
-    document.getElementById("btnDownloadAllJson").textContent = `📥 Descargar Todos (${totalMod}) (.json)`;
     document.getElementById("btnClearDraft").classList.toggle("hidden", totalMod === 0);
 
     const hasToken = Boolean(getGhToken());
@@ -1186,32 +1427,27 @@
     }
     const pushBtn = document.getElementById("btnPushGithub");
     if (pushBtn) {
-      pushBtn.disabled = totalMod === 0;
-      pushBtn.textContent =
-        state.activeSucursalId === "ALL"
-          ? `☁️ Enviar a GitHub (${totalMod})`
-          : `☁️ Enviar Sucursal a GitHub (${currentSucMod})`;
+      const count = unsentChanges(buildChangesPayload(true)).length;
+      pushBtn.classList.toggle("hidden", count === 0);
+      pushBtn.disabled = sendingChanges;
+      pushBtn.textContent = `Enviar cambios (${count})`;
     }
 
     const banner = document.getElementById("pendingChangesBanner");
     if (banner) {
-      if (totalMod > 0) {
-        banner.classList.remove("hidden");
-        const tEl = document.getElementById("pendingBannerTitle");
-        const sEl = document.getElementById("pendingBannerSub");
-        if (tEl) tEl.textContent = `⚠️ Se detectaron ${totalMod} cambio(s) guardados en esta computadora`;
-        if (sEl) {
-          sEl.textContent = hasToken
-            ? `Están guardadas en este navegador. Haz clic en "Sincronizar a GitHub Ahora" para enviarlas a la nube y que se actualicen en todas partes.`
-            : `Están guardadas en este navegador. Conecta tu Token de GitHub para publicarlas en la nube y que aparezcan en cualquier otra computadora.`;
-        }
-      } else {
-        banner.classList.add("hidden");
+      const count = unsentChanges(buildChangesPayload(false)).length;
+      banner.classList.toggle("hidden", count === 0);
+      if (count) {
+        document.getElementById("pendingBannerTitle").textContent = `${count} cambio(s) por enviar`;
+        document.getElementById("pendingBannerSub").textContent = hasToken
+          ? "Guardados en este navegador. Envía los cambios para que Patrimonio los revise."
+          : "Guardados en este navegador. Conecta GitHub para enviarlos.";
       }
     }
 
+    const workingItems = getAllWorkingItems();
     const sucCounts = new Map();
-    state.items.forEach((eff) => {
+    workingItems.forEach((eff) => {
       const sid = String(eff.id_sucursal || "");
       sucCounts.set(sid, (sucCounts.get(sid) || 0) + 1);
     });
@@ -1219,7 +1455,7 @@
     const tabsHtml = [
       `<button type="button" class="suc-tab ${state.activeSucursalId === "ALL" ? "active" : ""}" data-suc="ALL">
         <span>TODAS LAS SUCURSALES</span>
-        <span class="suc-count">${state.items.length}</span>
+        <span class="suc-count">${workingItems.length}</span>
         ${totalMod + queuedOnly.length > 0 ? `<span class="suc-mod-badge">✏️ ${totalMod + queuedOnly.length}</span>` : ""}
       </button>`,
       ...state.catalogos.sucursales.map((s) => {
@@ -1286,7 +1522,9 @@
   function renderRowHtml(it, buildSucOpts, buildEstOpts, index) {
     const isNew = Boolean(it._isNew);
     const isPendingDeletion = Boolean(it._isPendingDeletion);
-    const draft = state.drafts[it.uid];
+    const previousInventory = isPreviousInventoryRecord(it);
+    const locked = isPendingDeletion || previousInventory ? "disabled" : "";
+    const draft = editableDraft(it.uid);
     const chSet = new Set(it._changedFields || []);
     const isSelected = state.selectedUids.has(it.uid);
 
@@ -1315,11 +1553,12 @@
       <tr data-uid="${escapeHtml(it.uid)}" class="${isPendingDeletion ? "row-pending-delete" : (isNew ? "row-new" : (draft ? "row-modified" : ""))} ${isSelected ? "row-selected" : ""}">
         <td style="text-align:center; font-weight:700; color:#475569;">${index + 1}</td>
         <td style="text-align:center;">
-          <input type="checkbox" class="row-check" data-uid="${escapeHtml(it.uid)}" ${isSelected ? "checked" : ""} ${isPendingDeletion ? "disabled" : ""} />
+          <input type="checkbox" class="row-check" data-uid="${escapeHtml(it.uid)}" ${isSelected ? "checked" : ""} ${locked} />
         </td>
         <td>
           <span class="code-badge">${escapeHtml(it.cod_patrimonial)}</span><br/>
-          <span class="origin-tag ${originClass}">${escapeHtml(it.tipo_origen || it.origen_tabla)}</span>
+          <span class="origin-tag ${originClass}"${previousInventory ? ' title="Edición disponible en APP Activos Fijos"' : ""}>${escapeHtml(it.tipo_origen || it.origen_tabla)}</span>
+          <div class="ingreso-fecha">Ingreso: ${formatFechaIngreso(it.fecha_ingreso)}</div>
           ${isPendingDeletion
             ? `<div><span class="mod-tag" style="background:#fee2e2; color:#b91c1c; border-color:#fca5a5;">ELIMINACIÓN PENDIENTE</span> <button type="button" class="undo-btn" data-cancel-delete="${escapeHtml(it.uid)}" title="Cancelar eliminación">↺ Cancelar</button></div>`
             : isNew
@@ -1345,35 +1584,39 @@
           <div class="spec-grid">
             <div class="spec-field">
               <span class="spec-lbl">Marca</span>
-              <input type="text" class="cell-input spec-input ${chSet.has("marca") ? "cell-changed" : ""}" data-field="marca" value="${escapeHtml(it.marca || "")}" placeholder="S/M" ${isPendingDeletion ? "disabled" : ""} />
+              <input type="text" class="cell-input spec-input ${chSet.has("marca") ? "cell-changed" : ""}" data-field="marca" value="${escapeHtml(it.marca || "")}" placeholder="S/M" ${locked} />
             </div>
             <div class="spec-field">
               <span class="spec-lbl">Modelo</span>
-              <input type="text" class="cell-input spec-input ${chSet.has("modelo") ? "cell-changed" : ""}" data-field="modelo" value="${escapeHtml(it.modelo || "")}" placeholder="S/M" ${isPendingDeletion ? "disabled" : ""} />
+              <input type="text" class="cell-input spec-input ${chSet.has("modelo") ? "cell-changed" : ""}" data-field="modelo" value="${escapeHtml(it.modelo || "")}" placeholder="S/M" ${locked} />
             </div>
             <div class="spec-field">
               <span class="spec-lbl">Serie</span>
-              <input type="text" class="cell-input spec-input spec-mono ${chSet.has("numero_serie") ? "cell-changed" : ""}" data-field="numero_serie" value="${escapeHtml(it.numero_serie || "")}" placeholder="S/S" ${isPendingDeletion ? "disabled" : ""} />
+              <input type="text" class="cell-input spec-input spec-mono ${chSet.has("numero_serie") ? "cell-changed" : ""}" data-field="numero_serie" value="${escapeHtml(it.numero_serie || "")}" placeholder="S/S" ${locked} />
             </div>
             <div class="spec-field">
               <span class="spec-lbl">Color</span>
-              <input type="text" class="cell-input spec-input ${chSet.has("color") ? "cell-changed" : ""}" data-field="color" value="${escapeHtml(it.color || "")}" placeholder="Color" ${isPendingDeletion ? "disabled" : ""} />
+              <input type="text" class="cell-input spec-input ${chSet.has("color") ? "cell-changed" : ""}" data-field="color" value="${escapeHtml(it.color || "")}" placeholder="Color" ${locked} />
             </div>
+            <label class="spec-field spec-detail">
+              <span class="spec-lbl">Especificaciones</span>
+              <textarea rows="2" class="cell-input spec-textarea ${chSet.has("caracteristicas_accesorios") ? "cell-changed" : ""}" data-field="caracteristicas_accesorios" ${locked}>${escapeHtml(it.caracteristicas_accesorios || "")}</textarea>
+            </label>
           </div>
         </td>
         <td>
-          <select class="cell-select ${chSet.has("id_sucursal") ? "cell-changed" : ""}" data-field="id_sucursal" ${isPendingDeletion ? "disabled" : ""}>
+          <select class="cell-select ${chSet.has("id_sucursal") ? "cell-changed" : ""}" data-field="id_sucursal" ${locked}>
             ${buildSucOpts(it.id_sucursal)}
           </select>
         </td>
         <td>
-          <select class="cell-select ${chSet.has("unidad") ? "cell-changed" : ""}" data-field="unidad" ${isPendingDeletion ? "disabled" : ""}>
+          <select class="cell-select ${chSet.has("unidad") ? "cell-changed" : ""}" data-field="unidad" ${locked}>
             <option value="">— Seleccionar Unidad —</option>
             ${unitList.map((u) => `<option value="${escapeHtml(u)}" ${u === currUni ? "selected" : ""}>${escapeHtml(u)}</option>`).join("")}
           </select>
         </td>
         <td>
-          <select class="cell-select ${chSet.has("puesto_id") ? "cell-changed" : ""}" data-field="puesto_id" ${isPendingDeletion ? "disabled" : ""}>
+          <select class="cell-select ${chSet.has("puesto_id") ? "cell-changed" : ""}" data-field="puesto_id" ${locked}>
             <option value="">— Seleccionar Puesto —</option>
             ${puestoRegistradoFueraCatalogo ? `<option value="${escapeHtml(String(it.puesto_id || ""))}" selected disabled>${escapeHtml(it.puesto)} (registrado)</option>` : ""}
             ${puestos.map((p) => `<option value="${p.puesto_id}" ${String(p.puesto_id) === String(it.puesto_id || "") ? "selected" : ""}>${currUni ? escapeHtml(p.puesto) : `${escapeHtml(p.departamento)} · ${escapeHtml(p.puesto)}`}</option>`).join("")}
@@ -1389,16 +1632,16 @@
             value="${escapeHtml(it.responsable || "")}"
             placeholder="${esObraEnCurso(it) ? 'Buscar custodio...' : 'Buscar personal...'}"
             title="${respValid ? (esObraEnCurso(it) ? 'Custodio, si corresponde' : 'Seleccione del padrón oficial') : 'Nombre no coincide exactamente con el padrón oficial'}"
-            ${isPendingDeletion ? "disabled" : ""}
+            ${locked}
           />
         </td>
         <td>
-          <select class="cell-select ${estClass} ${chSet.has("estado_activo") ? "cell-changed" : ""}" data-field="estado_activo" ${isPendingDeletion ? "disabled" : ""}>
+          <select class="cell-select ${estClass} ${chSet.has("estado_activo") ? "cell-changed" : ""}" data-field="estado_activo" ${locked}>
             ${buildEstOpts(it.estado_activo)}
           </select>
         </td>
         <td>
-          <input type="checkbox" class="verification-check" data-field="verificado" ${it.verificado ? "checked" : ""} ${isPendingDeletion ? "disabled" : ""} aria-label="Bien encontrado en campo" />
+          <input type="checkbox" class="verification-check ${chSet.has("verificado") ? "cell-changed" : ""}" data-field="verificado" ${it.verificado ? "checked" : ""} ${locked} aria-label="Bien encontrado en campo" />
         </td>
         <td>
           <input
@@ -1407,7 +1650,7 @@
             data-field="${obsFieldKey}"
             value="${escapeHtml(obsValue)}"
             placeholder="Observación..."
-            ${isPendingDeletion ? "disabled" : ""}
+            ${locked}
           />
         </td>
       </tr>
@@ -1436,16 +1679,18 @@
 
     const checkAll = document.getElementById("checkPageAll");
     if (checkAll) {
-      checkAll.checked = total > 0 && state.filteredCache.every((x) => state.selectedUids.has(x.uid));
+      const selectable = state.filteredCache.filter((item) => !isPreviousInventoryRecord(item) && !item._isPendingDeletion);
+      checkAll.checked = selectable.length > 0 && selectable.every((item) => state.selectedUids.has(item.uid));
     }
   }
 
-  function renderTable() {
+  function renderTable(preserveScroll = false) {
     cachedOptionBuilders = null;
     state.filteredCache = getFilteredItems();
     const tbody = document.getElementById("tableBody");
     const scrollBox = document.getElementById("tableScroll");
-    if (scrollBox) scrollBox.scrollTop = 0;
+    const scrollTop = scrollBox?.scrollTop || 0;
+    if (scrollBox && !preserveScroll) scrollBox.scrollTop = 0;
 
     if (state.filteredCache.length === 0) {
       state.renderedCount = 0;
@@ -1455,9 +1700,10 @@
     }
 
     const { buildSucOpts, buildEstOpts } = getOptionBuilders();
-    const firstChunk = state.filteredCache.slice(0, INITIAL_CHUNK);
+    const firstChunk = state.filteredCache.slice(0, preserveScroll ? Math.max(INITIAL_CHUNK, state.renderedCount) : INITIAL_CHUNK);
     state.renderedCount = firstChunk.length;
     tbody.innerHTML = firstChunk.map((it, index) => renderRowHtml(it, buildSucOpts, buildEstOpts, index)).join("");
+    if (scrollBox && preserveScroll) scrollBox.scrollTop = scrollTop;
     updateFooterInfo();
   }
 
@@ -1523,7 +1769,7 @@
       targetDrafts = allDrafts.filter((d) => {
         const base = state.items.find((x) => x.uid === d.uid);
         if (!base) return false;
-        const effSuc = d.id_sucursal !== undefined ? d.id_sucursal : base.id_sucursal;
+        const effSuc = d.id_sucursal !== undefined ? d.id_sucursal : sharedItem(base).id_sucursal;
         return String(effSuc) === String(state.activeSucursalId) || String(base.id_sucursal) === String(state.activeSucursalId);
       });
       targetNews = state.newItems.filter((n) => String(n.id_sucursal || "") === String(state.activeSucursalId));
@@ -1535,11 +1781,7 @@
     const totalCount = targetDrafts.length + targetNews.length + targetDeletions.length;
     if (totalCount === 0) return null;
 
-    const mappedDrafts = targetDrafts.map((d) => {
-      const copy = { ...d, tipo_operacion: "MODIFICACION" };
-      delete copy.sucursal_original;
-      return copy;
-    });
+    const mappedDrafts = targetDrafts.map(modificationEntry);
     const mappedNews = targetNews.map((n) => ({
       uid: n.uid,
       tipo_operacion: `ALTA_${n.sub_modulo || "SOBRANTE"}`,
@@ -1566,6 +1808,8 @@
       numero_serie: n.numero_serie || "",
       color: n.color || "",
       placa: n.placa || "",
+      created_at: n.created_at || n.updated_at,
+      updated_at: n.updated_at,
     }));
     const mappedDeletions = targetDeletions.map((d) => ({
       uid: d.uid,
@@ -1591,26 +1835,6 @@
       cambios: [...mappedDrafts, ...mappedNews, ...mappedDeletions],
     };
     return { payload, sucLabel, targetDrafts, targetNews, targetDeletions, totalCount };
-  }
-
-  function downloadJsonPackage(onlyActiveSucursal) {
-    const built = buildChangesPayload(onlyActiveSucursal);
-    if (!built) {
-      showToast("No hay cambios ni altas registradas para descargar.");
-      return;
-    }
-    const { payload, sucLabel, totalCount } = built;
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
-    const a = document.createElement("a");
-    const slug = normText(sucLabel).replace(/[^A-Z0-9]+/g, "_");
-    const dt = new Date().toISOString().slice(0, 10);
-    a.href = URL.createObjectURL(blob);
-    a.download = `Cambios_Inventario_${slug}_${dt}.json`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(a.href);
-    showToast(`Descargado paquete con ${totalCount} registro(s).`);
   }
 
   function openTokenModal() {
@@ -1662,6 +1886,7 @@
       fb.textContent = `✓ Token verificado correctamente para ${GH_OWNER}/${GH_REPO}.`;
       document.getElementById("btnRemoveToken").classList.remove("hidden");
       renderHeaderAndTabs();
+      loadRemotePendingFromGitHub();
       setTimeout(() => document.getElementById("tokenModal").classList.add("hidden"), 900);
     } catch (e) {
       fb.className = "err-box";
@@ -1683,12 +1908,22 @@
       showToast("No hay cambios ni altas en esta vista para enviar.");
       return;
     }
-    const { sucLabel, targetDrafts, targetNews, targetDeletions, totalCount } = built;
+    const totalCount = unsentChanges(built).length;
+    if (!totalCount) return;
+    const { sucLabel } = built;
     const summaryBox = document.getElementById("pushSummaryBox");
-    summaryBox.innerHTML =
-      `<strong>Sucursal / Vista:</strong> ${escapeHtml(sucLabel)}<br/>` +
-      `<strong>Registros a enviar:</strong> ${totalCount} (${targetDrafts.length} edición(es), ${targetNews.length} alta(s) nueva(s), ${targetDeletions.length} eliminación(es) de sobrante)<br/>` +
-      `<strong>Destino seguro:</strong> <code>INVENTARIO/pendientes/</code> en GitHub (no sobreescribe datos oficiales hasta que Sede Central revise el comparador).`;
+    summaryBox.textContent = `${sucLabel} · ${totalCount} registro(s) para revisar en Activos Fijos.`;
+    const review = document.getElementById("pushReviewList");
+    review.replaceChildren();
+    const itemsByUid = new Map(state.items.map((item) => [item.uid, item]));
+    for (const change of unsentChanges(built)) {
+      const item = itemsByUid.get(change.uid);
+      const row = document.createElement("li");
+      const type = change.tipo_operacion.startsWith("ALTA_") ? "Alta" :
+        change.tipo_operacion === "ELIMINACION_SOBRANTE" ? "Baja" : "Modificación";
+      row.textContent = [type, change.cod_patrimonial || item?.cod_patrimonial, change.denominacion || item?.denominacion].filter(Boolean).join(" · ");
+      review.appendChild(row);
+    }
     const fb = document.getElementById("pushFeedback");
     fb.className = "hidden";
     fb.textContent = "";
@@ -1696,86 +1931,8 @@
     document.getElementById("pushConfirmModal").classList.remove("hidden");
   }
 
-  let autoSyncDebounceTimer = null;
-  function triggerAutoSyncIfAvailable() {
-    if (!getGhToken()) return;
-    const totalMod = Object.keys(state.drafts).length + state.newItems.length + Object.keys(state.deletions).length;
-    if (totalMod === 0) return;
-
-    if (autoSyncDebounceTimer) clearTimeout(autoSyncDebounceTimer);
-    autoSyncDebounceTimer = setTimeout(() => {
-      autoSyncDebounceTimer = null;
-      quickPushToGithub({ silent: true, note: "Sincronización automática de campo" });
-    }, 20000); // 20 segundos tras último cambio
-  }
-
-  async function quickPushToGithub(opts = {}) {
-    const token = getGhToken();
-    if (!token) {
-      openTokenModal();
-      showToast("Conecta tu Token de GitHub para sincronizar los cambios a la nube.");
-      return;
-    }
-
-    const built = buildChangesPayload(false, { nota_envio: opts.note || "Sincronización rápida desde portal" });
-    if (!built) {
-      if (!opts.silent) showToast("No hay cambios pendientes para subir.");
-      return;
-    }
-
-    const { payload, sucLabel, totalCount } = built;
-    const slug = normText(sucLabel).replace(/[^A-Z0-9]+/g, "_") || "CAMPO";
-    const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 15);
-    const filename = `cambios_${slug}_${stamp}.json`;
-    const repoPath = `INVENTARIO/pendientes/${filename}`;
-
-    const bannerBtn = document.getElementById("btnBannerQuickSync");
-    if (bannerBtn) {
-      bannerBtn.disabled = true;
-      bannerBtn.textContent = "Subiendo a GitHub...";
-    }
-    const statusPill = document.getElementById("statusPill");
-    if (statusPill) statusPill.textContent = "🔄 Sincronizando con GitHub...";
-
-    try {
-      const contentB64 = utf8ToBase64(JSON.stringify(payload, null, 2));
-      const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${repoPath}`, {
-        method: "PUT",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          Accept: "application/vnd.github+json",
-          "Content-Type": "application/json",
-          "X-GitHub-Api-Version": "2022-11-28",
-        },
-        body: JSON.stringify({
-          message: `Verificación campo ${sucLabel}: ${totalCount} registro(s) enviados`,
-          content: contentB64,
-          branch: GH_BRANCH,
-        }),
-      });
-
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        if (res.status === 401 || res.status === 403) {
-          showToast("Token inválido o sin permisos en GitHub. Verifíquelo.");
-          openTokenModal();
-          return;
-        }
-        throw new Error(errData.message || `Error HTTP ${res.status}`);
-      }
-
-      showToast(`✓ ${totalCount} registro(s) enviados. Seguirán pendientes hasta que Activos Fijos los concilie.`);
-    } catch (e) {
-      showToast(`Error al sincronizar con GitHub: ${e.message}`);
-    } finally {
-      if (bannerBtn) {
-        bannerBtn.disabled = false;
-        bannerBtn.textContent = "⚡ Sincronizar a GitHub Ahora";
-      }
-    }
-  }
-
   async function confirmPushToGithub() {
+    if (sendingChanges) return;
     const token = getGhToken();
     if (!token) { openTokenModal(); return; }
     const note = document.getElementById("pushNoteInput").value.trim();
@@ -1783,21 +1940,30 @@
     const btn = document.getElementById("btnConfirmPush");
 
     const built = buildChangesPayload(true, note ? { nota_envio: note } : {});
-    if (!built) { showToast("No hay cambios para enviar."); return; }
+    const changes = unsentChanges(built);
+    if (!changes.length) { showToast("No hay cambios por enviar."); return; }
 
-    const { payload, sucLabel, totalCount } = built;
+    const { sucLabel } = built;
+    const totalCount = changes.length;
+    const payload = { ...built.payload, cambios: changes, total_cambios: totalCount,
+      total_modificaciones: changes.filter((change) => change.tipo_operacion === "MODIFICACION").length,
+      total_altas_nuevas: changes.filter((change) => change.tipo_operacion.startsWith("ALTA_")).length,
+      total_eliminaciones_sobrantes: changes.filter((change) => change.tipo_operacion === "ELIMINACION_SOBRANTE").length,
+    };
     const slug = normText(sucLabel).replace(/[^A-Z0-9]+/g, "_") || "CAMPO";
-    const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 15);
-    const filename = `cambios_${slug}_${stamp}.json`;
-    const repoPath = `INVENTARIO/pendientes/${filename}`;
-
+    sendingChanges = true;
     btn.disabled = true;
-    btn.textContent = "Subiendo a GitHub...";
+    btn.textContent = "Enviando…";
     fb.className = "hidden";
 
     try {
+      const sortedRevisions = changes.map(revisionText).sort();
+      const batchId = await changeFingerprint(sortedRevisions);
+      if (!batchId) throw new Error("Abre Inventario de Campo con HTTPS para enviar los cambios.");
+      const filename = `cambios_${slug}_${batchId}.json`;
+      const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/INVENTARIO/pendientes/${filename}`;
       const contentB64 = utf8ToBase64(JSON.stringify(payload, null, 2));
-      const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${repoPath}`, {
+      const res = await fetch(url, {
         method: "PUT",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -1806,27 +1972,41 @@
           "X-GitHub-Api-Version": "2022-11-28",
         },
         body: JSON.stringify({
-          message: `Verificación de campo ${sucLabel}: ${totalCount} registro(s)${note ? " - " + note : ""}`,
+          message: `Verificación de campo ${sucLabel}: ${totalCount} registro(s)`,
           content: contentB64,
           branch: GH_BRANCH,
         }),
       });
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.message || `Error GitHub API HTTP ${res.status}`);
+        if (res.status !== 409 && res.status !== 422) throw new Error(errData.message || `GitHub respondió ${res.status}.`);
+        const existing = await fetch(`${url}?ref=${GH_BRANCH}`, {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github.raw+json" }, cache: "no-store",
+        });
+        if (!existing.ok) throw new Error(errData.message || "No se pudo confirmar el envío en GitHub.");
+        const previous = await existing.json();
+        if (JSON.stringify(previous.cambios?.map(revisionText).sort()) !== JSON.stringify(sortedRevisions)) {
+          throw new Error("El envío existente contiene otra revisión. Actualiza e inténtalo de nuevo.");
+        }
       }
 
+      for (const change of changes) sentDrafts[change.uid] = revisionText(change);
+      persistDrafts();
       fb.className = "ok-box";
-      fb.innerHTML = `✓ Enviado a GitHub: <code>${escapeHtml(filename)}</code> (${totalCount} registro(s)). Ya puedes importarlo en la pestaña Inventario del APP Activos Fijos.`;
+      fb.textContent = `${totalCount} registro(s) enviados para revisión en Activos Fijos.`;
+      await remotePendingRequest;
+      loadRemotePendingFromGitHub();
       setTimeout(() => {
         document.getElementById("pushConfirmModal").classList.add("hidden");
       }, 2400);
     } catch (e) {
       fb.className = "err-box";
-      fb.textContent = `Error al subir a GitHub: ${e.message}`;
+      fb.textContent = `No se pudo enviar: ${e.message}`;
       btn.disabled = false;
     } finally {
-      btn.textContent = "☁️ Confirmar y Subir a GitHub";
+      sendingChanges = false;
+      btn.textContent = "Confirmar y enviar";
+      renderHeaderAndTabs();
     }
   }
 
@@ -1992,7 +2172,7 @@
 
       return {
         num: String(idx + 1),
-        cod: `${it.cod_patrimonial || "—"}\n[${it.tipo_origen || it.origen_tabla}]`,
+        cod: `${it.cod_patrimonial || "—"}\n[${it.tipo_origen || it.origen_tabla}]\nIngreso: ${formatFechaIngreso(it.fecha_ingreso)}`,
         denom: denomText,
         specs: specsText,
         ubic: ubicLines.join("\n"),
@@ -2043,7 +2223,8 @@
       alternateRowStyles: { fillColor: [248, 250, 252] },
       columnStyles: {
         num: { cellWidth: 8, halign: "center", fontStyle: "bold" },
-        cod: { cellWidth: 26, halign: "center", fontStyle: "bold" },
+        cod: { cellWidth: 26, halign: "center", fontStyle: "bold",
+          cellPadding: { top: 1.8, right: 1.5, bottom: 1.8, left: 1.5 } },
         denom: { cellWidth: 44, fontStyle: "bold" },
         specs: { cellWidth: 51 },
         ubic: { cellWidth: 42 },
@@ -2317,6 +2498,14 @@
 
     // Edición inline en tabla (delegación de eventos)
     const tbody = document.getElementById("tableBody");
+    tbody.addEventListener("focusout", () => {
+      if (!refreshAfterEdit) return;
+      setTimeout(() => {
+        if (document.activeElement?.closest("#tableBody input, #tableBody select, #tableBody textarea")) return;
+        refreshAfterEdit = false;
+        loadRemotePendingFromGitHub();
+      }, 0);
+    });
     tbody.addEventListener("click", (e) => {
       const cancelDeleteBtn = e.target.closest("[data-cancel-delete]");
       if (cancelDeleteBtn) {
@@ -2442,24 +2631,27 @@
     document.getElementById("checkPageAll").addEventListener("change", (e) => {
       const checked = e.target.checked;
       state.filteredCache.forEach((it) => {
-        if (checked) state.selectedUids.add(it.uid);
+        if (checked && !it._isPendingDeletion && !isPreviousInventoryRecord(it)) state.selectedUids.add(it.uid);
         else state.selectedUids.delete(it.uid);
       });
       document.querySelectorAll("#tableBody tr[data-uid]").forEach((tr) => {
-        tr.classList.toggle("row-selected", checked);
         const chk = tr.querySelector(".row-check");
-        if (chk) chk.checked = checked;
+        if (!chk || chk.disabled) return;
+        tr.classList.toggle("row-selected", checked);
+        chk.checked = checked;
       });
       renderBatchBar();
       updateFooterInfo();
     });
 
     document.getElementById("btnSelectAllFiltered").addEventListener("click", () => {
-      state.filteredCache.forEach((it) => state.selectedUids.add(it.uid));
+      state.filteredCache.filter((it) => !it._isPendingDeletion && !isPreviousInventoryRecord(it))
+        .forEach((it) => state.selectedUids.add(it.uid));
       document.querySelectorAll("#tableBody tr[data-uid]").forEach((tr) => {
-        tr.classList.add("row-selected");
         const chk = tr.querySelector(".row-check");
-        if (chk) chk.checked = true;
+        if (!chk || chk.disabled) return;
+        tr.classList.add("row-selected");
+        chk.checked = true;
       });
       renderBatchBar();
       updateFooterInfo();
@@ -2567,19 +2759,25 @@
     document.getElementById("btnCancelPush").addEventListener("click", () => document.getElementById("pushConfirmModal").classList.add("hidden"));
     document.getElementById("btnConfirmPush").addEventListener("click", confirmPushToGithub);
 
-    const bQuickSync = document.getElementById("btnBannerQuickSync");
-    if (bQuickSync) bQuickSync.addEventListener("click", () => quickPushToGithub());
-
-    const bDlJson = document.getElementById("btnBannerDownloadJson");
-    if (bDlJson) bDlJson.addEventListener("click", () => downloadJsonPackage(false));
-
-    const bDismissRem = document.getElementById("btnDismissRemoteBanner");
-    if (bDismissRem) bDismissRem.addEventListener("click", () => {
-      document.getElementById("remoteChangesBanner").classList.add("hidden");
+    const refreshIfVisible = () => {
+      if (!document.hidden && sessionStorage.getItem(SESSION_AUTH_KEY) === "1") loadRemotePendingFromGitHub();
+    };
+    document.addEventListener("visibilitychange", refreshIfVisible);
+    setInterval(refreshIfVisible, 90000);
+    document.getElementById("btnRefreshRemoteChanges").addEventListener("click", async () => {
+      const previousCutoff = state.catalogos.generado_en;
+      const result = await loadRemotePendingFromGitHub();
+      if (state.catalogos.generado_en !== previousCutoff) {
+        showToast("Base maestra actualizada desde APP Activos Fijos.");
+      } else if (result === "ok") {
+        showToast(remotePending.size ? `Base maestra al día · ${remotePending.size} bien(es) pendientes de revisión.` : "Base maestra al día. Sin envíos pendientes.");
+      }
     });
-
-    document.getElementById("btnDownloadBranchJson").addEventListener("click", () => downloadJsonPackage(true));
-    document.getElementById("btnDownloadAllJson").addEventListener("click", () => downloadJsonPackage(false));
+    document.getElementById("btnViewRemoteChanges").addEventListener("click", showRemoteChanges);
+    document.getElementById("btnCloseRemoteChanges").addEventListener("click", () => {
+      document.getElementById("remoteChangesModal").classList.add("hidden");
+      (remotePending.size ? document.getElementById("btnViewRemoteChanges") : document.getElementById("btnRefreshRemoteChanges")).focus();
+    });
     document.getElementById("btnExportPdf").addEventListener("click", exportVerificationPDF);
     document.getElementById("btnExportExcel").addEventListener("click", exportExcelTable);
     document.getElementById("btnClearDraft").addEventListener("click", () => {
@@ -2589,6 +2787,7 @@
       state.drafts = {};
       state.newItems = [];
       state.deletions = {};
+      sentDrafts = {};
       persistDrafts();
       renderAll();
       showToast("Borrador local limpiado.");
@@ -2654,7 +2853,7 @@
         ).join("");
 
       const estSel = document.getElementById("newEstado");
-      estSel.innerHTML = state.catalogos.estados.map(
+      estSel.innerHTML = state.catalogos.estados.filter((estado) => estado !== "FALTANTE").map(
         (e) => `<option value="${escapeHtml(e)}" ${e === "REGULAR" ? "selected" : ""}>${escapeHtml(e)}</option>`
       ).join("");
 
@@ -2783,7 +2982,7 @@
 
       state.newItems.unshift(newItem);
       persistDrafts();
-      triggerAutoSyncIfAvailable();
+
 
       if (state.activeSucursalId !== "ALL" && String(state.activeSucursalId) !== String(newItem.id_sucursal)) {
         state.activeSucursalId = String(newItem.id_sucursal);
