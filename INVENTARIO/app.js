@@ -156,6 +156,9 @@
   }
 
   // ── Persistencia de Borradores en localStorage ─────────────────────────────
+  let sentDrafts = {};
+  let sendingChanges = false;
+
   function loadDrafts() {
     try {
       const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
@@ -165,9 +168,11 @@
           state.drafts = (parsed.drafts && typeof parsed.drafts === "object") ? parsed.drafts : {};
           state.newItems = Array.isArray(parsed.newItems) ? parsed.newItems : [];
           state.deletions = (parsed.deletions && typeof parsed.deletions === "object") ? parsed.deletions : {};
+          sentDrafts = parsed.sentDrafts || {};
         }
       }
     } catch (e) {
+      sentDrafts = {};
       state.drafts = {};
       state.newItems = [];
       state.deletions = {};
@@ -183,6 +188,7 @@
           drafts: state.drafts,
           newItems: state.newItems,
           deletions: state.deletions,
+          sentDrafts,
         })
       );
     } catch (e) {
@@ -340,6 +346,8 @@
   }
 
   const remotePending = new Map();
+  const remoteProposals = new Map();
+  const remoteRevisions = new Set();
   let acknowledgments = {};
 
   function stableChange(value) {
@@ -357,6 +365,17 @@
     return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
   }
 
+  function revisionText(change) {
+    return JSON.stringify(stableChange(change));
+  }
+
+  function unsentChanges(built) {
+    return (built?.payload.cambios || []).filter((change) => {
+      const revision = revisionText(change);
+      return sentDrafts[change.uid] !== revision && !remoteRevisions.has(revision);
+    });
+  }
+
   async function loadAcknowledgedChanges() {
     try {
       acknowledgments = await fetchJsonWithFallback("sincronizacion_campo.json");
@@ -366,10 +385,16 @@
     const processed = acknowledgments.operaciones || {};
     const built = buildChangesPayload(false);
     if (!built) return;
-    const fingerprints = await Promise.all(built.payload.cambios.map(changeFingerprint));
+    const fingerprints = await Promise.all(built.payload.cambios.map(async (entry) => {
+      const fingerprint = await changeFingerprint(entry);
+      if (processed[fingerprint] || !entry.tipo_operacion.startsWith("ALTA_")) return fingerprint;
+      const { created_at, updated_at, ...legacy } = entry;
+      return changeFingerprint(legacy);
+    }));
     let changed = false;
     built.payload.cambios.forEach((entry, index) => {
       if (!processed[fingerprints[index]]) return;
+      delete sentDrafts[entry.uid];
       const draft = state.drafts[entry.uid];
       if (entry.tipo_operacion === "MODIFICACION" && draft && draft.updated_at === entry.updated_at) {
         delete state.drafts[entry.uid];
@@ -397,24 +422,34 @@
       const pending = files.filter((file) => file.download_url && file.name?.endsWith(".json") &&
         acknowledgments.paquetes?.[file.name] !== file.sha);
       const currentItems = new Map(state.items.map((item) => [item.uid, item]));
-      await Promise.allSettled(pending.map(async (file) => {
+      const proposals = await Promise.all(pending.map(async (file) => {
         const result = await fetch(file.download_url, { cache: "no-store" });
-        if (!result.ok) return;
+        if (!result.ok) throw new Error(`Envío no disponible (${result.status}).`);
         const payload = await result.json();
-        if (!Array.isArray(payload.cambios)) return;
-        await Promise.all(payload.cambios.map(async (entry) => {
-          if (!entry?.uid || acknowledgments.operaciones?.[await changeFingerprint(entry)]) return;
-          const branches = remotePending.get(entry.uid) || new Set();
-          const current = currentItems.get(entry.uid);
-          [entry.id_sucursal, current?.id_sucursal].filter(Boolean).forEach((id) => branches.add(String(id)));
-          remotePending.set(entry.uid, branches);
-        }));
+        if (!Array.isArray(payload.cambios)) return [];
+        return Promise.all(payload.cambios.filter((entry) => entry?.uid).map(async (entry) => ({
+          entry, current: currentItems.get(entry.uid), sentAt: payload.generado_en,
+          fingerprint: await changeFingerprint(entry),
+        })));
       }));
+      remotePending.clear();
+      remoteProposals.clear();
+      remoteRevisions.clear();
+      for (const proposal of proposals.flat()) {
+        const { entry, current, fingerprint } = proposal;
+        if (acknowledgments.operaciones?.[fingerprint]) continue;
+        const revision = revisionText(entry);
+        remoteRevisions.add(revision);
+        remoteProposals.set(fingerprint || revision, proposal);
+        const branches = remotePending.get(entry.uid) || new Set();
+        [entry.id_sucursal, current?.id_sucursal].filter(Boolean).forEach((id) => branches.add(String(id)));
+        remotePending.set(entry.uid, branches);
+      }
       const banner = document.getElementById("remoteChangesBanner");
       const label = document.getElementById("remoteBannerText");
-      if (banner && label && remotePending.size) {
+      if (banner && label) {
         label.textContent = `${remotePending.size} bien(es) enviados y pendientes de conciliación en Activos Fijos.`;
-        banner.classList.remove("hidden");
+        banner.classList.toggle("hidden", remotePending.size === 0);
       }
       renderHeaderAndTabs();
       refreshDynamicFilters();
@@ -422,6 +457,32 @@
     } catch (error) {
       console.warn("No se pudo consultar la cola de Inventario de Campo:", error);
     }
+  }
+
+  function showRemoteChanges() {
+    const labels = { id_sucursal: "Sucursal", unidad: "Unidad", puesto: "Puesto", responsable: "Responsable",
+      estado_activo: "Estado", marca: "Marca", modelo: "Modelo", numero_serie: "Serie", color: "Color",
+      placa: "Placa", observaciones_inventario: "Observaciones", observaciones: "Observaciones",
+      caracteristicas_accesorios: "Características", verificado: "Verificado" };
+    const rows = [...remoteProposals.values()].sort((a, b) => String(b.sentAt || "").localeCompare(String(a.sentAt || "")));
+    document.getElementById("remoteChangesList").innerHTML = rows.map(({ entry, current, sentAt }) => {
+      const fieldDate = entry.updated_at || entry.deleted_at || entry.created_at;
+      const date = new Date(fieldDate || sentAt || "");
+      const when = Number.isNaN(date.getTime()) ? "Sin fecha registrada" :
+        `${fieldDate ? "Cambio" : "Envío"} ${date.toLocaleString("es-PE", { timeZone: "America/Lima" })}`;
+      const description = entry.denominacion || current?.denominacion || "";
+      const fields = (entry.campos_modificados || Object.keys(labels)).filter((key) => labels[key] && Object.hasOwn(entry, key));
+      const details = fields.map((key) => {
+        const value = key === "id_sucursal" ? state.sucursalById.get(Number(entry[key]))?.sucursal || entry[key] : entry[key];
+        return `<li>${escapeHtml(labels[key])}: ${escapeHtml(value === true ? "Sí" : value === false ? "No" : value || "—")}</li>`;
+      }).join("");
+      const operation = entry.tipo_operacion === "ELIMINACION_SOBRANTE" ? "Baja solicitada" :
+        entry.tipo_operacion?.startsWith("ALTA_") ? "Alta solicitada" : "Modificación";
+      const branch = state.sucursalById.get(Number(entry.id_sucursal || current?.id_sucursal))?.sucursal;
+      return `<details class="info-box"><summary><strong>${escapeHtml(description || entry.cod_patrimonial || entry.uid)}</strong> · ${escapeHtml(entry.cod_patrimonial || operation)} · ${escapeHtml(branch || "")} · ${escapeHtml(when)}</summary><ul>${details}</ul></details>`;
+    }).join("");
+    document.getElementById("remoteChangesModal").classList.remove("hidden");
+    document.getElementById("btnCloseRemoteChanges").focus();
   }
 
   function populateStaticSelects() {
@@ -1005,7 +1066,7 @@
       persistDrafts();
       renderHeaderAndTabs();
       renderBatchBar();
-      triggerAutoSyncIfAvailable();
+
       return;
     }
 
@@ -1055,7 +1116,7 @@
     persistDrafts();
     renderHeaderAndTabs();
     renderBatchBar();
-    triggerAutoSyncIfAvailable();
+
   }
 
   function revertItem(uid) {
@@ -1107,7 +1168,7 @@
     state.selectedUids.delete(uid);
     persistDrafts();
     renderAll();
-    triggerAutoSyncIfAvailable();
+
     showToast("Sobrante marcado para eliminación. Falta sincronizar y aprobar en Activos Fijos.");
   }
 
@@ -1150,32 +1211,6 @@
       return editCnt + newCnt + delCnt + remoteCount;
     };
 
-    const currentSucMod = buildChangesPayload(true)?.totalCount || 0;
-
-    const statusPill = document.getElementById("statusPill");
-    if (totalMod > 0) {
-      statusPill.className = "pill-status dirty";
-      if (allDeletions.length > 0) {
-        statusPill.textContent = `✏️ ${allDrafts.length} editado(s) · ➕ ${allNew.length} nuevo(s) · 🗑️ ${allDeletions.length} eliminación(es)`;
-      } else if (allNew.length > 0 && allDrafts.length > 0) {
-        statusPill.textContent = `✏️ ${allDrafts.length} editado(s) · ➕ ${allNew.length} nuevo(s)`;
-      } else if (allNew.length > 0) {
-        statusPill.textContent = `➕ ${allNew.length} bien(es) nuevo(s) (Guardado automático)`;
-      } else {
-        statusPill.textContent = `✏️ ${totalMod} bien(es) modificado(s) (Guardado automático)`;
-      }
-    } else {
-      statusPill.className = "pill-status";
-      statusPill.textContent = "💾 Sin cambios pendientes";
-    }
-
-    document.getElementById("btnDownloadBranchJson").disabled = currentSucMod === 0;
-    document.getElementById("btnDownloadBranchJson").textContent =
-      state.activeSucursalId === "ALL"
-        ? `📥 Descargar Cambios (${totalMod}) (.json)`
-        : `📥 Descargar Cambios Sucursal (${currentSucMod}) (.json)`;
-    document.getElementById("btnDownloadAllJson").disabled = totalMod === 0;
-    document.getElementById("btnDownloadAllJson").textContent = `📥 Descargar Todos (${totalMod}) (.json)`;
     document.getElementById("btnClearDraft").classList.toggle("hidden", totalMod === 0);
 
     const hasToken = Boolean(getGhToken());
@@ -1186,27 +1221,21 @@
     }
     const pushBtn = document.getElementById("btnPushGithub");
     if (pushBtn) {
-      pushBtn.disabled = totalMod === 0;
-      pushBtn.textContent =
-        state.activeSucursalId === "ALL"
-          ? `☁️ Enviar a GitHub (${totalMod})`
-          : `☁️ Enviar Sucursal a GitHub (${currentSucMod})`;
+      const count = unsentChanges(buildChangesPayload(true)).length;
+      pushBtn.classList.toggle("hidden", count === 0);
+      pushBtn.disabled = sendingChanges;
+      pushBtn.textContent = `Enviar cambios (${count})`;
     }
 
     const banner = document.getElementById("pendingChangesBanner");
     if (banner) {
-      if (totalMod > 0) {
-        banner.classList.remove("hidden");
-        const tEl = document.getElementById("pendingBannerTitle");
-        const sEl = document.getElementById("pendingBannerSub");
-        if (tEl) tEl.textContent = `⚠️ Se detectaron ${totalMod} cambio(s) guardados en esta computadora`;
-        if (sEl) {
-          sEl.textContent = hasToken
-            ? `Están guardadas en este navegador. Haz clic en "Sincronizar a GitHub Ahora" para enviarlas a la nube y que se actualicen en todas partes.`
-            : `Están guardadas en este navegador. Conecta tu Token de GitHub para publicarlas en la nube y que aparezcan en cualquier otra computadora.`;
-        }
-      } else {
-        banner.classList.add("hidden");
+      const count = unsentChanges(buildChangesPayload(false)).length;
+      banner.classList.toggle("hidden", count === 0);
+      if (count) {
+        document.getElementById("pendingBannerTitle").textContent = `${count} cambio(s) por enviar`;
+        document.getElementById("pendingBannerSub").textContent = hasToken
+          ? "Guardados en este navegador. Envía los cambios para que Patrimonio los revise."
+          : "Guardados en este navegador. Conecta GitHub para enviarlos.";
       }
     }
 
@@ -1566,6 +1595,8 @@
       numero_serie: n.numero_serie || "",
       color: n.color || "",
       placa: n.placa || "",
+      created_at: n.created_at || n.updated_at,
+      updated_at: n.updated_at,
     }));
     const mappedDeletions = targetDeletions.map((d) => ({
       uid: d.uid,
@@ -1591,26 +1622,6 @@
       cambios: [...mappedDrafts, ...mappedNews, ...mappedDeletions],
     };
     return { payload, sucLabel, targetDrafts, targetNews, targetDeletions, totalCount };
-  }
-
-  function downloadJsonPackage(onlyActiveSucursal) {
-    const built = buildChangesPayload(onlyActiveSucursal);
-    if (!built) {
-      showToast("No hay cambios ni altas registradas para descargar.");
-      return;
-    }
-    const { payload, sucLabel, totalCount } = built;
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
-    const a = document.createElement("a");
-    const slug = normText(sucLabel).replace(/[^A-Z0-9]+/g, "_");
-    const dt = new Date().toISOString().slice(0, 10);
-    a.href = URL.createObjectURL(blob);
-    a.download = `Cambios_Inventario_${slug}_${dt}.json`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(a.href);
-    showToast(`Descargado paquete con ${totalCount} registro(s).`);
   }
 
   function openTokenModal() {
@@ -1683,12 +1694,11 @@
       showToast("No hay cambios ni altas en esta vista para enviar.");
       return;
     }
-    const { sucLabel, targetDrafts, targetNews, targetDeletions, totalCount } = built;
+    const totalCount = unsentChanges(built).length;
+    if (!totalCount) return;
+    const { sucLabel } = built;
     const summaryBox = document.getElementById("pushSummaryBox");
-    summaryBox.innerHTML =
-      `<strong>Sucursal / Vista:</strong> ${escapeHtml(sucLabel)}<br/>` +
-      `<strong>Registros a enviar:</strong> ${totalCount} (${targetDrafts.length} edición(es), ${targetNews.length} alta(s) nueva(s), ${targetDeletions.length} eliminación(es) de sobrante)<br/>` +
-      `<strong>Destino seguro:</strong> <code>INVENTARIO/pendientes/</code> en GitHub (no sobreescribe datos oficiales hasta que Sede Central revise el comparador).`;
+    summaryBox.textContent = `${sucLabel} · ${totalCount} registro(s) para revisar en Activos Fijos.`;
     const fb = document.getElementById("pushFeedback");
     fb.className = "hidden";
     fb.textContent = "";
@@ -1696,86 +1706,8 @@
     document.getElementById("pushConfirmModal").classList.remove("hidden");
   }
 
-  let autoSyncDebounceTimer = null;
-  function triggerAutoSyncIfAvailable() {
-    if (!getGhToken()) return;
-    const totalMod = Object.keys(state.drafts).length + state.newItems.length + Object.keys(state.deletions).length;
-    if (totalMod === 0) return;
-
-    if (autoSyncDebounceTimer) clearTimeout(autoSyncDebounceTimer);
-    autoSyncDebounceTimer = setTimeout(() => {
-      autoSyncDebounceTimer = null;
-      quickPushToGithub({ silent: true, note: "Sincronización automática de campo" });
-    }, 20000); // 20 segundos tras último cambio
-  }
-
-  async function quickPushToGithub(opts = {}) {
-    const token = getGhToken();
-    if (!token) {
-      openTokenModal();
-      showToast("Conecta tu Token de GitHub para sincronizar los cambios a la nube.");
-      return;
-    }
-
-    const built = buildChangesPayload(false, { nota_envio: opts.note || "Sincronización rápida desde portal" });
-    if (!built) {
-      if (!opts.silent) showToast("No hay cambios pendientes para subir.");
-      return;
-    }
-
-    const { payload, sucLabel, totalCount } = built;
-    const slug = normText(sucLabel).replace(/[^A-Z0-9]+/g, "_") || "CAMPO";
-    const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 15);
-    const filename = `cambios_${slug}_${stamp}.json`;
-    const repoPath = `INVENTARIO/pendientes/${filename}`;
-
-    const bannerBtn = document.getElementById("btnBannerQuickSync");
-    if (bannerBtn) {
-      bannerBtn.disabled = true;
-      bannerBtn.textContent = "Subiendo a GitHub...";
-    }
-    const statusPill = document.getElementById("statusPill");
-    if (statusPill) statusPill.textContent = "🔄 Sincronizando con GitHub...";
-
-    try {
-      const contentB64 = utf8ToBase64(JSON.stringify(payload, null, 2));
-      const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${repoPath}`, {
-        method: "PUT",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          Accept: "application/vnd.github+json",
-          "Content-Type": "application/json",
-          "X-GitHub-Api-Version": "2022-11-28",
-        },
-        body: JSON.stringify({
-          message: `Verificación campo ${sucLabel}: ${totalCount} registro(s) enviados`,
-          content: contentB64,
-          branch: GH_BRANCH,
-        }),
-      });
-
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        if (res.status === 401 || res.status === 403) {
-          showToast("Token inválido o sin permisos en GitHub. Verifíquelo.");
-          openTokenModal();
-          return;
-        }
-        throw new Error(errData.message || `Error HTTP ${res.status}`);
-      }
-
-      showToast(`✓ ${totalCount} registro(s) enviados. Seguirán pendientes hasta que Activos Fijos los concilie.`);
-    } catch (e) {
-      showToast(`Error al sincronizar con GitHub: ${e.message}`);
-    } finally {
-      if (bannerBtn) {
-        bannerBtn.disabled = false;
-        bannerBtn.textContent = "⚡ Sincronizar a GitHub Ahora";
-      }
-    }
-  }
-
   async function confirmPushToGithub() {
+    if (sendingChanges) return;
     const token = getGhToken();
     if (!token) { openTokenModal(); return; }
     const note = document.getElementById("pushNoteInput").value.trim();
@@ -1783,21 +1715,30 @@
     const btn = document.getElementById("btnConfirmPush");
 
     const built = buildChangesPayload(true, note ? { nota_envio: note } : {});
-    if (!built) { showToast("No hay cambios para enviar."); return; }
+    const changes = unsentChanges(built);
+    if (!changes.length) { showToast("No hay cambios por enviar."); return; }
 
-    const { payload, sucLabel, totalCount } = built;
+    const { sucLabel } = built;
+    const totalCount = changes.length;
+    const payload = { ...built.payload, cambios: changes, total_cambios: totalCount,
+      total_modificaciones: changes.filter((change) => change.tipo_operacion === "MODIFICACION").length,
+      total_altas_nuevas: changes.filter((change) => change.tipo_operacion.startsWith("ALTA_")).length,
+      total_eliminaciones_sobrantes: changes.filter((change) => change.tipo_operacion === "ELIMINACION_SOBRANTE").length,
+    };
     const slug = normText(sucLabel).replace(/[^A-Z0-9]+/g, "_") || "CAMPO";
-    const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 15);
-    const filename = `cambios_${slug}_${stamp}.json`;
-    const repoPath = `INVENTARIO/pendientes/${filename}`;
-
+    sendingChanges = true;
     btn.disabled = true;
-    btn.textContent = "Subiendo a GitHub...";
+    btn.textContent = "Enviando…";
     fb.className = "hidden";
 
     try {
+      const sortedRevisions = changes.map(revisionText).sort();
+      const batchId = await changeFingerprint(sortedRevisions);
+      if (!batchId) throw new Error("Abre Inventario de Campo con HTTPS para enviar los cambios.");
+      const filename = `cambios_${slug}_${batchId}.json`;
+      const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/INVENTARIO/pendientes/${filename}`;
       const contentB64 = utf8ToBase64(JSON.stringify(payload, null, 2));
-      const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${repoPath}`, {
+      const res = await fetch(url, {
         method: "PUT",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -1806,27 +1747,40 @@
           "X-GitHub-Api-Version": "2022-11-28",
         },
         body: JSON.stringify({
-          message: `Verificación de campo ${sucLabel}: ${totalCount} registro(s)${note ? " - " + note : ""}`,
+          message: `Verificación de campo ${sucLabel}: ${totalCount} registro(s)`,
           content: contentB64,
           branch: GH_BRANCH,
         }),
       });
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.message || `Error GitHub API HTTP ${res.status}`);
+        if (res.status !== 409 && res.status !== 422) throw new Error(errData.message || `GitHub respondió ${res.status}.`);
+        const existing = await fetch(`${url}?ref=${GH_BRANCH}`, {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github.raw+json" }, cache: "no-store",
+        });
+        if (!existing.ok) throw new Error(errData.message || "No se pudo confirmar el envío en GitHub.");
+        const previous = await existing.json();
+        if (JSON.stringify(previous.cambios?.map(revisionText).sort()) !== JSON.stringify(sortedRevisions)) {
+          throw new Error("El envío existente contiene otra revisión. Actualiza e inténtalo de nuevo.");
+        }
       }
 
+      for (const change of changes) sentDrafts[change.uid] = revisionText(change);
+      persistDrafts();
       fb.className = "ok-box";
-      fb.innerHTML = `✓ Enviado a GitHub: <code>${escapeHtml(filename)}</code> (${totalCount} registro(s)). Ya puedes importarlo en la pestaña Inventario del APP Activos Fijos.`;
+      fb.textContent = `${totalCount} registro(s) enviados para revisión en Activos Fijos.`;
+      loadRemotePendingFromGitHub();
       setTimeout(() => {
         document.getElementById("pushConfirmModal").classList.add("hidden");
       }, 2400);
     } catch (e) {
       fb.className = "err-box";
-      fb.textContent = `Error al subir a GitHub: ${e.message}`;
+      fb.textContent = `No se pudo enviar: ${e.message}`;
       btn.disabled = false;
     } finally {
-      btn.textContent = "☁️ Confirmar y Subir a GitHub";
+      sendingChanges = false;
+      btn.textContent = "Enviar";
+      renderHeaderAndTabs();
     }
   }
 
@@ -2567,19 +2521,11 @@
     document.getElementById("btnCancelPush").addEventListener("click", () => document.getElementById("pushConfirmModal").classList.add("hidden"));
     document.getElementById("btnConfirmPush").addEventListener("click", confirmPushToGithub);
 
-    const bQuickSync = document.getElementById("btnBannerQuickSync");
-    if (bQuickSync) bQuickSync.addEventListener("click", () => quickPushToGithub());
-
-    const bDlJson = document.getElementById("btnBannerDownloadJson");
-    if (bDlJson) bDlJson.addEventListener("click", () => downloadJsonPackage(false));
-
-    const bDismissRem = document.getElementById("btnDismissRemoteBanner");
-    if (bDismissRem) bDismissRem.addEventListener("click", () => {
-      document.getElementById("remoteChangesBanner").classList.add("hidden");
+    document.getElementById("btnViewRemoteChanges").addEventListener("click", showRemoteChanges);
+    document.getElementById("btnCloseRemoteChanges").addEventListener("click", () => {
+      document.getElementById("remoteChangesModal").classList.add("hidden");
+      document.getElementById("btnViewRemoteChanges").focus();
     });
-
-    document.getElementById("btnDownloadBranchJson").addEventListener("click", () => downloadJsonPackage(true));
-    document.getElementById("btnDownloadAllJson").addEventListener("click", () => downloadJsonPackage(false));
     document.getElementById("btnExportPdf").addEventListener("click", exportVerificationPDF);
     document.getElementById("btnExportExcel").addEventListener("click", exportExcelTable);
     document.getElementById("btnClearDraft").addEventListener("click", () => {
@@ -2589,6 +2535,7 @@
       state.drafts = {};
       state.newItems = [];
       state.deletions = {};
+      sentDrafts = {};
       persistDrafts();
       renderAll();
       showToast("Borrador local limpiado.");
@@ -2783,7 +2730,7 @@
 
       state.newItems.unshift(newItem);
       persistDrafts();
-      triggerAutoSyncIfAvailable();
+
 
       if (state.activeSucursalId !== "ALL" && String(state.activeSucursalId) !== String(newItem.id_sucursal)) {
         state.activeSucursalId = String(newItem.id_sucursal);
