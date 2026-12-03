@@ -1,0 +1,28 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-03T22:29:46.874Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 1,
+  "total_modificaciones": 1,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "prueba",
+  "cambios": [
+    {
+      "uid": "REG:6222",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6222,
+      "cod_patrimonial": "200086007",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "CUALQUIERA"
+      },
+      "updated_at": "2026-12-03T22:29:34.418Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
