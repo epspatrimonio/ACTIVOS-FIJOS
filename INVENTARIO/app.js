@@ -1052,10 +1052,18 @@
   }
 
   // ── Mutación de Borradores ─────────────────────────────────────────────────
+  function normalizedDraftValue(key, value) {
+    if (key === "verificado") return Boolean(value);
+    if (key === "responsable" && normText(value) === "SIN ASIGNAR") return "";
+    return String(value ?? "").trim();
+  }
+
   function updateField(uid, fieldUpdates) {
     if (state.deletions[uid]) return;
     const newIdx = state.newItems.findIndex((x) => x.uid === uid);
     if (newIdx !== -1) {
+      if (Object.entries(fieldUpdates).every(([key, value]) =>
+        normalizedDraftValue(key, state.newItems[newIdx][key]) === normalizedDraftValue(key, value))) return;
       const target = { ...state.newItems[newIdx], ...fieldUpdates, updated_at: new Date().toISOString() };
       const chSet = new Set(target._changedFields || []);
       Object.keys(fieldUpdates).forEach((k) => {
@@ -1072,6 +1080,7 @@
 
     const base = state.items.find((x) => x.uid === uid);
     if (!base) return;
+    const original = normalizeItemUnit(base);
     const prevDraft = state.drafts[uid] || {
       uid: base.uid,
       origen_tabla: base.origen_tabla,
@@ -1080,7 +1089,7 @@
       sucursal_original: base.sucursal || "",
     };
 
-    const nextDraft = { ...prevDraft, ...fieldUpdates, updated_at: new Date().toISOString() };
+    const nextDraft = { ...prevDraft, ...fieldUpdates };
     const previousValues = { ...prevDraft.valores_base };
 
     const trackedKeys = [
@@ -1091,9 +1100,9 @@
     const changedFields = [];
     trackedKeys.forEach((k) => {
       if (k in nextDraft) {
-        const origVal = base[k] ?? (k === "verificado" ? false : (k === "observaciones_inventario" ? (base.observaciones || "") : ""));
-        const newVal = nextDraft[k] ?? "";
-        if (String(origVal).trim() !== String(newVal).trim()) {
+        const origVal = original[k] ?? (k === "verificado" ? false : (k === "observaciones_inventario" ? (base.observaciones || "") : ""));
+        const newVal = nextDraft[k];
+        if (normalizedDraftValue(k, origVal) !== normalizedDraftValue(k, newVal)) {
           changedFields.push(k);
           if (!Object.hasOwn(previousValues, k) && !(prevDraft.campos_modificados || []).includes(k)) {
             previousValues[k] = origVal;
@@ -1111,6 +1120,7 @@
       nextDraft.campos_modificados = changedFields;
       if (Object.keys(previousValues).length) nextDraft.valores_base = previousValues;
       else delete nextDraft.valores_base;
+      if (revisionText(nextDraft) !== revisionText(prevDraft)) nextDraft.updated_at = new Date().toISOString();
       state.drafts[uid] = nextDraft;
     }
     persistDrafts();
@@ -1124,7 +1134,9 @@
       delete state.drafts[uid];
       persistDrafts();
       renderAll();
-      showToast("Registro restaurado a su valor original.");
+      showToast(sentDrafts[uid] || remotePending.has(uid)
+        ? "Borrador local descartado. El envío sigue pendiente de revisión en Activos Fijos."
+        : "Registro restaurado a su valor original.");
     }
   }
 
@@ -1699,6 +1711,17 @@
     const { sucLabel } = built;
     const summaryBox = document.getElementById("pushSummaryBox");
     summaryBox.textContent = `${sucLabel} · ${totalCount} registro(s) para revisar en Activos Fijos.`;
+    const review = document.getElementById("pushReviewList");
+    review.replaceChildren();
+    const itemsByUid = new Map(state.items.map((item) => [item.uid, item]));
+    for (const change of unsentChanges(built)) {
+      const item = itemsByUid.get(change.uid);
+      const row = document.createElement("li");
+      const type = change.tipo_operacion.startsWith("ALTA_") ? "Alta" :
+        change.tipo_operacion === "ELIMINACION_SOBRANTE" ? "Baja" : "Modificación";
+      row.textContent = [type, change.cod_patrimonial || item?.cod_patrimonial, change.denominacion || item?.denominacion].filter(Boolean).join(" · ");
+      review.appendChild(row);
+    }
     const fb = document.getElementById("pushFeedback");
     fb.className = "hidden";
     fb.textContent = "";
@@ -1779,7 +1802,7 @@
       btn.disabled = false;
     } finally {
       sendingChanges = false;
-      btn.textContent = "Enviar";
+      btn.textContent = "Confirmar y enviar";
       renderHeaderAndTabs();
     }
   }
