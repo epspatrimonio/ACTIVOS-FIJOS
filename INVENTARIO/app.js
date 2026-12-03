@@ -374,6 +374,14 @@
         delete state.drafts[entry.uid];
         changed = true;
       }
+      if (entry.tipo_operacion.startsWith("ALTA_")) {
+        state.newItems = state.newItems.filter((item) => item.uid !== entry.uid);
+        changed = true;
+      }
+      if (entry.tipo_operacion === "ELIMINACION_SOBRANTE" && state.deletions[entry.uid]?.deleted_at === entry.deleted_at) {
+        delete state.deletions[entry.uid];
+        changed = true;
+      }
     });
     if (changed) persistDrafts();
   }
@@ -1000,6 +1008,7 @@
     };
 
     const nextDraft = { ...prevDraft, ...fieldUpdates, updated_at: new Date().toISOString() };
+    const previousValues = { ...prevDraft.valores_base };
 
     const trackedKeys = [
       "id_sucursal", "sucursal", "unidad", "puesto_id", "puesto",
@@ -1013,8 +1022,12 @@
         const newVal = nextDraft[k] ?? "";
         if (String(origVal).trim() !== String(newVal).trim()) {
           changedFields.push(k);
+          if (!Object.hasOwn(previousValues, k) && !(prevDraft.campos_modificados || []).includes(k)) {
+            previousValues[k] = origVal;
+          }
         } else {
           delete nextDraft[k];
+          delete previousValues[k];
         }
       }
     });
@@ -1023,6 +1036,8 @@
       delete state.drafts[uid];
     } else {
       nextDraft.campos_modificados = changedFields;
+      if (Object.keys(previousValues).length) nextDraft.valores_base = previousValues;
+      else delete nextDraft.valores_base;
       state.drafts[uid] = nextDraft;
     }
     persistDrafts();
@@ -1106,7 +1121,9 @@
         const d = state.drafts[base.uid];
         if (!d) return acc;
         const effSuc = d.id_sucursal !== undefined ? d.id_sucursal : base.id_sucursal;
-        if (String(effSuc) === String(sucId) || String(base.id_sucursal) === String(sucId)) return acc + 1;
+        const original = state.sucursalById.get(Number(sucId))?.sucursal;
+        if (String(effSuc) === String(sucId) || String(base.id_sucursal) === String(sucId) ||
+            (original && normText(d.sucursal_original) === normText(original))) return acc + 1;
         return acc;
       }, 0);
       const newCnt = allNew.reduce((acc, n) => {
@@ -1121,7 +1138,7 @@
       return editCnt + newCnt + delCnt + remoteCount;
     };
 
-    const currentSucMod = branchModCount(state.activeSucursalId);
+    const currentSucMod = buildChangesPayload(true)?.totalCount || 0;
 
     const statusPill = document.getElementById("statusPill");
     if (totalMod > 0) {
@@ -1142,7 +1159,7 @@
 
     const modPillCntEl = document.getElementById("modPillCount");
     if (modPillCntEl) modPillCntEl.textContent = `(${totalMod})`;
-    document.getElementById("btnDownloadBranchJson").disabled = !buildChangesPayload(true);
+    document.getElementById("btnDownloadBranchJson").disabled = currentSucMod === 0;
     document.getElementById("btnDownloadBranchJson").textContent =
       state.activeSucursalId === "ALL"
         ? `📥 Descargar Cambios (${totalMod}) (.json)`
@@ -1184,8 +1201,7 @@
     }
 
     const sucCounts = new Map();
-    const workingAll = getAllWorkingItems();
-    workingAll.forEach((eff) => {
+    state.items.forEach((eff) => {
       const sid = String(eff.id_sucursal || "");
       sucCounts.set(sid, (sucCounts.get(sid) || 0) + 1);
     });
@@ -1193,7 +1209,7 @@
     const tabsHtml = [
       `<button type="button" class="suc-tab ${state.activeSucursalId === "ALL" ? "active" : ""}" data-suc="ALL">
         <span>TODAS LAS SUCURSALES</span>
-        <span class="suc-count">${workingAll.length}</span>
+        <span class="suc-count">${state.items.length}</span>
         ${totalMod + queuedOnly.length > 0 ? `<span class="suc-mod-badge">✏️ ${totalMod + queuedOnly.length}</span>` : ""}
       </button>`,
       ...state.catalogos.sucursales.map((s) => {
