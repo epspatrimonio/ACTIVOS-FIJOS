@@ -1,0 +1,91 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-03T18:00:17.173Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 5,
+  "total_modificaciones": 5,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "JE",
+  "cambios": [
+    {
+      "uid": "REG:6867",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6867,
+      "cod_patrimonial": "SOB-335-0207",
+      "observaciones_inventario": "VERIFICAR",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "ELIMINAR REGISTRO"
+      },
+      "updated_at": "2026-12-03T17:48:41.641Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6228",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6228,
+      "cod_patrimonial": "620036006",
+      "observaciones_inventario": "PARA REVISIÓN TÉCNICA",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "SUJETO A REVISIÓN TÉCNICA"
+      },
+      "updated_at": "2026-12-03T17:50:43.388Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610076001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610076001",
+      "estado_activo": "PARA BAJA",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "observaciones_inventario": "REVISAR"
+      },
+      "updated_at": "2026-12-03T17:55:23.348Z",
+      "observaciones_inventario": "NO ES ACTIVO FIJO",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300036003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300036003",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "VALIDAR"
+      },
+      "updated_at": "2026-12-03T17:56:34.156Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6235",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6235,
+      "cod_patrimonial": "500036001",
+      "observaciones_inventario": "VERIFICAR",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "VALIDAR"
+      },
+      "updated_at": "2026-12-03T17:58:39.449Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
