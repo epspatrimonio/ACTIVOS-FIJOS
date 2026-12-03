@@ -1,0 +1,921 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-03T17:35:51.044Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 57,
+  "total_modificaciones": 55,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 2,
+  "nota_envio": "JUAN EDER AF",
+  "cambios": [
+    {
+      "uid": "ACTIVO:610096001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610096001",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "observaciones_inventario": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-03T17:06:30.724Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610036001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610036001",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "observaciones_inventario": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-03T17:15:09.644Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6201",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6201,
+      "cod_patrimonial": "630016021",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "REGULAR",
+        "observaciones_inventario": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-03T17:15:41.365Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610016002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610016002",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "observaciones_inventario": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-03T17:15:14.309Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610016001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610016001",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "observaciones_inventario": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-03T17:15:39.703Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610056005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610056005",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "observaciones_inventario": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-03T17:15:18.714Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610056007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610056007",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "observaciones_inventario": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-03T17:15:38.251Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610056006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610056006",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "observaciones_inventario": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-03T17:15:36.779Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610056008",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610056008",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "observaciones_inventario": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-03T17:15:34.533Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6206",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6206,
+      "cod_patrimonial": "610051034",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "observaciones_inventario": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-03T17:15:43.933Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6203",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6203,
+      "cod_patrimonial": "630016024",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "observaciones_inventario": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-03T17:15:26.799Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610026002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610026002",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "observaciones_inventario": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-03T17:15:31.771Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610026001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610026001",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "observaciones_inventario": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-03T17:15:23.347Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300036003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300036003",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "observaciones_inventario": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-03T17:14:25.354Z",
+      "observaciones_inventario": "VALIDAR",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6235",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6235,
+      "cod_patrimonial": "500036001",
+      "estado_activo": "REGULAR",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "observaciones_inventario": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-03T17:14:09.943Z",
+      "observaciones_inventario": "VALIDAR",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630016032",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630016032",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "PROCESADOR I7MOTHERBOARD GIGABYTE B760M MEMORA RAM 8GB, DDR4  / UPS FORZA S/N: 241213501000"
+      },
+      "updated_at": "2026-12-03T17:19:45.549Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339106004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339106004",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "OAD"
+      },
+      "updated_at": "2026-12-03T17:20:13.192Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339106001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339106001",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "OAD"
+      },
+      "updated_at": "2026-12-03T17:20:20.080Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339106006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339106006",
+      "observaciones_inventario": "PMO 2023",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "PROYECTO PMO 2023"
+      },
+      "updated_at": "2026-12-03T17:20:21.189Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339106002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339106002",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "OAD - GERENCIA OPERACIONAL"
+      },
+      "updated_at": "2026-12-03T17:20:25.923Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339106003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339106003",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "OAD"
+      },
+      "updated_at": "2026-12-03T17:21:02.882Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6202",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6202,
+      "cod_patrimonial": "630016022",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:21:27.642Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6861",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6861,
+      "cod_patrimonial": "SOB-335-0201",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:21:30.252Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6863",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6863,
+      "cod_patrimonial": "SOB-335-0203",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:21:31.562Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6857",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6857,
+      "cod_patrimonial": "SOB-337-0058",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:21:33.722Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630016031",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630016031",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:21:34.954Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6862",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6862,
+      "cod_patrimonial": "SOB-335-0202",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:21:36.789Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620036014",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620036014",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:21:38.156Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620036015",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620036015",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:21:39.485Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6858",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6858,
+      "cod_patrimonial": "SOB-337-0059",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:21:42.854Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620036013",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620036013",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:21:44.122Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620036016",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620036016",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:21:47.988Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620046019",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620046019",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:21:50.543Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620046015",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620046015",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:21:51.786Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620046020",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620046020",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:21:55.219Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620046016",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620046016",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:21:59.058Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6853",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6853,
+      "cod_patrimonial": "SOB-337-0054",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:22:00.778Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6852",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6852,
+      "cod_patrimonial": "SOB-337-0053",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:22:04.323Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6194",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6194,
+      "cod_patrimonial": "620046006",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:22:05.798Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6195",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6195,
+      "cod_patrimonial": "620046008",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:22:07.490Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:37",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 37,
+      "cod_patrimonial": "339600002",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:22:09.109Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:36",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 36,
+      "cod_patrimonial": "410021004",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:22:10.455Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:34",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 34,
+      "cod_patrimonial": "410026003",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:22:12.050Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:33",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 33,
+      "cod_patrimonial": "410026001",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:22:14.645Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6870",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6870,
+      "cod_patrimonial": "SOB-335-0209",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:22:16.125Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6871",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6871,
+      "cod_patrimonial": "SOB-335-0210",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:22:17.884Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6872",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6872,
+      "cod_patrimonial": "SOB-335-0211",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:22:19.580Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6873",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6873,
+      "cod_patrimonial": "SOB-335-0212",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:22:21.027Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6874",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6874,
+      "cod_patrimonial": "SOB-335-0213",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T17:22:22.394Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6230",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6230,
+      "cod_patrimonial": "610056003",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "REGULAR",
+        "observaciones_inventario": "ELIMINAR"
+      },
+      "updated_at": "2026-12-03T17:23:22.514Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6867",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6867,
+      "cod_patrimonial": "SOB-335-0207",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "observaciones_inventario": "ELIMINAR"
+      },
+      "updated_at": "2026-12-03T17:26:41.410Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6855",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6855,
+      "cod_patrimonial": "SOB-337-0056",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "REGULAR",
+        "observaciones_inventario": "ELIMINAR"
+      },
+      "updated_at": "2026-12-03T17:26:46.851Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6856",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6856,
+      "cod_patrimonial": "SOB-337-0057",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "REGULAR",
+        "observaciones_inventario": "ELIMINAR"
+      },
+      "updated_at": "2026-12-03T17:26:52.715Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310066001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310066001",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "observaciones_inventario": "ELIMINAR"
+      },
+      "updated_at": "2026-12-03T17:26:58.399Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310066002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310066002",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "observaciones_inventario": "ELIMINAR"
+      },
+      "updated_at": "2026-12-03T17:27:05.130Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6880",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6880,
+      "cod_patrimonial": "SOB-334-0002",
+      "denominacion": "MOTOKAR",
+      "deleted_at": "2026-12-03T17:35:03.604Z"
+    },
+    {
+      "uid": "REG:6881",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6881,
+      "cod_patrimonial": "SOB-334-0003",
+      "denominacion": "MOTOKAR",
+      "deleted_at": "2026-12-03T17:35:07.530Z"
+    }
+  ]
+}
