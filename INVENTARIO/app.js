@@ -516,12 +516,14 @@
         remoteTableRefreshPending = true;
         applyRemoteTableRefresh();
       }
-      document.querySelectorAll("[data-remote-proposal]").forEach((slot) => {
-        const uid = slot.dataset.remoteProposal;
-        const previous = previousProposals.get(uid) || [];
-        const current = remoteProposals.get(uid) || [];
+      document.querySelectorAll("#tableBody tr[data-uid]").forEach((row) => {
+        const previous = previousProposals.get(row.dataset.uid) || [];
+        const current = remoteProposals.get(row.dataset.uid) || [];
         if (previous.length !== current.length || previous.some((proposal, index) => proposal.entry !== current[index].entry)) {
-          slot.innerHTML = renderRemotePreview(uid);
+          const values = remoteValuesByField(current);
+          row.querySelectorAll("[data-remote-field]").forEach((slot) => {
+            slot.innerHTML = renderRemoteField(slot.dataset.remoteField, values);
+          });
         }
       });
       return unavailable ? "partial" : "ok";
@@ -537,9 +539,13 @@
   const remoteFieldLabels = {
     id_sucursal: "Sucursal", sucursal: "Sucursal", unidad: "Unidad", puesto_id: "Puesto", puesto: "Puesto",
     cod_personal: "Responsable", responsable: "Responsable", estado_activo: "Estado", marca: "Marca",
-    modelo: "Modelo", numero_serie: "Serie", color: "Color", placa: "Placa", subcategoria: "Subcategoría",
+    modelo: "Modelo", numero_serie: "Serie", color: "Color", placa: "Placa", denominacion: "Denominación",
+    categoria: "Categoría", subcategoria: "Subcategoría",
     observaciones_inventario: "Observaciones", observaciones: "Observaciones",
     caracteristicas_accesorios: "Características", verificado: "Verificado",
+  };
+  const remoteFieldAliases = {
+    sucursal: "id_sucursal", puesto: "puesto_id", cod_personal: "responsable", observaciones: "observaciones_inventario",
   };
 
   function remoteFields({ entry, current }) {
@@ -549,44 +555,59 @@
     const format = (key, value) => {
       if (key === "id_sucursal") value = state.sucursalById.get(Number(value))?.sucursal ?? value;
       if (key === "puesto_id") value = state.puestoById.get(Number(value))?.puesto ?? value;
+      if (key === "cod_personal" && value) {
+        const personnel = state.catalogos?.personal || [];
+        value = personnel.find((person) => String(person.cod_personal) === String(value))?.personal ?? value;
+      }
       if (typeof value === "boolean") return value ? "Sí" : "No";
       return value == null || value === "" ? "—" : String(value);
     };
     return keys.filter((key) => Object.hasOwn(remoteFieldLabels, key) && Object.hasOwn(entry, key) &&
       !(Object.hasOwn(preferred, key) && keys.includes(preferred[key]) && Object.hasOwn(entry, preferred[key])))
       .map((key) => ({
+        field: remoteFieldAliases[key] || key,
         label: remoteFieldLabels[key],
         before: format(key, current?.[key] ?? (key === "observaciones_inventario" ? current?.observaciones : undefined)),
         after: format(key, entry[key]),
       }));
   }
 
-  function renderRemotePreview(uid) {
-    const proposals = remoteProposals.get(uid);
-    if (!proposals?.length) return "";
-    let text = `${proposals.length} propuestas pendientes`;
-    let summary = "";
-    if (proposals.length === 1) {
-      const { entry } = proposals[0];
-      text = entry.tipo_operacion === "ELIMINACION_SOBRANTE" ? "Baja pendiente" : "Cambio enviado";
-      const fields = remoteFields(proposals[0]);
-      summary = fields.slice(0, 2).map(({ label, after }) =>
-        `<span class="remote-preview-value"><strong>${escapeHtml(label)}</strong> ${escapeHtml(after)}</span>`).join("");
-      if (fields.length > 2) summary += `<span>+${fields.length - 2} campo(s)</span>`;
+  function remoteValuesByField(proposals) {
+    const values = new Map();
+    for (const proposal of proposals) {
+      for (const { field, after } of remoteFields(proposal)) {
+        if (!values.has(field)) values.set(field, new Set());
+        values.get(field).add(after);
+      }
     }
-    return `<button type="button" class="remote-preview" data-view-proposal="${escapeHtml(uid)}"><strong>${text}</strong>${summary}</button>`;
+    return values;
   }
 
-  function showRemoteChanges(trigger, uid) {
+  function renderRemoteField(field, values) {
+    const proposals = values.get(field);
+    if (!proposals?.size) return "";
+    const label = remoteFieldLabels[field];
+    const status = proposals.size === 1 ? "Pendiente" : `${proposals.size} valores pendientes`;
+    const summary = [...proposals].map((value) =>
+      `<span class="remote-field-value" title="${escapeHtml(value)}">${escapeHtml(value)}</span>`).join("");
+    return `<button type="button" class="remote-field" data-view-remote-field="${field}" title="Comparar ${escapeHtml(label)}">
+      <span class="remote-field-status">${escapeHtml(label)} · ${status}</span>${summary}
+    </button>`;
+  }
+
+  function showRemoteChanges(trigger, uid, field) {
     const proposals = uid ? remoteProposals.get(uid) || [] : [...remoteProposals.values()].flat();
+    document.getElementById("remoteChangesTitle").textContent = field ? `${remoteFieldLabels[field]} pendiente de revisión` : "Envíos pendientes de revisión";
     const rows = [...proposals].sort((a, b) => String(b.sentAt || "").localeCompare(String(a.sentAt || "")));
     document.getElementById("remoteChangesList").innerHTML = rows.map(({ entry, current, sentAt }) => {
+      const fields = remoteFields({ entry, current }).filter((change) => !field || change.field === field);
+      if (field && !fields.length) return "";
       const fieldDate = entry.updated_at || entry.deleted_at || entry.created_at;
       const date = new Date(fieldDate || sentAt || "");
       const when = Number.isNaN(date.getTime()) ? "Sin fecha registrada" :
         `${fieldDate ? "Cambio" : "Envío"} ${date.toLocaleString("es-PE", { timeZone: "America/Lima" })}`;
       const description = entry.denominacion || current?.denominacion || "";
-      const details = remoteFields({ entry, current }).map(({ label, before, after }) =>
+      const details = fields.map(({ label, before, after }) =>
         `<li><strong>${escapeHtml(label)}</strong> · ${current ? `Vigente: ${escapeHtml(before)} · ` : ""}Propuesto: ${escapeHtml(after)}</li>`).join("");
       const operation = entry.tipo_operacion === "ELIMINACION_SOBRANTE" ? "Baja solicitada" :
         entry.tipo_operacion?.startsWith("ALTA_") ? "Alta solicitada" : "Modificación";
@@ -1443,6 +1464,8 @@
     const draft = state.drafts[it.uid];
     const chSet = new Set(it._changedFields || []);
     const isSelected = state.selectedUids.has(it.uid);
+    const remoteValues = remoteValuesByField(remoteProposals.get(it.uid) || []);
+    const remoteSlot = (field) => `<div data-remote-field="${field}">${renderRemoteField(field, remoteValues)}</div>`;
 
     const ctx = getContextForSucursal(it.id_sucursal);
     const unidades = getUnidadesForContext(ctx);
@@ -1475,7 +1498,6 @@
           <span class="code-badge">${escapeHtml(it.cod_patrimonial)}</span><br/>
           <span class="origin-tag ${originClass}">${escapeHtml(it.tipo_origen || it.origen_tabla)}</span>
           <div class="ingreso-fecha">Ingreso: ${formatFechaIngreso(it.fecha_ingreso)}</div>
-          <div data-remote-proposal="${escapeHtml(it.uid)}">${renderRemotePreview(it.uid)}</div>
           ${isPendingDeletion
             ? `<div><span class="mod-tag" style="background:#fee2e2; color:#b91c1c; border-color:#fca5a5;">ELIMINACIÓN PENDIENTE</span> <button type="button" class="undo-btn" data-cancel-delete="${escapeHtml(it.uid)}" title="Cancelar eliminación">↺ Cancelar</button></div>`
             : isNew
@@ -1490,43 +1512,54 @@
         </td>
         <td>
           <div style="font-weight:800; color:#0f172a; line-height:1.28;">${escapeHtml(it.denominacion)}</div>
+          ${remoteSlot("denominacion")}
           <div style="font-size:10px; color:#64748b; margin-top:3px;">${escapeHtml(it.subcategoria || "Sin subcategoría")}</div>
+          ${remoteSlot("subcategoria")}
           <div style="font-size:10px; color:#64748b;">${escapeHtml(it.categoria || "Sin categoría")}</div>
+          ${remoteSlot("categoria")}
           <div style="font-size:10px; color:#64748b; margin-top:3px; display:flex; flex-wrap:wrap; align-items:center; gap:5px;">
             ${it.placa ? `<span style="background:#fef3c7; padding:1px 5px; border-radius:4px; font-weight:800; color:#92400e; border:1px solid #fde68a;">PLACA: ${escapeHtml(it.placa)}</span>` : ""}
             ${it.propietario_manual ? `<span style="color:#4338ca; font-weight:700;">Prop: ${escapeHtml(it.propietario_manual)}</span>` : ""}
           </div>
+          ${remoteSlot("placa")}
         </td>
         <td>
           <div class="spec-grid">
             <div class="spec-field">
               <span class="spec-lbl">Marca</span>
               <input type="text" class="cell-input spec-input ${chSet.has("marca") ? "cell-changed" : ""}" data-field="marca" value="${escapeHtml(it.marca || "")}" placeholder="S/M" ${isPendingDeletion ? "disabled" : ""} />
+              ${remoteSlot("marca")}
             </div>
             <div class="spec-field">
               <span class="spec-lbl">Modelo</span>
               <input type="text" class="cell-input spec-input ${chSet.has("modelo") ? "cell-changed" : ""}" data-field="modelo" value="${escapeHtml(it.modelo || "")}" placeholder="S/M" ${isPendingDeletion ? "disabled" : ""} />
+              ${remoteSlot("modelo")}
             </div>
             <div class="spec-field">
               <span class="spec-lbl">Serie</span>
               <input type="text" class="cell-input spec-input spec-mono ${chSet.has("numero_serie") ? "cell-changed" : ""}" data-field="numero_serie" value="${escapeHtml(it.numero_serie || "")}" placeholder="S/S" ${isPendingDeletion ? "disabled" : ""} />
+              ${remoteSlot("numero_serie")}
             </div>
             <div class="spec-field">
               <span class="spec-lbl">Color</span>
               <input type="text" class="cell-input spec-input ${chSet.has("color") ? "cell-changed" : ""}" data-field="color" value="${escapeHtml(it.color || "")}" placeholder="Color" ${isPendingDeletion ? "disabled" : ""} />
+              ${remoteSlot("color")}
             </div>
           </div>
+          ${remoteSlot("caracteristicas_accesorios")}
         </td>
         <td>
           <select class="cell-select ${chSet.has("id_sucursal") ? "cell-changed" : ""}" data-field="id_sucursal" ${isPendingDeletion ? "disabled" : ""}>
             ${buildSucOpts(it.id_sucursal)}
           </select>
+          ${remoteSlot("id_sucursal")}
         </td>
         <td>
           <select class="cell-select ${chSet.has("unidad") ? "cell-changed" : ""}" data-field="unidad" ${isPendingDeletion ? "disabled" : ""}>
             <option value="">— Seleccionar Unidad —</option>
             ${unitList.map((u) => `<option value="${escapeHtml(u)}" ${u === currUni ? "selected" : ""}>${escapeHtml(u)}</option>`).join("")}
           </select>
+          ${remoteSlot("unidad")}
         </td>
         <td>
           <select class="cell-select ${chSet.has("puesto_id") ? "cell-changed" : ""}" data-field="puesto_id" ${isPendingDeletion ? "disabled" : ""}>
@@ -1534,6 +1567,7 @@
             ${puestoRegistradoFueraCatalogo ? `<option value="${escapeHtml(String(it.puesto_id || ""))}" selected disabled>${escapeHtml(it.puesto)} (registrado)</option>` : ""}
             ${puestos.map((p) => `<option value="${p.puesto_id}" ${String(p.puesto_id) === String(it.puesto_id || "") ? "selected" : ""}>${currUni ? escapeHtml(p.puesto) : `${escapeHtml(p.departamento)} · ${escapeHtml(p.puesto)}`}</option>`).join("")}
           </select>
+          ${remoteSlot("puesto_id")}
         </td>
         <td>
           ${esObraEnCurso(it) ? '<div style="font-weight:800;color:#075985;">OAD</div><div style="font-size:10px;color:#64748b;">Gerencia Operacional · Custodio (opcional)</div>' : ''}
@@ -1547,14 +1581,17 @@
             title="${respValid ? (esObraEnCurso(it) ? 'Custodio, si corresponde' : 'Seleccione del padrón oficial') : 'Nombre no coincide exactamente con el padrón oficial'}"
             ${isPendingDeletion ? "disabled" : ""}
           />
+          ${remoteSlot("responsable")}
         </td>
         <td>
           <select class="cell-select ${estClass} ${chSet.has("estado_activo") ? "cell-changed" : ""}" data-field="estado_activo" ${isPendingDeletion ? "disabled" : ""}>
             ${buildEstOpts(it.estado_activo)}
           </select>
+          ${remoteSlot("estado_activo")}
         </td>
         <td>
           <input type="checkbox" class="verification-check" data-field="verificado" ${it.verificado ? "checked" : ""} ${isPendingDeletion ? "disabled" : ""} aria-label="Bien encontrado en campo" />
+          ${remoteSlot("verificado")}
         </td>
         <td>
           <input
@@ -1565,6 +1602,7 @@
             placeholder="Observación..."
             ${isPendingDeletion ? "disabled" : ""}
           />
+          ${remoteSlot(obsFieldKey)}
         </td>
       </tr>
     `;
@@ -2424,9 +2462,9 @@
       if (remoteTableRefreshPending) setTimeout(applyRemoteTableRefresh, 0);
     });
     tbody.addEventListener("click", (e) => {
-      const proposalButton = e.target.closest("[data-view-proposal]");
+      const proposalButton = e.target.closest("[data-view-remote-field]");
       if (proposalButton) {
-        showRemoteChanges(proposalButton, proposalButton.dataset.viewProposal);
+        showRemoteChanges(proposalButton, proposalButton.closest("tr").dataset.uid, proposalButton.dataset.viewRemoteField);
         return;
       }
       const cancelDeleteBtn = e.target.closest("[data-cancel-delete]");

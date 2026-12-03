@@ -579,15 +579,19 @@
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
-    .remote-preview {
+    [data-remote-field]:empty {
+      display: none;
+    }
+    .remote-field {
       display: grid;
-      gap: 3px;
+      grid-template-columns: minmax(0, 1fr);
+      min-width: 0;
+      gap: 2px;
       width: 100%;
-      max-width: 150px;
-      margin-top: 5px;
-      padding: 5px 7px;
+      margin-top: 4px;
+      padding: 4px 6px;
       border: 1px solid #bfdbfe;
-      border-radius: 6px;
+      border-radius: 5px;
       background: #eff6ff;
       color: #1e40af;
       font: inherit;
@@ -595,11 +599,14 @@
       text-align: left;
       cursor: pointer;
     }
-    .remote-preview:hover,
-    .remote-preview:focus-visible {
+    .remote-field:hover,
+    .remote-field:focus-visible {
       border-color: #2563eb;
     }
-    .remote-preview-value {
+    .remote-field-status {
+      font-weight: 700;
+    }
+    .remote-field-value {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -1398,6 +1405,6 @@
   <script src="./vendor/xlsx.full.min.js"></script>
   <script src="./vendor/jspdf.umd.min.js"></script>
   <script src="./vendor/jspdf.plugin.autotable.min.js"></script>
-  <script src="./app.js?v=30"></script>
+  <script src="./app.js?v=31"></script>
 </body>
 </html>
