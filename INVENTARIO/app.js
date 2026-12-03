@@ -1,7 +1,6 @@
 (function () {
   "use strict";
 
-  const SESSION_AUTH_KEY = "eps_inv_campo_auth_ok";
   const DRAFT_STORAGE_KEY = "eps_inventario_campo_v1";
   const GH_TOKEN_SESSION_KEY = "eps_inv_gh_pat_sess";
   const GH_TOKEN_LOCAL_KEY = "eps_inv_gh_pat_local";
@@ -2347,32 +2346,64 @@
     showToast(`PDF generado con ${filtered.length} bien(es).`);
   }
 
-  // ── Listeners de Eventos ───────────────────────────────────────────────────
-  function bindEvents() {
-    // Login
-    document.getElementById("authForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const input = document.getElementById("authPassword");
-      const err = document.getElementById("authError");
-      const ok = await verifyAccessKey(input.value);
-      if (ok) {
-        err.classList.add("hidden");
-        sessionStorage.setItem(SESSION_AUTH_KEY, "1");
-        document.getElementById("authScreen").classList.add("hidden");
-        document.getElementById("appShell").classList.remove("hidden");
-        initData();
-      } else {
-        err.classList.remove("hidden");
-        input.select();
+  let sessionOpen = false;
+
+  function bindAccessEvents() {
+    const authScreen = document.getElementById("authScreen");
+    const authForm = document.getElementById("authForm");
+    const input = document.getElementById("authPassword");
+    const error = document.getElementById("authError");
+    const appShell = document.getElementById("appShell");
+    let pendingLogin = null;
+
+    function closeSession() {
+      pendingLogin = null;
+      sessionOpen = false;
+      input.value = "";
+      error.classList.add("hidden");
+      appShell.classList.add("hidden");
+      document.querySelectorAll(".modal-backdrop:not(.hidden)").forEach((modal) => modal.classList.add("hidden"));
+      document.getElementById("ghTokenInput").value = "";
+      closeColFilterPopover();
+      authScreen.classList.remove("hidden");
+    }
+
+    authForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (sessionOpen || pendingLogin) return;
+      const attempt = verifyAccessKey(input.value);
+      pendingLogin = attempt;
+      input.value = "";
+      error.classList.add("hidden");
+      const valid = await attempt;
+      if (pendingLogin !== attempt) return;
+      pendingLogin = null;
+      if (!valid) {
+        error.classList.remove("hidden");
+        input.focus();
+        return;
       }
+      sessionOpen = true;
+      authScreen.classList.add("hidden");
+      appShell.classList.remove("hidden");
+      initData();
     });
 
     document.getElementById("btnLogout").addEventListener("click", () => {
-      sessionStorage.removeItem(SESSION_AUTH_KEY);
-      document.getElementById("appShell").classList.add("hidden");
-      document.getElementById("authScreen").classList.remove("hidden");
-      document.getElementById("authPassword").value = "";
+      closeSession();
+      input.focus();
     });
+    window.addEventListener("pagehide", closeSession);
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) {
+        closeSession();
+        input.focus();
+      }
+    });
+  }
+
+  // ── Listeners de Eventos ───────────────────────────────────────────────────
+  function bindEvents() {
 
     // Sucursal Tabs
     document.getElementById("sucursalTabs").addEventListener("click", (e) => {
@@ -2760,7 +2791,7 @@
     document.getElementById("btnConfirmPush").addEventListener("click", confirmPushToGithub);
 
     const refreshIfVisible = () => {
-      if (!document.hidden && sessionStorage.getItem(SESSION_AUTH_KEY) === "1") loadRemotePendingFromGitHub();
+      if (!document.hidden && sessionOpen) loadRemotePendingFromGitHub();
     };
     document.addEventListener("visibilitychange", refreshIfVisible);
     setInterval(refreshIfVisible, 90000);
@@ -3010,10 +3041,6 @@
   }
 
   // Arranque
+  bindAccessEvents();
   bindEvents();
-  if (sessionStorage.getItem(SESSION_AUTH_KEY) === "1") {
-    document.getElementById("authScreen").classList.add("hidden");
-    document.getElementById("appShell").classList.remove("hidden");
-    initData();
-  }
 })();

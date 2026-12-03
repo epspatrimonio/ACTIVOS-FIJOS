@@ -954,7 +954,7 @@
 
   <!-- PANTALLA DE ACCESO PROTEGIDO -->
   <div id="authScreen" class="auth-overlay">
-    <form id="authForm" class="auth-card">
+    <form id="authForm" class="auth-card" autocomplete="off">
       <img src="./logo.jpg" alt="EPS Selva Central" class="auth-logo" onerror="this.style.display='none'" />
       <h1>Portal de Inventario de Campo</h1>
       <p>EPS Selva Central S.A. · Verificación y Actualización por Sucursal</p>
@@ -963,7 +963,7 @@
         type="password"
         class="auth-input"
         placeholder="Ingrese clave de edición..."
-        autocomplete="current-password"
+        autocomplete="off"
         autofocus
         required
       />
@@ -1375,6 +1375,6 @@
   <script src="./vendor/xlsx.full.min.js"></script>
   <script src="./vendor/jspdf.umd.min.js"></script>
   <script src="./vendor/jspdf.plugin.autotable.min.js"></script>
-  <script src="./app.js?v=35"></script>
+  <script src="./app.js?v=36"></script>
 </body>
 </html>
