@@ -101,6 +101,12 @@
     return clean.toLowerCase().replace(/(^|\s)\S/g, (l) => l.toUpperCase());
   }
 
+  function formatFechaIngreso(value) {
+    const iso = String(value ?? "").slice(0, 10);
+    const match = /^(\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.exec(iso);
+    return match && match[1] !== "0000" ? `${match[3]}/${match[2]}/${match[1]}` : "—";
+  }
+
   function esObraEnCurso(item) {
     if (item.documento_tipo) return normText(item.documento_tipo) === "OBRA";
     return item.origen_tabla === "ACTIVO" && normText(item.tipo_origen) === "OBRA EN CURSO";
@@ -1362,6 +1368,7 @@
         <td>
           <span class="code-badge">${escapeHtml(it.cod_patrimonial)}</span><br/>
           <span class="origin-tag ${originClass}">${escapeHtml(it.tipo_origen || it.origen_tabla)}</span>
+          <div class="ingreso-fecha">Ingreso: ${formatFechaIngreso(it.fecha_ingreso)}</div>
           ${isPendingDeletion
             ? `<div><span class="mod-tag" style="background:#fee2e2; color:#b91c1c; border-color:#fca5a5;">ELIMINACIÓN PENDIENTE</span> <button type="button" class="undo-btn" data-cancel-delete="${escapeHtml(it.uid)}" title="Cancelar eliminación">↺ Cancelar</button></div>`
             : isNew
@@ -1970,7 +1977,7 @@
 
       return {
         num: String(idx + 1),
-        cod: `${it.cod_patrimonial || "—"}\n[${it.tipo_origen || it.origen_tabla}]`,
+        cod: `${it.cod_patrimonial || "—"}\n[${it.tipo_origen || it.origen_tabla}]\nIngreso: ${formatFechaIngreso(it.fecha_ingreso)}`,
         denom: denomText,
         specs: specsText,
         ubic: ubicLines.join("\n"),
@@ -2021,7 +2028,8 @@
       alternateRowStyles: { fillColor: [248, 250, 252] },
       columnStyles: {
         num: { cellWidth: 8, halign: "center", fontStyle: "bold" },
-        cod: { cellWidth: 26, halign: "center", fontStyle: "bold" },
+        cod: { cellWidth: 26, halign: "center", fontStyle: "bold",
+          cellPadding: { top: 1.8, right: 1.5, bottom: 1.8, left: 1.5 } },
         denom: { cellWidth: 44, fontStyle: "bold" },
         specs: { cellWidth: 51 },
         ubic: { cellWidth: 42 },
