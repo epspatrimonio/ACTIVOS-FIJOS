@@ -284,13 +284,10 @@
     throw new Error(`No se pudo cargar ${filename}`);
   }
 
-  async function initData() {
-    loadDrafts();
-    try {
-      const [catData, invData] = await Promise.all([
-        fetchJsonWithFallback("catalogos_inventario.json"),
-        fetchJsonWithFallback("inventario_unificado.json"),
-      ]);
+  function setPublishedInventory(catData, invData) {
+    if (!Array.isArray(invData)) throw new Error("La base de Inventario no está disponible.");
+    state.items = invData;
+    if (catData) {
       state.catalogos = {
         sucursales: Array.isArray(catData.sucursales) ? catData.sucursales : [],
         puestos: Array.isArray(catData.puestos) ? catData.puestos : [],
@@ -299,20 +296,6 @@
         estados: [...new Set([...ESTADOS_INVENTARIO, ...(Array.isArray(catData.estados) ? catData.estados : [])])],
         generado_en: catData.generado_en || null,
       };
-      state.items = Array.isArray(invData) ? invData : [];
-
-      // Descarta solicitudes locales que no correspondan a un sobrante vigente.
-      // Esto también invalida cualquier borrador generado por una versión anterior.
-      let cleanedDeletionDrafts = false;
-      Object.keys(state.deletions).forEach((uid) => {
-        const item = state.items.find((it) => it.uid === uid);
-        if (!item || !isSobranteDeletable(item)) {
-          delete state.deletions[uid];
-          cleanedDeletionDrafts = true;
-        }
-      });
-      if (cleanedDeletionDrafts) persistDrafts();
-
       state.sucursalById.clear();
       state.catalogos.sucursales.forEach((s) => state.sucursalById.set(Number(s.id_sucursal), s));
 
@@ -333,16 +316,37 @@
           .join("");
       }
 
-      const metaEl = document.getElementById("catalogMeta");
-      if (metaEl) {
-        const fechaTxt = state.catalogos.generado_en
-          ? new Date(state.catalogos.generado_en).toLocaleString("es-PE")
-          : "actualizado";
-        metaEl.textContent = `${state.items.length} bienes inventariados · ${state.catalogos.sucursales.length} sucursales activas · Corte: ${fechaTxt}`;
-      }
-
-      await loadAcknowledgedChanges();
       populateStaticSelects();
+    }
+
+    // Descarta solicitudes locales que ya no correspondan a un sobrante vigente.
+    let cleanedDeletionDrafts = false;
+    for (const uid of Object.keys(state.deletions)) {
+      const item = state.items.find((it) => it.uid === uid);
+      if (!isSobranteDeletable(item)) {
+        delete state.deletions[uid];
+        cleanedDeletionDrafts = true;
+      }
+    }
+    if (cleanedDeletionDrafts) persistDrafts();
+
+    const metaEl = document.getElementById("catalogMeta");
+    if (metaEl) {
+      const cutoff = state.catalogos.generado_en;
+      const fechaTxt = cutoff ? new Date(cutoff).toLocaleString("es-PE", { timeZone: "America/Lima" }) : "actualizado";
+      metaEl.textContent = `${state.items.length} bienes inventariados · ${state.catalogos.sucursales.length} sucursales activas · Corte: ${fechaTxt}`;
+    }
+  }
+
+  async function initData() {
+    loadDrafts();
+    try {
+      const [catData, invData] = await Promise.all([
+        fetchJsonWithFallback("catalogos_inventario.json"),
+        fetchJsonWithFallback("inventario_unificado.json"),
+      ]);
+      setPublishedInventory(catData, invData);
+      await loadAcknowledgedChanges();
       renderAll();
       loadRemotePendingFromGitHub();
     } catch (err) {
@@ -490,48 +494,60 @@
     const banner = document.getElementById("remoteChangesBanner");
     const label = document.getElementById("remoteBannerText");
     try {
-      const [files, receipts] = await Promise.all([
-        listRemotePendingFiles(),
+      const [files, catalogs, receipts] = await Promise.all([
+        listRemotePendingFiles().catch((error) => {
+          console.warn("No se pudieron consultar los envíos de GitHub:", error);
+          return null;
+        }),
+        fetchJsonWithFallback("catalogos_inventario.json").catch(() => null),
         fetchJsonWithFallback("sincronizacion_campo.json").catch(() => acknowledgments),
       ]);
-      if (!Array.isArray(files)) throw new Error("GitHub devolvió una lista de envíos inválida.");
-      const pending = files.filter((file) => file.type === "file" && file.name?.endsWith(".json") &&
-        /^[0-9a-f]{40}$/.test(file.sha) && receipts.paquetes?.[file.name] !== file.sha);
-      const currentItems = new Map(state.items.map((item) => [item.uid, item]));
-      const packages = await Promise.allSettled(pending.map(async ({ sha }) => {
-        if (remotePackages.has(sha)) return remotePackages.get(sha);
-        const payload = await fetchGitHubFieldJson(`git/blobs/${sha}`, "application/vnd.github.raw+json");
-        if (!Array.isArray(payload.cambios)) throw new Error("El envío no contiene una lista de cambios.");
-        const proposals = await Promise.all(payload.cambios.filter((entry) => entry?.uid).map(async (entry) => ({
-          entry, sentAt: payload.generado_en, fingerprint: await changeFingerprint(entry),
-        })));
-        remotePackages.set(sha, proposals);
-        return proposals;
-      }));
+      const listingAvailable = Array.isArray(files);
+      const pending = (listingAvailable ? files : []).filter((file) => file.type === "file" &&
+        file.name?.endsWith(".json") && /^[0-9a-f]{40}$/.test(file.sha) && receipts.paquetes?.[file.name] !== file.sha);
       const receivedConfirmation = revisionText(receipts) !== revisionText(acknowledgments);
-      const updatedItems = receivedConfirmation ? await fetchJsonWithFallback("inventario_unificado.json") : null;
-      if (receivedConfirmation && !Array.isArray(updatedItems)) throw new Error("La base de Inventario no está disponible.");
+      const publishedCutoff = Date.parse(catalogs?.generado_en);
+      const currentCutoff = Date.parse(state.catalogos.generado_en) || 0;
+      const newCutoff = publishedCutoff > currentCutoff;
+      const [updatedItems, packages] = await Promise.all([
+        newCutoff || receivedConfirmation ? fetchJsonWithFallback("inventario_unificado.json") : null,
+        Promise.allSettled(pending.map(async ({ name, sha }) => {
+          if (!remotePackages.has(sha)) {
+            const payload = await fetchGitHubFieldJson(`git/blobs/${sha}`, "application/vnd.github.raw+json");
+            if (!Array.isArray(payload.cambios)) throw new Error("El envío no contiene una lista de cambios.");
+            const proposals = await Promise.all(payload.cambios.filter((entry) => entry?.uid).map(async (entry) => ({
+              entry, sentAt: payload.generado_en, fingerprint: await changeFingerprint(entry),
+            })));
+            remotePackages.set(sha, proposals);
+          }
+          return remotePackages.get(sha).map((proposal) => ({ ...proposal, name, sha }));
+        })),
+      ]);
       if (document.activeElement?.closest("#tableBody input, #tableBody select")) {
         refreshAfterEdit = true;
         return "deferred";
       }
-      if (updatedItems) {
-        state.items = updatedItems;
-        currentItems.clear();
-        updatedItems.forEach((item) => currentItems.set(item.uid, item));
-        await applyAcknowledgedChanges(receipts);
+      if (newCutoff || receivedConfirmation) {
+        setPublishedInventory(newCutoff ? catalogs : null, updatedItems);
+        if (receivedConfirmation) await applyAcknowledgedChanges(receipts);
       }
-      const activeShas = new Set(pending.map((file) => file.sha));
-      for (const sha of remotePackages.keys()) if (!activeShas.has(sha)) remotePackages.delete(sha);
+      if (listingAvailable) {
+        const activeShas = new Set(pending.map((file) => file.sha));
+        for (const sha of remotePackages.keys()) if (!activeShas.has(sha)) remotePackages.delete(sha);
+      }
+      const currentItems = new Map(state.items.map((item) => [item.uid, item]));
       const unavailable = packages.filter((result) => result.status === "rejected").length;
       const previousProposals = new Map(remoteProposals);
       remotePending.clear();
       remoteProposals.clear();
       remoteWorkingFields.clear();
       remoteRevisions.clear();
-      for (const proposal of packages.flatMap((result) => result.value || [])) {
-        const { entry, fingerprint } = proposal;
-        if (receipts.operaciones?.[fingerprint]) continue;
+      const availableProposals = listingAvailable
+        ? packages.flatMap((result) => result.value || [])
+        : [...previousProposals.values()].flat();
+      for (const proposal of availableProposals) {
+        const { entry, fingerprint, name, sha } = proposal;
+        if (receipts.operaciones?.[fingerprint] || receipts.paquetes?.[name] === sha) continue;
         const revision = revisionText(entry);
         if (remoteRevisions.has(revision)) continue;
         remoteRevisions.add(revision);
@@ -554,8 +570,11 @@
       label.textContent = [remotePending.size
         ? `${remotePending.size} bien(es) con cambios enviados, pendientes de revisión en Activos Fijos.`
         : "", conflictingAssets ? `${conflictingAssets} bien(es) con propuestas incompatibles. Consulta los envíos pendientes.` : "",
+        !catalogs ? "No se pudo comprobar el último corte de la base maestra." : "",
+        !listingAvailable ? "No se pudo consultar los envíos de GitHub." : "",
         unavailable ? `${unavailable} envío(s) sin cargar. Vuelve a consultar GitHub.` : ""].filter(Boolean).join(" ");
-      banner.classList.toggle("hidden", !remotePending.size && !unavailable);
+      const partial = !catalogs || !listingAvailable || unavailable > 0;
+      banner.classList.toggle("hidden", !remotePending.size && !partial);
       document.getElementById("btnViewRemoteChanges").classList.toggle("hidden", !remotePending.size);
       renderHeaderAndTabs();
       refreshDynamicFilters();
@@ -564,10 +583,10 @@
           proposals.length !== previousProposals.get(uid)?.length ||
           proposals.some((proposal, index) => proposal.entry !== previousProposals.get(uid)[index].entry));
       if (updatedItems || proposalsChanged) renderTable(true);
-      return unavailable ? "partial" : "ok";
+      return partial ? "partial" : "ok";
     } catch (error) {
       console.warn("No se pudo consultar la cola de Inventario de Campo:", error);
-      label.textContent = "No se pudo consultar GitHub. Vuelve a intentar con Actualizar cambios.";
+      label.textContent = "No se pudo actualizar el inventario. Vuelve a intentar con Actualizar cambios.";
       banner.classList.remove("hidden");
       document.getElementById("btnViewRemoteChanges").classList.toggle("hidden", !remotePending.size);
       return "error";
@@ -2732,8 +2751,12 @@
     document.addEventListener("visibilitychange", refreshIfVisible);
     setInterval(refreshIfVisible, 90000);
     document.getElementById("btnRefreshRemoteChanges").addEventListener("click", async () => {
-      if (await loadRemotePendingFromGitHub() === "ok") {
-        showToast(remotePending.size ? `Cambios recibidos de GitHub: ${remotePending.size} bien(es).` : "GitHub consultado. Sin envíos pendientes.");
+      const previousCutoff = state.catalogos.generado_en;
+      const result = await loadRemotePendingFromGitHub();
+      if (state.catalogos.generado_en !== previousCutoff) {
+        showToast("Base maestra actualizada desde APP Activos Fijos.");
+      } else if (result === "ok") {
+        showToast(remotePending.size ? `Base maestra al día · ${remotePending.size} bien(es) pendientes de revisión.` : "Base maestra al día. Sin envíos pendientes.");
       }
     });
     document.getElementById("btnViewRemoteChanges").addEventListener("click", showRemoteChanges);
