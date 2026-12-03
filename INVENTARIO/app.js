@@ -355,7 +355,11 @@
   const remotePending = new Map();
   const remoteProposals = new Map();
   const remoteRevisions = new Set();
+  const remotePackages = new Map();
   let acknowledgments = {};
+  let remotePendingRequest;
+  let remoteTableRefreshPending = false;
+  let remoteChangesTrigger;
 
   function stableChange(value) {
     if (Array.isArray(value)) return value.map(stableChange);
@@ -419,75 +423,177 @@
     if (changed) persistDrafts();
   }
 
-  async function loadRemotePendingFromGitHub() {
+  async function fetchGitHubFieldJson(path, accept = "application/vnd.github+json") {
+    const token = getGhToken();
+    const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/${path}`;
+    const headers = { Accept: accept };
+    const options = { headers, cache: "no-store", signal: AbortSignal.timeout(12000) };
+    let response = await fetch(url, {
+      ...options,
+      headers: token ? { ...headers, Authorization: `Bearer ${token}` } : headers,
+    });
+    if (token && [401, 403, 404].includes(response.status)) response = await fetch(url, options);
+    if (!response.ok) throw Object.assign(new Error(`GitHub respondió ${response.status}.`), { status: response.status });
+    return response.json();
+  }
+
+  async function listRemotePendingFiles() {
     try {
-      const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/INVENTARIO/pendientes?ref=${GH_BRANCH}`;
-      const response = await fetch(apiUrl, { cache: "no-store" });
-      if (!response.ok) return;
-      const files = await response.json();
-      if (!Array.isArray(files)) return;
-      const pending = files.filter((file) => file.download_url && file.name?.endsWith(".json") &&
-        acknowledgments.paquetes?.[file.name] !== file.sha);
+      return await fetchGitHubFieldJson(`contents/INVENTARIO/pendientes?ref=${GH_BRANCH}`);
+    } catch (error) {
+      if (error.status !== 404) throw error;
+      const inventory = await fetchGitHubFieldJson(`contents/INVENTARIO?ref=${GH_BRANCH}`);
+      if (!Array.isArray(inventory) || inventory.some((file) => file.name === "pendientes")) throw error;
+      return [];
+    }
+  }
+
+  function loadRemotePendingFromGitHub() {
+    if (!remotePendingRequest) {
+      const button = document.getElementById("btnRefreshRemoteChanges");
+      button.disabled = true;
+      remotePendingRequest = refreshRemotePending().finally(() => {
+        remotePendingRequest = null;
+        button.disabled = false;
+      });
+    }
+    return remotePendingRequest;
+  }
+
+  async function refreshRemotePending() {
+    const banner = document.getElementById("remoteChangesBanner");
+    const label = document.getElementById("remoteBannerText");
+    try {
+      const [files, receipts] = await Promise.all([
+        listRemotePendingFiles(),
+        fetchJsonWithFallback("sincronizacion_campo.json").catch(() => acknowledgments),
+      ]);
+      if (!Array.isArray(files)) throw new Error("GitHub devolvió una lista de envíos inválida.");
+      const pending = files.filter((file) => file.type === "file" && file.name?.endsWith(".json") &&
+        /^[0-9a-f]{40}$/.test(file.sha) && receipts.paquetes?.[file.name] !== file.sha);
       const currentItems = new Map(state.items.map((item) => [item.uid, item]));
-      const proposals = await Promise.all(pending.map(async (file) => {
-        const result = await fetch(file.download_url, { cache: "no-store" });
-        if (!result.ok) throw new Error(`Envío no disponible (${result.status}).`);
-        const payload = await result.json();
-        if (!Array.isArray(payload.cambios)) return [];
-        return Promise.all(payload.cambios.filter((entry) => entry?.uid).map(async (entry) => ({
-          entry, current: currentItems.get(entry.uid), sentAt: payload.generado_en,
-          fingerprint: await changeFingerprint(entry),
+      const packages = await Promise.allSettled(pending.map(async ({ sha }) => {
+        if (remotePackages.has(sha)) return remotePackages.get(sha);
+        const payload = await fetchGitHubFieldJson(`git/blobs/${sha}`, "application/vnd.github.raw+json");
+        if (!Array.isArray(payload.cambios)) throw new Error("El envío no contiene una lista de cambios.");
+        const proposals = await Promise.all(payload.cambios.filter((entry) => entry?.uid).map(async (entry) => ({
+          entry, sentAt: payload.generado_en, fingerprint: await changeFingerprint(entry),
         })));
+        remotePackages.set(sha, proposals);
+        return proposals;
       }));
+      const activeShas = new Set(pending.map((file) => file.sha));
+      for (const sha of remotePackages.keys()) if (!activeShas.has(sha)) remotePackages.delete(sha);
+      const unavailable = packages.filter((result) => result.status === "rejected").length;
+      const previousProposals = new Map(remoteProposals);
       remotePending.clear();
       remoteProposals.clear();
       remoteRevisions.clear();
-      for (const proposal of proposals.flat()) {
-        const { entry, current, fingerprint } = proposal;
-        if (acknowledgments.operaciones?.[fingerprint]) continue;
+      for (const proposal of packages.flatMap((result) => result.value || [])) {
+        const { entry, fingerprint } = proposal;
+        if (receipts.operaciones?.[fingerprint]) continue;
         const revision = revisionText(entry);
+        if (remoteRevisions.has(revision)) continue;
         remoteRevisions.add(revision);
-        remoteProposals.set(fingerprint || revision, proposal);
+        const current = currentItems.get(entry.uid);
+        const changes = remoteProposals.get(entry.uid) || [];
+        changes.push({ ...proposal, current });
+        remoteProposals.set(entry.uid, changes);
         const branches = remotePending.get(entry.uid) || new Set();
         [entry.id_sucursal, current?.id_sucursal].filter(Boolean).forEach((id) => branches.add(String(id)));
         remotePending.set(entry.uid, branches);
       }
-      const banner = document.getElementById("remoteChangesBanner");
-      const label = document.getElementById("remoteBannerText");
-      if (banner && label) {
-        label.textContent = `${remotePending.size} bien(es) enviados y pendientes de conciliación en Activos Fijos.`;
-        banner.classList.toggle("hidden", remotePending.size === 0);
-      }
+      label.textContent = [remotePending.size
+        ? `${remotePending.size} bien(es) con cambios enviados, pendientes de revisión en Activos Fijos.`
+        : "", unavailable ? `${unavailable} envío(s) sin cargar. Vuelve a consultar GitHub.` : ""].filter(Boolean).join(" ");
+      banner.classList.toggle("hidden", !remotePending.size && !unavailable);
+      document.getElementById("btnViewRemoteChanges").classList.toggle("hidden", !remotePending.size);
       renderHeaderAndTabs();
       refreshDynamicFilters();
-      if (state.filterModified || state.sortMode === "MODIFICADOS") renderTable();
+      const needsReorder = previousProposals.size !== remotePending.size ||
+        [...previousProposals.keys()].some((uid) => !remotePending.has(uid));
+      if (needsReorder && (state.filterModified || state.sortMode === "MODIFICADOS")) {
+        remoteTableRefreshPending = true;
+        applyRemoteTableRefresh();
+      }
+      document.querySelectorAll("[data-remote-proposal]").forEach((slot) => {
+        const uid = slot.dataset.remoteProposal;
+        const previous = previousProposals.get(uid) || [];
+        const current = remoteProposals.get(uid) || [];
+        if (previous.length !== current.length || previous.some((proposal, index) => proposal.entry !== current[index].entry)) {
+          slot.innerHTML = renderRemotePreview(uid);
+        }
+      });
+      return unavailable ? "partial" : "ok";
     } catch (error) {
       console.warn("No se pudo consultar la cola de Inventario de Campo:", error);
+      label.textContent = "No se pudo consultar GitHub. Vuelve a intentar con Actualizar cambios.";
+      banner.classList.remove("hidden");
+      document.getElementById("btnViewRemoteChanges").classList.toggle("hidden", !remotePending.size);
+      return "error";
     }
   }
 
-  function showRemoteChanges() {
-    const labels = { id_sucursal: "Sucursal", unidad: "Unidad", puesto: "Puesto", responsable: "Responsable",
-      estado_activo: "Estado", marca: "Marca", modelo: "Modelo", numero_serie: "Serie", color: "Color",
-      placa: "Placa", observaciones_inventario: "Observaciones", observaciones: "Observaciones",
-      caracteristicas_accesorios: "Características", verificado: "Verificado" };
-    const rows = [...remoteProposals.values()].sort((a, b) => String(b.sentAt || "").localeCompare(String(a.sentAt || "")));
+  const remoteFieldLabels = {
+    id_sucursal: "Sucursal", sucursal: "Sucursal", unidad: "Unidad", puesto_id: "Puesto", puesto: "Puesto",
+    cod_personal: "Responsable", responsable: "Responsable", estado_activo: "Estado", marca: "Marca",
+    modelo: "Modelo", numero_serie: "Serie", color: "Color", placa: "Placa", subcategoria: "Subcategoría",
+    observaciones_inventario: "Observaciones", observaciones: "Observaciones",
+    caracteristicas_accesorios: "Características", verificado: "Verificado",
+  };
+
+  function remoteFields({ entry, current }) {
+    if (entry.tipo_operacion === "ELIMINACION_SOBRANTE") return [];
+    const keys = Array.isArray(entry.campos_modificados) ? entry.campos_modificados : Object.keys(remoteFieldLabels);
+    const preferred = { sucursal: "id_sucursal", puesto_id: "puesto", cod_personal: "responsable", observaciones: "observaciones_inventario" };
+    const format = (key, value) => {
+      if (key === "id_sucursal") value = state.sucursalById.get(Number(value))?.sucursal ?? value;
+      if (key === "puesto_id") value = state.puestoById.get(Number(value))?.puesto ?? value;
+      if (typeof value === "boolean") return value ? "Sí" : "No";
+      return value == null || value === "" ? "—" : String(value);
+    };
+    return keys.filter((key) => Object.hasOwn(remoteFieldLabels, key) && Object.hasOwn(entry, key) &&
+      !(Object.hasOwn(preferred, key) && keys.includes(preferred[key]) && Object.hasOwn(entry, preferred[key])))
+      .map((key) => ({
+        label: remoteFieldLabels[key],
+        before: format(key, current?.[key] ?? (key === "observaciones_inventario" ? current?.observaciones : undefined)),
+        after: format(key, entry[key]),
+      }));
+  }
+
+  function renderRemotePreview(uid) {
+    const proposals = remoteProposals.get(uid);
+    if (!proposals?.length) return "";
+    let text = `${proposals.length} propuestas pendientes`;
+    let summary = "";
+    if (proposals.length === 1) {
+      const { entry } = proposals[0];
+      text = entry.tipo_operacion === "ELIMINACION_SOBRANTE" ? "Baja pendiente" : "Cambio enviado";
+      const fields = remoteFields(proposals[0]);
+      summary = fields.slice(0, 2).map(({ label, after }) =>
+        `<span class="remote-preview-value"><strong>${escapeHtml(label)}</strong> ${escapeHtml(after)}</span>`).join("");
+      if (fields.length > 2) summary += `<span>+${fields.length - 2} campo(s)</span>`;
+    }
+    return `<button type="button" class="remote-preview" data-view-proposal="${escapeHtml(uid)}"><strong>${text}</strong>${summary}</button>`;
+  }
+
+  function showRemoteChanges(trigger, uid) {
+    const proposals = uid ? remoteProposals.get(uid) || [] : [...remoteProposals.values()].flat();
+    const rows = [...proposals].sort((a, b) => String(b.sentAt || "").localeCompare(String(a.sentAt || "")));
     document.getElementById("remoteChangesList").innerHTML = rows.map(({ entry, current, sentAt }) => {
       const fieldDate = entry.updated_at || entry.deleted_at || entry.created_at;
       const date = new Date(fieldDate || sentAt || "");
       const when = Number.isNaN(date.getTime()) ? "Sin fecha registrada" :
         `${fieldDate ? "Cambio" : "Envío"} ${date.toLocaleString("es-PE", { timeZone: "America/Lima" })}`;
       const description = entry.denominacion || current?.denominacion || "";
-      const fields = (entry.campos_modificados || Object.keys(labels)).filter((key) => labels[key] && Object.hasOwn(entry, key));
-      const details = fields.map((key) => {
-        const value = key === "id_sucursal" ? state.sucursalById.get(Number(entry[key]))?.sucursal || entry[key] : entry[key];
-        return `<li>${escapeHtml(labels[key])}: ${escapeHtml(value === true ? "Sí" : value === false ? "No" : value || "—")}</li>`;
-      }).join("");
+      const details = remoteFields({ entry, current }).map(({ label, before, after }) =>
+        `<li><strong>${escapeHtml(label)}</strong> · ${current ? `Vigente: ${escapeHtml(before)} · ` : ""}Propuesto: ${escapeHtml(after)}</li>`).join("");
       const operation = entry.tipo_operacion === "ELIMINACION_SOBRANTE" ? "Baja solicitada" :
         entry.tipo_operacion?.startsWith("ALTA_") ? "Alta solicitada" : "Modificación";
       const branch = state.sucursalById.get(Number(entry.id_sucursal || current?.id_sucursal))?.sucursal;
-      return `<details class="info-box"><summary><strong>${escapeHtml(description || entry.cod_patrimonial || entry.uid)}</strong> · ${escapeHtml(entry.cod_patrimonial || operation)} · ${escapeHtml(branch || "")} · ${escapeHtml(when)}</summary><ul>${details}</ul></details>`;
-    }).join("");
+      return `<details class="info-box"${uid ? " open" : ""}><summary><strong>${escapeHtml(description || entry.uid)}</strong> · ${escapeHtml(entry.cod_patrimonial || "")} · ${escapeHtml(operation)} · ${escapeHtml(branch || "")} · ${escapeHtml(when)}</summary>${details ? `<ul>${details}</ul>` : ""}</details>`;
+    }).join("") || "<p>Este envío ya no figura como pendiente.</p>";
+    remoteChangesTrigger = trigger;
     document.getElementById("remoteChangesModal").classList.remove("hidden");
     document.getElementById("btnCloseRemoteChanges").focus();
   }
@@ -1369,6 +1475,7 @@
           <span class="code-badge">${escapeHtml(it.cod_patrimonial)}</span><br/>
           <span class="origin-tag ${originClass}">${escapeHtml(it.tipo_origen || it.origen_tabla)}</span>
           <div class="ingreso-fecha">Ingreso: ${formatFechaIngreso(it.fecha_ingreso)}</div>
+          <div data-remote-proposal="${escapeHtml(it.uid)}">${renderRemotePreview(it.uid)}</div>
           ${isPendingDeletion
             ? `<div><span class="mod-tag" style="background:#fee2e2; color:#b91c1c; border-color:#fca5a5;">ELIMINACIÓN PENDIENTE</span> <button type="button" class="undo-btn" data-cancel-delete="${escapeHtml(it.uid)}" title="Cancelar eliminación">↺ Cancelar</button></div>`
             : isNew
@@ -1489,12 +1596,19 @@
     }
   }
 
-  function renderTable() {
+  function applyRemoteTableRefresh() {
+    if (!remoteTableRefreshPending || document.activeElement?.closest("#tableBody input, #tableBody select")) return;
+    renderTable(true);
+  }
+
+  function renderTable(preserveScroll = false) {
+    remoteTableRefreshPending = false;
     cachedOptionBuilders = null;
     state.filteredCache = getFilteredItems();
     const tbody = document.getElementById("tableBody");
     const scrollBox = document.getElementById("tableScroll");
-    if (scrollBox) scrollBox.scrollTop = 0;
+    const scrollTop = scrollBox?.scrollTop || 0;
+    if (scrollBox && !preserveScroll) scrollBox.scrollTop = 0;
 
     if (state.filteredCache.length === 0) {
       state.renderedCount = 0;
@@ -1504,9 +1618,10 @@
     }
 
     const { buildSucOpts, buildEstOpts } = getOptionBuilders();
-    const firstChunk = state.filteredCache.slice(0, INITIAL_CHUNK);
+    const firstChunk = state.filteredCache.slice(0, preserveScroll ? Math.max(INITIAL_CHUNK, state.renderedCount) : INITIAL_CHUNK);
     state.renderedCount = firstChunk.length;
     tbody.innerHTML = firstChunk.map((it, index) => renderRowHtml(it, buildSucOpts, buildEstOpts, index)).join("");
+    if (scrollBox && preserveScroll) scrollBox.scrollTop = scrollTop;
     updateFooterInfo();
   }
 
@@ -1693,6 +1808,7 @@
       fb.textContent = `✓ Token verificado correctamente para ${GH_OWNER}/${GH_REPO}.`;
       document.getElementById("btnRemoveToken").classList.remove("hidden");
       renderHeaderAndTabs();
+      loadRemotePendingFromGitHub();
       setTimeout(() => document.getElementById("tokenModal").classList.add("hidden"), 900);
     } catch (e) {
       fb.className = "err-box";
@@ -1800,6 +1916,7 @@
       persistDrafts();
       fb.className = "ok-box";
       fb.textContent = `${totalCount} registro(s) enviados para revisión en Activos Fijos.`;
+      await remotePendingRequest;
       loadRemotePendingFromGitHub();
       setTimeout(() => {
         document.getElementById("pushConfirmModal").classList.add("hidden");
@@ -2303,7 +2420,15 @@
 
     // Edición inline en tabla (delegación de eventos)
     const tbody = document.getElementById("tableBody");
+    tbody.addEventListener("focusout", () => {
+      if (remoteTableRefreshPending) setTimeout(applyRemoteTableRefresh, 0);
+    });
     tbody.addEventListener("click", (e) => {
+      const proposalButton = e.target.closest("[data-view-proposal]");
+      if (proposalButton) {
+        showRemoteChanges(proposalButton, proposalButton.dataset.viewProposal);
+        return;
+      }
       const cancelDeleteBtn = e.target.closest("[data-cancel-delete]");
       if (cancelDeleteBtn) {
         cancelSobranteDeletion(cancelDeleteBtn.dataset.cancelDelete);
@@ -2553,10 +2678,20 @@
     document.getElementById("btnCancelPush").addEventListener("click", () => document.getElementById("pushConfirmModal").classList.add("hidden"));
     document.getElementById("btnConfirmPush").addEventListener("click", confirmPushToGithub);
 
-    document.getElementById("btnViewRemoteChanges").addEventListener("click", showRemoteChanges);
+    const refreshIfVisible = () => {
+      if (!document.hidden && sessionStorage.getItem(SESSION_AUTH_KEY) === "1") loadRemotePendingFromGitHub();
+    };
+    document.addEventListener("visibilitychange", refreshIfVisible);
+    setInterval(refreshIfVisible, 90000);
+    document.getElementById("btnRefreshRemoteChanges").addEventListener("click", async () => {
+      if (await loadRemotePendingFromGitHub() === "ok") {
+        showToast(remotePending.size ? `Cambios recibidos de GitHub: ${remotePending.size} bien(es).` : "GitHub consultado. Sin envíos pendientes.");
+      }
+    });
+    document.getElementById("btnViewRemoteChanges").addEventListener("click", (event) => showRemoteChanges(event.currentTarget));
     document.getElementById("btnCloseRemoteChanges").addEventListener("click", () => {
       document.getElementById("remoteChangesModal").classList.add("hidden");
-      document.getElementById("btnViewRemoteChanges").focus();
+      (remoteChangesTrigger?.isConnected ? remoteChangesTrigger : document.getElementById("btnRefreshRemoteChanges")).focus();
     });
     document.getElementById("btnExportPdf").addEventListener("click", exportVerificationPDF);
     document.getElementById("btnExportExcel").addEventListener("click", exportExcelTable);

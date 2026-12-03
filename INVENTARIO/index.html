@@ -579,6 +579,31 @@
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
+    .remote-preview {
+      display: grid;
+      gap: 3px;
+      width: 100%;
+      max-width: 150px;
+      margin-top: 5px;
+      padding: 5px 7px;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #1e40af;
+      font: inherit;
+      font-size: 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .remote-preview:hover,
+    .remote-preview:focus-visible {
+      border-color: #2563eb;
+    }
+    .remote-preview-value {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .origin-ACTIVO { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
     .origin-OBRA { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
     .origin-CONC { background: #f0f9ff; color: #0369a1; border: 1px solid #bae6fd; }
@@ -991,6 +1016,9 @@
         <button id="btnPushGithub" type="button" class="btn btn-emerald hidden">
           Enviar cambios
         </button>
+        <button id="btnRefreshRemoteChanges" type="button" class="btn btn-ghost-white">
+          Actualizar cambios
+        </button>
         <span class="actions-divider" aria-hidden="true"></span>
         <button id="btnExportPdf" type="button" class="btn btn-rose-outline" style="background:#e11d48; color:#fff; border-color:#be123c;" title="Descargar relación en PDF optimizada para verificación física en campo">
           PDF
@@ -1021,7 +1049,7 @@
     <!-- BANNER DE NOTIFICACIÓN DE CAMBIOS REMOTOS INTEGRADOS -->
     <div id="remoteChangesBanner" class="remote-banner hidden">
       <div class="remote-banner-inner">
-        <span id="remoteBannerText">Hay registros pendientes de conciliación.</span>
+        <span id="remoteBannerText" role="status">Hay registros pendientes de conciliación.</span>
         <button id="btnViewRemoteChanges" type="button" class="btn btn-light">Ver envíos pendientes</button>
       </div>
     </div>
@@ -1370,6 +1398,6 @@
   <script src="./vendor/xlsx.full.min.js"></script>
   <script src="./vendor/jspdf.umd.min.js"></script>
   <script src="./vendor/jspdf.plugin.autotable.min.js"></script>
-  <script src="./app.js?v=29"></script>
+  <script src="./app.js?v=30"></script>
 </body>
 </html>
