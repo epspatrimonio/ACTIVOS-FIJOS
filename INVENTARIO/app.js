@@ -57,6 +57,10 @@
   }
 
   const ESTADOS_INVENTARIO = ["BUENO", "REGULAR", "MALO", "PARA BAJA", "BAJA", "FALTANTE"];
+  const LOCATION_FIELDS = ["id_sucursal", "sucursal", "unidad", "puesto_id", "puesto"];
+  const PERSON_FIELDS = ["cod_personal", "responsable"];
+  const EDITABLE_FIELDS = [...LOCATION_FIELDS, ...PERSON_FIELDS, "estado_activo", "observaciones",
+    "caracteristicas_accesorios", "marca", "modelo", "numero_serie", "color", "observaciones_inventario", "verificado"];
   const state = {
     catalogos: { sucursales: [], puestos: [], personal: [], categorias: [], estados: ESTADOS_INVENTARIO },
     items: [],
@@ -220,14 +224,11 @@
         _changedFields: [],
       };
     }
-    const draft = state.drafts[baseItem.uid];
-    if (!draft) {
-      if (baseItem._remoteSync) {
-        return normalizeItemUnit({ ...baseItem, _isRemoteSync: true, _remoteFile: baseItem._remoteFile });
-      }
-      return normalizeItemUnit(baseItem);
-    }
-    return normalizeItemUnit({ ...baseItem, ...draft, _isModified: true, _changedFields: draft.campos_modificados || [] });
+    const shared = sharedItem(baseItem);
+    const draft = editableDraft(baseItem.uid);
+    if (!draft) return shared;
+    const fields = new Set([...(shared._changedFields || []), ...(draft.campos_modificados || [])]);
+    return normalizeItemUnit({ ...shared, ...draft, _isModified: true, _changedFields: [...fields] });
   }
 
   function getAllWorkingItems() {
@@ -354,12 +355,12 @@
 
   const remotePending = new Map();
   const remoteProposals = new Map();
+  const remoteWorkingFields = new Map();
   const remoteRevisions = new Set();
   const remotePackages = new Map();
   let acknowledgments = {};
   let remotePendingRequest;
-  let remoteTableRefreshPending = false;
-  let remoteChangesTrigger;
+  let refreshAfterEdit = false;
 
   function stableChange(value) {
     if (Array.isArray(value)) return value.map(stableChange);
@@ -380,6 +381,27 @@
     return JSON.stringify(stableChange(change));
   }
 
+  function modificationEntry(draft) {
+    const { sucursal_original, ...fields } = draft;
+    return { ...fields, tipo_operacion: "MODIFICACION" };
+  }
+
+  function editableDraft(uid) {
+    const draft = state.drafts[uid];
+    if (!draft) return null;
+    const revision = revisionText(modificationEntry(draft));
+    return revision === sentDrafts[uid] || remoteRevisions.has(revision) ? null : draft;
+  }
+
+  function sharedItem(base) {
+    const fields = remoteWorkingFields.get(base.uid);
+    const sent = state.drafts[base.uid];
+    if (sent && !editableDraft(base.uid) && !remoteProposals.has(base.uid)) {
+      return normalizeItemUnit({ ...base, ...sent, _changedFields: sent.campos_modificados || [] });
+    }
+    return normalizeItemUnit(fields ? { ...base, ...fields, _changedFields: Object.keys(fields) } : base);
+  }
+
   function unsentChanges(built) {
     return (built?.payload.cambios || []).filter((change) => {
       const revision = revisionText(change);
@@ -389,11 +411,15 @@
 
   async function loadAcknowledgedChanges() {
     try {
-      acknowledgments = await fetchJsonWithFallback("sincronizacion_campo.json");
+      await applyAcknowledgedChanges(await fetchJsonWithFallback("sincronizacion_campo.json"));
     } catch (error) {
       return;
     }
-    const processed = acknowledgments.operaciones || {};
+  }
+
+  async function applyAcknowledgedChanges(receipts) {
+    acknowledgments = receipts;
+    const processed = receipts.operaciones || {};
     const built = buildChangesPayload(false);
     if (!built) return;
     const fingerprints = await Promise.all(built.payload.cambios.map(async (entry) => {
@@ -482,12 +508,26 @@
         remotePackages.set(sha, proposals);
         return proposals;
       }));
+      const receivedConfirmation = revisionText(receipts) !== revisionText(acknowledgments);
+      const updatedItems = receivedConfirmation ? await fetchJsonWithFallback("inventario_unificado.json") : null;
+      if (receivedConfirmation && !Array.isArray(updatedItems)) throw new Error("La base de Inventario no está disponible.");
+      if (document.activeElement?.closest("#tableBody input, #tableBody select")) {
+        refreshAfterEdit = true;
+        return "deferred";
+      }
+      if (updatedItems) {
+        state.items = updatedItems;
+        currentItems.clear();
+        updatedItems.forEach((item) => currentItems.set(item.uid, item));
+        await applyAcknowledgedChanges(receipts);
+      }
       const activeShas = new Set(pending.map((file) => file.sha));
       for (const sha of remotePackages.keys()) if (!activeShas.has(sha)) remotePackages.delete(sha);
       const unavailable = packages.filter((result) => result.status === "rejected").length;
       const previousProposals = new Map(remoteProposals);
       remotePending.clear();
       remoteProposals.clear();
+      remoteWorkingFields.clear();
       remoteRevisions.clear();
       for (const proposal of packages.flatMap((result) => result.value || [])) {
         const { entry, fingerprint } = proposal;
@@ -503,29 +543,27 @@
         [entry.id_sucursal, current?.id_sucursal].filter(Boolean).forEach((id) => branches.add(String(id)));
         remotePending.set(entry.uid, branches);
       }
+      let conflictingAssets = 0;
+      for (const [uid, proposals] of remoteProposals) {
+        const base = currentItems.get(uid);
+        if (!base) continue;
+        const { values, conflicts } = projectRemoteFields(base, proposals);
+        if (conflicts.size) conflictingAssets++;
+        if (Object.keys(values).length) remoteWorkingFields.set(uid, values);
+      }
       label.textContent = [remotePending.size
         ? `${remotePending.size} bien(es) con cambios enviados, pendientes de revisión en Activos Fijos.`
-        : "", unavailable ? `${unavailable} envío(s) sin cargar. Vuelve a consultar GitHub.` : ""].filter(Boolean).join(" ");
+        : "", conflictingAssets ? `${conflictingAssets} bien(es) con propuestas incompatibles. Consulta los envíos pendientes.` : "",
+        unavailable ? `${unavailable} envío(s) sin cargar. Vuelve a consultar GitHub.` : ""].filter(Boolean).join(" ");
       banner.classList.toggle("hidden", !remotePending.size && !unavailable);
       document.getElementById("btnViewRemoteChanges").classList.toggle("hidden", !remotePending.size);
       renderHeaderAndTabs();
       refreshDynamicFilters();
-      const needsReorder = previousProposals.size !== remotePending.size ||
-        [...previousProposals.keys()].some((uid) => !remotePending.has(uid));
-      if (needsReorder && (state.filterModified || state.sortMode === "MODIFICADOS")) {
-        remoteTableRefreshPending = true;
-        applyRemoteTableRefresh();
-      }
-      document.querySelectorAll("#tableBody tr[data-uid]").forEach((row) => {
-        const previous = previousProposals.get(row.dataset.uid) || [];
-        const current = remoteProposals.get(row.dataset.uid) || [];
-        if (previous.length !== current.length || previous.some((proposal, index) => proposal.entry !== current[index].entry)) {
-          const values = remoteValuesByField(current);
-          row.querySelectorAll("[data-remote-field]").forEach((slot) => {
-            slot.innerHTML = renderRemoteField(slot.dataset.remoteField, values);
-          });
-        }
-      });
+      const proposalsChanged = previousProposals.size !== remoteProposals.size ||
+        [...remoteProposals].some(([uid, proposals]) =>
+          proposals.length !== previousProposals.get(uid)?.length ||
+          proposals.some((proposal, index) => proposal.entry !== previousProposals.get(uid)[index].entry));
+      if (updatedItems || proposalsChanged) renderTable(true);
       return unavailable ? "partial" : "ok";
     } catch (error) {
       console.warn("No se pudo consultar la cola de Inventario de Campo:", error);
@@ -543,9 +581,6 @@
     categoria: "Categoría", subcategoria: "Subcategoría",
     observaciones_inventario: "Observaciones", observaciones: "Observaciones",
     caracteristicas_accesorios: "Características", verificado: "Verificado",
-  };
-  const remoteFieldAliases = {
-    sucursal: "id_sucursal", puesto: "puesto_id", cod_personal: "responsable", observaciones: "observaciones_inventario",
   };
 
   function remoteFields({ entry, current }) {
@@ -565,56 +600,58 @@
     return keys.filter((key) => Object.hasOwn(remoteFieldLabels, key) && Object.hasOwn(entry, key) &&
       !(Object.hasOwn(preferred, key) && keys.includes(preferred[key]) && Object.hasOwn(entry, preferred[key])))
       .map((key) => ({
-        field: remoteFieldAliases[key] || key,
         label: remoteFieldLabels[key],
         before: format(key, current?.[key] ?? (key === "observaciones_inventario" ? current?.observaciones : undefined)),
         after: format(key, entry[key]),
       }));
   }
 
-  function remoteValuesByField(proposals) {
-    const values = new Map();
-    for (const proposal of proposals) {
-      for (const { field, after } of remoteFields(proposal)) {
-        if (!values.has(field)) values.set(field, new Set());
-        values.get(field).add(after);
+  function projectRemoteFields(base, proposals) {
+    const original = normalizeItemUnit(base);
+    const values = {};
+    const conflicts = new Set();
+    const ordered = proposals.filter(({ entry }) => entry.tipo_operacion === "MODIFICACION")
+      .sort((a, b) => String(a.sentAt || "").localeCompare(String(b.sentAt || "")));
+    for (const { entry } of ordered) {
+      const changed = Array.isArray(entry.campos_modificados) ? entry.campos_modificados : EDITABLE_FIELDS;
+      for (const key of EDITABLE_FIELDS) {
+        if (!changed.includes(key) || !Object.hasOwn(entry, key)) continue;
+        const field = key === "observaciones" ? "observaciones_inventario" : key;
+        if (key !== field && changed.includes(field) && Object.hasOwn(entry, field)) continue;
+        const initial = draftFieldValue(original, field);
+        const pending = Object.hasOwn(values, field) ? values[field] : initial;
+        const before = entry.valores_base && Object.hasOwn(entry.valores_base, key) ? entry.valores_base[key] : initial;
+        if (normalizedDraftValue(field, pending) === normalizedDraftValue(field, entry[key])) continue;
+        if (normalizedDraftValue(field, pending) !== normalizedDraftValue(field, before)) {
+          conflicts.add(field);
+        } else {
+          values[field] = entry[key];
+        }
       }
     }
-    return values;
+    for (const group of [LOCATION_FIELDS, PERSON_FIELDS]) {
+      if (group.some((field) => conflicts.has(field))) group.forEach((field) => delete values[field]);
+    }
+    for (const field of conflicts) delete values[field];
+    return { values, conflicts };
   }
 
-  function renderRemoteField(field, values) {
-    const proposals = values.get(field);
-    if (!proposals?.size) return "";
-    const label = remoteFieldLabels[field];
-    const status = proposals.size === 1 ? "Pendiente" : `${proposals.size} valores pendientes`;
-    const summary = [...proposals].map((value) =>
-      `<span class="remote-field-value" title="${escapeHtml(value)}">${escapeHtml(value)}</span>`).join("");
-    return `<button type="button" class="remote-field" data-view-remote-field="${field}" title="Comparar ${escapeHtml(label)}">
-      <span class="remote-field-status">${escapeHtml(label)} · ${status}</span>${summary}
-    </button>`;
-  }
-
-  function showRemoteChanges(trigger, uid, field) {
-    const proposals = uid ? remoteProposals.get(uid) || [] : [...remoteProposals.values()].flat();
-    document.getElementById("remoteChangesTitle").textContent = field ? `${remoteFieldLabels[field]} pendiente de revisión` : "Envíos pendientes de revisión";
+  function showRemoteChanges() {
+    const proposals = [...remoteProposals.values()].flat();
     const rows = [...proposals].sort((a, b) => String(b.sentAt || "").localeCompare(String(a.sentAt || "")));
     document.getElementById("remoteChangesList").innerHTML = rows.map(({ entry, current, sentAt }) => {
-      const fields = remoteFields({ entry, current }).filter((change) => !field || change.field === field);
-      if (field && !fields.length) return "";
       const fieldDate = entry.updated_at || entry.deleted_at || entry.created_at;
       const date = new Date(fieldDate || sentAt || "");
       const when = Number.isNaN(date.getTime()) ? "Sin fecha registrada" :
         `${fieldDate ? "Cambio" : "Envío"} ${date.toLocaleString("es-PE", { timeZone: "America/Lima" })}`;
       const description = entry.denominacion || current?.denominacion || "";
-      const details = fields.map(({ label, before, after }) =>
+      const details = remoteFields({ entry, current }).map(({ label, before, after }) =>
         `<li><strong>${escapeHtml(label)}</strong> · ${current ? `Vigente: ${escapeHtml(before)} · ` : ""}Propuesto: ${escapeHtml(after)}</li>`).join("");
       const operation = entry.tipo_operacion === "ELIMINACION_SOBRANTE" ? "Baja solicitada" :
         entry.tipo_operacion?.startsWith("ALTA_") ? "Alta solicitada" : "Modificación";
       const branch = state.sucursalById.get(Number(entry.id_sucursal || current?.id_sucursal))?.sucursal;
-      return `<details class="info-box"${uid ? " open" : ""}><summary><strong>${escapeHtml(description || entry.uid)}</strong> · ${escapeHtml(entry.cod_patrimonial || "")} · ${escapeHtml(operation)} · ${escapeHtml(branch || "")} · ${escapeHtml(when)}</summary>${details ? `<ul>${details}</ul>` : ""}</details>`;
+      return `<details class="info-box"><summary><strong>${escapeHtml(description || entry.uid)}</strong> · ${escapeHtml(entry.cod_patrimonial || "")} · ${escapeHtml(operation)} · ${escapeHtml(branch || "")} · ${escapeHtml(when)}</summary>${details ? `<ul>${details}</ul>` : ""}</details>`;
     }).join("") || "<p>Este envío ya no figura como pendiente.</p>";
-    remoteChangesTrigger = trigger;
     document.getElementById("remoteChangesModal").classList.remove("hidden");
     document.getElementById("btnCloseRemoteChanges").focus();
   }
@@ -1192,6 +1229,12 @@
     return String(value ?? "").trim();
   }
 
+  function draftFieldValue(item, field) {
+    if (field === "verificado") return item.verificado ?? false;
+    if (field === "observaciones_inventario") return item.observaciones_inventario ?? item.observaciones ?? "";
+    return item[field] ?? "";
+  }
+
   function updateField(uid, fieldUpdates) {
     if (state.deletions[uid]) return;
     const newIdx = state.newItems.findIndex((x) => x.uid === uid);
@@ -1214,8 +1257,9 @@
 
     const base = state.items.find((x) => x.uid === uid);
     if (!base) return;
-    const original = normalizeItemUnit(base);
-    const prevDraft = state.drafts[uid] || {
+    const original = sharedItem(base);
+    const editing = editableDraft(uid);
+    const prevDraft = editing || {
       uid: base.uid,
       origen_tabla: base.origen_tabla,
       id_regularizacion: base.id_regularizacion || null,
@@ -1223,32 +1267,25 @@
       sucursal_original: base.sucursal || "",
     };
 
-    const nextDraft = { ...prevDraft, ...fieldUpdates };
+    const nextDraft = { ...prevDraft };
     const previousValues = { ...prevDraft.valores_base };
-
-    const trackedKeys = [
-      "id_sucursal", "sucursal", "unidad", "puesto_id", "puesto",
-      "cod_personal", "responsable", "estado_activo", "observaciones",
-      "caracteristicas_accesorios", "marca", "modelo", "numero_serie", "color", "observaciones_inventario", "verificado"
-    ];
-    const changedFields = [];
-    trackedKeys.forEach((k) => {
-      if (k in nextDraft) {
-        const origVal = original[k] ?? (k === "verificado" ? false : (k === "observaciones_inventario" ? (base.observaciones || "") : ""));
-        const newVal = nextDraft[k];
-        if (normalizedDraftValue(k, origVal) !== normalizedDraftValue(k, newVal)) {
-          changedFields.push(k);
-          if (!Object.hasOwn(previousValues, k) && !(prevDraft.campos_modificados || []).includes(k)) {
-            previousValues[k] = origVal;
-          }
-        } else {
-          delete nextDraft[k];
-          delete previousValues[k];
-        }
+    for (const key of EDITABLE_FIELDS) {
+      if (!Object.hasOwn(fieldUpdates, key)) continue;
+      const before = draftFieldValue(original, key);
+      const current = Object.hasOwn(nextDraft, key) ? nextDraft[key] : before;
+      const after = fieldUpdates[key];
+      if (normalizedDraftValue(key, current) === normalizedDraftValue(key, after)) continue;
+      if (normalizedDraftValue(key, before) === normalizedDraftValue(key, after)) {
+        delete nextDraft[key];
+        delete previousValues[key];
+      } else {
+        if (!Object.hasOwn(nextDraft, key)) previousValues[key] = before;
+        nextDraft[key] = after;
       }
-    });
-
+    }
+    const changedFields = EDITABLE_FIELDS.filter((key) => Object.hasOwn(nextDraft, key));
     if (changedFields.length === 0) {
+      if (!editing) return;
       delete state.drafts[uid];
     } else {
       nextDraft.campos_modificados = changedFields;
@@ -1339,7 +1376,7 @@
       const editCnt = state.items.reduce((acc, base) => {
         const d = state.drafts[base.uid];
         if (!d) return acc;
-        const effSuc = d.id_sucursal !== undefined ? d.id_sucursal : base.id_sucursal;
+        const effSuc = d.id_sucursal !== undefined ? d.id_sucursal : sharedItem(base).id_sucursal;
         const original = state.sucursalById.get(Number(sucId))?.sucursal;
         if (String(effSuc) === String(sucId) || String(base.id_sucursal) === String(sucId) ||
             (original && normText(d.sucursal_original) === normText(original))) return acc + 1;
@@ -1385,8 +1422,9 @@
       }
     }
 
+    const workingItems = getAllWorkingItems();
     const sucCounts = new Map();
-    state.items.forEach((eff) => {
+    workingItems.forEach((eff) => {
       const sid = String(eff.id_sucursal || "");
       sucCounts.set(sid, (sucCounts.get(sid) || 0) + 1);
     });
@@ -1394,7 +1432,7 @@
     const tabsHtml = [
       `<button type="button" class="suc-tab ${state.activeSucursalId === "ALL" ? "active" : ""}" data-suc="ALL">
         <span>TODAS LAS SUCURSALES</span>
-        <span class="suc-count">${state.items.length}</span>
+        <span class="suc-count">${workingItems.length}</span>
         ${totalMod + queuedOnly.length > 0 ? `<span class="suc-mod-badge">✏️ ${totalMod + queuedOnly.length}</span>` : ""}
       </button>`,
       ...state.catalogos.sucursales.map((s) => {
@@ -1461,11 +1499,9 @@
   function renderRowHtml(it, buildSucOpts, buildEstOpts, index) {
     const isNew = Boolean(it._isNew);
     const isPendingDeletion = Boolean(it._isPendingDeletion);
-    const draft = state.drafts[it.uid];
+    const draft = editableDraft(it.uid);
     const chSet = new Set(it._changedFields || []);
     const isSelected = state.selectedUids.has(it.uid);
-    const remoteValues = remoteValuesByField(remoteProposals.get(it.uid) || []);
-    const remoteSlot = (field) => `<div data-remote-field="${field}">${renderRemoteField(field, remoteValues)}</div>`;
 
     const ctx = getContextForSucursal(it.id_sucursal);
     const unidades = getUnidadesForContext(ctx);
@@ -1512,54 +1548,43 @@
         </td>
         <td>
           <div style="font-weight:800; color:#0f172a; line-height:1.28;">${escapeHtml(it.denominacion)}</div>
-          ${remoteSlot("denominacion")}
           <div style="font-size:10px; color:#64748b; margin-top:3px;">${escapeHtml(it.subcategoria || "Sin subcategoría")}</div>
-          ${remoteSlot("subcategoria")}
           <div style="font-size:10px; color:#64748b;">${escapeHtml(it.categoria || "Sin categoría")}</div>
-          ${remoteSlot("categoria")}
           <div style="font-size:10px; color:#64748b; margin-top:3px; display:flex; flex-wrap:wrap; align-items:center; gap:5px;">
             ${it.placa ? `<span style="background:#fef3c7; padding:1px 5px; border-radius:4px; font-weight:800; color:#92400e; border:1px solid #fde68a;">PLACA: ${escapeHtml(it.placa)}</span>` : ""}
             ${it.propietario_manual ? `<span style="color:#4338ca; font-weight:700;">Prop: ${escapeHtml(it.propietario_manual)}</span>` : ""}
           </div>
-          ${remoteSlot("placa")}
         </td>
         <td>
           <div class="spec-grid">
             <div class="spec-field">
               <span class="spec-lbl">Marca</span>
               <input type="text" class="cell-input spec-input ${chSet.has("marca") ? "cell-changed" : ""}" data-field="marca" value="${escapeHtml(it.marca || "")}" placeholder="S/M" ${isPendingDeletion ? "disabled" : ""} />
-              ${remoteSlot("marca")}
             </div>
             <div class="spec-field">
               <span class="spec-lbl">Modelo</span>
               <input type="text" class="cell-input spec-input ${chSet.has("modelo") ? "cell-changed" : ""}" data-field="modelo" value="${escapeHtml(it.modelo || "")}" placeholder="S/M" ${isPendingDeletion ? "disabled" : ""} />
-              ${remoteSlot("modelo")}
             </div>
             <div class="spec-field">
               <span class="spec-lbl">Serie</span>
               <input type="text" class="cell-input spec-input spec-mono ${chSet.has("numero_serie") ? "cell-changed" : ""}" data-field="numero_serie" value="${escapeHtml(it.numero_serie || "")}" placeholder="S/S" ${isPendingDeletion ? "disabled" : ""} />
-              ${remoteSlot("numero_serie")}
             </div>
             <div class="spec-field">
               <span class="spec-lbl">Color</span>
               <input type="text" class="cell-input spec-input ${chSet.has("color") ? "cell-changed" : ""}" data-field="color" value="${escapeHtml(it.color || "")}" placeholder="Color" ${isPendingDeletion ? "disabled" : ""} />
-              ${remoteSlot("color")}
             </div>
           </div>
-          ${remoteSlot("caracteristicas_accesorios")}
         </td>
         <td>
           <select class="cell-select ${chSet.has("id_sucursal") ? "cell-changed" : ""}" data-field="id_sucursal" ${isPendingDeletion ? "disabled" : ""}>
             ${buildSucOpts(it.id_sucursal)}
           </select>
-          ${remoteSlot("id_sucursal")}
         </td>
         <td>
           <select class="cell-select ${chSet.has("unidad") ? "cell-changed" : ""}" data-field="unidad" ${isPendingDeletion ? "disabled" : ""}>
             <option value="">— Seleccionar Unidad —</option>
             ${unitList.map((u) => `<option value="${escapeHtml(u)}" ${u === currUni ? "selected" : ""}>${escapeHtml(u)}</option>`).join("")}
           </select>
-          ${remoteSlot("unidad")}
         </td>
         <td>
           <select class="cell-select ${chSet.has("puesto_id") ? "cell-changed" : ""}" data-field="puesto_id" ${isPendingDeletion ? "disabled" : ""}>
@@ -1567,7 +1592,6 @@
             ${puestoRegistradoFueraCatalogo ? `<option value="${escapeHtml(String(it.puesto_id || ""))}" selected disabled>${escapeHtml(it.puesto)} (registrado)</option>` : ""}
             ${puestos.map((p) => `<option value="${p.puesto_id}" ${String(p.puesto_id) === String(it.puesto_id || "") ? "selected" : ""}>${currUni ? escapeHtml(p.puesto) : `${escapeHtml(p.departamento)} · ${escapeHtml(p.puesto)}`}</option>`).join("")}
           </select>
-          ${remoteSlot("puesto_id")}
         </td>
         <td>
           ${esObraEnCurso(it) ? '<div style="font-weight:800;color:#075985;">OAD</div><div style="font-size:10px;color:#64748b;">Gerencia Operacional · Custodio (opcional)</div>' : ''}
@@ -1581,17 +1605,14 @@
             title="${respValid ? (esObraEnCurso(it) ? 'Custodio, si corresponde' : 'Seleccione del padrón oficial') : 'Nombre no coincide exactamente con el padrón oficial'}"
             ${isPendingDeletion ? "disabled" : ""}
           />
-          ${remoteSlot("responsable")}
         </td>
         <td>
           <select class="cell-select ${estClass} ${chSet.has("estado_activo") ? "cell-changed" : ""}" data-field="estado_activo" ${isPendingDeletion ? "disabled" : ""}>
             ${buildEstOpts(it.estado_activo)}
           </select>
-          ${remoteSlot("estado_activo")}
         </td>
         <td>
-          <input type="checkbox" class="verification-check" data-field="verificado" ${it.verificado ? "checked" : ""} ${isPendingDeletion ? "disabled" : ""} aria-label="Bien encontrado en campo" />
-          ${remoteSlot("verificado")}
+          <input type="checkbox" class="verification-check ${chSet.has("verificado") ? "cell-changed" : ""}" data-field="verificado" ${it.verificado ? "checked" : ""} ${isPendingDeletion ? "disabled" : ""} aria-label="Bien encontrado en campo" />
         </td>
         <td>
           <input
@@ -1602,7 +1623,6 @@
             placeholder="Observación..."
             ${isPendingDeletion ? "disabled" : ""}
           />
-          ${remoteSlot(obsFieldKey)}
         </td>
       </tr>
     `;
@@ -1634,13 +1654,7 @@
     }
   }
 
-  function applyRemoteTableRefresh() {
-    if (!remoteTableRefreshPending || document.activeElement?.closest("#tableBody input, #tableBody select")) return;
-    renderTable(true);
-  }
-
   function renderTable(preserveScroll = false) {
-    remoteTableRefreshPending = false;
     cachedOptionBuilders = null;
     state.filteredCache = getFilteredItems();
     const tbody = document.getElementById("tableBody");
@@ -1725,7 +1739,7 @@
       targetDrafts = allDrafts.filter((d) => {
         const base = state.items.find((x) => x.uid === d.uid);
         if (!base) return false;
-        const effSuc = d.id_sucursal !== undefined ? d.id_sucursal : base.id_sucursal;
+        const effSuc = d.id_sucursal !== undefined ? d.id_sucursal : sharedItem(base).id_sucursal;
         return String(effSuc) === String(state.activeSucursalId) || String(base.id_sucursal) === String(state.activeSucursalId);
       });
       targetNews = state.newItems.filter((n) => String(n.id_sucursal || "") === String(state.activeSucursalId));
@@ -1737,11 +1751,7 @@
     const totalCount = targetDrafts.length + targetNews.length + targetDeletions.length;
     if (totalCount === 0) return null;
 
-    const mappedDrafts = targetDrafts.map((d) => {
-      const copy = { ...d, tipo_operacion: "MODIFICACION" };
-      delete copy.sucursal_original;
-      return copy;
-    });
+    const mappedDrafts = targetDrafts.map(modificationEntry);
     const mappedNews = targetNews.map((n) => ({
       uid: n.uid,
       tipo_operacion: `ALTA_${n.sub_modulo || "SOBRANTE"}`,
@@ -2459,14 +2469,14 @@
     // Edición inline en tabla (delegación de eventos)
     const tbody = document.getElementById("tableBody");
     tbody.addEventListener("focusout", () => {
-      if (remoteTableRefreshPending) setTimeout(applyRemoteTableRefresh, 0);
+      if (!refreshAfterEdit) return;
+      setTimeout(() => {
+        if (document.activeElement?.closest("#tableBody input, #tableBody select")) return;
+        refreshAfterEdit = false;
+        loadRemotePendingFromGitHub();
+      }, 0);
     });
     tbody.addEventListener("click", (e) => {
-      const proposalButton = e.target.closest("[data-view-remote-field]");
-      if (proposalButton) {
-        showRemoteChanges(proposalButton, proposalButton.closest("tr").dataset.uid, proposalButton.dataset.viewRemoteField);
-        return;
-      }
       const cancelDeleteBtn = e.target.closest("[data-cancel-delete]");
       if (cancelDeleteBtn) {
         cancelSobranteDeletion(cancelDeleteBtn.dataset.cancelDelete);
@@ -2726,10 +2736,10 @@
         showToast(remotePending.size ? `Cambios recibidos de GitHub: ${remotePending.size} bien(es).` : "GitHub consultado. Sin envíos pendientes.");
       }
     });
-    document.getElementById("btnViewRemoteChanges").addEventListener("click", (event) => showRemoteChanges(event.currentTarget));
+    document.getElementById("btnViewRemoteChanges").addEventListener("click", showRemoteChanges);
     document.getElementById("btnCloseRemoteChanges").addEventListener("click", () => {
       document.getElementById("remoteChangesModal").classList.add("hidden");
-      (remoteChangesTrigger?.isConnected ? remoteChangesTrigger : document.getElementById("btnRefreshRemoteChanges")).focus();
+      (remotePending.size ? document.getElementById("btnViewRemoteChanges") : document.getElementById("btnRefreshRemoteChanges")).focus();
     });
     document.getElementById("btnExportPdf").addEventListener("click", exportVerificationPDF);
     document.getElementById("btnExportExcel").addEventListener("click", exportExcelTable);
