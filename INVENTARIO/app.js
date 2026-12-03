@@ -326,6 +326,7 @@
         metaEl.textContent = `${state.items.length} bienes inventariados · ${state.catalogos.sucursales.length} sucursales activas · Corte: ${fechaTxt}`;
       }
 
+      await loadAcknowledgedChanges();
       populateStaticSelects();
       renderAll();
       loadRemotePendingFromGitHub();
@@ -337,123 +338,86 @@
     }
   }
 
-  let remotePendingLoaded = false;
-  let remotePendingCount = 0;
+  const remotePending = new Map();
+  let acknowledgments = {};
 
-  async function loadRemotePendingFromGitHub() {
-    if (remotePendingLoaded) return;
-    try {
-      const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/INVENTARIO/pendientes?ref=${GH_BRANCH}&_t=${Date.now()}`;
-      const res = await fetch(apiUrl, {
-        headers: { Accept: "application/vnd.github+json" },
-        cache: "no-store",
-      });
-      if (!res.ok) return;
-      const files = await res.json();
-      if (!Array.isArray(files) || files.length === 0) return;
-
-      const jsonFiles = files.filter((f) => f.name && f.name.toLowerCase().endsWith(".json"))
-        .sort((a, b) => ((a.name.match(/_(\d{14})/) || [])[1] || "").localeCompare((b.name.match(/_(\d{14})/) || [])[1] || ""));
-      if (jsonFiles.length === 0) return;
-
-      let appliedModCount = 0;
-      let appliedNewCount = 0;
-
-      for (const fileObj of jsonFiles) {
-        try {
-          const rawUrl = fileObj.download_url || `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/${GH_BRANCH}/INVENTARIO/pendientes/${fileObj.name}?_t=${Date.now()}`;
-          const fRes = await fetch(rawUrl, { cache: "no-store" });
-          if (!fRes.ok) continue;
-          const pkg = await fRes.json();
-          const list = Array.isArray(pkg.cambios) ? pkg.cambios : [];
-
-          list.forEach((entry) => {
-            if (!entry || !entry.uid) return;
-            const op = String(entry.tipo_operacion || "");
-
-            if (op.startsWith("ALTA_") || entry.origen_tabla === "NUEVO_CAMPO") {
-              const exists = state.items.some((it) => it.uid === entry.uid) || state.newItems.some((n) => n.uid === entry.uid);
-              if (!exists) {
-                const newObj = {
-                  uid: entry.uid,
-                  origen_tabla: "NUEVO_CAMPO",
-                  tipo_origen: entry.sub_modulo || "SOBRANTE",
-                  sub_modulo: entry.sub_modulo || "SOBRANTE",
-                  cod_patrimonial: entry.cod_patrimonial || entry.uid,
-                  cod_categoria: entry.cod_categoria,
-                  categoria: entry.categoria || "",
-                  subcategoria: entry.subcategoria || "",
-                  denominacion: entry.denominacion || "",
-                  id_sucursal: entry.id_sucursal,
-                  sucursal: entry.sucursal || "",
-                  unidad: entry.unidad || "",
-                  puesto_id: entry.puesto_id || null,
-                  puesto: entry.puesto || "",
-                  cod_personal: entry.cod_personal || "",
-                  responsable: entry.responsable || "Sin Asignar",
-                  propietario_manual: entry.propietario_manual || "",
-                  estado_activo: entry.estado_activo || "REGULAR",
-                  observaciones: entry.observaciones || "",
-                  observaciones_inventario: entry.observaciones_inventario ?? entry.observaciones ?? "",
-                  verificado: Boolean(entry.verificado),
-                  marca: entry.marca || "",
-                  modelo: entry.modelo || "",
-                  numero_serie: entry.numero_serie || "",
-                  color: entry.color || "",
-                  placa: entry.placa || "",
-                  _remoteSync: true,
-                  _remoteFile: fileObj.name,
-                };
-                state.items.push(newObj);
-                appliedNewCount++;
-              }
-            } else {
-              const target = state.items.find((it) => it.uid === entry.uid || it.cod_patrimonial === entry.cod_patrimonial);
-              if (target) {
-                const localDraft = state.drafts[target.uid];
-                const localFields = new Set(localDraft ? localDraft.campos_modificados || [] : []);
-
-                const updatable = [
-                  "marca", "modelo", "numero_serie", "color", "placa",
-                  "id_sucursal", "sucursal", "unidad", "puesto", "puesto_id",
-                  "cod_personal", "responsable", "estado_activo", "observaciones", "caracteristicas_accesorios", "observaciones_inventario", "verificado"
-                ];
-                updatable.forEach((f) => {
-                  if (entry[f] !== undefined && !localFields.has(f)) {
-                    target[f] = entry[f];
-                  }
-                });
-                target._remoteSync = true;
-                target._remoteFile = fileObj.name;
-                appliedModCount++;
-              }
-            }
-          });
-        } catch (e) {
-          console.warn("Error procesando paquete remoto:", fileObj.name, e);
-        }
-      }
-
-      remotePendingLoaded = true;
-      const totalSync = appliedModCount + appliedNewCount;
-      remotePendingCount = totalSync;
-
-      if (totalSync > 0) {
-        showRemoteBanner(totalSync, jsonFiles.length);
-        refreshDynamicFilters();
-        renderAll();
-      }
-    } catch (e) {
-      console.warn("No se pudieron cargar pendientes remotos de GitHub:", e);
+  function stableChange(value) {
+    if (Array.isArray(value)) return value.map(stableChange);
+    if (value && typeof value === "object") {
+      return Object.fromEntries(Object.keys(value).sort().map((key) => [key, stableChange(value[key])]));
     }
+    return value;
   }
 
-  function showRemoteBanner(totalChanges, totalFiles) {
-    const el = document.getElementById("remoteChangesBanner");
-    const txt = document.getElementById("remoteBannerText");
-    if (el && txt) {
-      txt.innerHTML = `<strong>☁️ Sincronizado desde GitHub:</strong> Se integraron <strong>${totalChanges}</strong> modificaciones y altas desde <strong>${totalFiles}</strong> paquete(s) pendientes de campo.`;
-      el.classList.remove("hidden");
+  async function changeFingerprint(entry) {
+    if (!globalThis.crypto?.subtle) return "";
+    const bytes = new TextEncoder().encode(JSON.stringify(stableChange(entry)));
+    const hash = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function loadAcknowledgedChanges() {
+    try {
+      acknowledgments = await fetchJsonWithFallback("sincronizacion_campo.json");
+    } catch (error) {
+      return;
+    }
+    const processed = acknowledgments.operaciones || {};
+    const built = buildChangesPayload(false);
+    if (!built) return;
+    const fingerprints = await Promise.all(built.payload.cambios.map(changeFingerprint));
+    let changed = false;
+    built.payload.cambios.forEach((entry, index) => {
+      if (!processed[fingerprints[index]]) return;
+      const draft = state.drafts[entry.uid];
+      if (entry.tipo_operacion === "MODIFICACION" && draft && draft.updated_at === entry.updated_at) {
+        delete state.drafts[entry.uid];
+        changed = true;
+      }
+      if (entry.tipo_operacion.startsWith("ALTA_")) {
+        state.newItems = state.newItems.filter((item) => item.uid !== entry.uid);
+        changed = true;
+      }
+      if (entry.tipo_operacion === "ELIMINACION_SOBRANTE" && state.deletions[entry.uid]?.deleted_at === entry.deleted_at) {
+        delete state.deletions[entry.uid];
+        changed = true;
+      }
+    });
+    if (changed) persistDrafts();
+  }
+
+  async function loadRemotePendingFromGitHub() {
+    try {
+      const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/INVENTARIO/pendientes?ref=${GH_BRANCH}`;
+      const response = await fetch(apiUrl, { cache: "no-store" });
+      if (!response.ok) return;
+      const files = await response.json();
+      if (!Array.isArray(files)) return;
+      const pending = files.filter((file) => file.download_url && file.name?.endsWith(".json") &&
+        acknowledgments.paquetes?.[file.name] !== file.sha);
+      const currentItems = new Map(state.items.map((item) => [item.uid, item]));
+      await Promise.allSettled(pending.map(async (file) => {
+        const result = await fetch(file.download_url, { cache: "no-store" });
+        if (!result.ok) return;
+        const payload = await result.json();
+        if (!Array.isArray(payload.cambios)) return;
+        await Promise.all(payload.cambios.map(async (entry) => {
+          if (!entry?.uid || acknowledgments.operaciones?.[await changeFingerprint(entry)]) return;
+          const branches = remotePending.get(entry.uid) || new Set();
+          const current = currentItems.get(entry.uid);
+          [entry.id_sucursal, current?.id_sucursal].filter(Boolean).forEach((id) => branches.add(String(id)));
+          remotePending.set(entry.uid, branches);
+        }));
+      }));
+      const banner = document.getElementById("remoteChangesBanner");
+      const label = document.getElementById("remoteBannerText");
+      if (banner && label && remotePending.size) {
+        label.textContent = `${remotePending.size} bien(es) enviados y pendientes de conciliación en Activos Fijos.`;
+        banner.classList.remove("hidden");
+      }
+      renderHeaderAndTabs();
+    } catch (error) {
+      console.warn("No se pudo consultar la cola de Inventario de Campo:", error);
     }
   }
 
@@ -1044,6 +1008,7 @@
     };
 
     const nextDraft = { ...prevDraft, ...fieldUpdates, updated_at: new Date().toISOString() };
+    const previousValues = { ...prevDraft.valores_base };
 
     const trackedKeys = [
       "id_sucursal", "sucursal", "unidad", "puesto_id", "puesto",
@@ -1057,8 +1022,12 @@
         const newVal = nextDraft[k] ?? "";
         if (String(origVal).trim() !== String(newVal).trim()) {
           changedFields.push(k);
+          if (!Object.hasOwn(previousValues, k) && !(prevDraft.campos_modificados || []).includes(k)) {
+            previousValues[k] = origVal;
+          }
         } else {
           delete nextDraft[k];
+          delete previousValues[k];
         }
       }
     });
@@ -1067,6 +1036,8 @@
       delete state.drafts[uid];
     } else {
       nextDraft.campos_modificados = changedFields;
+      if (Object.keys(previousValues).length) nextDraft.valores_base = previousValues;
+      else delete nextDraft.valores_base;
       state.drafts[uid] = nextDraft;
     }
     persistDrafts();
@@ -1142,14 +1113,17 @@
     const allNew = state.newItems;
     const allDeletions = Object.values(state.deletions);
     const totalMod = allDrafts.length + allNew.length + allDeletions.length;
-
+    const localUids = new Set([...allDrafts, ...allNew, ...allDeletions].map((row) => row.uid));
+    const queuedOnly = Array.from(remotePending).filter(([uid]) => !localUids.has(uid));
     const branchModCount = (sucId) => {
       if (sucId === "ALL") return totalMod;
       const editCnt = state.items.reduce((acc, base) => {
         const d = state.drafts[base.uid];
         if (!d) return acc;
         const effSuc = d.id_sucursal !== undefined ? d.id_sucursal : base.id_sucursal;
-        if (String(effSuc) === String(sucId) || String(base.id_sucursal) === String(sucId)) return acc + 1;
+        const original = state.sucursalById.get(Number(sucId))?.sucursal;
+        if (String(effSuc) === String(sucId) || String(base.id_sucursal) === String(sucId) ||
+            (original && normText(d.sucursal_original) === normText(original))) return acc + 1;
         return acc;
       }, 0);
       const newCnt = allNew.reduce((acc, n) => {
@@ -1160,10 +1134,11 @@
         const base = state.items.find((it) => it.uid === d.uid);
         return base && String(base.id_sucursal || "") === String(sucId) ? acc + 1 : acc;
       }, 0);
-      return editCnt + newCnt + delCnt;
+      const remoteCount = queuedOnly.filter(([, branches]) => branches.has(String(sucId))).length;
+      return editCnt + newCnt + delCnt + remoteCount;
     };
 
-    const currentSucMod = branchModCount(state.activeSucursalId);
+    const currentSucMod = buildChangesPayload(true)?.totalCount || 0;
 
     const statusPill = document.getElementById("statusPill");
     if (totalMod > 0) {
@@ -1226,8 +1201,7 @@
     }
 
     const sucCounts = new Map();
-    const workingAll = getAllWorkingItems();
-    workingAll.forEach((eff) => {
+    state.items.forEach((eff) => {
       const sid = String(eff.id_sucursal || "");
       sucCounts.set(sid, (sucCounts.get(sid) || 0) + 1);
     });
@@ -1235,8 +1209,8 @@
     const tabsHtml = [
       `<button type="button" class="suc-tab ${state.activeSucursalId === "ALL" ? "active" : ""}" data-suc="ALL">
         <span>TODAS LAS SUCURSALES</span>
-        <span class="suc-count">${workingAll.length}</span>
-        ${totalMod > 0 ? `<span class="suc-mod-badge">✏️ ${totalMod}</span>` : ""}
+        <span class="suc-count">${state.items.length}</span>
+        ${totalMod + queuedOnly.length > 0 ? `<span class="suc-mod-badge">✏️ ${totalMod + queuedOnly.length}</span>` : ""}
       </button>`,
       ...state.catalogos.sucursales.map((s) => {
         const sid = String(s.id_sucursal);
@@ -1605,29 +1579,6 @@
     return { payload, sucLabel, targetDrafts, targetNews, targetDeletions, totalCount };
   }
 
-  function clearSentChanges(targetDrafts, targetNews, targetDeletions) {
-    targetDrafts.forEach((d) => {
-      const item = state.items.find((it) => it.uid === d.uid);
-      if (item) (d.campos_modificados || []).forEach((key) => { item[key] = d[key]; });
-      delete state.drafts[d.uid];
-    });
-    if (targetNews.length > 0) {
-      const sentNewsUids = new Set(targetNews.map((n) => n.uid));
-      targetNews.forEach((n) => { if (!state.items.some((it) => it.uid === n.uid)) state.items.push({ ...n }); });
-      state.newItems = state.newItems.filter((n) => !sentNewsUids.has(n.uid));
-    }
-    if (targetDeletions.length > 0) {
-      const sentDeletionUids = new Set(targetDeletions.map((d) => d.uid));
-      targetDeletions.forEach((d) => { delete state.deletions[d.uid]; });
-      // La copia compartida se actualiza con la eliminación; reflejarla también
-      // en esta sesión para que el sobrante no reaparezca hasta recargar datos.
-      state.items = state.items.filter((it) => !sentDeletionUids.has(it.uid));
-      sentDeletionUids.forEach((uid) => state.selectedUids.delete(uid));
-    }
-    persistDrafts();
-    renderAll();
-  }
-
   function downloadJsonPackage(onlyActiveSucursal) {
     const built = buildChangesPayload(onlyActiveSucursal);
     if (!built) {
@@ -1758,7 +1709,7 @@
       return;
     }
 
-    const { payload, sucLabel, targetDrafts, targetNews, targetDeletions, totalCount } = built;
+    const { payload, sucLabel, totalCount } = built;
     const slug = normText(sucLabel).replace(/[^A-Z0-9]+/g, "_") || "CAMPO";
     const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 15);
     const filename = `cambios_${slug}_${stamp}.json`;
@@ -1783,7 +1734,7 @@
           "X-GitHub-Api-Version": "2022-11-28",
         },
         body: JSON.stringify({
-          message: `Verificación campo ${sucLabel}: ${totalCount} registro(s) sincronizados`,
+          message: `Verificación campo ${sucLabel}: ${totalCount} registro(s) enviados`,
           content: contentB64,
           branch: GH_BRANCH,
         }),
@@ -1799,52 +1750,7 @@
         throw new Error(errData.message || `Error HTTP ${res.status}`);
       }
 
-      // Fusionar solo los cambios enviados sobre la última versión compartida.
-        const fileRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/INVENTARIO/inventario_unificado.json?ref=${GH_BRANCH}&_t=${Date.now()}`, {
-          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
-        });
-        if (fileRes.ok) {
-          const fileData = await fileRes.json();
-          const currentSha = fileData.sha;
-          if (!fileData.download_url) throw new Error("GitHub no devolvió la dirección del inventario compartido.");
-          const latestRes = await fetch(`${fileData.download_url}${fileData.download_url.includes('?') ? '&' : '?'}_t=${Date.now()}`, { cache: "no-store" });
-          if (!latestRes.ok) throw new Error("No se pudo leer el inventario compartido.");
-          let workingAll = await latestRes.json();
-          if (!Array.isArray(workingAll)) throw new Error("El inventario compartido tiene un formato inválido.");
-          targetDrafts.forEach((draft) => {
-            const target = workingAll.find((it) => it.uid === draft.uid);
-            if (!target) throw new Error(`El bien ${draft.cod_patrimonial || draft.uid} no está en el inventario compartido.`);
-            (draft.campos_modificados || []).forEach((key) => { target[key] = draft[key]; });
-          });
-          targetNews.forEach((item) => {
-            if (workingAll.some((it) => it.uid === item.uid)) throw new Error("El bien nuevo ya existe en el inventario compartido.");
-            const copy = { ...item };
-            delete copy._isModified; delete copy._changedFields; delete copy._isNew;
-            workingAll.push(copy);
-          });
-          const removed = new Set(targetDeletions.map((d) => d.uid));
-          workingAll = workingAll.filter((it) => !removed.has(it.uid));
-          const cleanJsonB64 = utf8ToBase64(JSON.stringify(workingAll, null, 2));
-          const updateRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/INVENTARIO/inventario_unificado.json`, {
-            method: "PUT",
-            headers: {
-              Authorization: `Bearer ${token}`,
-              Accept: "application/vnd.github+json",
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              message: `Actualización automática inventario: ${totalCount} bien(es) modificados/nuevos`,
-              content: cleanJsonB64,
-              sha: currentSha,
-              branch: GH_BRANCH,
-            })
-          });
-          if (!updateRes.ok) throw new Error("El inventario compartido cambió o no se pudo actualizar; vuelve a intentar.");
-        } else throw new Error("No se pudo consultar el inventario compartido.");
-
-      // Limpiar borrador local tras éxito comprobado
-      clearSentChanges(targetDrafts, targetNews, targetDeletions);
-      showToast(`✓ ¡Éxito! ${totalCount} registro(s) sincronizados en GitHub. Ya están disponibles para cualquier equipo.`);
+      showToast(`✓ ${totalCount} registro(s) enviados. Seguirán pendientes hasta que Activos Fijos los concilie.`);
     } catch (e) {
       showToast(`Error al sincronizar con GitHub: ${e.message}`);
     } finally {
@@ -1859,14 +1765,13 @@
     const token = getGhToken();
     if (!token) { openTokenModal(); return; }
     const note = document.getElementById("pushNoteInput").value.trim();
-    const clearAfter = document.getElementById("pushClearAfter").checked;
     const fb = document.getElementById("pushFeedback");
     const btn = document.getElementById("btnConfirmPush");
 
     const built = buildChangesPayload(true, note ? { nota_envio: note } : {});
     if (!built) { showToast("No hay cambios para enviar."); return; }
 
-    const { payload, sucLabel, targetDrafts, targetNews, targetDeletions, totalCount } = built;
+    const { payload, sucLabel, totalCount } = built;
     const slug = normText(sucLabel).replace(/[^A-Z0-9]+/g, "_") || "CAMPO";
     const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 15);
     const filename = `cambios_${slug}_${stamp}.json`;
@@ -1897,9 +1802,6 @@
         throw new Error(errData.message || `Error GitHub API HTTP ${res.status}`);
       }
 
-      if (clearAfter) {
-        clearSentChanges(targetDrafts, targetNews, targetDeletions);
-      }
       fb.className = "ok-box";
       fb.innerHTML = `✓ Enviado a GitHub: <code>${escapeHtml(filename)}</code> (${totalCount} registro(s)). Ya puedes importarlo en la pestaña Inventario del APP Activos Fijos.`;
       setTimeout(() => {
