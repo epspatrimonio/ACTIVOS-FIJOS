@@ -750,7 +750,7 @@
           const blob = normText([
             it.cod_patrimonial, it.denominacion, it.marca, it.modelo, it.numero_serie,
             it.color, it.placa, responsableVisible(it), it.responsable, it.unidad, it.puesto, it.sucursal,
-            it.observaciones, it.caracteristicas_accesorios
+            it.caracteristicas_accesorios
           ].join(" "));
           if (!qTokens.every((t) => blob.includes(t))) return false;
         }
