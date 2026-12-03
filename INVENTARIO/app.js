@@ -72,6 +72,7 @@
     filterPuesto: "",
     filterEstado: "",
     activePill: "ALL",
+    filterModified: false,
     sortMode: "JERARQUICO",
     colSortKey: null,
     colSortDir: "asc",
@@ -416,6 +417,8 @@
         banner.classList.remove("hidden");
       }
       renderHeaderAndTabs();
+      refreshDynamicFilters();
+      if (state.filterModified || state.sortMode === "MODIFICADOS") renderTable();
     } catch (error) {
       console.warn("No se pudo consultar la cola de Inventario de Campo:", error);
     }
@@ -443,16 +446,21 @@
     return String(it[key] || "").trim();
   }
 
-  function filterItemsExcluding(exclude = {}) {
+  function hasPendingChanges(item) {
+    return Boolean(item._isModified || remotePending.has(item.uid));
+  }
+
+  function filterItemsExcluding(exclude = {}, items = getAllWorkingItems()) {
     const qTokens = exclude.search ? [] : normText(state.search).split(/\s+/).filter(Boolean);
     const activeSucId = state.activeSucursalId;
     const activeColKeys = Object.keys(state.colFilters || {}).filter(
       (k) => k !== exclude.colKey && Array.isArray(state.colFilters[k]) && state.colFilters[k].length > 0
     );
 
-    return getAllWorkingItems()
+    return items
       .filter((it) => {
         if (!exclude.sucursal && activeSucId !== "ALL" && String(it.id_sucursal || "") !== String(activeSucId)) return false;
+        if (!exclude.modified && state.filterModified && !hasPendingChanges(it)) return false;
 
         if (!exclude.pill) {
           if (state.activePill === "ACTIVO" && it.origen_tabla !== "ACTIVO") return false;
@@ -463,7 +471,6 @@
             const resp = normText(responsableVisible(it));
             if (resp && resp !== "SIN ASIGNAR" && resp !== "PENDIENTE DE UBICACION") return false;
           }
-          if (state.activePill === "MODIFICADOS" && !it._isModified && !it._remoteSync) return false;
         }
 
         if (!exclude.unidad && state.filterUnidad) {
@@ -771,11 +778,13 @@
 
     let nextVal = currentVal || "";
     if (nextVal === EMPTY_FILTER) {
-      if (emptyCount === 0) nextVal = "";
+      if (emptyCount === 0 && !state.filterModified) nextVal = "";
     } else if (nextVal) {
       const currNorm = normText(nextVal);
-      if (!counts.has(currNorm)) nextVal = "";
-      else nextVal = counts.get(currNorm).value;
+      const option = counts.get(currNorm);
+      if (option) nextVal = option.value;
+      else if (state.filterModified) counts.set(currNorm, { value: nextVal, label: nextVal, count: 0 });
+      else nextVal = "";
     }
 
     const sorted = Array.from(counts.values()).sort((a, b) =>
@@ -789,7 +798,7 @@
             `<option value="${escapeHtml(entry.value)}" ${entry.value === nextVal ? "selected" : ""}>${escapeHtml(entry.label)} (${entry.count})</option>`
         )
       );
-    if (emptyCount > 0) {
+    if (emptyCount > 0 || nextVal === EMPTY_FILTER) {
       opts.push(
         `<option value="${EMPTY_FILTER}" ${nextVal === EMPTY_FILTER ? "selected" : ""}>${escapeHtml(emptyLabel)} (${emptyCount})</option>`
       );
@@ -841,7 +850,6 @@
       CONCILIACION: 0,
       SOBRANTE: 0,
       SIN_RESP: 0,
-      MODIFICADOS: 0,
     };
     pillItems.forEach((it) => {
       if (it.origen_tabla === "ACTIVO") pillCounts.ACTIVO += 1;
@@ -850,7 +858,6 @@
       if (it.sub_modulo === "SOBRANTE") pillCounts.SOBRANTE += 1;
       const resp = normText(responsableVisible(it));
       if (!resp || resp === "SIN ASIGNAR" || resp === "PENDIENTE DE UBICACION") pillCounts.SIN_RESP += 1;
-      if (it._isModified) pillCounts.MODIFICADOS += 1;
     });
 
     document.querySelectorAll("#quickPills .q-pill[data-pill]").forEach((btn) => {
@@ -858,8 +865,13 @@
       const cnt = pillCounts[key] ?? 0;
       const cntSpan = btn.querySelector(".q-pill-cnt");
       if (cntSpan) cntSpan.textContent = `(${cnt})`;
-      btn.disabled = cnt === 0 && key !== "ALL" && key !== "MODIFICADOS" && state.activePill !== key;
+      btn.disabled = cnt === 0 && key !== "ALL" && state.activePill !== key;
     });
+    const modCount = filterItemsExcluding({ modified: true }).filter(hasPendingChanges).length;
+    document.getElementById("modPillCount").textContent = `(${modCount})`;
+    const modifiedButton = document.getElementById("filterModificados");
+    modifiedButton.setAttribute("aria-pressed", String(state.filterModified));
+    modifiedButton.classList.toggle("active", state.filterModified);
   }
 
   function refreshBatchCascadeOptions() {
@@ -952,7 +964,7 @@
         arr.sort((a, b) => cmpText(a.estado_activo, b.estado_activo) || compareJerarquico(a, b));
         break;
       case "MODIFICADOS":
-        arr.sort((a, b) => (Number(Boolean(b._isModified)) - Number(Boolean(a._isModified))) || compareJerarquico(a, b));
+        arr.sort((a, b) => Number(hasPendingChanges(b)) - Number(hasPendingChanges(a)) || compareJerarquico(a, b));
         break;
       case "JERARQUICO":
       default:
@@ -1157,8 +1169,6 @@
       statusPill.textContent = "💾 Sin cambios pendientes";
     }
 
-    const modPillCntEl = document.getElementById("modPillCount");
-    if (modPillCntEl) modPillCntEl.textContent = `(${totalMod})`;
     document.getElementById("btnDownloadBranchJson").disabled = currentSucMod === 0;
     document.getElementById("btnDownloadBranchJson").textContent =
       state.activeSucursalId === "ALL"
@@ -1469,7 +1479,11 @@
     const eff = findWorkingItemByUid(uid);
     if (!eff) return;
     const idx = state.filteredCache.findIndex((x) => x.uid === uid);
-    if (idx === -1) { renderTable(); return; }
+    if (idx === -1 || filterItemsExcluding({}, [eff]).length === 0) {
+      refreshDynamicFilters();
+      renderTable();
+      return;
+    }
     state.filteredCache[idx] = eff;
 
     const tbody = document.getElementById("tableBody");
@@ -1843,7 +1857,7 @@
       "ESTADO": it.estado_activo || "",
       "VERIFICADO": it.verificado ? "SÍ" : "NO",
       "OBSERVACIONES": it.observaciones_inventario ?? it.observaciones ?? "",
-      "MODIFICADO": it._isNew ? "NUEVO" : (it._isModified ? "SI" : "NO"),
+      "MODIFICADO": it._isNew ? "NUEVO" : (hasPendingChanges(it) ? "SI" : "NO"),
       "CAMPOS MODIFICADOS": (it._changedFields || []).join(", "),
     }));
     const ws = window.XLSX.utils.json_to_sheet(rows);
@@ -1914,13 +1928,14 @@
     const [logoData, selloData] = await Promise.all([loadLogoBase64(), loadSelloBase64()]);
     const sucObj = state.activeSucursalId !== "ALL" ? state.sucursalById.get(Number(state.activeSucursalId)) : null;
     const sucTitle = sucObj ? formatSucursalTitle(sucObj.sucursal) : "Todas las Sucursales";
-    const modCount = filtered.filter((x) => x._isModified).length;
+    const modCount = filtered.filter(hasPendingChanges).length;
 
     const filterBadges = [`Sucursal: ${sucTitle}`];
     if (state.filterUnidad) filterBadges.push(`Unidad: ${state.filterUnidad}`);
     if (state.filterPuesto) filterBadges.push(`Puesto: ${state.filterPuesto}`);
     if (state.filterEstado) filterBadges.push(`Estado: ${state.filterEstado}`);
     if (state.activePill !== "ALL") filterBadges.push(`Filtro: ${state.activePill}`);
+    if (state.filterModified) filterBadges.push("Solo modificados");
     const nowStr = new Date().toLocaleString("es-PE");
 
     const drawPageHeader = () => {
@@ -2268,6 +2283,7 @@
       state.filterPuesto = "";
       state.filterEstado = "";
       state.activePill = "ALL";
+      state.filterModified = false;
       state.sortMode = "JERARQUICO";
       state.colSortKey = null;
       state.colSortDir = "asc";
@@ -2279,6 +2295,12 @@
       document.getElementById("sortSelect").value = "JERARQUICO";
       document.querySelectorAll("#quickPills .q-pill").forEach((b) => b.classList.toggle("active", b.dataset.pill === "ALL"));
       updateSortHeaderIndicators();
+      refreshDynamicFilters();
+      renderTable();
+    });
+
+    document.getElementById("filterModificados").addEventListener("click", () => {
+      state.filterModified = !state.filterModified;
       refreshDynamicFilters();
       renderTable();
     });
@@ -2412,12 +2434,7 @@
         rerenderSingleRow(uid);
       } else {
         updateField(uid, { [field]: val });
-        if (state.activePill === "MODIFICADOS" && !state.drafts[uid] && !eff._isNew) {
-          refreshDynamicFilters();
-          renderTable();
-        } else {
-          rerenderSingleRow(uid);
-        }
+        rerenderSingleRow(uid);
       }
     });
 
