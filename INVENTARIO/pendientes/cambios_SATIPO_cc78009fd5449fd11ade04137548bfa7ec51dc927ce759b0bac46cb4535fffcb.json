@@ -1,0 +1,712 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-03T20:52:47.300Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 43,
+  "total_modificaciones": 43,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "JUAN - E",
+  "cambios": [
+    {
+      "uid": "REG:6207",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6207,
+      "cod_patrimonial": "630016020",
+      "observaciones_inventario": "UBIC: VESTIDOR - 630010240",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "VESTIDOR - 630010240"
+      },
+      "updated_at": "2026-12-03T20:23:04.071Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6205",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6205,
+      "cod_patrimonial": "630011076",
+      "observaciones_inventario": "UBIC: VESTIDOR 630010153",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "VESTIDOR 630010153"
+      },
+      "updated_at": "2026-12-03T20:23:06.954Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6233",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6233,
+      "cod_patrimonial": "630016023",
+      "observaciones_inventario": "UBIC: VESTIDOR - 630010269",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "VESTIDOR - 630010269"
+      },
+      "updated_at": "2026-12-03T20:23:10.585Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6232",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6232,
+      "cod_patrimonial": "630016018",
+      "observaciones_inventario": "USO MONITOREO DE CÁMARAS",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "USO PARA MONITOREO DE CÁMARAS"
+      },
+      "updated_at": "2026-12-03T20:23:47.203Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6898",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6898,
+      "cod_patrimonial": "SOB-336-0284",
+      "observaciones_inventario": "VERIFICAR - PMO",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "REVISAR PROCEDENCIA - PMO"
+      },
+      "updated_at": "2026-12-03T20:29:07.875Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6197",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6197,
+      "cod_patrimonial": "620046010",
+      "observaciones_inventario": "VERIFICAR",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "REVISAR"
+      },
+      "updated_at": "2026-12-03T20:27:22.954Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6900",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6900,
+      "cod_patrimonial": "SOB-336-0286",
+      "observaciones_inventario": "VERIFICAR EN SISTEMA",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "REVISAR EN SISTEMA"
+      },
+      "updated_at": "2026-12-03T20:27:30.320Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6228",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6228,
+      "cod_patrimonial": "620036006",
+      "observaciones_inventario": "REVISIÓN TÉCNICA",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "PARA REVISIÓN TÉCNICA"
+      },
+      "updated_at": "2026-12-03T20:47:04.104Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339106005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339106005",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "marca",
+        "modelo",
+        "numero_serie",
+        "color",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "GERENCIA COMERCIAL",
+        "marca": "",
+        "modelo": "",
+        "color": "",
+        "numero_serie": "",
+        "id_sucursal": 60,
+        "sucursal": "SATIPO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-03T20:33:40.851Z",
+      "marca": "EPSON",
+      "modelo": "POWELITE E20",
+      "color": "BLANCO",
+      "numero_serie": "X8B23308557",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "puesto_id": 34,
+      "puesto": "GERENTE GENERAL",
+      "unidad": "GERENCIA GENERAL",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339106008",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339106008",
+      "marca": "EPSON",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "marca",
+        "modelo",
+        "numero_serie",
+        "color",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "marca": "",
+        "modelo": "",
+        "color": "",
+        "numero_serie": "",
+        "id_sucursal": 60,
+        "sucursal": "SATIPO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "observaciones_inventario": "GERENCIA COMERCIAL"
+      },
+      "updated_at": "2026-12-03T20:33:41.794Z",
+      "modelo": "POWELITE E20",
+      "color": "BLANCO",
+      "numero_serie": "X8B23705664",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "puesto_id": 26,
+      "puesto": "GERENTE COMERCIAL",
+      "unidad": "GERENCIA COMERCIAL",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6198",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6198,
+      "cod_patrimonial": "630016001",
+      "observaciones_inventario": "USO - NO SE DA USO",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "SIN USO"
+      },
+      "updated_at": "2026-12-03T20:35:04.608Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6186",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6186,
+      "cod_patrimonial": "620036012",
+      "observaciones_inventario": "USO - NO SE DA USO",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "SIN DAR USO"
+      },
+      "updated_at": "2026-12-03T20:35:22.331Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6849",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6849,
+      "cod_patrimonial": "SOB-333-0096",
+      "observaciones_inventario": "USO - NO SE DA USO",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NO SE DA USO"
+      },
+      "updated_at": "2026-12-03T20:36:32.251Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6850",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6850,
+      "cod_patrimonial": "SOB-333-0097",
+      "observaciones_inventario": "USO - NO SE DA USO",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NO SE DA USO"
+      },
+      "updated_at": "2026-12-03T20:36:34.043Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6851",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6851,
+      "cod_patrimonial": "SOB-333-0098",
+      "observaciones_inventario": "USO - NO SE DA USO",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NO SE DA USO"
+      },
+      "updated_at": "2026-12-03T20:36:36.337Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6187",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6187,
+      "cod_patrimonial": "620036011",
+      "observaciones_inventario": "USO - NO SE DA USO",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NO SE DA USO"
+      },
+      "updated_at": "2026-12-03T20:36:37.395Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6867",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6867,
+      "cod_patrimonial": "SOB-335-0207",
+      "observaciones_inventario": "VERIFICAR",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "ELIMINAR REGISTRO"
+      },
+      "updated_at": "2026-12-03T20:38:36.160Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6230",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6230,
+      "cod_patrimonial": "610056003",
+      "observaciones_inventario": "REVISAR - 600046001",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "COMERCIAL 600046001 / REVISAR"
+      },
+      "updated_at": "2026-12-03T20:39:15.668Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6901",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6901,
+      "cod_patrimonial": "SOB-333-0101",
+      "observaciones_inventario": "REGULARIZAR ENTREGADO POR JEFE DE CALIDAD",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "ENTREGADO POR JEFE DE CALIDAD"
+      },
+      "updated_at": "2026-12-03T20:39:30.299Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:35",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 35,
+      "cod_patrimonial": "410026002",
+      "observaciones_inventario": "REVISIÓN TÉCNICA - UBIC:  PTAP",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "EN LA PTAP - POR REPARAR"
+      },
+      "updated_at": "2026-12-03T20:47:07.628Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6899",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6899,
+      "cod_patrimonial": "SOB-336-0285",
+      "observaciones_inventario": "USO: CAMARA DE SEGURIDAD",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "CAMARA DE SEGURIDAD"
+      },
+      "updated_at": "2026-12-03T20:39:58.868Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6191",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6191,
+      "cod_patrimonial": "620066006",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "MALOGRADO / IRREPARABLE"
+      },
+      "updated_at": "2026-12-03T20:40:44.796Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6204",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6204,
+      "cod_patrimonial": "620046003",
+      "observaciones_inventario": "INSTALADO :PLACA NO-3993",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "INSTALADO EN EL VEHICULO DE PLACA NO-3993"
+      },
+      "updated_at": "2026-12-03T20:41:28.451Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6894",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6894,
+      "cod_patrimonial": "SOB-336-0283",
+      "observaciones_inventario": "REGULARIZAR: DATALOGGER 2023",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "PROYECTO DATALOGGER 2023"
+      },
+      "updated_at": "2026-12-03T20:42:32.580Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6893",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6893,
+      "cod_patrimonial": "SOB-336-0282",
+      "observaciones_inventario": "REGULARIZAR: DATALOGGER 2023",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "PROYECTO DATALOGGER 2023"
+      },
+      "updated_at": "2026-12-03T20:42:49.977Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6890",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6890,
+      "cod_patrimonial": "SOB-336-0279",
+      "observaciones_inventario": "REGULARIZAR: DATALOGGER 2023",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "PROYECTO DATALOGGER 2023"
+      },
+      "updated_at": "2026-12-03T20:42:57.379Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:33",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 33,
+      "cod_patrimonial": "410026001",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T20:43:01.996Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:34",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 34,
+      "cod_patrimonial": "410026003",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T20:43:08.939Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:36",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 36,
+      "cod_patrimonial": "410021004",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T20:43:11.876Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:37",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 37,
+      "cod_patrimonial": "339600002",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA"
+      },
+      "updated_at": "2026-12-03T20:43:17.196Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:38",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 38,
+      "cod_patrimonial": "339600001",
+      "observaciones_inventario": "PMO 2023",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA - PMO 2023"
+      },
+      "updated_at": "2026-12-03T20:43:45.068Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:32",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 32,
+      "cod_patrimonial": "410026000",
+      "observaciones_inventario": "SIN PLACA VISIBLE",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NO TIENE PLACA VISIBLE"
+      },
+      "updated_at": "2026-12-03T20:44:00.256Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620046017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620046017",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NINGUNA 8000W"
+      },
+      "updated_at": "2026-12-03T20:44:10.188Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6180",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6180,
+      "cod_patrimonial": "620066005",
+      "observaciones_inventario": "INOPEREATIVO / IRREPARABLE",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "OBSOLETO POR CORROSIÓN"
+      },
+      "updated_at": "2026-12-03T20:44:23.852Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6859",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6859,
+      "cod_patrimonial": "SOB-333-0099",
+      "observaciones_inventario": "REVISIÓN TÉCNICA",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "REQUIERE REVISIÓN TÉCNICA"
+      },
+      "updated_at": "2026-12-03T20:45:09.204Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6190",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6190,
+      "cod_patrimonial": "620046011",
+      "observaciones_inventario": "REVISIÓN TÉCNICA",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "REQUIERE REVISIÓN TÉCNICA"
+      },
+      "updated_at": "2026-12-03T20:45:20.792Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6203",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6203,
+      "cod_patrimonial": "630016024",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-03T20:45:22.737Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6206",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6206,
+      "cod_patrimonial": "610051034",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-03T20:45:27.212Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6201",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6201,
+      "cod_patrimonial": "630016021",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-03T20:45:34.460Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339106007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339106007",
+      "observaciones_inventario": "PMO 2023",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-03T20:46:11.019Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6865",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6865,
+      "cod_patrimonial": "SOB-335-0205",
+      "observaciones_inventario": "MUEBLE BAJO DE 2 NIVELES",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "BAJO DE 2 NIVELES"
+      },
+      "updated_at": "2026-12-03T20:48:13.684Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6866",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6866,
+      "cod_patrimonial": "SOB-335-0206",
+      "observaciones_inventario": "MUEBLE GRANDE",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "GRANDE"
+      },
+      "updated_at": "2026-12-03T20:48:20.199Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6196",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6196,
+      "cod_patrimonial": "620046007",
+      "observaciones_inventario": "REVISIÓN TÉCNICA",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "FALTA REPARAR"
+      },
+      "updated_at": "2026-12-03T20:48:25.131Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
