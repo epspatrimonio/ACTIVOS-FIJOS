@@ -1,0 +1,733 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-03T14:52:09.549Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 40,
+  "total_modificaciones": 40,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "JUAN EDER A",
+  "cambios": [
+    {
+      "uid": "REG:6189",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6189,
+      "cod_patrimonial": "620046009",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:46:23.360Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6190",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6190,
+      "cod_patrimonial": "620046011",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:46:25.638Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300036002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300036002",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:46:27.517Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300036001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300036001",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:46:28.965Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620046018",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620046018",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:46:31.557Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6180",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6180,
+      "cod_patrimonial": "620066005",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:46:37.998Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6174",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6174,
+      "cod_patrimonial": "320016010",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:46:40.124Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6175",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6175,
+      "cod_patrimonial": "320016011",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:46:42.866Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6176",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6176,
+      "cod_patrimonial": "320016012",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:46:44.149Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6177",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6177,
+      "cod_patrimonial": "320016013",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:46:49.893Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6178",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6178,
+      "cod_patrimonial": "320016014",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:46:51.453Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6179",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6179,
+      "cod_patrimonial": "320016015",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:46:52.734Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300076001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300076001",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:46:54.213Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300076007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300076007",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:46:56.213Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300076008",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300076008",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:47:01.654Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6173",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6173,
+      "cod_patrimonial": "200036000",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:47:03.213Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300076009",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300076009",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:47:04.564Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620046013",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620046013",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:47:05.855Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620046014",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620046014",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:47:14.924Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6188",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6188,
+      "cod_patrimonial": "630016009",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:47:16.982Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6849",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6849,
+      "cod_patrimonial": "SOB-333-0096",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:47:18.262Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6850",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6850,
+      "cod_patrimonial": "SOB-333-0097",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:47:19.617Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6851",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6851,
+      "cod_patrimonial": "SOB-333-0098",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:47:21.764Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620036016",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620036016",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:47:23.019Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6182",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6182,
+      "cod_patrimonial": "620036002",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:47:32.542Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620036017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620036017",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:47:45.204Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300086001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300086001",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:47:55.756Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300086002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300086002",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:47:56.953Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6183",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6183,
+      "cod_patrimonial": "620036004",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:47:58.438Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6186",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6186,
+      "cod_patrimonial": "620036012",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:47:59.714Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620036014",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620036014",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:48:02.014Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300086005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300086005",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:48:03.168Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6181",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6181,
+      "cod_patrimonial": "620036000",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:48:05.318Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6184",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6184,
+      "cod_patrimonial": "620036005",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:48:07.495Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6187",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6187,
+      "cod_patrimonial": "620036011",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:48:08.655Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300086004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300086004",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:48:09.686Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6185",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6185,
+      "cod_patrimonial": "620036003",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:48:10.860Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620036015",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620036015",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:48:12.454Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300086003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300086003",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:48:14.622Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620066011",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620066011",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "updated_at": "2026-12-03T14:48:24.952Z",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L015",
+        "responsable": "LAZO MUÑOZ HENRY NILTON"
+      },
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
