@@ -1,0 +1,37 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-03T21:45:17.554Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 1,
+  "total_modificaciones": 1,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "PRUEBA 10",
+  "cambios": [
+    {
+      "uid": "REG:6222",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6222,
+      "cod_patrimonial": "200086007",
+      "cod_personal": "B026",
+      "responsable": "BOHORQUEZ AGUILAR JUAN EDER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin asignar",
+        "estado_activo": "REGULAR",
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-03T21:45:05.108Z",
+      "estado_activo": "BUENO",
+      "observaciones_inventario": "CUALQUIERA",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
