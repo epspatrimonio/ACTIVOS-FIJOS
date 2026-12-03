@@ -241,6 +241,10 @@
     return news.concat(state.items.map(getEffectiveItem));
   }
 
+  function isPreviousInventoryRecord(item) {
+    return item.origen_tabla === "INVENTARIO_FISICO" || item.origen_tabla === "BIENES_TERCEROS";
+  }
+
   function findWorkingItemByUid(uid) {
     if (state.deletions[uid]) return null;
     const n = state.newItems.find((x) => x.uid === uid);
@@ -523,7 +527,7 @@
           return remotePackages.get(sha).map((proposal) => ({ ...proposal, name, sha }));
         })),
       ]);
-      if (document.activeElement?.closest("#tableBody input, #tableBody select")) {
+      if (document.activeElement?.closest("#tableBody input, #tableBody select, #tableBody textarea")) {
         refreshAfterEdit = true;
         return "deferred";
       }
@@ -1275,7 +1279,7 @@
     }
 
     const base = state.items.find((x) => x.uid === uid);
-    if (!base) return;
+    if (!base || isPreviousInventoryRecord(base)) return;
     const original = sharedItem(base);
     const editing = editableDraft(uid);
     const prevDraft = editing || {
@@ -1518,6 +1522,8 @@
   function renderRowHtml(it, buildSucOpts, buildEstOpts, index) {
     const isNew = Boolean(it._isNew);
     const isPendingDeletion = Boolean(it._isPendingDeletion);
+    const previousInventory = isPreviousInventoryRecord(it);
+    const locked = isPendingDeletion || previousInventory ? "disabled" : "";
     const draft = editableDraft(it.uid);
     const chSet = new Set(it._changedFields || []);
     const isSelected = state.selectedUids.has(it.uid);
@@ -1547,11 +1553,11 @@
       <tr data-uid="${escapeHtml(it.uid)}" class="${isPendingDeletion ? "row-pending-delete" : (isNew ? "row-new" : (draft ? "row-modified" : ""))} ${isSelected ? "row-selected" : ""}">
         <td style="text-align:center; font-weight:700; color:#475569;">${index + 1}</td>
         <td style="text-align:center;">
-          <input type="checkbox" class="row-check" data-uid="${escapeHtml(it.uid)}" ${isSelected ? "checked" : ""} ${isPendingDeletion ? "disabled" : ""} />
+          <input type="checkbox" class="row-check" data-uid="${escapeHtml(it.uid)}" ${isSelected ? "checked" : ""} ${locked} />
         </td>
         <td>
           <span class="code-badge">${escapeHtml(it.cod_patrimonial)}</span><br/>
-          <span class="origin-tag ${originClass}">${escapeHtml(it.tipo_origen || it.origen_tabla)}</span>
+          <span class="origin-tag ${originClass}"${previousInventory ? ' title="Edición disponible en APP Activos Fijos"' : ""}>${escapeHtml(it.tipo_origen || it.origen_tabla)}</span>
           <div class="ingreso-fecha">Ingreso: ${formatFechaIngreso(it.fecha_ingreso)}</div>
           ${isPendingDeletion
             ? `<div><span class="mod-tag" style="background:#fee2e2; color:#b91c1c; border-color:#fca5a5;">ELIMINACIÓN PENDIENTE</span> <button type="button" class="undo-btn" data-cancel-delete="${escapeHtml(it.uid)}" title="Cancelar eliminación">↺ Cancelar</button></div>`
@@ -1578,35 +1584,39 @@
           <div class="spec-grid">
             <div class="spec-field">
               <span class="spec-lbl">Marca</span>
-              <input type="text" class="cell-input spec-input ${chSet.has("marca") ? "cell-changed" : ""}" data-field="marca" value="${escapeHtml(it.marca || "")}" placeholder="S/M" ${isPendingDeletion ? "disabled" : ""} />
+              <input type="text" class="cell-input spec-input ${chSet.has("marca") ? "cell-changed" : ""}" data-field="marca" value="${escapeHtml(it.marca || "")}" placeholder="S/M" ${locked} />
             </div>
             <div class="spec-field">
               <span class="spec-lbl">Modelo</span>
-              <input type="text" class="cell-input spec-input ${chSet.has("modelo") ? "cell-changed" : ""}" data-field="modelo" value="${escapeHtml(it.modelo || "")}" placeholder="S/M" ${isPendingDeletion ? "disabled" : ""} />
+              <input type="text" class="cell-input spec-input ${chSet.has("modelo") ? "cell-changed" : ""}" data-field="modelo" value="${escapeHtml(it.modelo || "")}" placeholder="S/M" ${locked} />
             </div>
             <div class="spec-field">
               <span class="spec-lbl">Serie</span>
-              <input type="text" class="cell-input spec-input spec-mono ${chSet.has("numero_serie") ? "cell-changed" : ""}" data-field="numero_serie" value="${escapeHtml(it.numero_serie || "")}" placeholder="S/S" ${isPendingDeletion ? "disabled" : ""} />
+              <input type="text" class="cell-input spec-input spec-mono ${chSet.has("numero_serie") ? "cell-changed" : ""}" data-field="numero_serie" value="${escapeHtml(it.numero_serie || "")}" placeholder="S/S" ${locked} />
             </div>
             <div class="spec-field">
               <span class="spec-lbl">Color</span>
-              <input type="text" class="cell-input spec-input ${chSet.has("color") ? "cell-changed" : ""}" data-field="color" value="${escapeHtml(it.color || "")}" placeholder="Color" ${isPendingDeletion ? "disabled" : ""} />
+              <input type="text" class="cell-input spec-input ${chSet.has("color") ? "cell-changed" : ""}" data-field="color" value="${escapeHtml(it.color || "")}" placeholder="Color" ${locked} />
             </div>
+            <label class="spec-field spec-detail">
+              <span class="spec-lbl">Especificaciones</span>
+              <textarea rows="2" class="cell-input spec-textarea ${chSet.has("caracteristicas_accesorios") ? "cell-changed" : ""}" data-field="caracteristicas_accesorios" ${locked}>${escapeHtml(it.caracteristicas_accesorios || "")}</textarea>
+            </label>
           </div>
         </td>
         <td>
-          <select class="cell-select ${chSet.has("id_sucursal") ? "cell-changed" : ""}" data-field="id_sucursal" ${isPendingDeletion ? "disabled" : ""}>
+          <select class="cell-select ${chSet.has("id_sucursal") ? "cell-changed" : ""}" data-field="id_sucursal" ${locked}>
             ${buildSucOpts(it.id_sucursal)}
           </select>
         </td>
         <td>
-          <select class="cell-select ${chSet.has("unidad") ? "cell-changed" : ""}" data-field="unidad" ${isPendingDeletion ? "disabled" : ""}>
+          <select class="cell-select ${chSet.has("unidad") ? "cell-changed" : ""}" data-field="unidad" ${locked}>
             <option value="">— Seleccionar Unidad —</option>
             ${unitList.map((u) => `<option value="${escapeHtml(u)}" ${u === currUni ? "selected" : ""}>${escapeHtml(u)}</option>`).join("")}
           </select>
         </td>
         <td>
-          <select class="cell-select ${chSet.has("puesto_id") ? "cell-changed" : ""}" data-field="puesto_id" ${isPendingDeletion ? "disabled" : ""}>
+          <select class="cell-select ${chSet.has("puesto_id") ? "cell-changed" : ""}" data-field="puesto_id" ${locked}>
             <option value="">— Seleccionar Puesto —</option>
             ${puestoRegistradoFueraCatalogo ? `<option value="${escapeHtml(String(it.puesto_id || ""))}" selected disabled>${escapeHtml(it.puesto)} (registrado)</option>` : ""}
             ${puestos.map((p) => `<option value="${p.puesto_id}" ${String(p.puesto_id) === String(it.puesto_id || "") ? "selected" : ""}>${currUni ? escapeHtml(p.puesto) : `${escapeHtml(p.departamento)} · ${escapeHtml(p.puesto)}`}</option>`).join("")}
@@ -1622,16 +1632,16 @@
             value="${escapeHtml(it.responsable || "")}"
             placeholder="${esObraEnCurso(it) ? 'Buscar custodio...' : 'Buscar personal...'}"
             title="${respValid ? (esObraEnCurso(it) ? 'Custodio, si corresponde' : 'Seleccione del padrón oficial') : 'Nombre no coincide exactamente con el padrón oficial'}"
-            ${isPendingDeletion ? "disabled" : ""}
+            ${locked}
           />
         </td>
         <td>
-          <select class="cell-select ${estClass} ${chSet.has("estado_activo") ? "cell-changed" : ""}" data-field="estado_activo" ${isPendingDeletion ? "disabled" : ""}>
+          <select class="cell-select ${estClass} ${chSet.has("estado_activo") ? "cell-changed" : ""}" data-field="estado_activo" ${locked}>
             ${buildEstOpts(it.estado_activo)}
           </select>
         </td>
         <td>
-          <input type="checkbox" class="verification-check ${chSet.has("verificado") ? "cell-changed" : ""}" data-field="verificado" ${it.verificado ? "checked" : ""} ${isPendingDeletion ? "disabled" : ""} aria-label="Bien encontrado en campo" />
+          <input type="checkbox" class="verification-check ${chSet.has("verificado") ? "cell-changed" : ""}" data-field="verificado" ${it.verificado ? "checked" : ""} ${locked} aria-label="Bien encontrado en campo" />
         </td>
         <td>
           <input
@@ -1640,7 +1650,7 @@
             data-field="${obsFieldKey}"
             value="${escapeHtml(obsValue)}"
             placeholder="Observación..."
-            ${isPendingDeletion ? "disabled" : ""}
+            ${locked}
           />
         </td>
       </tr>
@@ -1669,7 +1679,8 @@
 
     const checkAll = document.getElementById("checkPageAll");
     if (checkAll) {
-      checkAll.checked = total > 0 && state.filteredCache.every((x) => state.selectedUids.has(x.uid));
+      const selectable = state.filteredCache.filter((item) => !isPreviousInventoryRecord(item) && !item._isPendingDeletion);
+      checkAll.checked = selectable.length > 0 && selectable.every((item) => state.selectedUids.has(item.uid));
     }
   }
 
@@ -2490,7 +2501,7 @@
     tbody.addEventListener("focusout", () => {
       if (!refreshAfterEdit) return;
       setTimeout(() => {
-        if (document.activeElement?.closest("#tableBody input, #tableBody select")) return;
+        if (document.activeElement?.closest("#tableBody input, #tableBody select, #tableBody textarea")) return;
         refreshAfterEdit = false;
         loadRemotePendingFromGitHub();
       }, 0);
@@ -2620,24 +2631,27 @@
     document.getElementById("checkPageAll").addEventListener("change", (e) => {
       const checked = e.target.checked;
       state.filteredCache.forEach((it) => {
-        if (checked) state.selectedUids.add(it.uid);
+        if (checked && !it._isPendingDeletion && !isPreviousInventoryRecord(it)) state.selectedUids.add(it.uid);
         else state.selectedUids.delete(it.uid);
       });
       document.querySelectorAll("#tableBody tr[data-uid]").forEach((tr) => {
-        tr.classList.toggle("row-selected", checked);
         const chk = tr.querySelector(".row-check");
-        if (chk) chk.checked = checked;
+        if (!chk || chk.disabled) return;
+        tr.classList.toggle("row-selected", checked);
+        chk.checked = checked;
       });
       renderBatchBar();
       updateFooterInfo();
     });
 
     document.getElementById("btnSelectAllFiltered").addEventListener("click", () => {
-      state.filteredCache.forEach((it) => state.selectedUids.add(it.uid));
+      state.filteredCache.filter((it) => !it._isPendingDeletion && !isPreviousInventoryRecord(it))
+        .forEach((it) => state.selectedUids.add(it.uid));
       document.querySelectorAll("#tableBody tr[data-uid]").forEach((tr) => {
-        tr.classList.add("row-selected");
         const chk = tr.querySelector(".row-check");
-        if (chk) chk.checked = true;
+        if (!chk || chk.disabled) return;
+        tr.classList.add("row-selected");
+        chk.checked = true;
       });
       renderBatchBar();
       updateFooterInfo();
