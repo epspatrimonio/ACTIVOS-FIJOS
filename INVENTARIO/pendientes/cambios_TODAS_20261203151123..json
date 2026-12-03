@@ -1,0 +1,28 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-03T15:11:23.826Z",
+  "sucursal_origen_paquete": "TODAS",
+  "total_cambios": 1,
+  "total_modificaciones": 1,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "Sincronización automática de campo",
+  "cambios": [
+    {
+      "uid": "REG:6189",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6189,
+      "cod_patrimonial": "620046009",
+      "estado_activo": "BUENO",
+      "updated_at": "2026-12-03T15:11:03.809Z",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "REGULAR"
+      },
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
