@@ -5371,19 +5371,19 @@ document.addEventListener('DOMContentLoaded', () => {
           ${formatUnidadPuesto(item) ? `<div class="text-[0.625rem] text-slate-500 italic font-medium uppercase mt-0.5" title="${formatUnidadPuesto(item)}">${formatUnidadPuesto(item)}</div>` : ''}
         </td>
         <td class="px-1 py-1 whitespace-nowrap text-center">
-          <div class="inline-flex items-center justify-center gap-1">
-            <button type="button" data-ficha-code="${item.cod_patrimonial}" class="btn-download-ficha-pdf inline-flex items-center justify-center gap-1 px-1.5 py-1 text-emerald-800 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-950 border border-emerald-300 rounded-lg shadow-2xs transition-all active:scale-95 cursor-pointer" title="Descargar Ficha Digital del Activo (PDF)">
+          <div class="catalogue-documents">
+            <button type="button" data-ficha-code="${item.cod_patrimonial}" class="catalogue-document btn-download-ficha-pdf text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 cursor-pointer" aria-label="Descargar ficha digital (PDF)" title="Descargar ficha digital (PDF)">
               <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
               </svg>
-              <span class="text-[9px] font-extrabold leading-tight text-center">FICHA<br/>DIGITAL</span>
+              <span>Ficha</span>
             </button>
             ${item.pdf_expediente_path ? `
-              <a href="${getExpedientePdfUrl(item.pdf_expediente_path)}" target="_blank" rel="noopener noreferrer" download="Expediente_${item.cod_patrimonial}.pdf" class="inline-flex items-center justify-center gap-1 px-1.5 py-1 text-amber-800 bg-amber-50 hover:bg-amber-100 hover:text-amber-950 border border-amber-300 rounded-lg shadow-2xs transition-all active:scale-95 cursor-pointer" title="Descargar Expediente del Activo (PDF)">
+              <a href="${getExpedientePdfUrl(item.pdf_expediente_path)}" target="_blank" rel="noopener noreferrer" download="Expediente_${item.cod_patrimonial}.pdf" class="catalogue-document text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-300 cursor-pointer" aria-label="Descargar expediente del activo (PDF)" title="Descargar expediente del activo (PDF)">
                 <svg class="w-3.5 h-3.5 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
                 </svg>
-                <span class="text-[9px] font-extrabold leading-tight text-center">EXPEDIENTE<br/>PDF</span>
+                <span>Expediente</span>
               </a>
             ` : ''}
           </div>
@@ -5615,11 +5615,11 @@ document.addEventListener('DOMContentLoaded', () => {
           ${formatUnidadPuesto(item) ? `<div class="text-[0.625rem] text-slate-500 italic font-medium uppercase mt-0.5" title="${formatUnidadPuesto(item)}">${formatUnidadPuesto(item)}</div>` : ''}
         </td>
         <td class="px-1 py-1 whitespace-nowrap text-center">
-          <button type="button" data-ficha-code="${item.cod_patrimonial}" class="btn-download-ficha-pdf inline-flex items-center justify-center gap-1 px-1.5 py-1 text-emerald-800 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-950 border border-emerald-300 rounded-lg shadow-2xs transition-all active:scale-95 cursor-pointer" title="Descargar Ficha Digital de Obra (PDF)">
+          <button type="button" data-ficha-code="${item.cod_patrimonial}" class="catalogue-document btn-download-ficha-pdf text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 cursor-pointer" aria-label="Descargar ficha digital de obra (PDF)" title="Descargar ficha digital de obra (PDF)">
             <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
             </svg>
-            <span class="text-[9px] font-extrabold leading-tight text-center">FICHA<br/>DIGITAL</span>
+            <span>Ficha</span>
           </button>
         </td>
       `;
@@ -6436,8 +6436,9 @@ document.addEventListener('DOMContentLoaded', () => {
         </td>
         <td class="px-1 py-1 whitespace-nowrap text-center align-middle">
           ${item.cod_patrimonial && !item.is_sobrante_origin && !item.is_faltante_origin ? `
-            <button type="button" data-ficha-code="${item.cod_patrimonial}" class="btn-download-ficha-pdf inline-flex items-center justify-center gap-1 px-1.5 py-1 text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded shadow-2xs transition-all active:scale-95 cursor-pointer" title="Descargar Ficha Digital del Activo (PDF)">
+            <button type="button" data-ficha-code="${item.cod_patrimonial}" class="catalogue-document btn-download-ficha-pdf text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 cursor-pointer" aria-label="Descargar ficha digital (PDF)" title="Descargar ficha digital (PDF)">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span>Ficha</span>
             </button>
           ` : '<span class="text-slate-300 text-xs">—</span>'}
         </td>

@@ -2092,12 +2092,12 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                         <div className="text-[11px] font-bold text-slate-900 leading-tight">
                           {item.denominacion}
                         </div>
-                        <div className="text-[9px] text-brand-600 font-bold uppercase mt-0.5">
-                          <span className="text-slate-500">Categoría</span>{' '}{item.categoria || '—'}
-                        </div>
-                        <div className="text-[9px] text-brand-600 font-bold uppercase mt-0.5">
-                          <span className="text-slate-500">Subcategoría</span>{' '}{item.subcategoria || '—'}
-                        </div>
+                        {item.categoria && item.categoria !== '—' && (
+                          <div className="inventory-row-detail text-slate-600 font-medium mt-0.5">{item.categoria}</div>
+                        )}
+                        {item.subcategoria && item.subcategoria !== '—' && (
+                          <div className="inventory-row-detail text-slate-600 font-medium mt-0.5">{item.subcategoria}</div>
+                        )}
                         {item.n_acta && (
                           <div className="text-[9px] text-amber-600 font-mono font-semibold mt-0.5">
                             Acta N° {item.n_acta}
@@ -2201,7 +2201,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                           </div>
                         ) : (
                           <>
-                            <div className="text-[10.5px] font-bold text-slate-800 leading-tight truncate">
+                            <div className="inventory-row-detail font-semibold text-slate-800">
                               {responsableVisible(item)}
                             </div>
                             {esObraEnCurso(item) && custodioObra(item) && (
@@ -2209,7 +2209,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                             )}
                             {(item.puesto || item.unidad) && (
                               <div
-                                className="text-[9px] text-slate-500 font-medium uppercase mt-0.5 truncate"
+                                className="inventory-row-detail text-slate-600 font-medium mt-0.5"
                                 title={formatUnidadPuesto(item)}
                               >
                                 {formatUnidadPuesto(item)}
