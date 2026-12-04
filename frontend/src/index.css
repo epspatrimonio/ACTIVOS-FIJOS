@@ -4,15 +4,16 @@
 
 :root {
   --app-font: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --table-text: clamp(11.5px, 11px + 0.045vw, 12px);
-  --table-heading: clamp(10.5px, 10px + 0.065vw, 11.5px);
-  --table-detail: clamp(10.5px, 10px + 0.055vw, 11px);
-  --table-icon: 14px;
-  --table-filter-icon: 12px;
+  --table-font: 'Inter', var(--app-font);
+  --table-text: 11.75px;
+  --table-heading: 10.5px;
+  --table-detail: 11px;
+  --table-icon: 13px;
+  --table-filter-icon: 10px;
 }
 
 #root table {
-  font-family: var(--app-font);
+  font-family: var(--table-font);
   font-size: var(--table-text);
   font-variant-numeric: tabular-nums;
 }
@@ -35,7 +36,7 @@
 }
 
 #root table .font-mono {
-  font-family: var(--app-font) !important;
+  font-family: var(--table-font) !important;
   letter-spacing: normal !important;
 }
 
@@ -70,18 +71,23 @@
   overscroll-behavior-inline: contain;
 }
 
-/* Keep record descriptions flexible and reserve space for short values. */
+/* Denominación y responsable absorben el espacio libre. */
 #root table.records-table {
-  min-width: 1326px;
+  min-width: 1300px;
   table-layout: fixed;
 }
 
-#root table.records-table--inventory { min-width: 1575px; }
+#root table.records-table--inventory { min-width: 1530px; }
 
 #root table.records-table > thead > tr > th {
   width: auto;
   min-width: 0;
-  padding-inline: 4px;
+  padding: 6px;
+  color: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 #root table.records-table > thead > tr > th :is(div, button, span) {
@@ -90,36 +96,53 @@
 
 #root table.records-table > thead > tr > th .group\/header {
   width: 100%;
-  justify-content: space-between;
-  column-gap: 2px;
+  justify-content: flex-start;
+  column-gap: 3px;
 }
 
 #root table.records-table > thead > tr > th .group\/header > span:first-child {
-  white-space: normal;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: inherit;
+  font-weight: 600;
   text-align: left;
+  text-transform: none;
   letter-spacing: normal;
 }
 
-#root table.records-table > thead > tr > th .group\/header > button { padding-inline: 1px; }
+#root table.records-table > thead > tr > th .group\/header + .group\/header > span:first-child {
+  font-weight: 500;
+}
 
-#root table.records-table > thead > tr > th:is(:nth-child(1), :nth-child(2)) { width: 30px; }
-#root table.records-table > thead > tr > th:nth-child(3) { width: 103px; }
-#root table.records-table > thead > tr > th:nth-child(4) { width: 96px; }
-#root table.records-table > thead > tr > th:nth-child(5) { width: 88px; }
-#root table.records-table > thead > tr > th:nth-child(6) { width: 94px; }
-#root table.records-table > thead > tr > th:nth-child(7) { width: 11%; }
-#root table.records-table > thead > tr > th:nth-child(10) { width: 70px; }
-#root table.records-table > thead > tr > th:is(:nth-child(11), :nth-child(12)) { width: 88px; }
-#root table.records-table > thead > tr > th:nth-child(13) { width: 9.2%; }
-#root table.records-table > thead > tr > th:last-child { width: 106px; }
-#root table.records-table--inventory > thead > tr > th:nth-child(14) { width: 90px; }
-#root table.records-table--inventory > thead > tr > th:nth-child(15) { width: 108px; }
+#root table.records-table > thead > tr > th .group\/header > button {
+  padding: 1px;
+}
+
+#root table.records-table > thead > tr > th:is(:nth-child(1), :nth-child(2)) { width: 28px; }
+#root table.records-table > thead > tr > th:nth-child(3) { width: 100px; }
+#root table.records-table > thead > tr > th:nth-child(4) { width: 106px; }
+#root table.records-table > thead > tr > th:nth-child(5) { width: 112px; }
+#root table.records-table > thead > tr > th:nth-child(6) { width: 105px; }
+#root table.records-table > thead > tr > th:nth-child(8) { width: 142px; }
+#root table.records-table > thead > tr > th:nth-child(9) { width: 124px; }
+#root table.records-table > thead > tr > th:nth-child(10) { width: 83px; }
+#root table.records-table > thead > tr > th:is(:nth-child(11), :nth-child(12)) { width: 90px; }
+#root table.records-table > thead > tr > th:last-child { width: 90px; }
+#root table.records-table--inventory > thead > tr > th:nth-child(14) { width: 82px; }
+#root table.records-table--inventory > thead > tr > th:nth-child(15) { width: 126px; }
+
+@media (min-width: 1680px) {
+  #root table.records-table > thead > tr > th:nth-child(4) { width: 122px; }
+  #root table.records-table > thead > tr > th:nth-child(5) { width: 119px; }
+  #root table.records-table > thead > tr > th:nth-child(6) { width: 132px; }
+  #root table.records-table > thead > tr > th:nth-child(8) { width: clamp(174px, 11vw, 222px); }
+  #root table.records-table > thead > tr > th:nth-child(9) { width: clamp(140px, 8.8vw, 175px); }
+  #root table.records-table > thead > tr > th:is(:nth-child(11), :nth-child(12)) { width: 102px; }
+  #root table.records-table--inventory > thead > tr > th:nth-child(15) { width: 144px; }
+}
 
 #root table.records-table > tbody > tr > td {
   min-width: 0;
   overflow-wrap: anywhere;
+  line-height: 1.4;
 }
 
 #root table.records-table > tbody > tr > td:is(:nth-child(4), :nth-child(5), :nth-child(6), :nth-child(8), :nth-child(9), :nth-child(13)),
@@ -127,15 +150,31 @@
   white-space: normal;
 }
 
+#root table.records-table > tbody > tr > td:nth-child(5) { padding-inline: 3px; }
 #root table.records-table > tbody > tr > td:nth-child(5) span { white-space: nowrap; }
 
 #root table.records-table > tbody > tr > td:is(:nth-child(11), :nth-child(12)) {
+  padding-inline: 5px;
+  font-size: var(--table-detail);
+  text-align: right;
   white-space: normal;
   overflow-wrap: normal;
 }
 
 #root table.records-table > tbody > tr > td:last-child > :is(div, span) {
   flex-wrap: wrap;
+  gap: 3px;
+}
+
+#root table.records-table > tbody > tr > td:last-child > div > button {
+  min-height: 24px;
+  height: auto;
+  min-width: 24px;
+  margin-inline: 0;
+}
+
+#root table.records-table > tbody > tr > td:last-child > div > button.w-7 {
+  width: 24px;
 }
 
 #root table.records-table > tbody > tr.animate-pulse > td > div { max-width: 100%; }

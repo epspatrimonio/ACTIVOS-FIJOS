@@ -68,11 +68,11 @@
       color-scheme: light;
       font-size: 16px;
       --dashboard-font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --table-text: clamp(11.5px, 11px + 0.045vw, 12px);
-      --table-heading: clamp(10.5px, 10px + 0.065vw, 11.5px);
-      --table-detail: clamp(10.5px, 10px + 0.055vw, 11px);
-      --table-icon: 14px;
-      --table-filter-icon: 12px;
+      --table-text: 11.75px;
+      --table-heading: 10.5px;
+      --table-detail: 11px;
+      --table-icon: 13px;
+      --table-filter-icon: 10px;
     }
     .table-reading table {
       font-family: var(--dashboard-font);
@@ -126,44 +126,120 @@
       overflow-x: auto;
       overscroll-behavior-inline: contain;
     }
+    .table-reading .catalogue-scroll { container-type: inline-size; }
     .table-reading .catalogue-table {
-      min-width: 1285px;
+      min-width: 1300px;
       table-layout: fixed;
     }
-    .table-reading .catalogue-table > thead > tr::before { width: 32px; }
-    .table-reading .catalogue-table > thead > tr > th { width: auto; min-width: 0; padding-inline: 4px; }
-    .table-reading .catalogue-table th:first-child { width: 105px; }
-    .table-reading .catalogue-table th:nth-child(2) { width: 101px; }
-    .table-reading .catalogue-table th:nth-child(3) { width: 90px; }
+    .table-reading :is(.catalogue-table, .phones-table) > thead > tr::before { width: 30px; font-weight: 600; }
+    .table-reading :is(.catalogue-table, .phones-table) > thead > tr > th {
+      width: auto;
+      min-width: 0;
+      padding: 6px;
+      color: inherit;
+      text-transform: none;
+      letter-spacing: normal;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .table-reading .catalogue-table th:first-child { width: 98px; }
+    .table-reading .catalogue-table th:nth-child(2) { width: 106px; }
+    .table-reading .catalogue-table th:nth-child(3) { width: 104px; }
     .table-reading .catalogue-table th:nth-child(4) { width: 104px; }
-    .table-reading .catalogue-table th:nth-child(5) { width: 11%; }
-    .table-reading .catalogue-table th:nth-child(8) { width: 79px; }
+    .table-reading .catalogue-table th:nth-child(6) { width: 144px; }
+    .table-reading .catalogue-table th:nth-child(7) { width: 125px; }
+    .table-reading .catalogue-table th:nth-child(8) { width: 80px; }
     .table-reading .catalogue-table th:is(:nth-child(9), :nth-child(10)) { width: 90px; }
-    .table-reading .catalogue-table th:nth-child(11) { width: 9.5%; }
-    .table-reading .catalogue-table th:last-child { width: 102px; }
-    .table-reading .catalogue-table .excel-col-trigger { padding-inline: 0; }
-    .table-reading .catalogue-table .excel-col-trigger > span:first-child {
+    .table-reading .catalogue-table th:nth-child(11) { width: 120px; }
+    .table-reading .catalogue-table th:last-child { width: 90px; }
+    @container (min-width: 1450px) {
+      .table-reading .catalogue-table th:nth-child(2) { width: 115px; }
+      .table-reading .catalogue-table th:nth-child(3) { width: 113px; }
+      .table-reading .catalogue-table th:nth-child(4) { width: 126px; }
+      .table-reading .catalogue-table th:nth-child(6) { width: 180px; }
+      .table-reading .catalogue-table th:nth-child(7) { width: 140px; }
+      .table-reading .catalogue-table th:is(:nth-child(9), :nth-child(10)) { width: 104px; }
+      .table-reading .catalogue-table th:nth-child(11) { width: 155px; }
+    }
+    .table-reading :is(.catalogue-table, .phones-table) .excel-col-trigger {
+      justify-content: flex-start;
+      gap: 3px;
+      padding: 1px 0;
+      color: inherit;
+      text-transform: none;
+      font-weight: 600;
+      letter-spacing: normal;
+    }
+    .table-reading :is(.catalogue-table, .phones-table) .excel-col-trigger + .excel-col-trigger { font-weight: 500; }
+    .table-reading :is(.catalogue-table, .phones-table) .excel-col-trigger[class~="text-amber-100"] { color: #fff3cb; }
+    .table-reading :is(.catalogue-table, .phones-table) .excel-col-trigger > span:first-child {
       min-width: 0;
       text-align: left;
       white-space: normal;
-      text-overflow: ellipsis;
-      letter-spacing: normal;
+      overflow: visible;
     }
     .table-reading .catalogue-table > tbody > tr > td {
       min-width: 0;
       overflow-wrap: anywhere;
+      line-height: 1.4;
     }
     .table-reading .catalogue-table > tbody > tr > td:is(:nth-child(3), :nth-child(4), :nth-child(6), :nth-child(7), :nth-child(11)),
     .table-reading .catalogue-table > tbody > tr > td .truncate {
       white-space: normal;
     }
     .table-reading .catalogue-table > tbody > tr > td:is(:nth-child(9), :nth-child(10)) {
+      padding-inline: 5px;
+      font-size: var(--table-detail);
       white-space: normal;
       overflow-wrap: normal;
     }
-    .table-reading .catalogue-table > tbody > tr > td:last-child > :is(div, span) {
-      flex-wrap: wrap;
-      max-inline-size: 100%;
+    .catalogue-documents { display: inline-grid; gap: 3px; }
+    .table-reading .catalogue-table .catalogue-document {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      width: 76px;
+      max-width: 100%;
+      min-height: 24px;
+      padding: 2px 3px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .table-reading .catalogue-table .catalogue-document svg {
+      inline-size: 11px;
+      block-size: 11px;
+      flex-basis: 11px;
+    }
+    .table-reading .phones-table { table-layout: fixed; }
+    .table-reading .phones-table th:first-child { width: 8%; }
+    .table-reading .phones-table th:nth-child(2) { width: 9%; }
+    .table-reading .phones-table th:nth-child(3) { width: 11%; }
+    .table-reading .phones-table th:nth-child(4) { width: 13%; }
+    .table-reading .phones-table th:nth-child(5) { width: 10%; }
+    .table-reading .phones-table th:is(:nth-child(6), :nth-child(7)) { width: 8%; }
+    .table-reading .phones-table th:nth-child(9) { width: 12%; }
+    .table-reading .phones-table th:last-child { width: 8%; }
+    .table-reading .phones-table > tbody > tr > td {
+      min-width: 0;
+      padding: 6px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.35;
+    }
+    .table-reading .phones-table > tbody > tr > td:is(:nth-child(3), :nth-child(4), :nth-child(5), :nth-child(8)) > div {
+      font-size: var(--table-text);
+    }
+    .table-reading .phones-table > tbody > tr > td:is(:nth-child(9), :nth-child(10)) span {
+      max-width: 100%;
+      padding-inline: 4px;
+    }
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .table-reading .phones-table { --table-text: 10.75px; --table-detail: 10px; }
+      .table-reading .phones-table > :is(thead, tbody) > tr > :is(th, td) { padding-inline: 4px; }
+      .table-reading .phones-table > :is(thead, tbody) > tr::before { padding-inline: 4px; }
     }
     .table-reading .catalogue-scroll:focus-visible {
       outline: 2px solid #0077b6;
@@ -772,17 +848,17 @@
           <thead class="sticky top-0 bg-[#00B0F0] text-white z-20 shadow-xs">
             <tr>
               <th scope="col" data-col-filter="cod_patrimonial" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[95px]">Cód. Patrimonial</th>
-              <th scope="col" data-col-filter="n_doc|cuenta_contable|centro_costo" data-col-labels="DOCUMENTO|C. CONTABLE|C. COSTO" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[115px]">DOCUMENTO<br/>C. CONTABLE<br/>C. COSTO</th>
-              <th scope="col" data-col-filter="fecha_ingreso" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[95px]">Fecha de Ingreso</th>
-              <th scope="col" data-col-filter="sucursal|localidad|fuente" data-col-labels="SUCURSAL|LOCALIDAD|FINANCIADO" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[120px]">SUCURSAL<br/>LOCALIDAD<br/>FINANCIADO</th>
-              <th scope="col" data-col-filter="denominacion|subcategoria|n_acta" data-col-labels="DENOMINACIÓN|SUB CATEGORÍA|N° ACTA" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[170px]">DENOMINACIÓN<br/>SUB CATEGORIA<br/>N° ACTA</th>
-              <th scope="col" data-col-filter="marca" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[130px]">CARACTERÍSTICAS</th>
-              <th scope="col" data-col-filter="especificaciones" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[160px]">ESPECIFICACIONES</th>
+              <th scope="col" data-col-filter="n_doc|cuenta_contable|centro_costo" data-col-labels="Documento|C. contable|C. costo" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[115px]">Documento<br/>C. contable<br/>C. costo</th>
+              <th scope="col" data-col-filter="fecha_ingreso" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[95px]">Fecha de ingreso</th>
+              <th scope="col" data-col-filter="sucursal|localidad|fuente" data-col-labels="Sucursal|Localidad|Financiado" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[120px]">Sucursal<br/>Localidad<br/>Financiado</th>
+              <th scope="col" data-col-filter="denominacion|subcategoria|n_acta" data-col-labels="Denominación|Subcategoría|N° acta" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[170px]">Denominación<br/>Subcategoría<br/>N° acta</th>
+              <th scope="col" data-col-filter="marca" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[130px]">Características</th>
+              <th scope="col" data-col-filter="especificaciones" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[160px]">Especificaciones</th>
               <th scope="col" data-col-filter="estado_activo" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[80px]">Estado</th>
-              <th scope="col" data-col-filter="valor_en_libros" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[80px]">Valor Libros</th>
-              <th scope="col" data-col-filter="valor_neto" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[80px]">Valor Neto</th>
-              <th scope="col" data-col-filter="responsable|puesto" data-col-labels="RESPONSABLE|PUESTO" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[140px]">RESPONSABLE<br/>PUESTO</th>
-              <th scope="col" class="px-1 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[85px]">FICHA<br/>DIGITAL</th>
+              <th scope="col" data-col-filter="valor_en_libros" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[80px]">Valor libros</th>
+              <th scope="col" data-col-filter="valor_neto" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[80px]">Valor neto</th>
+              <th scope="col" data-col-filter="responsable|puesto" data-col-labels="Responsable|Puesto" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[140px]">Responsable<br/>Puesto</th>
+              <th scope="col" class="px-1 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[85px]">Ficha digital</th>
             </tr>
           </thead>
           <tbody id="assets-tbody" class="bg-white divide-y divide-slate-100">
@@ -832,17 +908,17 @@
           <thead class="sticky top-0 bg-[#00B0F0] text-white z-20 shadow-xs">
             <tr>
               <th scope="col" data-col-filter="cod_patrimonial" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[95px]">Cód. Patrimonial</th>
-              <th scope="col" data-col-filter="n_doc|cuenta_contable|centro_costo" data-col-labels="DOCUMENTO|C. CONTABLE|C. COSTO" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[115px]">DOCUMENTO<br/>C. CONTABLE<br/>C. COSTO</th>
-              <th scope="col" data-col-filter="fecha_ingreso" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[95px]">Fecha de Ingreso</th>
-              <th scope="col" data-col-filter="sucursal|localidad|fuente" data-col-labels="SUCURSAL|LOCALIDAD|FINANCIADO" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[120px]">SUCURSAL<br/>LOCALIDAD<br/>FINANCIADO</th>
-              <th scope="col" data-col-filter="denominacion|subcategoria|n_acta" data-col-labels="DENOMINACIÓN|SUB CATEGORÍA|N° ACTA" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[170px]">DENOMINACIÓN<br/>SUB CATEGORIA<br/>N° ACTA</th>
-              <th scope="col" data-col-filter="marca" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[130px]">CARACTERÍSTICAS</th>
-              <th scope="col" data-col-filter="especificaciones" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[160px]">ESPECIFICACIONES</th>
+              <th scope="col" data-col-filter="n_doc|cuenta_contable|centro_costo" data-col-labels="Documento|C. contable|C. costo" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[115px]">Documento<br/>C. contable<br/>C. costo</th>
+              <th scope="col" data-col-filter="fecha_ingreso" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[95px]">Fecha de ingreso</th>
+              <th scope="col" data-col-filter="sucursal|localidad|fuente" data-col-labels="Sucursal|Localidad|Financiado" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[120px]">Sucursal<br/>Localidad<br/>Financiado</th>
+              <th scope="col" data-col-filter="denominacion|subcategoria|n_acta" data-col-labels="Denominación|Subcategoría|N° acta" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[170px]">Denominación<br/>Subcategoría<br/>N° acta</th>
+              <th scope="col" data-col-filter="marca" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[130px]">Características</th>
+              <th scope="col" data-col-filter="especificaciones" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[160px]">Especificaciones</th>
               <th scope="col" data-col-filter="estado_activo" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[80px]">Estado</th>
-              <th scope="col" data-col-filter="valor_en_libros" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[80px]">Valor Libros</th>
-              <th scope="col" data-col-filter="valor_neto" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[80px]">Valor Neto</th>
-              <th scope="col" data-col-filter="responsable|puesto" data-col-labels="RESPONSABLE|PUESTO" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[140px]">RESPONSABLE<br/>PUESTO</th>
-              <th scope="col" class="px-1 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[85px]">FICHA<br/>DIGITAL</th>
+              <th scope="col" data-col-filter="valor_en_libros" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[80px]">Valor libros</th>
+              <th scope="col" data-col-filter="valor_neto" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[80px]">Valor neto</th>
+              <th scope="col" data-col-filter="responsable|puesto" data-col-labels="Responsable|Puesto" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[140px]">Responsable<br/>Puesto</th>
+              <th scope="col" class="px-1 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[85px]">Ficha digital</th>
             </tr>
           </thead>
           <tbody id="obras-tbody" class="bg-white divide-y divide-slate-100">
@@ -976,19 +1052,19 @@
           </div>
         </div>
       </div>
-      <div class="overflow-x-auto overflow-y-auto smooth-scroll w-full flex-1 min-h-0">
-        <table class="min-w-[1250px] w-full divide-y divide-slate-200 border-collapse">
+      <div class="overflow-auto smooth-scroll w-full flex-1 min-h-0" role="region" aria-label="Tabla de celulares" tabindex="0">
+        <table class="phones-table w-full divide-y divide-slate-200 border-collapse">
           <thead class="sticky top-0 bg-[#00B0F0] text-white z-20 shadow-md">
             <tr>
               <th scope="col" data-col-filter="cod_control" class="px-3.5 py-3 text-center text-[0.6875rem] font-extrabold text-white uppercase tracking-wide">Cód. Control</th>
               <th scope="col" data-col-filter="numero_linea" class="px-3.5 py-3 text-center text-[0.6875rem] font-extrabold text-white uppercase tracking-wide">N° Línea</th>
-              <th scope="col" data-col-filter="marca|modelo" data-col-labels="MARCA|MODELO" class="px-3.5 py-3 text-center text-[0.6875rem] font-extrabold text-white uppercase tracking-wide">Marca / Modelo</th>
+              <th scope="col" data-col-filter="marca|modelo" data-col-labels="Marca|Modelo" class="px-3.5 py-3 text-center text-[0.6875rem] font-extrabold text-white uppercase tracking-wide">Marca / Modelo</th>
               <th scope="col" data-col-filter="operador" class="px-3.5 py-3 text-center text-[0.6875rem] font-extrabold text-white uppercase tracking-wide">IMEI / Operador</th>
-              <th scope="col" data-col-filter="sucursal|localidad" data-col-labels="SUCURSAL|LOCALIDAD" class="px-3.5 py-3 text-center text-[0.6875rem] font-extrabold text-white uppercase tracking-wide">SUCURSAL<br/>LOCALIDAD</th>
-              <th scope="col" data-col-filter="fecha_ingreso" class="px-3.5 py-3 text-center text-[0.6875rem] font-extrabold text-white uppercase tracking-wide">Fecha Ingreso</th>
-              <th scope="col" data-col-filter="fecha_asignacion" class="px-3.5 py-3 text-center text-[0.6875rem] font-extrabold text-white uppercase tracking-wide">Fecha Asignación</th>
+              <th scope="col" data-col-filter="sucursal|localidad" data-col-labels="Sucursal|Localidad" class="px-3.5 py-3 text-center text-[0.6875rem] font-extrabold text-white uppercase tracking-wide">Sucursal<br/>Localidad</th>
+              <th scope="col" data-col-filter="fecha_ingreso" class="px-3.5 py-3 text-center text-[0.6875rem] font-extrabold text-white uppercase tracking-wide">Fecha de ingreso</th>
+              <th scope="col" data-col-filter="fecha_asignacion" class="px-3.5 py-3 text-center text-[0.6875rem] font-extrabold text-white uppercase tracking-wide">Fecha de asignación</th>
               <th scope="col" data-col-filter="responsable" class="px-3.5 py-3 text-center text-[0.6875rem] font-extrabold text-white uppercase tracking-wide">Asignado a</th>
-              <th scope="col" class="px-3.5 py-3 text-center text-[0.6875rem] font-extrabold text-white uppercase tracking-wide">Renovación (3 Años / Estado)</th>
+              <th scope="col" class="px-3.5 py-3 text-center text-[0.6875rem] font-extrabold text-white uppercase tracking-wide">Renovación<br/> (3 años)</th>
               <th scope="col" data-col-filter="estado_cel" class="px-3.5 py-3 text-center text-[0.6875rem] font-extrabold text-white uppercase tracking-wide">Estado</th>
             </tr>
           </thead>
@@ -1097,17 +1173,17 @@
           <thead class="sticky top-0 bg-[#00B0F0] text-white z-20 shadow-xs">
             <tr>
               <th scope="col" data-col-filter="cod_patrimonial" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[95px]">Cód. Patrimonial</th>
-              <th scope="col" data-col-filter="n_doc|cuenta_contable|centro_costo" data-col-labels="DOCUMENTO|C. CONTABLE|C. COSTO" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[115px]">DOCUMENTO<br/>C. CONTABLE<br/>C. COSTO</th>
-              <th scope="col" data-col-filter="fecha_ingreso" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[95px]">Fecha de Ingreso</th>
-              <th scope="col" data-col-filter="sucursal|localidad|fuente" data-col-labels="SUCURSAL|LOCALIDAD|FINANCIADO" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[120px]">SUCURSAL<br/>LOCALIDAD<br/>FINANCIADO</th>
-              <th scope="col" data-col-filter="denominacion|subcategoria|n_acta" data-col-labels="DENOMINACIÓN|SUB CATEGORÍA|N° ACTA" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[170px]">DENOMINACIÓN<br/>SUB CATEGORIA<br/>N° ACTA</th>
-              <th scope="col" data-col-filter="marca" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[130px]">CARACTERÍSTICAS</th>
-              <th scope="col" data-col-filter="especificaciones" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[160px]">ESPECIFICACIONES</th>
+              <th scope="col" data-col-filter="n_doc|cuenta_contable|centro_costo" data-col-labels="Documento|C. contable|C. costo" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[115px]">Documento<br/>C. contable<br/>C. costo</th>
+              <th scope="col" data-col-filter="fecha_ingreso" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[95px]">Fecha de ingreso</th>
+              <th scope="col" data-col-filter="sucursal|localidad|fuente" data-col-labels="Sucursal|Localidad|Financiado" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[120px]">Sucursal<br/>Localidad<br/>Financiado</th>
+              <th scope="col" data-col-filter="denominacion|subcategoria|n_acta" data-col-labels="Denominación|Subcategoría|N° acta" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[170px]">Denominación<br/>Subcategoría<br/>N° acta</th>
+              <th scope="col" data-col-filter="marca" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[130px]">Características</th>
+              <th scope="col" data-col-filter="especificaciones" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[160px]">Especificaciones</th>
               <th scope="col" data-col-filter="estado_activo" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[80px]">Estado</th>
-              <th scope="col" data-col-filter="valor_en_libros" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[80px]">Valor Libros</th>
-              <th scope="col" data-col-filter="valor_neto" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[80px]">Valor Neto</th>
-              <th scope="col" data-col-filter="responsable|puesto" data-col-labels="RESPONSABLE|PUESTO" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[140px]">RESPONSABLE<br/>PUESTO</th>
-              <th scope="col" class="px-1 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[85px]">FICHA<br/>DIGITAL</th>
+              <th scope="col" data-col-filter="valor_en_libros" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[80px]">Valor libros</th>
+              <th scope="col" data-col-filter="valor_neto" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[80px]">Valor neto</th>
+              <th scope="col" data-col-filter="responsable|puesto" data-col-labels="Responsable|Puesto" class="px-1.5 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[140px]">Responsable<br/>Puesto</th>
+              <th scope="col" class="px-1 py-1 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[85px]">Ficha digital</th>
             </tr>
           </thead>
           <tbody id="inventario-tbody" class="bg-white divide-y divide-slate-100">
@@ -2222,6 +2298,6 @@
   <!-- Popover flotante universal de filtros de columna tipo Excel -->
   <div id="excel-col-filter-popover" class="hidden fixed z-[9999] w-72 bg-white border border-slate-200 rounded-xl shadow-2xl text-slate-800 text-xs overflow-hidden"></div>
 
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>
