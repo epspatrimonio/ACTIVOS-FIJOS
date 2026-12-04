@@ -1,0 +1,1395 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-04T21:59:53.010Z",
+  "sucursal_origen_paquete": "TODAS",
+  "total_cambios": 75,
+  "total_modificaciones": 75,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "cambios": [
+    {
+      "uid": "ACTIVO:620010001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620010001",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T19:59:59.440Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620065010",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620065010",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:00:03.120Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620045020",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620045020",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:00:05.648Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620045022",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620045022",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:00:07.504Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310055001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310055001",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:00:10.760Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620045029",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620045029",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:00:14.928Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620045027",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620045027",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:00:26.664Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620045028",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620045028",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:00:28.680Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620045023",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620045023",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:00:35.127Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620045024",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620045024",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:00:36.912Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620045019",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620045019",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:00:38.479Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620045021",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620045021",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:00:40.215Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620045026",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620045026",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:00:41.816Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310050052",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310050052",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:00:43.960Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620045025",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620045025",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:00:45.512Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620014004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620014004",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:01:26.048Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620064012",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620064012",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:01:36.008Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620064013",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620064013",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:01:38.872Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620064011",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620064011",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:02:17.584Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620044032",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620044032",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:02:21.256Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620044027",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620044027",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:02:23.464Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310040001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310040001",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:02:37.976Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620034012",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620034012",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:02:45.112Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620034013",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620034013",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:02:56.072Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610060064",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610060064",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:02:58.408Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620044030",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620044030",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:03:04.288Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620044029",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620044029",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:03:07.568Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310040043",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310040043",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:03:09.120Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500034011",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500034011",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:03:11.583Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500034001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500034001",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:03:13.216Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310040044",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310040044",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:03:14.856Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013049",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013049",
+      "id_sucursal": 41,
+      "sucursal": "SANGANI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:46:15.537Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013050",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013050",
+      "id_sucursal": 41,
+      "sucursal": "SANGANI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:44:03.793Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310050002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310050002",
+      "id_sucursal": 41,
+      "sucursal": "SANGANI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:34:54.153Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310050053",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310050053",
+      "id_sucursal": 41,
+      "sucursal": "SANGANI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:35:00.977Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013053",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013053",
+      "id_sucursal": 41,
+      "sucursal": "SANGANI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:41:26.857Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013046",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013046",
+      "id_sucursal": 41,
+      "sucursal": "SANGANI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:41:28.537Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013054",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013054",
+      "id_sucursal": 41,
+      "sucursal": "SANGANI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:41:30.449Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500034009",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500034009",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:57:20.250Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500034005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500034005",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:57:22.521Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500034002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500034002",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:57:24.233Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620064014",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620064014",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:58:11.250Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620064015",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620064015",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:58:18.697Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620064016",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620064016",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:58:21.930Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620064017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620064017",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:58:24.345Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:320014011",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "320014011",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:00:08.618Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620034010",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620034010",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:00:10.129Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620034011",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620034011",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:00:11.529Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620034008",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620034008",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:00:13.345Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630014020",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630014020",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:01:54.610Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630014019",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630014019",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:01:56.218Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500034010",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500034010",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:01:57.793Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500034004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500034004",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:01:59.649Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620020001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620020001",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:02:34.410Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031000",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031000",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:02:40.402Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500034003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500034003",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:03:08.482Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310050001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310050001",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "C083",
+        "responsable": "CONDORI HUAMAN JESUS FAUSTINO",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS",
+        "unidad": "UNIDAD OPERATIVA",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:13:46.602Z",
+      "puesto_id": null,
+      "puesto": "",
+      "unidad": "",
+      "id_sucursal": 60,
+      "sucursal": "SATIPO",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500036006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500036006",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:17:28.810Z",
+      "id_sucursal": 60,
+      "sucursal": "SATIPO",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620065006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620065006",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:19:01.026Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620065007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620065007",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:19:04.746Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620065008",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620065008",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:19:09.506Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620065009",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620065009",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:19:11.345Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620035010",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620035010",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:20:31.994Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620035011",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620035011",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:20:33.402Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620035008",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620035008",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:20:36.642Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620035009",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620035009",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:20:38.689Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630015016",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630015016",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:21:27.858Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500035004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500035004",
+      "cod_personal": "F009",
+      "responsable": "FERNANDEZ ARELLANO REMIGIO DAVID",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-04T21:22:29.177Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500035005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500035005",
+      "cod_personal": "F009",
+      "responsable": "FERNANDEZ ARELLANO REMIGIO DAVID",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-04T21:22:39.505Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500035006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500035006",
+      "cod_personal": "F009",
+      "responsable": "FERNANDEZ ARELLANO REMIGIO DAVID",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar",
+        "unidad": "PTAP",
+        "puesto_id": 27,
+        "puesto": "LABORATORIO"
+      },
+      "updated_at": "2026-12-04T21:23:13.050Z",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500036007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500036007",
+      "id_sucursal": 60,
+      "sucursal": "SATIPO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:57:16.723Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500036008",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500036008",
+      "id_sucursal": 60,
+      "sucursal": "SATIPO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:57:30.147Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620066012",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620066012",
+      "id_sucursal": 60,
+      "sucursal": "SATIPO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:57:37.675Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620053001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620053001",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:58:12.859Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:320014012",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "320014012",
+      "id_sucursal": 50,
+      "sucursal": "OXAPAMPA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T21:58:54.147Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
