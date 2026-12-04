@@ -1659,8 +1659,8 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
 
       {/* Tabla Unificada de Inventario (Modelo Activos Fijos) */}
       <div className="glass-panel rounded-xl border border-slate-200 overflow-hidden w-full max-w-full flex-1 min-h-0 flex flex-col bg-white">
-        <div className="overflow-x-auto overflow-y-auto w-full flex-1 min-h-0">
-          <table className="numeracion-propia min-w-[1490px] w-full divide-y divide-slate-200 border-collapse">
+        <div className="records-scroll overflow-x-auto overflow-y-auto w-full flex-1 min-h-0" tabIndex={0} role="region" aria-label="Tabla de inventario">
+          <table className="records-table records-table--inventory numeracion-propia w-full divide-y divide-slate-200 border-collapse">
             <thead className="sticky top-0 bg-[#00B0F0] text-white z-20 shadow-md">
               <tr>
                 <th scope="col" className="px-2 py-1.5 text-center text-[10px] font-bold w-10">N°</th>

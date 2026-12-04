@@ -29,8 +29,6 @@ export default function ActivosTable({
   colFilterResetTick = 0,
   onActiveColFiltersCountChange,
 }) {
-  const colSpanCount = activeTab === 'OBRAS' ? 16 : activeTab === 'INVENTARIO' ? 16 : 17;
-  const tableMinWidth = activeTab === 'OBRAS' ? 'min-w-[1490px]' : 'min-w-[1590px]';
   const [colFilters, setColFilters] = useState({});
   const [sortConfig, setSortConfig] = useState({ key: null, direction: null });
   const [currentPage, setCurrentPage] = useState(1);
@@ -808,8 +806,8 @@ export default function ActivosTable({
 
       <div className="glass-panel rounded-xl border border-slate-200 overflow-hidden w-full max-w-full flex-1 min-h-0 flex flex-col">
         {/* Contenedor de scroll con altura máxima para hacer efectiva la cabecera sticky */}
-        <div className="overflow-x-auto overflow-y-auto w-full flex-1 min-h-0">
-          <table className={`${tableMinWidth} numeracion-propia w-full divide-y divide-slate-200 border-collapse`}>
+        <div className="records-scroll overflow-x-auto overflow-y-auto w-full flex-1 min-h-0" tabIndex={0} role="region" aria-label="Tabla de activos">
+          <table className="records-table numeracion-propia w-full divide-y divide-slate-200 border-collapse">
             <thead className="sticky top-0 bg-[#00B0F0] text-white z-20 shadow-md">
               <tr>
                 <th scope="col" className="px-2 py-1.5 text-center text-[10px] font-bold w-10">N°</th>
@@ -1059,23 +1057,7 @@ export default function ActivosTable({
                   <td className="px-3 py-3"><div className="h-4 bg-slate-200 rounded w-16 mx-auto"></div></td>
                   <td className="px-3 py-3"><div className="h-5 bg-slate-200 rounded w-20 mx-auto"></div></td>
                   
-                  {activeTab === 'INVENTARIO' && (
-                    <td className="px-3 py-3">
-                      <div className="h-4 bg-slate-200 rounded w-16 mb-1 mx-auto"></div>
-                      <div className="h-3 bg-slate-150 rounded w-12 mx-auto"></div>
-                    </td>
-                  )}
-
-                  {activeTab === 'OBRAS' && (
-                    <td className="px-3 py-3"><div className="h-4 bg-slate-200 rounded w-16 mx-auto"></div></td>
-                  )}
-
-                  {activeTab !== 'INVENTARIO' && activeTab !== 'OBRAS' && (
-                    <>
-                      <td className="px-3 py-3"><div className="h-4 bg-slate-200 rounded w-16 mx-auto"></div></td>
-                      <td className="px-3 py-3"><div className="h-4 bg-slate-200 rounded w-16 mx-auto"></div></td>
-                    </>
-                  )}
+                  <td className="px-3 py-3"><div className="h-4 bg-slate-200 rounded w-16 mx-auto"></div></td>
 
                   <td className="px-3 py-3"><div className="h-5 bg-slate-200 rounded w-20 mx-auto"></div></td>
                   <td className="px-3 py-3">
@@ -1099,7 +1081,7 @@ export default function ActivosTable({
               ))
             ) : filteredAndSortedActivos.length === 0 ? (
               <tr>
-                <td colSpan={colSpanCount} className="px-5 py-12 text-center text-slate-400">
+                <td colSpan={14} className="px-5 py-12 text-center text-slate-400">
                   <div className="flex flex-col items-center justify-center">
                     <Package className="w-12 h-12 text-slate-300 mb-3" />
                     <p className="text-sm font-semibold">No se encontraron activos fijos</p>

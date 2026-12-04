@@ -3,13 +3,18 @@
 @tailwind utilities;
 
 :root {
-  --table-text: clamp(11px, 10.7px + 0.06vw, 12px);
-  --table-heading: clamp(10px, 9.65px + 0.06vw, 11px);
-  --table-detail: clamp(10px, 9.65px + 0.06vw, 11px);
+  --app-font: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --table-text: clamp(11.5px, 11px + 0.045vw, 12px);
+  --table-heading: clamp(10.5px, 10px + 0.065vw, 11.5px);
+  --table-detail: clamp(10.5px, 10px + 0.055vw, 11px);
+  --table-icon: 14px;
+  --table-filter-icon: 12px;
 }
 
 #root table {
+  font-family: var(--app-font);
   font-size: var(--table-text);
+  font-variant-numeric: tabular-nums;
 }
 
 #root table :is(td, caption),
@@ -25,6 +30,35 @@
   font-size: inherit;
 }
 
+#root table :is(th, td, caption) :is(a, button, input, select, textarea) {
+  font-family: inherit;
+}
+
+#root table .font-mono {
+  font-family: var(--app-font) !important;
+  letter-spacing: normal !important;
+}
+
+#root table :is(th, td) :is(button, a) svg,
+#root table :is(th, td) svg:where(.lucide) {
+  inline-size: var(--table-icon);
+  block-size: var(--table-icon);
+  flex: 0 0 var(--table-icon);
+}
+
+#root table thead th button svg {
+  inline-size: var(--table-filter-icon);
+  block-size: var(--table-filter-icon);
+  flex-basis: var(--table-filter-icon);
+}
+
+#root table :is(th, td) :is(input[type="checkbox"], input[type="radio"]) {
+  inline-size: 14px;
+  block-size: 14px;
+  min-block-size: 0;
+  vertical-align: middle;
+}
+
 #root table :is(tbody, tfoot) :is(.text-xs, [class~="text-[8px]"], [class~="text-[9px]"], [class~="text-[9.5px]"], [class~="text-[10px]"], [class~="text-[10.5px]"], [class~="text-[0.6rem]"], [class~="text-[0.625rem]"], [class~="text-[0.65rem]"], [class~="text-[0.7rem]"]) {
   font-size: var(--table-detail);
 }
@@ -34,6 +68,81 @@
   max-inline-size: 100%;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
+}
+
+/* Keep record descriptions flexible and reserve space for short values. */
+#root table.records-table {
+  min-width: 1326px;
+  table-layout: fixed;
+}
+
+#root table.records-table--inventory { min-width: 1460px; }
+
+#root table.records-table > thead > tr > th {
+  width: auto;
+  min-width: 0;
+  padding-inline: 4px;
+}
+
+#root table.records-table > thead > tr > th :is(div, button, span) {
+  min-width: 0;
+}
+
+#root table.records-table > thead > tr > th .group\/header {
+  width: 100%;
+  justify-content: space-between;
+  column-gap: 2px;
+}
+
+#root table.records-table > thead > tr > th .group\/header > span:first-child {
+  white-space: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  letter-spacing: normal;
+}
+
+#root table.records-table > thead > tr > th .group\/header > button { padding-inline: 1px; }
+
+#root table.records-table > thead > tr > th:is(:nth-child(1), :nth-child(2)) { width: 30px; }
+#root table.records-table > thead > tr > th:nth-child(3) { width: 103px; }
+#root table.records-table > thead > tr > th:nth-child(4) { width: 96px; }
+#root table.records-table > thead > tr > th:nth-child(5) { width: 88px; }
+#root table.records-table > thead > tr > th:nth-child(6) { width: 94px; }
+#root table.records-table > thead > tr > th:nth-child(7) { width: 11%; }
+#root table.records-table > thead > tr > th:nth-child(10) { width: 70px; }
+#root table.records-table > thead > tr > th:is(:nth-child(11), :nth-child(12)) { width: 88px; }
+#root table.records-table > thead > tr > th:nth-child(13) { width: 9.2%; }
+#root table.records-table > thead > tr > th:last-child { width: 106px; }
+#root table.records-table--inventory > thead > tr > th:nth-child(14) { width: 90px; }
+#root table.records-table--inventory > thead > tr > th:nth-child(15) { width: 11%; }
+
+#root table.records-table > tbody > tr > td {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#root table.records-table > tbody > tr > td:is(:nth-child(4), :nth-child(5), :nth-child(6), :nth-child(8), :nth-child(9), :nth-child(13)),
+#root table.records-table > tbody > tr > td .truncate {
+  white-space: normal;
+}
+
+#root table.records-table > tbody > tr > td:nth-child(5) span { white-space: nowrap; }
+
+#root table.records-table > tbody > tr > td:is(:nth-child(11), :nth-child(12)) {
+  white-space: normal;
+  overflow-wrap: normal;
+}
+
+#root table.records-table > tbody > tr > td:last-child > :is(div, span) {
+  flex-wrap: wrap;
+}
+
+#root table.records-table > tbody > tr.animate-pulse > td > div { max-width: 100%; }
+
+#root .records-scroll:focus-visible {
+  outline: 2px solid #0077b6;
+  outline-offset: -2px;
 }
 
 @media (max-width: 767px) {
@@ -99,7 +208,7 @@
     overflow: hidden;
     background:
       linear-gradient(180deg, #f8fafc 0%, #eef3f8 45%, #f8fafc 100%);
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--app-font);
     line-height: 1.45;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
