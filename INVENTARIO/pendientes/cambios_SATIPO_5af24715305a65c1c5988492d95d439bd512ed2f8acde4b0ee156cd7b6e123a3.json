@@ -1,0 +1,49 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-04T14:21:53.576Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 2,
+  "total_modificaciones": 2,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "JE",
+  "cambios": [
+    {
+      "uid": "ACTIVO:630016032",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630016032",
+      "puesto_id": 2,
+      "puesto": "ATENCIÓN AL CLIENTE",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 5,
+        "puesto": "COMERCIALIZACIÓN"
+      },
+      "updated_at": "2026-12-04T14:19:47.689Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630016031",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630016031",
+      "puesto_id": 2,
+      "puesto": "ATENCIÓN AL CLIENTE",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 5,
+        "puesto": "COMERCIALIZACIÓN"
+      },
+      "updated_at": "2026-12-04T14:19:50.248Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
