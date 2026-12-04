@@ -1,0 +1,293 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-04T18:01:35.635Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 13,
+  "total_modificaciones": 12,
+  "total_altas_nuevas": 1,
+  "total_eliminaciones_sobrantes": 0,
+  "cambios": [
+    {
+      "uid": "ACTIVO:620016004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620016004",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-04T17:25:15.600Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6235",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6235,
+      "cod_patrimonial": "500036001",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 41,
+      "puesto": "ASISTENTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-04T16:17:43.732Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6864",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6864,
+      "cod_patrimonial": "SOB-335-0204",
+      "observaciones_inventario": "APOYO ADMINISTRATIVO",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "APOYO ADM",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-04T16:15:59.940Z",
+      "puesto_id": 41,
+      "puesto": "ASISTENTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6234",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6234,
+      "cod_patrimonial": "630016025",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 41,
+      "puesto": "ASISTENTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-04T16:16:52.012Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6231",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6231,
+      "cod_patrimonial": "630016017",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 41,
+      "puesto": "ASISTENTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-04T16:17:00.892Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6199",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6199,
+      "cod_patrimonial": "630011091",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 41,
+      "puesto": "ASISTENTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-04T16:17:41.556Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6867",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6867,
+      "cod_patrimonial": "SOB-335-0207",
+      "caracteristicas_accesorios": "TRES CUERPOS - ESPERA DE USUARIOS",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable",
+        "estado_activo",
+        "caracteristicas_accesorios",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": "",
+        "estado_activo": "FALTANTE",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "observaciones_inventario": "ELIMINAR REGISTRO",
+        "cod_personal": "",
+        "responsable": "Sin asignar"
+      },
+      "updated_at": "2026-12-04T17:25:12.007Z",
+      "estado_activo": "MALO",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 41,
+      "puesto": "ASISTENTE",
+      "observaciones_inventario": "APOYO COMERCIAL",
+      "cod_personal": "R046",
+      "responsable": "RAMIREZ BALTODANO TITO EDEN",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300076002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300076002",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-04T17:38:53.480Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310016001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310016001",
+      "marca": "BOSCH",
+      "campos_modificados": [
+        "marca",
+        "modelo",
+        "numero_serie",
+        "color"
+      ],
+      "valores_base": {
+        "marca": "",
+        "modelo": "",
+        "color": "",
+        "numero_serie": ""
+      },
+      "updated_at": "2026-12-04T17:50:58.714Z",
+      "modelo": "GSH 27",
+      "color": "AZUL",
+      "numero_serie": "909000136",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300036003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300036003",
+      "estado_activo": "REGULAR",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "FALTANTE",
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-04T17:52:56.162Z",
+      "observaciones_inventario": "INSTALADO EN LA MEZCLADORA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6192",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6192,
+      "cod_patrimonial": "620046002",
+      "modelo": "EP2500CX",
+      "campos_modificados": [
+        "modelo"
+      ],
+      "valores_base": {
+        "modelo": "WREKER G500"
+      },
+      "updated_at": "2026-12-04T17:58:38.495Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310036001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310036001",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-04T17:59:16.571Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "NEW:1796400887908-8iwb",
+      "tipo_operacion": "ALTA_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "NUEVO_CAMPO",
+      "cod_categoria": 50001,
+      "categoria": "MUEBLES Y ENSERES",
+      "subcategoria": "MUEBLES DE OFICINA",
+      "denominacion": "SILLA GIRATORIA",
+      "id_sucursal": 60,
+      "sucursal": "SATIPO",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 41,
+      "puesto": "ASISTENTE",
+      "cod_personal": "R046",
+      "responsable": "RAMIREZ BALTODANO TITO EDEN",
+      "propietario_manual": "",
+      "estado_activo": "REGULAR",
+      "observaciones": "APOYO ADMINISTRATIVO",
+      "observaciones_inventario": "APOYO ADMINISTRATIVO",
+      "verificado": false,
+      "marca": "",
+      "modelo": "",
+      "numero_serie": "",
+      "color": "NEGRO",
+      "placa": "",
+      "created_at": "2026-12-04T16:14:47.908Z",
+      "updated_at": "2026-12-04T16:14:47.908Z"
+    }
+  ]
+}
