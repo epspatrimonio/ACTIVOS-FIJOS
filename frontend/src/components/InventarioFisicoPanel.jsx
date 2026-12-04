@@ -1710,7 +1710,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                 <th scope="col" className="px-2 py-1.5 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[130px] min-w-[130px]">
                   <div className="inline-flex flex-col items-start gap-0.5 min-w-[95px]">
                     <ExcelHeaderFilter
-                      title="DOCUMENTO"
+                      title="Documento"
                       className="w-full justify-between"
                       columnKey="n_doc"
                       data={getFilterOptionsData('n_doc')}
@@ -1721,7 +1721,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                       getValue={(item) => getColValue(item, 'n_doc')}
                     />
                     <ExcelHeaderFilter
-                      title="C. CONTABLE"
+                      title="C. contable"
                       className="w-full justify-between"
                       columnKey="cuenta_contable"
                       data={getFilterOptionsData('cuenta_contable')}
@@ -1732,7 +1732,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                       getValue={(item) => getColValue(item, 'cuenta_contable')}
                     />
                     <ExcelHeaderFilter
-                      title="C. COSTO"
+                      title="C. costo"
                       className="w-full justify-between"
                       columnKey="centro_costo"
                       data={getFilterOptionsData('centro_costo')}
@@ -1747,7 +1747,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
 
                 <th scope="col" className="px-2 py-1.5 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[105px] min-w-[105px]">
                   <ExcelHeaderFilter
-                    title="Fecha de Ingreso"
+                    title="Fecha de ingreso"
                     columnKey="fecha_ingreso"
                     data={getFilterOptionsData('fecha_ingreso')}
                     selectedValues={colFilters.fecha_ingreso}
@@ -1761,7 +1761,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                 <th scope="col" className="px-2 py-1.5 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[130px] min-w-[130px]">
                   <div className="inline-flex flex-col items-start gap-0.5 min-w-[90px]">
                     <ExcelHeaderFilter
-                      title="SUCURSAL"
+                      title="Sucursal"
                       className="w-full justify-between"
                       columnKey="ubicacion"
                       data={getFilterOptionsData('ubicacion')}
@@ -1772,7 +1772,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                       getValue={(item) => getColValue(item, 'ubicacion')}
                     />
                     <ExcelHeaderFilter
-                      title="LOCALIDAD"
+                      title="Localidad"
                       className="w-full justify-between"
                       columnKey="localidad"
                       data={getFilterOptionsData('localidad')}
@@ -1783,7 +1783,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                       getValue={(item) => getColValue(item, 'localidad')}
                     />
                     <ExcelHeaderFilter
-                      title="FINANCIADO"
+                      title="Financiado"
                       className="w-full justify-between"
                       columnKey="fuente"
                       data={getFilterOptionsData('fuente')}
@@ -1799,7 +1799,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                 <th scope="col" className="px-2 py-1.5 text-left text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[180px] min-w-[180px]">
                   <div className="inline-flex flex-col items-start gap-0.5 min-w-[110px]">
                     <ExcelHeaderFilter
-                      title="DENOMINACIÓN"
+                      title="Denominación"
                       className="w-full justify-between"
                       columnKey="denominacion"
                       data={getFilterOptionsData('denominacion')}
@@ -1810,7 +1810,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                       getValue={(item) => getColValue(item, 'denominacion')}
                     />
                     <ExcelHeaderFilter
-                      title="CATEGORÍA"
+                      title="Categoría"
                       className="w-full justify-between"
                       columnKey="categoria"
                       data={getFilterOptionsData('categoria')}
@@ -1821,7 +1821,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                       getValue={(item) => getColValue(item, 'categoria')}
                     />
                     <ExcelHeaderFilter
-                      title="SUBCATEGORÍA"
+                      title="Subcategoría"
                       className="w-full justify-between"
                       columnKey="subcategoria"
                       data={getFilterOptionsData('subcategoria')}
@@ -1832,7 +1832,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                       getValue={(item) => getColValue(item, 'subcategoria')}
                     />
                     <ExcelHeaderFilter
-                      title="N° ACTA"
+                      title="N° acta"
                       className="w-full justify-between"
                       columnKey="n_acta"
                       data={getFilterOptionsData('n_acta')}
@@ -1886,7 +1886,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
 
                 <th scope="col" className="px-2 py-1.5 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[100px] min-w-[100px]">
                   <ExcelHeaderFilter
-                    title="Valor Libros"
+                    title="Valor libros"
                     columnKey="valor_en_libros"
                     data={getFilterOptionsData('valor_en_libros')}
                     selectedValues={colFilters.valor_en_libros}
@@ -1899,7 +1899,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
 
                 <th scope="col" className="px-2 py-1.5 text-center text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[100px] min-w-[100px]">
                   <ExcelHeaderFilter
-                    title="Valor Neto"
+                    title="Valor neto"
                     columnKey="valor_neto"
                     data={getFilterOptionsData('valor_neto')}
                     selectedValues={colFilters.valor_neto}
@@ -1913,7 +1913,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                 <th scope="col" className="px-2 py-1.5 text-left text-[0.625rem] font-bold text-white uppercase tracking-wide leading-tight w-[150px] min-w-[150px]">
                   <div className="inline-flex flex-col items-start gap-0.5 min-w-[95px]">
                     <ExcelHeaderFilter
-                      title="RESPONSABLE"
+                      title="Responsable"
                       className="w-full justify-between"
                       columnKey="responsable"
                       data={getFilterOptionsData('responsable')}
@@ -1924,7 +1924,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                       getValue={(item) => getColValue(item, 'responsable')}
                     />
                     <ExcelHeaderFilter
-                      title="PUESTO"
+                      title="Puesto"
                       className="w-full justify-between"
                       columnKey="puesto"
                       data={getFilterOptionsData('puesto')}
