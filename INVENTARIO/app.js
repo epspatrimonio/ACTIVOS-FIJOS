@@ -1572,9 +1572,9 @@
         </td>
         <td>
           <div style="font-weight:800; color:#0f172a; line-height:1.28;">${escapeHtml(it.denominacion)}</div>
-          <div style="font-size:10px; color:#64748b; margin-top:3px;">${escapeHtml(it.subcategoria || "Sin subcategoría")}</div>
-          <div style="font-size:10px; color:#64748b;">${escapeHtml(it.categoria || "Sin categoría")}</div>
-          <div style="font-size:10px; color:#64748b; margin-top:3px; display:flex; flex-wrap:wrap; align-items:center; gap:5px;">
+          <div class="cell-note" style="margin-top:3px;">${escapeHtml(it.subcategoria || "Sin subcategoría")}</div>
+          <div class="cell-note">${escapeHtml(it.categoria || "Sin categoría")}</div>
+          <div class="cell-note" style="margin-top:3px; display:flex; flex-wrap:wrap; align-items:center; gap:5px;">
             ${it.placa ? `<span style="background:#fef3c7; padding:1px 5px; border-radius:4px; font-weight:800; color:#92400e; border:1px solid #fde68a;">PLACA: ${escapeHtml(it.placa)}</span>` : ""}
             ${it.propietario_manual ? `<span style="color:#4338ca; font-weight:700;">Prop: ${escapeHtml(it.propietario_manual)}</span>` : ""}
           </div>
@@ -1622,7 +1622,7 @@
           </select>
         </td>
         <td>
-          ${esObraEnCurso(it) ? '<div style="font-weight:800;color:#075985;">OAD</div><div style="font-size:10px;color:#64748b;">Gerencia Operacional · Custodio (opcional)</div>' : ''}
+          ${esObraEnCurso(it) ? '<div style="font-weight:800;color:#075985;">OAD</div><div class="cell-note">Gerencia Operacional · Custodio (opcional)</div>' : ''}
           <input
             type="text"
             list="dl-personal"

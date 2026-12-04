@@ -18,18 +18,21 @@
       --emerald: #059669;
       --amber: #d97706;
       --rose: #e11d48;
+      --table-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --table-text: clamp(14px, 13px + 0.15vw, 16px);
+      --table-heading: clamp(13px, 12px + 0.12vw, 14px);
     }
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: var(--table-font);
       background: var(--bg);
       color: var(--text);
       font-size: 13px;
       line-height: 1.4;
     }
-    button, input, select { font-family: inherit; }
+    button, input, select, textarea { font-family: inherit; }
     .hidden { display: none !important; }
 
     /* Login Screen */
@@ -477,12 +480,21 @@
       overflow: auto;
       flex: 1;
       min-height: 0;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      overscroll-behavior-inline: contain;
       scroll-behavior: smooth;
     }
+    .table-scroll:focus-visible { outline: 3px solid var(--sky); outline-offset: -3px; }
+    .table-pan-hint { display: none; }
     table {
       width: 100%;
       border-collapse: collapse;
       min-width: 1460px;
+      font-family: var(--table-font);
+      font-size: var(--table-text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.4;
     }
     thead th {
       position: sticky;
@@ -490,7 +502,7 @@
       z-index: 10;
       background: linear-gradient(180deg, #0f2942 0%, #0b2239 100%);
       color: #fff;
-      font-size: 10.5px;
+      font-size: var(--table-heading);
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -502,13 +514,14 @@
     }
     thead th.sortable-th { cursor: pointer; user-select: none; transition: background .15s; }
     thead th.sortable-th:hover { background: #173a5e; }
-    .sort-ind { margin-left: 4px; font-size: 9px; color: #38bdf8; }
+    .sort-ind { margin-left: 4px; font-size: inherit; color: #38bdf8; }
     tbody td {
       padding: 7px 7px;
       border-bottom: 1px solid #e2e8f0;
       vertical-align: middle;
-      font-size: 11.5px;
+      font-size: inherit;
     }
+    .cell-note { color: var(--muted); font-size: var(--table-heading); }
     tbody tr:nth-child(even) { background: #f8fafc; }
     tbody tr:hover { background: #f0f9ff; }
     tbody tr.row-modified,
@@ -532,20 +545,19 @@
       gap: 1px;
     }
     .spec-lbl {
-      font-size: 9px;
+      font-size: var(--table-heading);
       font-weight: 800;
       color: #64748b;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      line-height: 1.1;
+      line-height: 1.25;
     }
     .spec-input {
-      height: 25px !important;
+      min-height: 29px;
       padding: 1px 5px !important;
-      font-size: 10.5px !important;
       border-radius: 5px !important;
     }
-    .spec-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .spec-mono { font-variant-numeric: tabular-nums; }
     .spec-detail { grid-column: 1 / -1; }
     .spec-textarea { height: auto; min-height: 32px; padding: 3px 5px; resize: vertical; }
 
@@ -556,9 +568,8 @@
 
     .code-badge {
       display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-weight: 800;
-      font-size: 11px;
+      font-size: inherit;
       padding: 2px 6px;
       border-radius: 6px;
       background: #eff6ff;
@@ -568,7 +579,7 @@
     .origin-tag {
       display: inline-block;
       margin-top: 3px;
-      font-size: 9.5px;
+      font-size: var(--table-heading);
       font-weight: 800;
       padding: 1px 5px;
       border-radius: 5px;
@@ -577,7 +588,7 @@
     .ingreso-fecha {
       margin-top: 3px;
       color: #475569;
-      font-size: 10px;
+      font-size: var(--table-heading);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
@@ -589,7 +600,7 @@
     .mod-tag {
       display: inline-block;
       margin-top: 3px;
-      font-size: 9.5px;
+      font-size: var(--table-heading);
       font-weight: 800;
       padding: 1px 5px;
       border-radius: 5px;
@@ -615,6 +626,7 @@
       border-color: var(--sky);
       box-shadow: 0 0 0 2px rgba(0, 176, 240, 0.18);
     }
+    table :is(.cell-input, .cell-select) { font-size: inherit; }
     .cell-changed {
       border-color: #f59e0b !important;
       background: #fef9c3 !important;
@@ -626,7 +638,7 @@
     .undo-btn {
       margin-top: 3px;
       padding: 2px 6px;
-      font-size: 10px;
+      font-size: var(--table-heading);
       font-weight: 700;
       border-radius: 5px;
       border: 1px solid #cbd5e1;
@@ -646,7 +658,7 @@
       padding: 9px 14px;
       background: #f8fafc;
       border-top: 1px solid #e2e8f0;
-      font-size: 11.5px;
+      font-size: var(--table-heading);
       font-weight: 600;
       color: #475569;
     }
@@ -658,7 +670,7 @@
       background: #fff;
       color: var(--navy);
       font-weight: 700;
-      font-size: 11.5px;
+      font-size: inherit;
       cursor: pointer;
       transition: all .15s;
     }
@@ -766,9 +778,38 @@
     .form-field.full { grid-column: 1 / -1; }
     .form-lbl { font-size: 11px; font-weight: 800; color: #334155; }
     .form-req { color: #e11d48; }
-    @media (max-width: 640px) {
+    @media (max-width: 767px) {
       .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
-      .container { min-height: 190px; }
+      .app-shell { height: auto; min-height: 100dvh; }
+      .topbar, .pending-banner, .remote-banner { position: static; }
+      .topbar { padding: 10px 12px; }
+      .container { min-width: 0; padding: 10px 12px 18px; }
+      .top-actions { gap: 6px; }
+      .btn, .suc-tab, .pg-btn { min-height: 38px; font-size: var(--table-heading); }
+      .q-pill { min-height: 34px; font-size: var(--table-heading); }
+      .q-pill-cnt { font-size: inherit; }
+      .sucursal-strip { flex-wrap: nowrap; overflow-x: auto; }
+      .suc-tab { flex: 0 0 auto; white-space: nowrap; }
+      .search-box { flex-basis: 100%; min-width: 0; }
+      .filter-row .f-select { flex: 1 1 42%; min-width: 0; max-width: 100%; }
+      :is(.auth-card, .toolbar, .batch-bar, .modal-box, .table-scroll, .col-popover)
+        :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { font-size: 16px; }
+      .table-scroll :is(.cell-input, .cell-select) { min-height: 38px; }
+      .table-scroll input[type="checkbox"] { width: 24px; height: 24px; }
+      .table-card { flex: none; }
+      .table-scroll { flex: none; max-height: 66dvh; }
+      .table-pan-hint {
+        display: block;
+        margin: 0;
+        padding: 8px 10px;
+        color: #475569;
+        background: #f8fafc;
+        font-size: var(--table-heading);
+      }
+      .modal-backdrop { align-items: start; overflow-y: auto; }
+    }
+    @media (max-width: 420px) {
+      .filter-row .f-select { flex-basis: 100%; }
     }
 
     /* Filtros de encabezado tipo Excel */
@@ -801,7 +842,9 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.08);
       color: #e2e8f0;
-      font-size: 10px;
+      font-size: inherit;
+      min-width: 24px;
+      min-height: 24px;
       font-weight: 800;
       cursor: pointer;
       transition: all .15s;
@@ -816,21 +859,21 @@
     .th-filter-badge {
       background: rgba(15, 23, 42, 0.35);
       color: #fff;
-      font-size: 9px;
+      font-size: inherit;
       padding: 0 4px;
       border-radius: 999px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     .col-popover {
       position: fixed;
       z-index: 120;
       width: 285px;
+      max-width: calc(100vw - 16px);
       background: #fff;
       border: 1px solid #cbd5e1;
       border-radius: 12px;
       box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
       color: var(--text);
-      font-size: 12px;
+      font-size: var(--table-text);
       overflow: hidden;
     }
     .col-pop-hdr {
@@ -842,7 +885,7 @@
       justify-content: space-between;
       gap: 6px;
       font-weight: 800;
-      font-size: 11px;
+      font-size: var(--table-heading);
       text-transform: uppercase;
     }
     .col-pop-sort {
@@ -859,7 +902,7 @@
       border: 1px solid #cbd5e1;
       background: #fff;
       color: #334155;
-      font-size: 11px;
+      font-size: var(--table-heading);
       font-weight: 700;
       cursor: pointer;
     }
@@ -902,7 +945,7 @@
       gap: 6px;
       padding: 4px 6px;
       border-radius: 6px;
-      font-size: 11px;
+      font-size: var(--table-text);
     }
     .col-pop-row:hover { background: #f0f9ff; }
     .col-pop-row label {
@@ -931,7 +974,10 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .col-pop-row:hover .col-pop-solo { opacity: 1; }
+    .col-pop-row:is(:hover, :focus-within) .col-pop-solo { opacity: 1; }
+    @media (hover: none) {
+      .col-pop-solo { opacity: 1; }
+    }
     .col-pop-cnt {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 10px;
@@ -1098,7 +1144,8 @@
 
       <!-- Tabla Editable (Scroll Continuo) -->
       <section class="table-card">
-        <div id="tableScroll" class="table-scroll">
+        <p class="table-pan-hint">Desliza la tabla para ver las demás columnas.</p>
+        <div id="tableScroll" class="table-scroll" tabindex="0" role="region" aria-label="Tabla de Inventario de Campo">
           <table>
             <thead>
               <tr>
@@ -1174,7 +1221,7 @@
         </div>
 
         <div class="table-footer-bar">
-          <span style="font-size:11px; color:#475569;">Verificación: marcada = encontrado; sin marcar = no encontrado.</span>
+          <span>Verificación: marcada = encontrado; sin marcar = no encontrado.</span>
           <span id="tableCountInfo">Mostrando 0 de 0 registros</span>
           <div class="pg-btns">
             <button id="btnLoadAllRows" type="button" class="pg-btn hidden">⬇ Cargar todos los restantes</button>
@@ -1375,6 +1422,6 @@
   <script src="./vendor/xlsx.full.min.js"></script>
   <script src="./vendor/jspdf.umd.min.js"></script>
   <script src="./vendor/jspdf.plugin.autotable.min.js"></script>
-  <script src="./app.js?v=36"></script>
+  <script src="./app.js?v=37"></script>
 </body>
 </html>
