@@ -56,17 +56,42 @@
   <style>
     /* Las tablas de registros mantienen una numeración continua por página. */
     table:has(> tbody:is(#assets-tbody,#obras-tbody,#vehiculos-tbody,#soat-tbody,#celulares-tbody,#inventario-tbody,#terceros-tbody,#salidas-tbody,#transf-tbody,#asignacion-tbody,#contable-tbody)) > thead > tr::before {
-      content: 'N°'; display: table-cell; padding: .5rem; text-align: center; vertical-align: middle; font-size: 10px; font-weight: 800;
+      content: 'N°'; display: table-cell; padding: .5rem; text-align: center; vertical-align: middle; font-size: var(--table-heading); font-weight: 800;
     }
     tbody:is(#assets-tbody,#obras-tbody,#vehiculos-tbody,#soat-tbody,#celulares-tbody,#inventario-tbody,#terceros-tbody,#salidas-tbody,#transf-tbody,#asignacion-tbody,#contable-tbody) { counter-reset: registro var(--inicio-registros, 0); }
     tbody:is(#assets-tbody,#obras-tbody,#vehiculos-tbody,#soat-tbody,#celulares-tbody,#inventario-tbody,#terceros-tbody,#salidas-tbody,#transf-tbody,#asignacion-tbody,#contable-tbody) > tr:not(:has(> td[colspan])) { counter-increment: registro; }
     tbody:is(#assets-tbody,#obras-tbody,#vehiculos-tbody,#soat-tbody,#celulares-tbody,#inventario-tbody,#terceros-tbody,#salidas-tbody,#transf-tbody,#asignacion-tbody,#contable-tbody) > tr::before {
-      content: counter(registro); display: table-cell; padding: .5rem; text-align: center; vertical-align: middle; color: #475569; font-size: 11px; font-weight: 700;
+      content: counter(registro); display: table-cell; padding: .5rem; text-align: center; vertical-align: middle; color: #475569; font-size: var(--table-text); font-weight: 700;
     }
     tbody:is(#assets-tbody,#obras-tbody,#vehiculos-tbody,#soat-tbody,#celulares-tbody,#inventario-tbody,#terceros-tbody,#salidas-tbody,#transf-tbody,#asignacion-tbody,#contable-tbody) > tr:has(> td[colspan])::before { content: ''; }
     :root {
       color-scheme: light;
       font-size: 16px;
+      --table-text: clamp(11px, 10.7px + 0.06vw, 12px);
+      --table-heading: clamp(10px, 9.65px + 0.06vw, 11px);
+      --table-detail: clamp(10px, 9.65px + 0.06vw, 11px);
+    }
+    .table-reading table {
+      font-size: var(--table-text);
+    }
+    .table-reading table :is(td, caption),
+    .table-reading table tbody th {
+      font-size: var(--table-text);
+    }
+    .table-reading table thead th {
+      font-size: var(--table-heading);
+    }
+    .table-reading table thead th :is(button, div, label, span) {
+      font-size: inherit;
+    }
+    .table-reading table :is(tbody, tfoot) :is(.text-xs, [class~="text-[8px]"], [class~="text-[9px]"], [class~="text-[9.5px]"], [class~="text-[10px]"], [class~="text-[10.5px]"], [class~="text-[0.6rem]"], [class~="text-[0.625rem]"], [class~="text-[0.65rem]"], [class~="text-[0.7rem]"]) {
+      font-size: var(--table-detail);
+    }
+    .table-reading :is(div, section):has(> table) {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
     }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -120,7 +145,6 @@
       }
       table th {
         padding: 0.35rem 0.35rem !important;
-        font-size: 0.6rem !important;
       }
       table td {
         padding: 0.35rem 0.35rem !important;
@@ -154,6 +178,11 @@
       flex-direction: column;
     }
     @media (max-width: 767px) {
+      :root {
+        --table-text: 12.5px;
+        --table-heading: 11px;
+        --table-detail: 11.5px;
+      }
       html, body {
         overflow-y: auto !important;
         height: auto !important;
@@ -165,6 +194,51 @@
         overflow: visible !important;
         height: auto !important;
         flex: none !important;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+      }
+      #filters-content:not(.hidden) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem !important;
+      }
+      #filters-content > div { min-inline-size: 0; inline-size: 100%; }
+      #search-filter-wrapper { grid-column: 1 / -1; }
+      #filters-content label { font-size: var(--table-text); }
+      #filters-content :is(.control-field, input:not([type="checkbox"]), select),
+      .table-reading table :is(input:not([type="checkbox"]), select, textarea) {
+        font-size: 16px;
+      }
+      #filters-content [id^="dropdown-"] {
+        position: fixed;
+        inset: auto 12px 12px;
+        width: auto;
+        min-width: 0;
+      }
+      #filters-content :is(.control-field, select), #btn-toggle-filters, #hamburger-btn {
+        min-block-size: 40px !important;
+      }
+      #hamburger-btn { min-inline-size: 40px; }
+      .table-reading table :is(th, td) button {
+        min-inline-size: 24px;
+        min-block-size: 24px;
+      }
+      :is(#assets-mobile-container, #contable-mobile-cards) {
+        font-size: var(--table-text);
+      }
+      :is(#assets-mobile-container, #contable-mobile-cards) :is(a, button, div, dd, dl, dt, p, span, strong) {
+        font-size: inherit;
+      }
+      :is(#assets-mobile-container, #contable-mobile-cards) :is(p, dd) {
+        overflow-wrap: anywhere;
+      }
+      :is(#assets-mobile-container, #contable-mobile-cards) h3 {
+        font-size: 14px;
+      }
+      :is(#assets-mobile-container, #contable-mobile-cards) dt { font-size: var(--table-detail); }
+      .table-reading button[id^="tab-"] {
+        min-height: 38px;
+        font-size: var(--table-detail);
       }
       #assets-mobile-container {
         overflow-y: visible !important;
@@ -199,7 +273,8 @@
       #btn-export-pdf {
         flex: 1;
         justify-content: center;
-        min-height: 2.75rem;
+        min-height: 40px;
+        font-size: var(--table-detail);
       }
       /* Pie de página más compacto */
       footer {
@@ -242,7 +317,7 @@
     }
   </style>
 </head>
-<body class="h-full flex flex-col bg-slate-50 text-slate-900 overflow-hidden font-sans">
+<body class="table-reading h-full flex flex-col bg-slate-50 text-slate-900 overflow-hidden font-sans">
 
   <!-- Encabezado y Filtros Fijos -->
   <div class="bg-slate-50 border-b border-slate-200/80 shadow-sm w-full shrink-0">

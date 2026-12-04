@@ -477,8 +477,13 @@
       overflow: auto;
       flex: 1;
       min-height: 0;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      overscroll-behavior-inline: contain;
       scroll-behavior: smooth;
     }
+    .table-scroll:focus-visible { outline: 3px solid var(--sky); outline-offset: -3px; }
+    .table-pan-hint { display: none; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -766,9 +771,34 @@
     .form-field.full { grid-column: 1 / -1; }
     .form-lbl { font-size: 11px; font-weight: 800; color: #334155; }
     .form-req { color: #e11d48; }
-    @media (max-width: 640px) {
+    @media (max-width: 767px) {
       .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
-      .container { min-height: 190px; }
+      .app-shell { height: auto; min-height: 100dvh; }
+      .topbar, .pending-banner, .remote-banner { position: static; }
+      .topbar { padding: 10px 12px; }
+      .container { min-width: 0; padding: 10px 12px 18px; }
+      .top-actions { gap: 6px; }
+      .btn, .suc-tab, .pg-btn { min-height: 38px; }
+      .q-pill { min-height: 34px; }
+      .sucursal-strip { flex-wrap: nowrap; overflow-x: auto; }
+      .suc-tab { flex: 0 0 auto; white-space: nowrap; }
+      .search-box { flex-basis: 100%; min-width: 0; }
+      .filter-row .f-select { flex: 1 1 42%; min-width: 0; max-width: 100%; }
+      .table-scroll :is(.cell-input, .cell-select) { min-height: 38px; }
+      .table-scroll input[type="checkbox"] { width: 24px; height: 24px; }
+      .table-card { flex: none; }
+      .table-scroll { flex: none; max-height: 66dvh; }
+      .table-pan-hint {
+        display: block;
+        margin: 0;
+        padding: 8px 10px;
+        color: #475569;
+        background: #f8fafc;
+      }
+      .modal-backdrop { align-items: start; overflow-y: auto; }
+    }
+    @media (max-width: 420px) {
+      .filter-row .f-select { flex-basis: 100%; }
     }
 
     /* Filtros de encabezado tipo Excel */
@@ -802,6 +832,8 @@
       background: rgba(255, 255, 255, 0.08);
       color: #e2e8f0;
       font-size: 10px;
+      min-width: 24px;
+      min-height: 24px;
       font-weight: 800;
       cursor: pointer;
       transition: all .15s;
@@ -825,6 +857,7 @@
       position: fixed;
       z-index: 120;
       width: 285px;
+      max-width: calc(100vw - 16px);
       background: #fff;
       border: 1px solid #cbd5e1;
       border-radius: 12px;
@@ -931,7 +964,10 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .col-pop-row:hover .col-pop-solo { opacity: 1; }
+    .col-pop-row:is(:hover, :focus-within) .col-pop-solo { opacity: 1; }
+    @media (hover: none) {
+      .col-pop-solo { opacity: 1; }
+    }
     .col-pop-cnt {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 10px;
@@ -1098,7 +1134,8 @@
 
       <!-- Tabla Editable (Scroll Continuo) -->
       <section class="table-card">
-        <div id="tableScroll" class="table-scroll">
+        <p class="table-pan-hint">Desliza la tabla para ver las demás columnas.</p>
+        <div id="tableScroll" class="table-scroll" tabindex="0" role="region" aria-label="Tabla de Inventario de Campo">
           <table>
             <thead>
               <tr>
@@ -1375,6 +1412,6 @@
   <script src="./vendor/xlsx.full.min.js"></script>
   <script src="./vendor/jspdf.umd.min.js"></script>
   <script src="./vendor/jspdf.plugin.autotable.min.js"></script>
-  <script src="./app.js?v=36"></script>
+  <script src="./app.js?v=38"></script>
 </body>
 </html>
