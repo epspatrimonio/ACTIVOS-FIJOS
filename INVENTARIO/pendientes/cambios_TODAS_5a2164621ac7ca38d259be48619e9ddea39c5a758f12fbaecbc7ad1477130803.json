@@ -1,0 +1,45 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-04T23:49:40.165Z",
+  "sucursal_origen_paquete": "TODAS",
+  "total_cambios": 1,
+  "total_modificaciones": 1,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "cambios": [
+    {
+      "uid": "ACTIVO:630011227",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011227",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "GERENTE OPERACIONAL",
+        "puesto_id": "",
+        "puesto": "",
+        "cod_personal": "G047",
+        "responsable": "GRANZA GALINDO FANNY ELIZABETH"
+      },
+      "updated_at": "2026-12-04T23:49:33.197Z",
+      "puesto_id": 42,
+      "puesto": "GERENTE OPERACIONAL",
+      "cod_personal": "A051",
+      "responsable": "ARROYO TAKIGAWA JHONNY MANUEL",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
