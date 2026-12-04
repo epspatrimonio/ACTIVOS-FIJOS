@@ -126,6 +126,7 @@
 #root table.records-table > thead > tr > th:nth-child(10) { width: 83px; }
 #root table.records-table > thead > tr > th:is(:nth-child(11), :nth-child(12)) { width: 90px; }
 #root table.records-table > thead > tr > th:last-child { width: 90px; }
+#root table.records-table--inventory > thead > tr > th:nth-child(9) { width: 112px; }
 #root table.records-table--inventory > thead > tr > th:nth-child(14) { width: 82px; }
 #root table.records-table--inventory > thead > tr > th:nth-child(15) { width: 126px; }
 
@@ -136,6 +137,7 @@
   #root table.records-table > thead > tr > th:nth-child(8) { width: clamp(174px, 11vw, 222px); }
   #root table.records-table > thead > tr > th:nth-child(9) { width: clamp(140px, 8.8vw, 175px); }
   #root table.records-table > thead > tr > th:is(:nth-child(11), :nth-child(12)) { width: 102px; }
+  #root table.records-table--inventory > thead > tr > th:nth-child(9) { width: clamp(120px, 7.2vw, 145px); }
   #root table.records-table--inventory > thead > tr > th:nth-child(15) { width: 144px; }
 }
 
@@ -143,6 +145,11 @@
   min-width: 0;
   overflow-wrap: anywhere;
   line-height: 1.4;
+}
+
+#root table.records-table--inventory .inventory-row-detail {
+  font-size: 10.5px;
+  line-height: 1.3;
 }
 
 #root table.records-table > tbody > tr > td:is(:nth-child(4), :nth-child(5), :nth-child(6), :nth-child(8), :nth-child(9), :nth-child(13)),
