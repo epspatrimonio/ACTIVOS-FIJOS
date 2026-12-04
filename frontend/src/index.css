@@ -1,0 +1,444 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --app-font: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --table-text: clamp(11.5px, 11px + 0.045vw, 12px);
+  --table-heading: clamp(10.5px, 10px + 0.065vw, 11.5px);
+  --table-detail: clamp(10.5px, 10px + 0.055vw, 11px);
+  --table-icon: 14px;
+  --table-filter-icon: 12px;
+}
+
+#root table {
+  font-family: var(--app-font);
+  font-size: var(--table-text);
+  font-variant-numeric: tabular-nums;
+}
+
+#root table :is(td, caption),
+#root table tbody th {
+  font-size: var(--table-text);
+}
+
+#root table thead th {
+  font-size: var(--table-heading);
+}
+
+#root table thead th :is(button, div, label, span) {
+  font-size: inherit;
+}
+
+#root table :is(th, td, caption) :is(a, button, input, select, textarea) {
+  font-family: inherit;
+}
+
+#root table .font-mono {
+  font-family: var(--app-font) !important;
+  letter-spacing: normal !important;
+}
+
+#root table :is(th, td) :is(button, a) svg,
+#root table :is(th, td) svg:where(.lucide) {
+  inline-size: var(--table-icon);
+  block-size: var(--table-icon);
+  flex: 0 0 var(--table-icon);
+}
+
+#root table thead th button svg {
+  inline-size: var(--table-filter-icon);
+  block-size: var(--table-filter-icon);
+  flex-basis: var(--table-filter-icon);
+}
+
+#root table :is(th, td) :is(input[type="checkbox"], input[type="radio"]) {
+  inline-size: 14px;
+  block-size: 14px;
+  min-block-size: 0;
+  vertical-align: middle;
+}
+
+#root table :is(tbody, tfoot) :is(.text-xs, [class~="text-[8px]"], [class~="text-[9px]"], [class~="text-[9.5px]"], [class~="text-[10px]"], [class~="text-[10.5px]"], [class~="text-[0.6rem]"], [class~="text-[0.625rem]"], [class~="text-[0.65rem]"], [class~="text-[0.7rem]"]) {
+  font-size: var(--table-detail);
+}
+
+#root :is(div, section):has(> table) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+/* Keep record descriptions flexible and reserve space for short values. */
+#root table.records-table {
+  min-width: 1326px;
+  table-layout: fixed;
+}
+
+#root table.records-table--inventory { min-width: 1575px; }
+
+#root table.records-table > thead > tr > th {
+  width: auto;
+  min-width: 0;
+  padding-inline: 4px;
+}
+
+#root table.records-table > thead > tr > th :is(div, button, span) {
+  min-width: 0;
+}
+
+#root table.records-table > thead > tr > th .group\/header {
+  width: 100%;
+  justify-content: space-between;
+  column-gap: 2px;
+}
+
+#root table.records-table > thead > tr > th .group\/header > span:first-child {
+  white-space: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  letter-spacing: normal;
+}
+
+#root table.records-table > thead > tr > th .group\/header > button { padding-inline: 1px; }
+
+#root table.records-table > thead > tr > th:is(:nth-child(1), :nth-child(2)) { width: 30px; }
+#root table.records-table > thead > tr > th:nth-child(3) { width: 103px; }
+#root table.records-table > thead > tr > th:nth-child(4) { width: 96px; }
+#root table.records-table > thead > tr > th:nth-child(5) { width: 88px; }
+#root table.records-table > thead > tr > th:nth-child(6) { width: 94px; }
+#root table.records-table > thead > tr > th:nth-child(7) { width: 11%; }
+#root table.records-table > thead > tr > th:nth-child(10) { width: 70px; }
+#root table.records-table > thead > tr > th:is(:nth-child(11), :nth-child(12)) { width: 88px; }
+#root table.records-table > thead > tr > th:nth-child(13) { width: 9.2%; }
+#root table.records-table > thead > tr > th:last-child { width: 106px; }
+#root table.records-table--inventory > thead > tr > th:nth-child(14) { width: 90px; }
+#root table.records-table--inventory > thead > tr > th:nth-child(15) { width: 108px; }
+
+#root table.records-table > tbody > tr > td {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#root table.records-table > tbody > tr > td:is(:nth-child(4), :nth-child(5), :nth-child(6), :nth-child(8), :nth-child(9), :nth-child(13)),
+#root table.records-table > tbody > tr > td .truncate {
+  white-space: normal;
+}
+
+#root table.records-table > tbody > tr > td:nth-child(5) span { white-space: nowrap; }
+
+#root table.records-table > tbody > tr > td:is(:nth-child(11), :nth-child(12)) {
+  white-space: normal;
+  overflow-wrap: normal;
+}
+
+#root table.records-table > tbody > tr > td:last-child > :is(div, span) {
+  flex-wrap: wrap;
+}
+
+#root table.records-table > tbody > tr.animate-pulse > td > div { max-width: 100%; }
+
+#root .records-scroll:focus-visible {
+  outline: 2px solid #0077b6;
+  outline-offset: -2px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --table-text: 12.5px;
+    --table-heading: 11px;
+    --table-detail: 11.5px;
+  }
+
+  #root table :is(th, td) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    font-size: 16px;
+  }
+
+  #root table :is(th, td) button {
+    min-inline-size: 24px;
+    min-block-size: 24px;
+  }
+}
+
+/* Numeración visual de las demás tablas de registros. Las tablas con una
+   columna N° propia quedan excluidas para no duplicarla. */
+#root table:not(.numeracion-propia) > tbody {
+  counter-reset: registro var(--inicio-registros, 0);
+}
+#root table:not(.numeracion-propia) > thead > tr::before {
+  content: 'N°';
+  display: table-cell;
+  padding: .5rem;
+  text-align: center;
+  vertical-align: middle;
+  font-size: var(--table-heading);
+  font-weight: 800;
+}
+#root table:not(.numeracion-propia) > tbody > tr:not(:has(> td[colspan])) {
+  counter-increment: registro;
+}
+#root table:not(.numeracion-propia) > tbody > tr::before {
+  content: counter(registro);
+  display: table-cell;
+  padding: .5rem;
+  text-align: center;
+  vertical-align: middle;
+  color: #475569;
+  font-size: var(--table-text);
+  font-weight: 700;
+}
+#root table:not(.numeracion-propia) > tbody > tr:has(> td[colspan])::before {
+  content: '';
+}
+
+@layer base {
+  :root {
+    font-size: 13.5px;
+  }
+  @media (min-width: 1900px) and (min-height: 950px) {
+    :root {
+      font-size: 14.5px;
+    }
+  }
+
+  html, body, #root {
+    @apply h-full text-slate-900 antialiased;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, #f8fafc 0%, #eef3f8 45%, #f8fafc 100%);
+    font-family: var(--app-font);
+    line-height: 1.45;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.010em;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Roboto', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* Mejora de lectura para códigos, números de expedientes y fechas */
+  .font-mono {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
+    font-variant-numeric: tabular-nums !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  label {
+    @apply text-[0.72rem] font-semibold text-slate-600;
+  }
+
+  input,
+  select,
+  textarea {
+    @apply min-h-[2.125rem] rounded-lg border-slate-200 text-xs text-slate-800 shadow-sm outline-none transition-all;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    @apply text-slate-400;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    @apply border-brand-600 ring-2 ring-brand-500/10;
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply min-h-screen max-w-full bg-[radial-gradient(circle_at_top_left,rgba(14,111,220,0.05),transparent_34rem),linear-gradient(180deg,#f8fafc_0%,#eef3f8_45%,#f8fafc_100%)];
+    overflow-x: clip;
+  }
+
+  .app-topbar {
+    @apply sticky top-0 z-40 border-b border-white/10 bg-gradient-to-r from-[#00509d] via-[#003f7e] to-[#00254c] text-white shadow-md shadow-[#00509d]/30;
+  }
+
+  .module-heading {
+    @apply border-l-4 border-brand-500 pl-3;
+  }
+
+  .module-kicker {
+    @apply mb-0.5 text-[0.625rem] font-extrabold uppercase tracking-wider text-brand-700;
+  }
+
+  .metric-pill {
+    @apply rounded-xl border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 shadow-sm;
+  }
+
+  .section-title {
+    @apply mb-4 flex items-center gap-3 border-b border-slate-100 pb-3 text-base font-bold text-slate-800;
+  }
+
+  .section-index {
+    @apply inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-sm font-extrabold text-brand-700 ring-1 ring-brand-100;
+  }
+}
+
+/* Clases utilitarias personalizadas para estetica premium */
+.glass-panel {
+  @apply bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-sm shadow-slate-200/50;
+}
+
+.table-row-hover {
+  @apply transition-colors duration-150 hover:bg-brand-50/35;
+}
+
+/* Custom premium animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+.animate-slideDown {
+  animation: slideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scrollbars premium estilizados para la app administrativa */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+  border: 2px solid #f8fafc;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+/* ── Capa de modales ──────────────────────────────────────────────────────── */
+/* Permite scroll propio dentro del overlay aunque el body tenga overflow:hidden */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overflow-y: auto;
+}
+
+.modal-panel {
+  position: relative;
+  width: 100%;
+  background: #fff;
+  border-radius: 1.25rem;
+  box-shadow:
+    0 0 0 1px rgba(100, 116, 139, 0.12),
+    0 8px 32px -4px rgba(15, 23, 42, 0.18),
+    0 32px 64px -16px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 2rem);
+  animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+/* Separador de sección dentro de formularios de modal */
+.form-section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  margin-bottom: 0.875rem;
+}
+
+.form-section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+/* Campo de formulario premium */
+.field-input {
+  display: block;
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
+  color: #1e293b;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  outline: none;
+}
+
+.field-input:focus {
+  background: #fff;
+  border-color: #0e6fdc;
+  box-shadow: 0 0 0 3px rgba(14, 111, 220, 0.12);
+}
+
+.field-input::placeholder {
+  color: #94a3b8;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 0.375rem;
+  letter-spacing: -0.01em;
+}
+
+/* Badge de estado SOAT */
+.soat-badge-vigente  { background:#dcfce7; color:#15803d; border-color:#bbf7d0; }
+.soat-badge-vencer   { background:#fef9c3; color:#92400e; border-color:#fde68a; }
+.soat-badge-vencido  { background:#fee2e2; color:#b91c1c; border-color:#fecaca; }
+
+/* Barra de progreso de vigencia */
+.vigor-bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+.vigor-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s cubic-bezier(0.16,1,0.3,1);
+}
