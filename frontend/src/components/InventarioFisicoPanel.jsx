@@ -1794,17 +1794,6 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                       getValue={(item) => getColValue(item, 'denominacion')}
                     />
                     <ExcelHeaderFilter
-                      title="Categoría"
-                      className="w-full justify-between"
-                      columnKey="categoria"
-                      data={getFilterOptionsData('categoria')}
-                      selectedValues={colFilters.categoria}
-                      onFilterChange={(vals) => handleFilterChange('categoria', vals)}
-                      currentSort={sortConfig}
-                      onSortChange={handleSortChange}
-                      getValue={(item) => getColValue(item, 'categoria')}
-                    />
-                    <ExcelHeaderFilter
                       title="Subcategoría"
                       className="w-full justify-between"
                       columnKey="subcategoria"
@@ -1816,7 +1805,18 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                       getValue={(item) => getColValue(item, 'subcategoria')}
                     />
                     <ExcelHeaderFilter
-                      title="N° acta"
+                      title="Categoría"
+                      className="w-full justify-between"
+                      columnKey="categoria"
+                      data={getFilterOptionsData('categoria')}
+                      selectedValues={colFilters.categoria}
+                      onFilterChange={(vals) => handleFilterChange('categoria', vals)}
+                      currentSort={sortConfig}
+                      onSortChange={handleSortChange}
+                      getValue={(item) => getColValue(item, 'categoria')}
+                    />
+                    <ExcelHeaderFilter
+                      title="N° Acta"
                       className="w-full justify-between"
                       columnKey="n_acta"
                       data={getFilterOptionsData('n_acta')}
@@ -2070,20 +2070,20 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                         )}
                       </td>
 
-                      {/* Denominación / Categoría / Subcategoría / Acta */}
+                      {/* Denominación / Subcategoría / Categoría / Acta */}
                       <td className="px-2.5 py-1 min-w-[180px] align-middle">
                         <div className="text-[11px] font-bold text-slate-900 leading-tight">
                           {item.denominacion}
                         </div>
-                        {item.categoria && item.categoria !== '—' && (
-                          <div className="inventory-row-detail text-slate-600 font-medium mt-0.5">{item.categoria}</div>
-                        )}
                         {item.subcategoria && item.subcategoria !== '—' && (
-                          <div className="inventory-row-detail text-slate-600 font-medium mt-0.5">{item.subcategoria}</div>
+                          <div className="inventory-classification text-brand-700 italic mt-0.5">{item.subcategoria}</div>
+                        )}
+                        {item.categoria && item.categoria !== '—' && (
+                          <div className="inventory-classification text-slate-600 mt-0.5">{item.categoria}</div>
                         )}
                         {item.n_acta && (
                           <div className="text-[9px] text-amber-600 font-mono font-semibold mt-0.5">
-                            Acta N° {item.n_acta}
+                            N° Acta {item.n_acta}
                           </div>
                         )}
                       </td>
