@@ -1,0 +1,46 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-04T01:44:46.054Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 2,
+  "total_modificaciones": 2,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "JEA",
+  "cambios": [
+    {
+      "uid": "ACTIVO:600046001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "600046001",
+      "caracteristicas_accesorios": "",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": "COMERCIAL  610056003 / REVISAR",
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-04T01:44:37.534Z",
+      "observaciones_inventario": "VERIFICAR 610056003",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6230",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6230,
+      "cod_patrimonial": "610056003",
+      "observaciones_inventario": "VERIFICAR 600046001",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "COMERCIAL 600046001 / REVISAR"
+      },
+      "updated_at": "2026-12-04T01:44:31.570Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
