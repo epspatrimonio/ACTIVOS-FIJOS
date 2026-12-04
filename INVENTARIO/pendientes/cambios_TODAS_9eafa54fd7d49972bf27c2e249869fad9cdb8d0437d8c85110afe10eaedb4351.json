@@ -1,0 +1,30 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-04T23:52:16.917Z",
+  "sucursal_origen_paquete": "TODAS",
+  "total_cambios": 1,
+  "total_modificaciones": 1,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "cambios": [
+    {
+      "uid": "REG:5854",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5854,
+      "cod_patrimonial": "630011165",
+      "cod_personal": "V032",
+      "responsable": "VEGA SEDANO THALIA DALINA",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "M005",
+        "responsable": "MANRIQUE BUJAICO GLADYS ANGELICA"
+      },
+      "updated_at": "2026-12-04T23:51:53.686Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
