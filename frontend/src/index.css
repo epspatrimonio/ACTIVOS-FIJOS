@@ -76,7 +76,7 @@
   table-layout: fixed;
 }
 
-#root table.records-table--inventory { min-width: 1460px; }
+#root table.records-table--inventory { min-width: 1575px; }
 
 #root table.records-table > thead > tr > th {
   width: auto;
@@ -115,7 +115,7 @@
 #root table.records-table > thead > tr > th:nth-child(13) { width: 9.2%; }
 #root table.records-table > thead > tr > th:last-child { width: 106px; }
 #root table.records-table--inventory > thead > tr > th:nth-child(14) { width: 90px; }
-#root table.records-table--inventory > thead > tr > th:nth-child(15) { width: 11%; }
+#root table.records-table--inventory > thead > tr > th:nth-child(15) { width: 108px; }
 
 #root table.records-table > tbody > tr > td {
   min-width: 0;
