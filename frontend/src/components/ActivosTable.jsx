@@ -13,6 +13,8 @@ import {
 } from '../utils/api';
 import ExcelHeaderFilter from './ExcelHeaderFilter';
 import BatchReassignBar from './BatchReassignBar';
+import { CaracteristicasFila, EspecificacionesFila } from './CamposFisicosFila';
+import { cambiosEdicionFila, valoresEdicionFila } from '../utils/edicionFila';
 import { esObraEnCurso, responsableVisible, custodioObra } from '../utils/responsabilidad';
 
 const ESTADOS_INLINE = ['BUENO', 'REGULAR', 'MALO', 'PARA BAJA', 'BAJA', 'REGISTRADO'];
@@ -739,37 +741,22 @@ export default function ActivosTable({
   };
 
   const startInlineEdit = (activo) => {
-    setInlineEdit({
-      cod_patrimonial: activo.cod_patrimonial,
-      id_sucursal: activo.id_sucursal ? String(activo.id_sucursal) : '',
-      unidad: activo.unidad || '',
-      puesto_id: activo.puesto_id ? String(activo.puesto_id) : '',
-      cod_personal: activo.cod_personal || '',
-      estado_activo: activo.estado_activo || 'BUENO',
-    });
+    setInlineEdit({ cod_patrimonial: activo.cod_patrimonial, ...valoresEdicionFila(activo) });
   };
+
+  const changeInlineField = (field, value) => setInlineEdit((prev) => ({ ...prev, [field]: value }));
 
   const saveInlineEdit = async () => {
     if (!inlineEdit || inlineSaving) return;
     setInlineSaving(true);
     try {
-      const payloadItem = {
-        cod_patrimonial: inlineEdit.cod_patrimonial,
-        id_sucursal: inlineEdit.id_sucursal ? Number(inlineEdit.id_sucursal) : null,
-        unidad: inlineEdit.unidad || '',
-        estado_activo: inlineEdit.estado_activo,
-      };
-      if (inlineEdit.puesto_id) {
-        payloadItem.puesto_id = Number(inlineEdit.puesto_id);
-      } else {
-        payloadItem.clear_puesto = true;
+      const changes = cambiosEdicionFila(inlineEdit);
+      if (Object.keys(changes).length === 0) {
+        setInlineEdit(null);
+        return;
       }
-      if (inlineEdit.cod_personal) {
-        payloadItem.cod_personal = inlineEdit.cod_personal;
-      } else {
-        payloadItem.clear_personal = true;
-      }
-      await edicionLoteActivos([payloadItem], 'Edición rápida en fila desde Activos Fijos');
+      const result = await edicionLoteActivos([{ cod_patrimonial: inlineEdit.cod_patrimonial, ...changes }], 'Edición rápida en fila desde Activos Fijos');
+      if (result.errors?.length) throw new Error(result.errors[0].error);
       setInlineEdit(null);
       if (onDataUpdated) await onDataUpdated();
       else if (onDeleteSuccess) await onDeleteSuccess();
@@ -1213,15 +1200,21 @@ export default function ActivosTable({
                   
                   {/* Características */}
                   <td className="px-2 py-1 text-[10px] min-w-[145px] text-slate-600 leading-tight align-middle">
-                    <div className="space-y-0.5">
-                      <div className="truncate"><span className="font-semibold text-slate-400">Marca:</span> <span className="text-slate-800 font-medium">{activo.marca || 'S/M'}</span>{activo.modelo && activo.modelo !== 'S/M' && activo.modelo !== '—' ? <span className="text-slate-700"> · {activo.modelo}</span> : ''}</div>
-                      <div className="truncate"><span className="font-semibold text-slate-400">Serie:</span> <span className="text-slate-800 font-mono font-medium">{activo.numero_serie || 'S/S'}</span>{activo.color && activo.color !== '—' && activo.color !== 'S/C' ? <span className="text-slate-700"> · Col: {activo.color}</span> : ''}</div>
-                    </div>
+                    {isInline ? (
+                      <CaracteristicasFila values={inlineEdit} onChange={changeInlineField} disabled={inlineSaving} />
+                    ) : (
+                      <div className="space-y-0.5">
+                        <div className="truncate"><span className="font-semibold text-slate-400">Marca:</span> <span className="text-slate-800 font-medium">{activo.marca || 'S/M'}</span>{activo.modelo && activo.modelo !== 'S/M' && activo.modelo !== '—' ? <span className="text-slate-700"> · {activo.modelo}</span> : ''}</div>
+                        <div className="truncate"><span className="font-semibold text-slate-400">Serie:</span> <span className="text-slate-800 font-mono font-medium">{activo.numero_serie || 'S/S'}</span>{activo.color && activo.color !== '—' && activo.color !== 'S/C' ? <span className="text-slate-700"> · Col: {activo.color}</span> : ''}</div>
+                      </div>
+                    )}
                   </td>
                   
                   {/* Especificaciones */}
                   <td className="px-2 py-1 text-[10px] min-w-[150px] leading-tight align-middle">
-                    {(() => {
+                    {isInline ? (
+                      <EspecificacionesFila values={inlineEdit} onChange={changeInlineField} disabled={inlineSaving} />
+                    ) : (() => {
                       const isVehicle = (activo.categoria && activo.categoria.toLowerCase().includes('vehiculo')) ||
                                         (activo.subcategoria && activo.subcategoria.toLowerCase().includes('vehiculo')) ||
                                         (activo.cod_categoria && String(activo.cod_categoria).startsWith('4')) ||
@@ -1238,14 +1231,17 @@ export default function ActivosTable({
                               )}
                             </div>
                             <div className="truncate"><span className="font-semibold text-slate-400">Motor:</span> <span className="text-slate-800 font-mono">{activo.nro_motor || activo.num_motor || '—'}</span> · <span className="font-semibold text-slate-400">Chas:</span> <span className="text-slate-800 font-mono">{activo.nro_chasis || activo.num_chasis || '—'}</span></div>
+                            {activo.caracteristicas_accesorios && (
+                              <div className="whitespace-pre-wrap break-words text-slate-800">{activo.caracteristicas_accesorios}</div>
+                            )}
                           </div>
                         );
                       } else {
-                        const especStr = (activo.especificaciones || activo.especificacion || activo.caracteristicas_accesorios || activo.observaciones || '').trim();
+                        const especStr = String(activo.caracteristicas_accesorios ?? activo.especificaciones ?? activo.especificacion ?? activo.observaciones ?? '').trim();
                         return (
                           <div className="text-slate-600">
                             {especStr ? (
-                              <span className="text-slate-800 font-medium">{especStr}</span>
+                              <span className="whitespace-pre-wrap break-words text-slate-800 font-medium">{especStr}</span>
                             ) : (
                               <span className="text-slate-400 font-mono">—</span>
                             )}
@@ -1263,6 +1259,9 @@ export default function ActivosTable({
                         onChange={(e) => setInlineEdit(prev => ({ ...prev, estado_activo: e.target.value }))}
                         className="h-7 px-1 text-[10.5px] font-bold bg-white border border-amber-400 rounded-md focus:outline-none"
                       >
+                        {!ESTADOS_INLINE.includes(inlineEdit.estado_activo) && (
+                          <option value={inlineEdit.estado_activo}>{inlineEdit.estado_activo}</option>
+                        )}
                         {ESTADOS_INLINE.map(est => <option key={est} value={est}>{est}</option>)}
                       </select>
                     ) : (
@@ -1367,8 +1366,10 @@ export default function ActivosTable({
                       {/* Edición Rápida Inline */}
                       <button
                         type="button"
+                        disabled={inlineSaving}
                         onClick={() => startInlineEdit(activo)}
-                        title="Edición rápida en fila (Sucursal, Puesto, Responsable, Estado)"
+                        title="Edición rápida en fila"
+                        aria-label={`Editar en fila ${activo.cod_patrimonial}`}
                         className="h-7 w-7 bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-700 rounded-lg transition-all duration-150 active:scale-95 inline-flex items-center justify-center shadow-xs cursor-pointer"
                       >
                         <SlidersHorizontal className="w-3.5 h-3.5" />

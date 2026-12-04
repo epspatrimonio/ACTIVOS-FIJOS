@@ -10,12 +10,15 @@ import ExcelHeaderFilter from './ExcelHeaderFilter';
 import ModuleHeader, { HEADER_BTN } from './ModuleHeader';
 import BatchReassignBar from './BatchReassignBar';
 import ImportarCambiosCampoModal from './ImportarCambiosCampoModal';
+import { CaracteristicasFila, EspecificacionesFila } from './CamposFisicosFila';
+import { cambiosEdicionFila, valoresEdicionFila } from '../utils/edicionFila';
 import { esObraEnCurso, responsableVisible, custodioObra } from '../utils/responsabilidad';
 import { generateStandardPDF } from '../utils/pdfExportHelper';
 import { 
   fetchInventarioFisico, fetchVerificacionesCampo, saveInventarioFisico, deleteInventarioFisico, fetchGenerarCodigoSobrante,
   fetchActivos, fetchBienesTerceros, fetchRegularizacion, fetchSubcategorias, fetchSucursales, fetchLocalidades, sortLocalidades,
-  fetchAllPuestos, fetchPersonal, edicionLoteActivos, edicionLoteRegularizacion,
+  fetchAllPuestos, fetchPersonal, edicionLoteActivos, edicionLoteRegularizacion, saveRegularizacion,
+  editarCaracteristicasInventarioAnterior,
   compareActasDesc, compareCodigoDesc, matchesMultiWordSearch, normSearch, formatUnidadPuesto
 } from '../utils/api';
 
@@ -134,6 +137,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
   const [showModal, setShowModal] = useState(false);
   const [form, setForm] = useState(INITIAL_FORM_STATE);
   const [isEditMode, setIsEditMode] = useState(false);
+  const [editingRegularizacionId, setEditingRegularizacionId] = useState(null);
   const [modalLoading, setModalLoading] = useState(false);
   const [modalError, setModalError] = useState(null);
 
@@ -348,6 +352,8 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
       const propFinal = String(ter.propietario_manual || ter.responsable || '').trim();
       const hasOwner = Boolean(propFinal && propFinal !== 'Sin Asignar' && propFinal !== '—');
       list.push({
+        _uid: `TER:${cod}`,
+        _sourceTable: 'BIENES_TERCEROS',
         cod_patrimonial: cod || '—',
         denominacion: ter.denominacion || 'BIEN DE TERCEROS',
         tipo_origen: hasOwner ? 'BIEN DE TERCEROS' : 'SOBRANTE',
@@ -385,6 +391,8 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
       if (sobCod && seenCodes.has(sobCod)) return;
       if (sobCod) seenCodes.add(sobCod);
       list.push({
+        _uid: `INV:${sobCod}`,
+        _sourceTable: 'INVENTARIO_FISICO',
         cod_patrimonial: sobCod || '—',
         denominacion: sob.denominacion || 'BIEN SOBRANTE',
         tipo_origen: 'SOBRANTE',
@@ -422,8 +430,8 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
       if (!seenCodes.has(cod)) {
         seenCodes.add(cod);
         list.push({
-          _uid: falt.id_regularizacion ? `REG:${falt.id_regularizacion}` : `LEG:${cod}`,
-          _sourceTable: falt.id_regularizacion ? 'REGULARIZACION' : 'LEGACY',
+          _uid: falt.id_regularizacion ? `REG:${falt.id_regularizacion}` : `INV:${cod}`,
+          _sourceTable: falt.id_regularizacion ? 'REGULARIZACION' : 'INVENTARIO_FISICO',
           id_regularizacion: falt.id_regularizacion || null,
           cod_patrimonial: cod,
           denominacion: falt.denominacion || 'BIEN FALTANTE',
@@ -1037,17 +1045,20 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
     setForm(INITIAL_FORM_STATE);
     setSelectedCategory('');
     setIsEditMode(false);
+    setEditingRegularizacionId(null);
     setModalError(null);
     setShowModal(true);
   };
 
   const handleOpenEdit = (item) => {
     setIsEditMode(true);
+    const origin = item.raw_sobrante || item.raw_faltante || item;
+    setEditingRegularizacionId(item._sourceTable === 'REGULARIZACION' ? item.id_regularizacion : null);
     setModalError(null);
     setForm({
       cod_patrimonial: item.cod_patrimonial || '',
       tipo: item.raw_sobrante ? 'SOBRANTE' : item.raw_faltante ? 'FALTANTE' : (item.tipo_origen === 'SOBRANTE' ? 'SOBRANTE' : 'FALTANTE'),
-      cod_categoria: item.cod_categoria || '',
+      cod_categoria: origin.cod_categoria || '',
       denominacion: item.denominacion || '',
       marca: item.marca || '',
       modelo: item.modelo || '',
@@ -1055,7 +1066,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
       color: item.color || '',
       caracteristicas_accesorios: item.caracteristicas_accesorios || '',
       observaciones: item.observaciones || '',
-      id_sucursal: item.id_sucursal || '',
+      id_sucursal: origin.id_sucursal || '',
       localidad: item.localidad || ''
     });
     setShowModal(true);
@@ -1146,7 +1157,17 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
       if (!form.cod_patrimonial) throw new Error('El código es obligatorio.');
       if (!form.denominacion) throw new Error('La denominación es obligatoria.');
 
-      await saveInventarioFisico(form.cod_patrimonial, form, isEditMode);
+      if (editingRegularizacionId) {
+        const { tipo, cod_patrimonial, cod_categoria, id_sucursal, ...fields } = form;
+        await saveRegularizacion({
+          ...fields,
+          sub_modulo: tipo,
+          cod_categoria: cod_categoria ? Number(cod_categoria) : null,
+          id_sucursal: id_sucursal ? Number(id_sucursal) : null,
+        }, editingRegularizacionId);
+      } else {
+        await saveInventarioFisico(form.cod_patrimonial, form, isEditMode);
+      }
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3000);
       setShowModal(false);
@@ -1158,7 +1179,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
     }
   };
 
-  const ESTADOS_INLINE = ['BUENO', 'REGULAR', 'MALO', 'PARA BAJA', 'BAJA'];
+  const ESTADOS_INLINE = ['BUENO', 'REGULAR', 'MALO', 'PARA BAJA', 'BAJA', 'FALTANTE'];
 
   const editableFilteredItems = useMemo(
     () => filteredAndSortedItems.filter((it) => it._sourceTable === 'ACTIVO' || it._sourceTable === 'REGULARIZACION'),
@@ -1242,39 +1263,38 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
       _sourceTable: item._sourceTable,
       cod_patrimonial: item.cod_patrimonial,
       id_regularizacion: item.id_regularizacion || null,
-      id_sucursal: item.id_sucursal ? String(item.id_sucursal) : '',
-      unidad: item.unidad || '',
-      puesto_id: item.puesto_id ? String(item.puesto_id) : '',
-      cod_personal: item.cod_personal || '',
-      estado_activo: item.estado_activo || 'BUENO',
+      ...valoresEdicionFila(item),
     });
   };
+
+  const changeInlineField = (field, value) => setInlineEdit((prev) => ({ ...prev, [field]: value }));
 
   const saveInlineEdit = async () => {
     if (!inlineEdit || inlineSaving) return;
     setInlineSaving(true);
     try {
-      const payloadBase = {
-        id_sucursal: inlineEdit.id_sucursal ? Number(inlineEdit.id_sucursal) : null,
-        unidad: inlineEdit.unidad || '',
-        estado_activo: inlineEdit.estado_activo,
-      };
-      if (inlineEdit.puesto_id) payloadBase.puesto_id = Number(inlineEdit.puesto_id);
-      else payloadBase.clear_puesto = true;
-      if (inlineEdit.cod_personal) payloadBase.cod_personal = inlineEdit.cod_personal;
-      else payloadBase.clear_personal = true;
+      const soloCaracteristicas = inlineEdit._sourceTable !== 'ACTIVO' && inlineEdit._sourceTable !== 'REGULARIZACION';
+      const payloadBase = cambiosEdicionFila(inlineEdit, soloCaracteristicas);
+      if (!Object.keys(payloadBase).length) {
+        setInlineEdit(null);
+        return;
+      }
 
+      let result;
       if (inlineEdit._sourceTable === 'ACTIVO') {
-        await edicionLoteActivos(
+        result = await edicionLoteActivos(
           [{ cod_patrimonial: inlineEdit.cod_patrimonial, ...payloadBase }],
           'Edición rápida en fila desde Inventario'
         );
-      } else {
-        await edicionLoteRegularizacion(
+      } else if (inlineEdit._sourceTable === 'REGULARIZACION') {
+        result = await edicionLoteRegularizacion(
           [{ id_regularizacion: inlineEdit.id_regularizacion, ...payloadBase }],
           'Edición rápida en fila desde Inventario'
         );
+      } else {
+        await editarCaracteristicasInventarioAnterior(inlineEdit._sourceTable, inlineEdit.cod_patrimonial, payloadBase);
       }
+      if (result?.errors?.length) throw new Error(result.errors[0].error);
       setInlineEdit(null);
       await loadData();
       if (onDataChanged) await onDataChanged();
@@ -1297,10 +1317,10 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
             <button
               type="button"
               onClick={() => setShowImportModal(true)}
-              title="Cargar correcciones descargadas desde el portal remoto INVENTARIO"
+              title="Revisar y aplicar los cambios enviados desde Inventario de Campo"
               className="h-8 px-3 inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs shadow-2xs cursor-pointer border-none"
             >
-              <Upload className="w-3.5 h-3.5" /><span>Importar Campo</span>
+              <Upload className="w-3.5 h-3.5" /><span>Sincronizar campo</span>
             </button>
             <button type="button" onClick={handleExportExcel} className={HEADER_BTN.excel}>
               <FileSpreadsheet className="w-3.5 h-3.5" /><span>Excel</span>
@@ -1483,12 +1503,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
               className="appearance-none block w-full pl-2.5 pr-7 py-1 h-8 bg-slate-50 focus:bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#00B0F0]/20 focus:border-[#00B0F0] transition-all cursor-pointer"
             >
               <option value="">Todos los estados</option>
-              <option value="BUENO">BUENO</option>
-              <option value="REGULAR">REGULAR</option>
-              <option value="MALO">MALO</option>
-              <option value="PARA BAJA">PARA BAJA</option>
-              <option value="BAJA">BAJA</option>
-              <option value="FALTANTE">FALTANTE</option>
+              {ESTADOS_INLINE.map(estado => <option key={estado} value={estado}>{estado}</option>)}
             </select>
             <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
           </div>
@@ -1653,6 +1668,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
         sucursales={sucursales}
         allPuestos={allPuestosCat}
         personal={personalCat}
+        estados={ESTADOS_INLINE}
         onApply={handleApplyBatch}
         applying={batchApplying}
       />
@@ -1972,6 +1988,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
 
                   const docStr = item.n_doc ? (item.documento_tipo === 'COMPRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'OBRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'INCORPORACION' ? `INC-${item.n_doc}` : item.n_doc) : '—';
                   const isEditableSource = item._sourceTable === 'ACTIVO' || item._sourceTable === 'REGULARIZACION';
+                  const canEditCharacteristics = isEditableSource || item._sourceTable === 'INVENTARIO_FISICO' || item._sourceTable === 'BIENES_TERCEROS';
                   const isSelected = Boolean(item._uid && selectedUids.has(item._uid));
                   const isInline = Boolean(inlineEdit && inlineEdit._uid === item._uid);
                   const inlineCtx = Number(inlineEdit?.id_sucursal || item.id_sucursal) === 1 ? 'SEDE_CENTRAL' : 'UNIDAD_OPERATIVA';
@@ -2031,7 +2048,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
 
                       {/* Ubicación / Financiado */}
                       <td className="px-2 py-1 whitespace-nowrap text-center align-middle">
-                        {isInline ? (
+                        {isInline && isEditableSource ? (
                           <select
                             value={inlineEdit.id_sucursal}
                             onChange={(e) => {
@@ -2090,39 +2107,43 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
 
                       {/* Características */}
                       <td className="px-2 py-1 text-[10px] min-w-[130px] text-slate-600 leading-tight align-middle">
-                        <div className="space-y-0.5">
+                        {isInline ? <CaracteristicasFila values={inlineEdit} onChange={changeInlineField} disabled={inlineSaving} /> : (
+                          <div className="space-y-0.5">
                           <div className="truncate"><span className="font-semibold text-slate-400">Marca:</span> <span className="text-slate-800 font-medium">{item.marca || 'S/M'}</span></div>
                           <div className="truncate"><span className="font-semibold text-slate-400">Modelo:</span> <span className="text-slate-700">{item.modelo || '—'}</span></div>
                           <div className="truncate"><span className="font-semibold text-slate-400">Serie:</span> <span className="text-slate-800 font-mono">{item.numero_serie || 'S/S'}</span>{item.color ? ` · ${item.color}` : ''}</div>
-                        </div>
+                          </div>
+                        )}
                       </td>
 
                       {/* Especificaciones */}
                       <td className="px-2 py-1 text-[10px] min-w-[140px] leading-tight align-middle">
-                        {item.placa && item.placa !== '' ? (
+                        {isInline ? <EspecificacionesFila values={inlineEdit} onChange={changeInlineField} disabled={inlineSaving} /> : item.placa ? (
                           <div className="space-y-0.5 text-slate-600">
                             <div><span className="font-semibold text-slate-400">Placa:</span> <span className="font-extrabold font-mono text-slate-900 bg-amber-100/80 px-1 py-0.2 rounded text-[10px]">{item.placa}</span></div>
                             <div className="truncate"><span className="font-semibold text-slate-400">Mot:</span> <span className="text-slate-800 font-mono">{item.nro_motor || item.num_motor || '—'}</span></div>
+                            {getItemSpecifications(item) && (
+                              <div className="whitespace-pre-wrap break-words text-slate-800">{getItemSpecifications(item)}</div>
+                            )}
                           </div>
                         ) : (
                           <div className="text-slate-600 line-clamp-2">
-                            {getItemSpecifications(item) ? (
-                              <span className="text-slate-800 font-medium">{getItemSpecifications(item)}</span>
-                            ) : (
-                              <span className="text-slate-400 font-mono">—</span>
-                            )}
+                            <span className="whitespace-pre-wrap break-words text-slate-800 font-medium">
+                              {getItemSpecifications(item) || '—'}
+                            </span>
                           </div>
                         )}
                       </td>
 
                       {/* Estado */}
                       <td className="px-2 py-1 whitespace-nowrap text-center align-middle">
-                        {isInline ? (
+                        {isInline && isEditableSource ? (
                           <select
                             value={inlineEdit.estado_activo}
                             onChange={(e) => setInlineEdit(prev => ({ ...prev, estado_activo: e.target.value }))}
                             className="h-7 px-1 text-[10.5px] font-bold bg-white border border-amber-400 rounded-md focus:outline-none"
                           >
+                            {!ESTADOS_INLINE.includes(inlineEdit.estado_activo) && <option value={inlineEdit.estado_activo}>{inlineEdit.estado_activo}</option>}
                             {ESTADOS_INLINE.map(est => <option key={est} value={est}>{est}</option>)}
                           </select>
                         ) : (
@@ -2142,7 +2163,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
 
                       {/* Responsable */}
                       <td className="px-2 py-1 min-w-[165px] align-middle">
-                        {isInline ? (
+                        {isInline && isEditableSource ? (
                           <div className="space-y-1">
                             {esObraEnCurso(item) && <div className="text-[10px] font-bold text-sky-700">Responsable: OAD · Custodio:</div>}
                             <select
@@ -2226,11 +2247,13 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                           </div>
                         ) : (
                         <div className="flex items-center justify-center space-x-1">
-                          {isEditableSource && (
+                          {canEditCharacteristics && (
                             <button
                               type="button"
+                              disabled={inlineSaving}
                               onClick={() => startInlineEdit(item)}
-                              title="Edición rápida en fila (Sucursal, Puesto, Responsable, Estado)"
+                              title="Edición rápida en fila"
+                              aria-label={`Editar en fila ${item.cod_patrimonial}`}
                               className="h-7 w-7 bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-700 rounded-lg transition-all active:scale-95 inline-flex items-center justify-center shadow-xs cursor-pointer"
                             >
                               <SlidersHorizontal className="w-3.5 h-3.5" />
