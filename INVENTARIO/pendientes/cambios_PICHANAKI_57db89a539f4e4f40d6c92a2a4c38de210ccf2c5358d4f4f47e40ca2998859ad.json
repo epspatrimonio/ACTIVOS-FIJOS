@@ -1,0 +1,660 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-04T20:47:25.193Z",
+  "sucursal_origen_paquete": "PICHANAKI",
+  "total_cambios": 36,
+  "total_modificaciones": 36,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "cambios": [
+    {
+      "uid": "ACTIVO:620013003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620013003",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:03:31.017Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:200083017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "200083017",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:03:53.816Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310013003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310013003",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:04:03.264Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:320013025",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "320013025",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:04:51.200Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:320013026",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "320013026",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:04:56.600Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013052",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013052",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:05:08.833Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013051",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013051",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:05:20.296Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610053011",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610053011",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:05:26.776Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:200083016",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "200083016",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:05:31.464Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:200081040",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "200081040",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:05:35.096Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620033025",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620033025",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:05:39.608Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620033022",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620033022",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:05:44.288Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620063010",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620063010",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:05:47.880Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:320013028",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "320013028",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:06:04.568Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620043037",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620043037",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:06:09.888Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:320013027",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "320013027",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:06:14.240Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620043036",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620043036",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:30:39.216Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310013001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310013001",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:30:41.440Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310013002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310013002",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:30:42.840Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620033020",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620033020",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:30:45.056Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620033021",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620033021",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:30:46.833Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620033018",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620033018",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:30:48.504Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620033017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620033017",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:30:51.872Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620033019",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620033019",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:30:54.032Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620043032",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620043032",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:30:57.192Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620043030",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620043030",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:30:58.801Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620043033",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620043033",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:31:07.984Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620043034",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620043034",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:31:10.192Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620043035",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620043035",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:31:12.049Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620043031",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620043031",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:31:15.240Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620043029",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620043029",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:33:22.761Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610060002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610060002",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:34:14.361Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310050054",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310050054",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:39:32.361Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013048",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013048",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:40:24.256Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013047",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013047",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:40:25.769Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013045",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013045",
+      "id_sucursal": 40,
+      "sucursal": "PICHANAKI",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T20:40:27.848Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
