@@ -4776,7 +4776,8 @@ async def importar_cambios_campo(
 
                 nuevos_registros += 1
                 cat_info = cat_by_id[resolved_cat]
-                obs_val = (ch.observaciones or ch.caracteristicas_accesorios or "").strip() or None
+                obs_val = (ch.observaciones or "").strip() or None
+                esp_val = (ch.caracteristicas_accesorios or "").strip() or None
                 marca_val = (ch.marca or "").strip() or None
                 modelo_val = (ch.modelo or "").strip() or None
                 color_val = (ch.color or "").strip() or None
@@ -4796,6 +4797,13 @@ async def importar_cambios_campo(
                 for f_lbl, f_v in (("Marca", marca_val), ("Modelo", modelo_val), ("N° Serie", serie_val), ("Color", color_val), ("Placa", placa_val), ("Observaciones", obs_val)):
                     if f_v:
                         cambios_campo.append({"campo": f_lbl.lower(), "label": f_lbl, "antes": "—", "despues": f_v})
+                if esp_val:
+                    cambios_campo.append({
+                        "campo": "caracteristicas_accesorios",
+                        "label": "Especificaciones / Accesorios",
+                        "antes": "—",
+                        "despues": esp_val,
+                    })
 
                 preview_items.append({
                     "index": idx,
@@ -4833,6 +4841,7 @@ async def importar_cambios_campo(
                             "propietario_manual": propietario_val,
                             "estado_activo": est_clean,
                             "observaciones": obs_val,
+                            "caracteristicas_accesorios": esp_val,
                             "origen_datos": "PORTAL_CAMPO",
                             "archivo_origen": (payload.archivo_origen or "portal_inventario.json")[:200],
                         },
@@ -5029,7 +5038,7 @@ async def importar_cambios_campo(
                 })
             for f_key, f_lbl in (
                 ("observaciones", "Observaciones"),
-                ("caracteristicas_accesorios", "Especificaciones / Obs."),
+                ("caracteristicas_accesorios", "Especificaciones / Accesorios"),
                 ("marca", "Marca"),
                 ("modelo", "Modelo"),
                 ("numero_serie", "N° Serie"),

@@ -60,6 +60,8 @@ const getItemDateStr = (item) => {
   return item.fecha_registro_contable || item.fecha_alta_factura || item.fecha_alta || item.fecha_ingreso || item.fecha_asignacion || item.created_at || '';
 };
 
+const getItemSpecifications = (item) => item.caracteristicas_accesorios ?? item.especificaciones ?? item.especificacion ?? '';
+
 const INITIAL_FORM_STATE = {
   cod_patrimonial: '',
   tipo: 'FALTANTE', // FALTANTE | SOBRANTE
@@ -261,7 +263,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
           fuente: 'CONCILIACIÓN',
           categoria: reg.categoria || 'CONCILIACIÓN',
           subcategoria: reg.subcategoria || reg.categoria || 'Pendiente O/C',
-          especificaciones: reg.caracteristicas_accesorios || reg.observaciones || '',
+          especificaciones: getItemSpecifications(reg),
           valor_en_libros: Number(reg.valor_en_libros) || 0,
           valor_neto: Number(reg.valor_en_libros) || 0,
           depreciacion_acumulada: 0,
@@ -292,7 +294,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
           fuente: 'SOBRANTE',
           categoria: reg.categoria || 'SOBRANTES',
           subcategoria: reg.subcategoria || reg.categoria || 'Sobrante de Inventario',
-          especificaciones: reg.caracteristicas_accesorios || reg.observaciones || '',
+          especificaciones: getItemSpecifications(reg),
           valor_en_libros: Number(reg.valor_en_libros) || 0,
           valor_neto: Number(reg.valor_en_libros) || 0,
           depreciacion_acumulada: 0,
@@ -325,7 +327,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
           fuente: isTer ? 'Bienes de Terceros' : 'Bien de Control',
           categoria: reg.categoria || (isTer ? 'BIENES DE TERCEROS' : 'CONTROL'),
           subcategoria: reg.subcategoria || (isTer ? 'Custodia / Terceros' : 'Control Interno'),
-          especificaciones: reg.caracteristicas_accesorios || '',
+          especificaciones: getItemSpecifications(reg),
           valor_en_libros: Number(reg.valor_en_libros) || 0,
           valor_neto: Number(reg.valor_en_libros) || 0,
           depreciacion_acumulada: 0,
@@ -366,8 +368,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
         modelo: ter.modelo || '',
         numero_serie: ter.numero_serie || '',
         color: ter.color || '',
-        especificaciones: ter.caracteristicas_accesorios || '',
-        caracteristicas_accesorios: ter.caracteristicas_accesorios || '',
+        caracteristicas_accesorios: getItemSpecifications(ter),
         valor_en_libros: 0,
         valor_neto: 0,
         depreciacion_acumulada: 0,
@@ -404,8 +405,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
         modelo: sob.modelo || '',
         numero_serie: sob.numero_serie || '',
         color: sob.color || '',
-        especificaciones: sob.caracteristicas_accesorios || sob.observaciones || '',
-        caracteristicas_accesorios: sob.caracteristicas_accesorios || '',
+        caracteristicas_accesorios: getItemSpecifications(sob),
         valor_en_libros: 0,
         valor_neto: 0,
         depreciacion_acumulada: 0,
@@ -445,8 +445,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
           modelo: falt.modelo || '',
           numero_serie: falt.numero_serie || '',
           color: falt.color || '',
-          especificaciones: falt.caracteristicas_accesorios || falt.observaciones || '',
-          caracteristicas_accesorios: falt.caracteristicas_accesorios || '',
+          caracteristicas_accesorios: getItemSpecifications(falt),
           valor_en_libros: Number(falt.valor_en_libros) || 0,
           valor_neto: 0,
           depreciacion_acumulada: 0,
@@ -470,7 +469,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
         it.cod_patrimonial, it.denominacion, it.marca, it.modelo, it.numero_serie,
         it.subcategoria, it.categoria, it.localidad, it.sucursal,
         responsableVisible(it), it.responsable, it.puesto, it.unidad, it.placa, it.n_doc,
-        it.tipo_origen, it.estado_activo, it.observaciones_inventario
+        it.tipo_origen, it.estado_activo, getItemSpecifications(it)
       ].filter(Boolean).join(' ').toLowerCase();
     }
 
@@ -661,10 +660,11 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
       case 'cuenta_contable': return item.cuenta_contable || '';
       case 'centro_costo': return item.centro_costo || '';
       case 'denominacion': return item.denominacion || '';
-      case 'subcategoria': return item.subcategoria || item.categoria || '';
+      case 'categoria': return item.categoria || '';
+      case 'subcategoria': return item.subcategoria || '';
       case 'n_acta': return item.n_acta ? String(item.n_acta) : '';
       case 'marca': return item.marca || '';
-      case 'placa': return item.placa || item.especificaciones || '';
+      case 'placa': return item.placa || getItemSpecifications(item);
       case 'estado': return item.estado_activo || '';
       case 'valor_en_libros': return Number(item.valor_en_libros) || 0;
       case 'valor_neto': return (Number(item.valor_en_libros) || 0) - (Number(item.depreciacion_acumulada) || 0);
@@ -841,7 +841,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
       "Modelo": item.modelo || "S/M",
       "N° Serie": item.numero_serie || "S/S",
       "Color": item.color || "",
-      "Especificaciones / Placa": item.placa || item.especificaciones || item.caracteristicas_accesorios || "",
+      "Especificaciones / Placa": item.placa || getItemSpecifications(item),
       "Estado": item.estado_activo || "",
       "Valor en Libros / Ref. (S/.)": Number(item.valor_en_libros) || 0,
       "Valor Neto (S/.)": (Number(item.valor_en_libros) || 0) - (Number(item.depreciacion_acumulada) || 0),
@@ -1794,7 +1794,18 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                       getValue={(item) => getColValue(item, 'denominacion')}
                     />
                     <ExcelHeaderFilter
-                      title="SUB CATEGORIA"
+                      title="CATEGORÍA"
+                      className="w-full justify-between"
+                      columnKey="categoria"
+                      data={getFilterOptionsData('categoria')}
+                      selectedValues={colFilters.categoria}
+                      onFilterChange={(vals) => handleFilterChange('categoria', vals)}
+                      currentSort={sortConfig}
+                      onSortChange={handleSortChange}
+                      getValue={(item) => getColValue(item, 'categoria')}
+                    />
+                    <ExcelHeaderFilter
+                      title="SUBCATEGORÍA"
                       className="w-full justify-between"
                       columnKey="subcategoria"
                       data={getFilterOptionsData('subcategoria')}
@@ -2059,13 +2070,16 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                         )}
                       </td>
 
-                      {/* Denominación / Subcategoría / Acta */}
+                      {/* Denominación / Categoría / Subcategoría / Acta */}
                       <td className="px-2.5 py-1 min-w-[180px] align-middle">
                         <div className="text-[11px] font-bold text-slate-900 leading-tight">
                           {item.denominacion}
                         </div>
-                        <div className="text-[9px] text-brand-600 font-bold italic uppercase mt-0.5">
-                          {item.subcategoria || item.categoria || '—'}
+                        <div className="text-[9px] text-brand-600 font-bold uppercase mt-0.5">
+                          <span className="text-slate-500">Categoría</span>{' '}{item.categoria || '—'}
+                        </div>
+                        <div className="text-[9px] text-brand-600 font-bold uppercase mt-0.5">
+                          <span className="text-slate-500">Subcategoría</span>{' '}{item.subcategoria || '—'}
                         </div>
                         {item.n_acta && (
                           <div className="text-[9px] text-amber-600 font-mono font-semibold mt-0.5">
@@ -2092,8 +2106,8 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                           </div>
                         ) : (
                           <div className="text-slate-600 line-clamp-2">
-                            {item.especificaciones || item.especificacion || item.caracteristicas_accesorios || item.observaciones ? (
-                              <span className="text-slate-800 font-medium">{item.especificaciones || item.especificacion || item.caracteristicas_accesorios || item.observaciones}</span>
+                            {getItemSpecifications(item) ? (
+                              <span className="text-slate-800 font-medium">{getItemSpecifications(item)}</span>
                             ) : (
                               <span className="text-slate-400 font-mono">—</span>
                             )}
