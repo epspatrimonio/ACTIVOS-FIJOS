@@ -1,0 +1,37 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-04T14:45:53.385Z",
+  "sucursal_origen_paquete": "VILLA RICA",
+  "total_cambios": 1,
+  "total_modificaciones": 1,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "JEAB",
+  "cambios": [
+    {
+      "uid": "ACTIVO:630015017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630015017",
+      "id_sucursal": 51,
+      "sucursal": "VILLA RICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "cod_personal": "R046",
+        "responsable": "RAMIREZ BALTODANO TITO EDEN"
+      },
+      "updated_at": "2026-12-04T14:45:31.857Z",
+      "cod_personal": "F009",
+      "responsable": "FERNANDEZ ARELLANO REMIGIO DAVID",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}

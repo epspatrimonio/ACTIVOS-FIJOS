@@ -1,0 +1,628 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-04T15:56:14.779Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 34,
+  "total_modificaciones": 31,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 3,
+  "nota_envio": "JEDER",
+  "cambios": [
+    {
+      "uid": "ACTIVO:310040042",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310040042",
+      "marca": "PHIWEL",
+      "campos_modificados": [
+        "marca",
+        "modelo",
+        "numero_serie"
+      ],
+      "valores_base": {
+        "marca": "",
+        "numero_serie": "",
+        "modelo": ""
+      },
+      "updated_at": "2026-12-04T15:39:43.086Z",
+      "numero_serie": "202308063",
+      "modelo": "IE2-80M2-4",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620016003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620016003",
+      "observaciones_inventario": "UBC: EXTERIORES",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-04T15:06:42.046Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620016004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620016004",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 5,
+        "puesto": "COMERCIALIZACIÓN"
+      },
+      "updated_at": "2026-12-04T14:57:57.426Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6869",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6869,
+      "cod_patrimonial": "SOB-335-0208",
+      "cod_personal": "D018",
+      "responsable": "DURAND DE LA O FLOR DE MARIA",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "cod_personal": "A054",
+        "responsable": "ARIZAPANA MURAYARI NANCY JANETH",
+        "puesto_id": 7,
+        "puesto": "RECAUDACIÓN",
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-04T14:56:12.909Z",
+      "puesto_id": 5,
+      "puesto": "COMERCIALIZACIÓN",
+      "observaciones_inventario": "C/ VIDRIO",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630016028",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630016028",
+      "caracteristicas_accesorios": "CORE I7 12700 , RAM T 16GB, DDR5, DISCO 1TB\n/ ESTABILIZADOR: NEGRO - EASY POWER - EP 1200 S/N:20020021305",
+      "campos_modificados": [
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": "CORE I7 12700 , RAM T 16GB, DDR5, DISCO 1TB"
+      },
+      "updated_at": "2026-12-04T15:00:48.102Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630016029",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630016029",
+      "caracteristicas_accesorios": "",
+      "campos_modificados": [
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": "MODIFICACIÓN DE SUCURSAL"
+      },
+      "updated_at": "2026-12-04T15:03:48.129Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6228",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6228,
+      "cod_patrimonial": "620036006",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "REVISIÓN TÉCNICA"
+      },
+      "updated_at": "2026-12-04T15:05:29.782Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300086003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300086003",
+      "campos_modificados": [
+        "estado_activo",
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": "NO ENCONTRADO",
+        "estado_activo": "PARA BAJA"
+      },
+      "updated_at": "2026-12-04T15:10:35.459Z",
+      "caracteristicas_accesorios": "",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300086004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300086004",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "caracteristicas_accesorios": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-04T15:22:46.736Z",
+      "caracteristicas_accesorios": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300086005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300086005",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "caracteristicas_accesorios": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-04T15:23:36.028Z",
+      "caracteristicas_accesorios": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300086001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300086001",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "caracteristicas_accesorios": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-04T15:23:52.106Z",
+      "caracteristicas_accesorios": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620036017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620036017",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "caracteristicas_accesorios": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-04T15:24:20.659Z",
+      "caracteristicas_accesorios": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620046014",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620046014",
+      "caracteristicas_accesorios": "",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": "INOPERATIVO / IRREPARABLE",
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-04T15:30:00.050Z",
+      "observaciones_inventario": "IRREPARABLE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620046013",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620046013",
+      "caracteristicas_accesorios": "",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": "PRESENTA FALLAS",
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-04T15:27:33.734Z",
+      "observaciones_inventario": "PRESENTA FALLAS",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300076009",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300076009",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "caracteristicas_accesorios": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-04T15:28:15.559Z",
+      "caracteristicas_accesorios": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620046018",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620046018",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "caracteristicas_accesorios": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-04T15:29:02.164Z",
+      "caracteristicas_accesorios": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300036001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300036001",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "caracteristicas_accesorios": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-04T15:29:07.234Z",
+      "caracteristicas_accesorios": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300036002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300036002",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA",
+        "caracteristicas_accesorios": "NO ENCONTRADO"
+      },
+      "updated_at": "2026-12-04T15:29:39.602Z",
+      "caracteristicas_accesorios": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6180",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6180,
+      "cod_patrimonial": "620066005",
+      "observaciones_inventario": "IRREPARABLE",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "INOPEREATIVO / IRREPARABLE"
+      },
+      "updated_at": "2026-12-04T15:29:51.926Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6188",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6188,
+      "cod_patrimonial": "630016009",
+      "observaciones_inventario": "IRREPARABLE",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "INOPERATIVO / IRREPARABLE"
+      },
+      "updated_at": "2026-12-04T15:30:03.774Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6183",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6183,
+      "cod_patrimonial": "620036004",
+      "observaciones_inventario": "IRREPARABLE",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "INOPERATIVO / IRREPARABLE"
+      },
+      "updated_at": "2026-12-04T15:30:07.154Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6182",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6182,
+      "cod_patrimonial": "620036002",
+      "observaciones_inventario": " IRREPARABLE - 620030034",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "INOPERATIVO / IRREPARABLE - 620030034"
+      },
+      "updated_at": "2026-12-04T15:30:11.170Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6184",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6184,
+      "cod_patrimonial": "620036005",
+      "observaciones_inventario": "IRREPARABLE - 62003037",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "INOPERATIVO / IRREPARABLE - 62003037"
+      },
+      "updated_at": "2026-12-04T15:30:14.770Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6181",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6181,
+      "cod_patrimonial": "620036000",
+      "observaciones_inventario": "IRREPARABLE",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "INOPERATIVO / IRREPARABLE"
+      },
+      "updated_at": "2026-12-04T15:30:18.007Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6185",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6185,
+      "cod_patrimonial": "620036003",
+      "observaciones_inventario": "IRREPARABLE",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "INOPERATIVO / IRREPARABLE"
+      },
+      "updated_at": "2026-12-04T15:30:20.826Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610076001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610076001",
+      "modelo": "PL 1100",
+      "campos_modificados": [
+        "estado_activo",
+        "modelo",
+        "numero_serie",
+        "color",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "modelo": "",
+        "numero_serie": "",
+        "color": "",
+        "observaciones_inventario": "NO ES ACTIVO FIJO",
+        "estado_activo": "PARA BAJA"
+      },
+      "updated_at": "2026-12-04T15:36:44.019Z",
+      "numero_serie": "3572PL1100USB365",
+      "color": "NEGRO / AMARILLO",
+      "observaciones_inventario": "",
+      "estado_activo": "MALO",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339106004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339106004",
+      "marca": "EPSON",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable",
+        "marca",
+        "modelo",
+        "numero_serie",
+        "color"
+      ],
+      "valores_base": {
+        "marca": "",
+        "modelo": "",
+        "numero_serie": "",
+        "color": "",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-04T15:43:00.706Z",
+      "modelo": "L6270",
+      "numero_serie": "X8G5183648",
+      "color": "NEGRO",
+      "puesto_id": 5,
+      "puesto": "COMERCIALIZACIÓN",
+      "cod_personal": "D018",
+      "responsable": "DURAND DE LA O FLOR DE MARIA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339106002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339106002",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "GERENCIA OPERACIONAL",
+      "puesto_id": 96,
+      "puesto": "OBRA ADM DIRECTA (OAD)",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 60,
+        "sucursal": "SATIPO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-04T15:45:49.451Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339106003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339106003",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "GERENCIA OPERACIONAL",
+      "puesto_id": 96,
+      "puesto": "OBRA ADM DIRECTA (OAD)",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 60,
+        "sucursal": "SATIPO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-04T15:45:51.459Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610096001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610096001",
+      "estado_activo": "PARA BAJA",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "FALTANTE"
+      },
+      "updated_at": "2026-12-04T15:47:44.203Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6235",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6235,
+      "cod_patrimonial": "500036001",
+      "cod_personal": "R046",
+      "responsable": "RAMIREZ BALTODANO TITO EDEN",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin asignar",
+        "observaciones_inventario": "VERIFICAR"
+      },
+      "updated_at": "2026-12-04T15:56:03.973Z",
+      "observaciones_inventario": "APOYO COMERCIAL",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6868",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6868,
+      "cod_patrimonial": "SOB-336-0266",
+      "denominacion": "ESTABILIZADOR",
+      "deleted_at": "2026-12-04T15:00:50.201Z"
+    },
+    {
+      "uid": "REG:6879",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6879,
+      "cod_patrimonial": "SOB-336-0271",
+      "denominacion": "ESTABILIZADOR",
+      "deleted_at": "2026-12-04T15:36:55.842Z"
+    },
+    {
+      "uid": "REG:6898",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6898,
+      "cod_patrimonial": "SOB-336-0284",
+      "denominacion": "IMPRESORA",
+      "deleted_at": "2026-12-04T15:43:40.107Z"
+    }
+  ]
+}

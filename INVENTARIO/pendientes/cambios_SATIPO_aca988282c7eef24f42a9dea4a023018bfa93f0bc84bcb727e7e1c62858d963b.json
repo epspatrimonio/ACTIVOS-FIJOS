@@ -1,0 +1,190 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-04T14:50:10.104Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 8,
+  "total_modificaciones": 8,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "JEDER",
+  "cambios": [
+    {
+      "uid": "ACTIVO:620016005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620016005",
+      "observaciones_inventario": "1 TABLET: COMERCIALIZACIÓN",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "unidad": "COMERCIAL",
+        "puesto_id": 5,
+        "puesto": "COMERCIALIZACIÓN",
+        "cod_personal": "D018",
+        "responsable": "DURAND DE LA O FLOR DE MARIA"
+      },
+      "updated_at": "2026-12-04T14:27:46.752Z",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "cod_personal": "R046",
+      "responsable": "RAMIREZ BALTODANO TITO EDEN",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630016034",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630016034",
+      "caracteristicas_accesorios": "PROCESADOR I7\nMOTHERBOARD GIGABYTE B760M\n MEMORA RAM 8GB, DDR4 / UPS FORZA S/N: 251113500579",
+      "campos_modificados": [
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": "PROCESADOR I7\nMOTHERBOARD GIGABYTE B760M\n MEMORA RAM 8GB, DDR4"
+      },
+      "updated_at": "2026-12-04T14:34:27.648Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310040042",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310040042",
+      "id_sucursal": 60,
+      "sucursal": "SATIPO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "PTA BOMBEO",
+        "puesto_id": 95,
+        "puesto": "PTA BOMBEO"
+      },
+      "updated_at": "2026-12-04T14:41:05.306Z",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500036004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500036004",
+      "id_sucursal": 60,
+      "sucursal": "SATIPO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T14:39:12.761Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500036005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500036005",
+      "id_sucursal": 60,
+      "sucursal": "SATIPO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T14:39:16.217Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620016003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620016003",
+      "id_sucursal": 60,
+      "sucursal": "SATIPO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO",
+        "cod_personal": "R046",
+        "responsable": "RAMIREZ BALTODANO TITO EDEN"
+      },
+      "updated_at": "2026-12-04T14:42:30.129Z",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620016002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620016002",
+      "id_sucursal": 60,
+      "sucursal": "SATIPO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T14:39:29.681Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620016004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620016004",
+      "id_sucursal": 60,
+      "sucursal": "SATIPO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-04T14:39:58.001Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
