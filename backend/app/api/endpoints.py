@@ -3,8 +3,10 @@ import os
 import json
 import asyncio
 import unicodedata
+from collections import Counter
 from datetime import datetime, timezone
 from typing import List, Optional, Union, Any, Dict
+from pathlib import Path
 import shutil
 import time
 import re
@@ -29,6 +31,7 @@ from app.models.activos import (
     TransferenciaBienes, TransferenciaBienesDetalle,
 )
 from app.schemas.activos import (
+    ESTADOS_INVENTARIO,
     ActivoCreate, ActivoResponse, ActivoPublicoDTO,
     SucursalDTO, SubcategoriaDTO, PuestoDTO, PersonalDTO,
     LocalidadDTO, CuentaContableDTO, CentroCostoDTO, FuenteDTO,
@@ -47,6 +50,46 @@ from pydantic import BaseModel, Field
 from app.core.security import get_current_user, create_access_token, verify_password
 
 router = APIRouter()
+
+def _huella_cambio_campo(item):
+    return hashlib.sha256(json.dumps(item, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+
+
+async def _acuses_campo(db, repo_root):
+    path = Path(repo_root) / "INVENTARIO" / "sincronizacion_campo.json"
+    receipt = {"operaciones": {}, "paquetes": {}}
+    if path.is_file():
+        published = json.loads(path.read_text(encoding="utf-8"))
+        receipt["paquetes"].update(published.get("paquetes", {}))
+        receipt["operaciones"].update(published.get("operaciones", {}))
+    lots = await db.execute(text("""
+        SELECT codigo_lote, estado_lote, fecha_carga, ruta_respaldo_bd
+        FROM af.fct_lote_importacion WHERE codigo_lote LIKE 'CAMPO_%'
+        ORDER BY id_lote
+    """))
+    for lot in lots:
+        if lot.estado_lote != "ACTIVO":
+            receipt["operaciones"] = {digest: item for digest, item in receipt["operaciones"].items()
+                                       if item.get("lote") != lot.codigo_lote}
+            continue
+        snapshot = Path(lot.ruta_respaldo_bd) if lot.ruta_respaldo_bd else None
+        if not snapshot or not snapshot.is_file():
+            continue
+        for digest in json.loads(snapshot.read_text(encoding="utf-8")).get("acuses_campo", []):
+            receipt["operaciones"][digest] = {"estado": "SINCRONIZADO", "lote": lot.codigo_lote,
+                                              "fecha": lot.fecha_carga.isoformat()}
+    if (await db.execute(text("SELECT to_regclass('af.fct_rechazo_campo')"))).scalar():
+        rejected = await db.execute(text("SELECT huella, fecha_rechazo FROM af.fct_rechazo_campo"))
+        for item in rejected:
+            receipt["operaciones"][item.huella] = {"estado": "RECHAZADO", "fecha": item.fecha_rechazo.isoformat()}
+    return receipt
+
+
+def _fecha_ingreso_inventario(record):
+    value = record.get("fecha_ingreso") or record.get("fecha_alta_factura") or record.get("fecha_registro_contable")
+    if isinstance(value, datetime):
+        value = value.date()
+    return str(value) if value else None
 
 class LoginRequest(BaseModel):
     email: str
@@ -1172,6 +1215,8 @@ async def _sincronizar_publico_unlocked(db: AsyncSession):
         inventario_portal_dir = os.path.join(repo_root, "INVENTARIO")
         inv_portal_unif_path = os.path.join(inventario_portal_dir, "inventario_unificado.json")
         inv_portal_cat_path = os.path.join(inventario_portal_dir, "catalogos_inventario.json")
+        inv_portal_receipt_path = os.path.join(inventario_portal_dir, "sincronizacion_campo.json")
+        serialized_campo_receipts = await _acuses_campo(db, repo_root)
 
         root_export_path = os.path.join(repo_root, "activos.json")
         root_cel_export_path = os.path.join(repo_root, "celulares.json")
@@ -1380,7 +1425,7 @@ async def _sincronizar_publico_unlocked(db: AsyncSession):
                 "puestos": inv_puestos,
                 "personal": inv_personal,
                 "categorias": inv_categorias,
-                "estados": ["BUENO", "REGULAR", "MALO", "PARA BAJA", "BAJA"],
+                "estados": list(ESTADOS_INVENTARIO),
                 "generado_en": datetime.now(timezone.utc).isoformat(),
             }
         except Exception as err_cat_inv:
@@ -1389,7 +1434,7 @@ async def _sincronizar_publico_unlocked(db: AsyncSession):
         try:
             faltantes_map = {}
             for reg in (serialized_reg or []):
-                if str(reg.get("sub_modulo") or "").strip().upper() == "FALTANTE":
+                if str(reg.get("sub_modulo") or "").strip().upper() == "FALTANTE" and reg.get("estado_regularizacion") != "DESCARTADO":
                     cod_f = str(reg.get("cod_patrimonial") or "").strip()
                     if cod_f:
                         faltantes_map[cod_f] = reg
@@ -1427,6 +1472,7 @@ async def _sincronizar_publico_unlocked(db: AsyncSession):
                     "tipo_origen": tipo_origen,
                     "n_doc": s_act.get("n_doc") or "",
                     "n_acta": s_act.get("n_acta") or s_act.get("n_acta_entrega") or "",
+                    "fecha_ingreso": _fecha_ingreso_inventario(s_act),
                     "denominacion": s_act.get("denominacion") or "",
                     "categoria": s_act.get("categoria") or "",
                     "subcategoria": s_act.get("subcategoria") or "",
@@ -1482,6 +1528,7 @@ async def _sincronizar_publico_unlocked(db: AsyncSession):
                     "tipo_origen": tipo_origen,
                     "n_doc": reg.get("n_acta") or cod or "",
                     "n_acta": reg.get("n_acta") or "",
+                    "fecha_ingreso": _fecha_ingreso_inventario(reg),
                     "denominacion": reg.get("denominacion") or "",
                     "categoria": reg.get("categoria") or "",
                     "subcategoria": reg.get("subcategoria") or "",
@@ -1519,6 +1566,7 @@ async def _sincronizar_publico_unlocked(db: AsyncSession):
                     "tipo_origen": "FALTANTE",
                     "n_doc": cod_f,
                     "n_acta": falt.get("n_acta") or "",
+                    "fecha_ingreso": _fecha_ingreso_inventario(falt),
                     "denominacion": falt.get("denominacion") or "BIEN FALTANTE",
                     "categoria": falt.get("categoria") or "FALTANTES",
                     "subcategoria": falt.get("subcategoria") or "Faltante de Inventario",
@@ -1541,6 +1589,35 @@ async def _sincronizar_publico_unlocked(db: AsyncSession):
                     "valor_en_libros": falt.get("valor_en_libros") or 0,
                     "valor_neto": 0,
                 })
+            # Incluye los bienes de las tablas anteriores que aún no figuran en Regularización.
+            origins = (
+                ("BIENES_TERCEROS", "TER", serialized_ter),
+                ("INVENTARIO_FISICO", "INV", [row for row in serialized_inv if row.get("tipo") == "SOBRANTE"]),
+            )
+            origin_labels = {"TERCERO": "BIEN DE TERCEROS", "CONTROL": "BIEN DE CONTROL", "SOBRANTE": "SOBRANTE"}
+            for source, prefix, records in origins:
+                for record in records:
+                    cod = str(record.get("cod_patrimonial") or "").strip()
+                    tipo = record.get("tipo")
+                    if not cod or cod in seen_inv_codes or tipo not in origin_labels:
+                        continue
+                    seen_inv_codes.add(cod)
+                    fields = (
+                        "denominacion", "categoria", "subcategoria", "marca", "modelo", "numero_serie",
+                        "color", "caracteristicas_accesorios", "observaciones", "id_sucursal",
+                        "sucursal", "localidad", "cod_personal",
+                    )
+                    serialized_inv_unificado.append({
+                        **{field: record.get(field) for field in fields},
+                        "uid": f"{prefix}:{cod}",
+                        "origen_tabla": source,
+                        "sub_modulo": tipo,
+                        "cod_patrimonial": cod,
+                        "tipo_origen": origin_labels[tipo],
+                        "fecha_ingreso": _fecha_ingreso_inventario(record),
+                        "estado_activo": "REGULAR",
+                        "responsable": record.get("propietario_manual") or record.get("responsable") or "Sin Asignar",
+                    })
         except Exception as err_inv_unif:
             raise RuntimeError("No se pudo exportar el inventario unificado") from err_inv_unif
         
@@ -1570,6 +1647,22 @@ async def _sincronizar_publico_unlocked(db: AsyncSession):
             return obj
 
         def save_files():
+            inventory = _compact_payload(serialized_inv_unificado)
+            catalog = _compact_payload(serialized_catalogos_inv)
+            receipts = _compact_payload(serialized_campo_receipts)
+            try:
+                previous_catalog = json.loads(Path(inv_portal_cat_path).read_bytes())
+                previous_cutoff = previous_catalog.pop("generado_en", None)
+                if (
+                    previous_cutoff
+                    and previous_catalog == {key: value for key, value in catalog.items() if key != "generado_en"}
+                    and json.loads(Path(inv_portal_unif_path).read_bytes()) == inventory
+                    and json.loads(Path(inv_portal_receipt_path).read_bytes()) == receipts
+                ):
+                    catalog["generado_en"] = previous_cutoff
+            except (OSError, ValueError, AttributeError):
+                pass
+
             files_to_save = [
                 (export_path, serialized_data), (root_export_path, serialized_data),
                 (cel_export_path, serialized_celulares), (root_cel_export_path, serialized_celulares),
@@ -1580,16 +1673,22 @@ async def _sincronizar_publico_unlocked(db: AsyncSession):
                 (cat_export_path, serialized_catalogos), (root_cat_export_path, serialized_catalogos),
                 (reg_export_path, serialized_reg), (root_reg_export_path, serialized_reg),
                 (veh_export_path, serialized_veh_comp), (root_veh_export_path, serialized_veh_comp),
-                (inv_unif_export_path, serialized_inv_unificado), (root_inv_unif_export_path, serialized_inv_unificado), (inv_portal_unif_path, serialized_inv_unificado),
-                (cat_inv_export_path, serialized_catalogos_inv), (root_cat_inv_export_path, serialized_catalogos_inv), (inv_portal_cat_path, serialized_catalogos_inv),
+                (inv_unif_export_path, inventory), (root_inv_unif_export_path, inventory), (inv_portal_unif_path, inventory),
+                (inv_portal_receipt_path, receipts),
+                (cat_inv_export_path, catalog), (root_cat_inv_export_path, catalog), (inv_portal_cat_path, catalog),
             ]
-            compact_cache = {}
+            encoded_cache = {
+                id(data): json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+                for data in (inventory, catalog, receipts)
+            }
             for target_file, data in files_to_save:
                 key = id(data)
-                if key not in compact_cache:
-                    compact_cache[key] = _compact_payload(data)
-                with open(target_file, "w", encoding="utf-8") as f:
-                    json.dump(compact_cache[key], f, ensure_ascii=False, separators=(",", ":"))
+                if key not in encoded_cache:
+                    encoded_cache[key] = json.dumps(_compact_payload(data), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+                target = Path(target_file)
+                content = encoded_cache[key]
+                if not target.is_file() or target.read_bytes() != content:
+                    target.write_bytes(content)
                 
             # Copiar archivos físicos subidos al dashboard público y raíz del repositorio
             uploads_dir = os.path.join(repo_root, "uploads")
@@ -1602,16 +1701,6 @@ async def _sincronizar_publico_unlocked(db: AsyncSession):
                     if os.path.isfile(s_path):
                         shutil.copy2(s_path, d_path)
                         
-            # Asegurar sincronización de index.html y app.js del dashboard público a la raíz del repositorio para GitHub Pages
-            pub_index = os.path.join(dir_name, "index.html")
-            pub_appjs = os.path.join(dir_name, "app.js")
-            root_index = os.path.join(repo_root, "index.html")
-            root_appjs = os.path.join(repo_root, "app.js")
-            if os.path.exists(pub_index):
-                shutil.copy2(pub_index, root_index)
-            if os.path.exists(pub_appjs):
-                shutil.copy2(pub_appjs, root_appjs)
-
             # Mantener assets locales en el portal independiente INVENTARIO/
             inv_vendor_dir = os.path.join(inventario_portal_dir, "vendor")
             os.makedirs(inv_vendor_dir, exist_ok=True)
@@ -1706,9 +1795,14 @@ async def trigger_bg_sincronizar():
     try:
         from app.core.database import async_session
         async with async_session() as bg_db:
-            await _sincronizar_publico_core(bg_db)
+            result = await _sincronizar_publico_core(bg_db)
+            return result["git_sync"]
+    except HTTPException as e:
+        print(f"Background sync error: {e.detail}")
+        return {"status": "error", "message": str(e.detail)}
     except Exception as e:
         print(f"Background sync error: {e}")
+        return {"status": "error", "message": "No se pudo publicar la confirmación del inventario."}
 
 
 # ── Endpoints de listas de dimensiones (para selectores del formulario) ──────
@@ -4436,6 +4530,7 @@ class CambioCampoItem(BaseModel):
     color: Optional[str] = None
     placa: Optional[str] = None
     campos_modificados: Optional[List[str]] = None
+    valores_base: Optional[Dict[str, Any]] = None
 
 
 class ImportarCambiosCampoRequest(BaseModel):
@@ -4448,11 +4543,55 @@ class ImportarCambiosCampoRequest(BaseModel):
     cambios: List[CambioCampoItem] = Field(..., min_length=1)
 
 
+async def _aplicar_faltante_campo(db, action, code, ficha, user, reason, lot_id, source, observation):
+    if action == "REGISTRAR":
+        result = await db.execute(text("""
+            INSERT INTO af.fct_regularizacion (
+                sub_modulo, estado_regularizacion, cod_patrimonial, cod_categoria, denominacion,
+                color, marca, modelo, numero_serie, caracteristicas_accesorios, vida_util_anios,
+                id_sucursal, localidad, unidad, puesto_id, cod_personal, fecha_ingreso, n_acta,
+                fecha_alta_factura, fecha_registro_contable, fecha_asignacion, valor_en_libros,
+                valor_residual, cuenta_contable, centro_costo, estado_activo,
+                observaciones, origen_datos, archivo_origen, id_lote
+            )
+            SELECT 'FALTANTE', 'PENDIENTE', a.cod_patrimonial, a.cod_categoria, a.denominacion,
+                a.color, a.marca, a.modelo, a.numero_serie, a.caracteristicas_accesorios, COALESCE(a.vida_util_anios, 0),
+                a.id_sucursal, COALESCE(l.localidad, s.sucursal), a.unidad, a.puesto_id, a.cod_personal, CURRENT_DATE, a.n_acta,
+                a.fecha_alta_factura, a.fecha_registro_contable, a.fecha_asignacion, COALESCE(a.valor_en_libros, 0),
+                COALESCE(a.valor_residual, 0), a.cuenta_contable, a.centro_costo, 'FALTANTE',
+                :observacion, 'PORTAL_CAMPO', :archivo, :lote
+            FROM af.fct_registro_activos a
+            LEFT JOIN af.dim_sucursal s ON s.id_sucursal = a.id_sucursal
+            LEFT JOIN af.dim_localidad l ON l.id_localidad = s.id_localidad
+            WHERE a.cod_patrimonial = :codigo
+            RETURNING id_regularizacion
+        """), {"codigo": code, "observacion": observation or None, "archivo": source[:200], "lote": lot_id})
+        ficha_id = result.scalar_one()
+        await _insert_campo_auditoria(db, user, "af.fct_regularizacion", code, "registro", None, "FALTANTE",
+                                      "IMPORTACION_CAMPO_FALTANTE", reason, id_lote=lot_id)
+        return {"operacion": "ALTA", "tabla": "REGULARIZACION", "sub_modulo": "FALTANTE", "faltante_campo": True,
+                "id_registro": ficha_id, "cod_patrimonial": code}
+
+    state = "DESCARTADO" if action == "CERRAR" else "PENDIENTE"
+    previous = {"estado_regularizacion": ficha["estado_regularizacion"], "id_lote": ficha["id_lote"]}
+    updated = {"estado_regularizacion": state, "id_lote": lot_id}
+    await db.execute(text("""
+        UPDATE af.fct_regularizacion SET estado_regularizacion = :estado_regularizacion, id_lote = :id_lote
+        WHERE id_regularizacion = :id
+    """), {**updated, "id": ficha["id_regularizacion"]})
+    await _insert_campo_auditoria(db, user, "af.fct_regularizacion", code, "estado_regularizacion",
+                                  previous["estado_regularizacion"], state, "IMPORTACION_CAMPO_FALTANTE", reason, id_lote=lot_id)
+    return {"operacion": "MODIFICACION", "tabla": "REGULARIZACION", "faltante_campo": True,
+            "id_registro": ficha["id_regularizacion"], "cod_patrimonial": code,
+            "valores_anteriores": previous, "valores_nuevos": updated}
+
+
 @router.post("/inventario/importar-cambios-campo", tags=["Inventario Físico"])
 async def importar_cambios_campo(
     payload: ImportarCambiosCampoRequest,
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
+    request: Request = None,
 ):
     """
     Previsualiza (preview=True) o aplica (preview=False) cambios y altas nuevas
@@ -4461,10 +4600,20 @@ async def importar_cambios_campo(
     """
     usuario = current_user.get("email") or current_user.get("sub") or "SISTEMA"
     motivo = (payload.motivo or "Importación de verificación de campo").strip()
+    raw_changes = (await request.json()).get("cambios", []) if request else []
+    digests = [_huella_cambio_campo(item) for item in raw_changes]
+    repo_root_dir = Path(__file__).resolve().parents[3]
+    if not payload.preview:
+        await db.execute(text("SET LOCAL lock_timeout = '8s'"))
+        await db.execute(text("LOCK TABLE af.fct_registro_activos, af.fct_regularizacion, "
+                              "af.fct_verificacion_campo, af.fct_lote_importacion IN SHARE ROW EXCLUSIVE MODE"))
+    previous_acks = (await _acuses_campo(db, repo_root_dir))["operaciones"] if digests else {}
+    identities = [change.uid or change.cod_patrimonial for change in payload.cambios]
+    repeated = Counter(identity for identity in identities if identity)
 
     # Hash determinístico del paquete para control anti-duplicados
     hash_paquete = hashlib.sha256(
-        json.dumps([c.model_dump() for c in payload.cambios], sort_keys=True, default=str).encode("utf-8")
+        json.dumps([c.model_dump(exclude={"valores_base"}) for c in payload.cambios], sort_keys=True, default=str).encode("utf-8")
     ).hexdigest()
 
     prev_lote_row = (
@@ -4559,20 +4708,21 @@ async def importar_cambios_campo(
     # 2. Indexar registros actuales de BD para comparación rápida y detección de series duplicadas
     act_rows = (await db.execute(text("""
         SELECT cod_patrimonial, documento_tipo, denominacion, id_sucursal, unidad, puesto_id,
-               cod_personal, estado_activo, caracteristicas_accesorios, marca, modelo, numero_serie, color
+               cod_personal, estado_activo, estado_regulatorio, caracteristicas_accesorios, marca, modelo, numero_serie, color
         FROM af.fct_registro_activos
     """))).fetchall()
     act_by_cod = {str(r.cod_patrimonial).strip(): dict(r._mapping) for r in act_rows}
 
     reg_rows = (await db.execute(text("""
         SELECT id_regularizacion, sub_modulo, cod_patrimonial, denominacion, id_sucursal, unidad,
+               estado_regularizacion, origen_datos, id_lote,
                puesto_id, cod_personal, estado_activo, observaciones, caracteristicas_accesorios,
                marca, modelo, numero_serie, color
         FROM af.fct_regularizacion
-        WHERE estado_regularizacion <> 'INCORPORADO'
     """))).fetchall()
-    reg_by_id = {int(r.id_regularizacion): dict(r._mapping) for r in reg_rows}
-    reg_by_cod = {str(r.cod_patrimonial).strip(): dict(r._mapping) for r in reg_rows if r.cod_patrimonial}
+    reg_by_id = {int(r.id_regularizacion): dict(r._mapping) for r in reg_rows if r.estado_regularizacion != "INCORPORADO"}
+    reg_by_cod = {str(r["cod_patrimonial"]).strip(): r for r in reg_by_id.values() if r["cod_patrimonial"]}
+    all_reg_by_cod = {str(r.cod_patrimonial).strip(): dict(r._mapping) for r in reg_rows if r.cod_patrimonial}
     campo_rows = await db.execute(text("SELECT uid, cod_patrimonial, verificado, observaciones FROM af.fct_verificacion_campo"))
     campo_by_uid = {r.uid: dict(r._mapping) for r in campo_rows}
 
@@ -4593,6 +4743,8 @@ async def importar_cambios_campo(
     aplicados_activos = 0
     aplicados_regularizacion = 0
     creados_regularizacion = 0
+    faltantes_registrados = 0
+    faltantes_cerrados = 0
     eliminados_sobrantes = 0
 
     def _puesto_label(pid: Optional[int], unidad_txt: Optional[str]) -> str:
@@ -4632,13 +4784,36 @@ async def importar_cambios_campo(
 
     try:
         ops_to_apply: List[Dict[str, Any]] = []
+        already_current = []
         for idx, ch in enumerate(payload.cambios):
+            if idx < len(digests) and digests[idx] in previous_acks:
+                rejected = previous_acks[digests[idx]].get("estado") == "RECHAZADO"
+                sin_cambios += 1
+                preview_items.append({"index": idx, "uid": ch.uid, "cod_patrimonial": ch.cod_patrimonial,
+                                      "status": "SIN_CAMBIOS", "cambios_campo": [],
+                                      "advertencia": "Esta revisión fue rechazada." if rejected else "Esta revisión ya fue sincronizada."})
+                continue
+            if repeated[identities[idx]] > 1:
+                con_errores += 1
+                preview_items.append({"index": idx, "uid": ch.uid, "cod_patrimonial": ch.cod_patrimonial,
+                                      "status": "ERROR", "cambios_campo": [],
+                                      "error": "El bien aparece más de una vez en el mismo envío."})
+                continue
             operation = str(ch.tipo_operacion or "").strip().upper()
             is_new = (
                 operation.startswith("ALTA")
                 or str(ch.origen_tabla or "").strip().upper() == "NUEVO_CAMPO"
             )
             cod = (ch.cod_patrimonial or "").strip()
+            solicita_faltante = (ch.campos_modificados is None or "estado_activo" in ch.campos_modificados) and (
+                ch.estado_activo or ""
+            ).strip().upper() == "FALTANTE"
+            if solicita_faltante and (is_new or cod not in act_by_cod):
+                con_errores += 1
+                preview_items.append({"index": idx, "uid": ch.uid, "cod_patrimonial": cod,
+                                      "status": "ERROR", "cambios_campo": [],
+                                      "error": "El faltante requiere un código patrimonial registrado en Activos Fijos."})
+                continue
 
             # Regla de seguridad: Inventario de Campo únicamente puede solicitar la
             # eliminación de SOBRANTES en Regularización. Nunca busca ni elimina
@@ -4884,6 +5059,8 @@ async def importar_cambios_campo(
             item_errors = []
             db_updates: Dict[str, Any] = {}
             modified_set = set(ch.campos_modificados) if ch.campos_modificados is not None else None
+            if cod and cod != str(curr.get("cod_patrimonial") or "").strip():
+                item_errors.append("El código patrimonial no coincide con el registro indicado.")
 
             def _should_check(field_aliases: tuple[str, ...]) -> bool:
                 if modified_set is not None:
@@ -4896,10 +5073,12 @@ async def importar_cambios_campo(
             if _should_check(("verificado",)) and ch.verificado is not None:
                 if ch.verificado != (campo_anterior or {}).get("verificado", False):
                     campo_updates["verificado"] = ch.verificado
-            if _should_check(("observaciones_inventario",)) and ch.observaciones_inventario is not None:
-                new_obs = ch.observaciones_inventario.strip()
-                if new_obs != (campo_anterior or {}).get("observaciones", curr.get("observaciones") or ""):
-                    campo_updates["observaciones"] = new_obs
+            observacion_vigente = (campo_anterior or {}).get("observaciones", curr.get("observaciones") or "")
+            observacion_campo = ch.observaciones_inventario if _should_check(("observaciones_inventario",)) else None
+            if observacion_campo is None and target_tipo == "ACTIVO" and _should_check(("observaciones",)):
+                observacion_campo = ch.observaciones
+            if observacion_campo is not None and observacion_campo.strip() != (observacion_vigente or ""):
+                campo_updates["observaciones"] = observacion_campo.strip()
 
             # Sucursal
             eff_suc_id = curr.get("id_sucursal")
@@ -4951,15 +5130,32 @@ async def importar_cambios_campo(
                     if cp and cp != (curr.get("cod_personal") or ""):
                         db_updates["cod_personal"] = cp
 
+            # La ficha de faltante pertenece al activo patrimonial, aunque el estado ya coincida.
+            ficha_faltante = all_reg_by_cod.get(cod)
+            faltante_action = None
             # Estado
             if _should_check(("estado_activo",)) and ch.estado_activo is not None:
                 est_clean = ch.estado_activo.strip().upper()
-                if est_clean not in {"BUENO", "REGULAR", "MALO", "PARA BAJA", "BAJA"}:
+                if est_clean not in ESTADOS_INVENTARIO:
                     item_errors.append(f"Estado inválido: '{ch.estado_activo}'")
-                elif est_clean != (curr.get("estado_activo") or "").strip().upper():
-                    db_updates["estado_activo"] = est_clean
-                    if target_tipo == "ACTIVO":
-                        db_updates["estado_regulatorio"] = 2 if est_clean in ("BAJA", "PARA BAJA") else 1
+                else:
+                    if est_clean == "FALTANTE":
+                        if target_tipo != "ACTIVO" or (ficha_faltante and (
+                            ficha_faltante["sub_modulo"] != "FALTANTE" or ficha_faltante["estado_regularizacion"] == "INCORPORADO"
+                        )):
+                            item_errors.append("El código patrimonial tiene una ficha de Regularización incompatible con Faltantes.")
+                        elif not ficha_faltante:
+                            faltante_action = "REGISTRAR"
+                        elif ficha_faltante["estado_regularizacion"] == "DESCARTADO":
+                            faltante_action = "REABRIR"
+                    elif target_tipo == "ACTIVO" and ficha_faltante and ficha_faltante["sub_modulo"] == "FALTANTE" and (
+                        ficha_faltante["origen_datos"] == "PORTAL_CAMPO" and ficha_faltante["estado_regularizacion"] not in ("DESCARTADO", "INCORPORADO")
+                    ):
+                        faltante_action = "CERRAR"
+                    if est_clean != (curr.get("estado_activo") or "").strip().upper():
+                        db_updates["estado_activo"] = est_clean
+                        if target_tipo == "ACTIVO" and est_clean != "FALTANTE":
+                            db_updates["estado_regulatorio"] = 2 if est_clean in ("BAJA", "PARA BAJA") else 1
 
             # Observaciones / Características y campos descriptivos
             if target_tipo == "REGULARIZACION":
@@ -4984,9 +5180,34 @@ async def importar_cambios_campo(
                     val_c = getattr(ch, txt_f).strip()
                     if val_c != (curr.get(txt_f) or "").strip():
                         db_updates[txt_f] = val_c
+            if "numero_serie" in db_updates:
+                proposed_serial = _norm_lookup(db_updates["numero_serie"])
+                other_records = [label for label in serial_index.get(proposed_serial, [])
+                                 if not label.startswith(f"{curr['cod_patrimonial']} (")]
+                if other_records:
+                    item_errors.append(f"Número de serie ya asignado a {', '.join(other_records)}.")
 
-            if target_tipo == "ACTIVO" and _should_check(("observaciones",)) and ch.observaciones is not None:
-                item_errors.append("El paquete usa el campo antiguo de observaciones; revise el dato antes de importarlo.")
+            values_before = ch.valores_base or {}
+            proposed = {**db_updates}
+            if "verificado" in campo_updates:
+                proposed["verificado"] = campo_updates["verificado"]
+            saved = {**curr, "verificado": (campo_anterior or {}).get("verificado", False)}
+            saved_position = pst_by_id.get(curr.get("puesto_id"))
+            saved_context = "SEDE_CENTRAL" if curr.get("id_sucursal") == 1 else "UNIDAD_OPERATIVA"
+            if saved_position and saved_position["tipo_contexto"] == saved_context:
+                saved["unidad"] = saved_position["departamento"]
+
+            def comparable(value):
+                return str(value if value is not None else "").strip().casefold()
+
+            for key, proposed_value in proposed.items():
+                # Las observaciones de texto libre se registran como cambios, sin bloquear la conciliación.
+                if key == "observaciones" or key not in values_before:
+                    continue
+                base_value = values_before[key]
+                actual_value = saved.get(key)
+                if comparable(actual_value) not in {comparable(base_value), comparable(proposed_value)}:
+                    item_errors.append(f"Conflicto en {key}: base {base_value!r}, maestro {actual_value!r}, campo {proposed_value!r}.")
 
             if item_errors:
                 con_errores += 1
@@ -5055,11 +5276,19 @@ async def importar_cambios_campo(
             for f_key, f_lbl in (("verificado", "Verificado en campo"), ("observaciones", "Observaciones de inventario")):
                 if f_key in campo_updates:
                     cambios_campo.append({"campo": f"campo_{f_key}", "label": f_lbl,
-                        "antes": (campo_anterior or {}).get(f_key, False if f_key == "verificado" else ""),
+                        "antes": (campo_anterior or {}).get("verificado", False) if f_key == "verificado" else observacion_vigente,
                         "despues": campo_updates[f_key]})
+
+            if faltante_action:
+                cambios_campo.append({"campo": "ficha_faltante", "label": "Regularización · Faltantes",
+                                      "antes": ficha_faltante["estado_regularizacion"] if ficha_faltante else "—",
+                                      "despues": "CERRAR FICHA" if faltante_action == "CERRAR" else "PENDIENTE"})
 
             if not cambios_campo:
                 sin_cambios += 1
+                can_confirm = bool(payload.github_pending_path and idx < len(digests))
+                if can_confirm:
+                    already_current.append(digests[idx])
                 preview_items.append({
                     "index": idx,
                     "uid": ch.uid,
@@ -5069,6 +5298,7 @@ async def importar_cambios_campo(
                     "denominacion": curr.get("denominacion"),
                     "status": "SIN_CAMBIOS",
                     "cambios_campo": [],
+                    "confirmable": can_confirm,
                 })
                 continue
 
@@ -5092,6 +5322,8 @@ async def importar_cambios_campo(
                     "campo_uid": campo_uid,
                     "campo_anterior": campo_anterior,
                     "campo_updates": campo_updates,
+                    "faltante_action": faltante_action,
+                    "ficha_faltante": ficha_faltante,
                 })
 
         if not payload.preview:
@@ -5099,12 +5331,13 @@ async def importar_cambios_campo(
             id_lote_creado = None
             codigo_lote = None
             backup_path = None
+            publication = None
 
-            if total_ap > 0:
+            if total_ap or already_current:
                 from app.api.regularizacion import generar_codigo_regularizacion, _upsert_vehiculo_detalle
 
                 suc_slug = re.sub(r"[^A-Z0-9]+", "_", (payload.sucursal_origen_paquete or "CAMPO").upper()).strip("_")[:14] or "CAMPO"
-                codigo_lote = f"CAMPO_{suc_slug}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"[:48]
+                codigo_lote = f"CAMPO_{suc_slug}_{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}"
                 repo_root_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
                 backups_dir = os.path.join(repo_root_dir, "backend", "scripts", "backups", "lotes_campo")
                 os.makedirs(backups_dir, exist_ok=True)
@@ -5131,7 +5364,7 @@ async def importar_cambios_campo(
                         "hoja": (payload.sucursal_origen_paquete or "CAMPO")[:80],
                         "hash": hash_paquete,
                         "usr": usuario,
-                        "tot": total_ap,
+                        "tot": total_ap + len(already_current),
                         "obs_cnt": con_errores + no_encontrados,
                         "ruta": backup_path,
                         "obs": motivo,
@@ -5273,6 +5506,15 @@ async def importar_cambios_campo(
                         })
                         aplicados_regularizacion += 1
 
+                    if action := op.get("faltante_action"):
+                        notes = op.get("campo_updates", {}).get("observaciones", (op.get("campo_anterior") or {}).get("observaciones"))
+                        snapshot_records.append(await _aplicar_faltante_campo(
+                            db, action, op["curr"]["cod_patrimonial"], op["ficha_faltante"], usuario, motivo,
+                            id_lote_creado, payload.archivo_origen or "portal_inventario.json", notes,
+                        ))
+                        faltantes_registrados += int(action != "CERRAR")
+                        faltantes_cerrados += int(action == "CERRAR")
+
                     if op.get("campo_updates"):
                         previous = op.get("campo_anterior")
                         current_field = {"verificado": False, "observaciones": "", **(previous or {}), **op["campo_updates"]}
@@ -5283,8 +5525,15 @@ async def importar_cambios_campo(
                               observaciones=EXCLUDED.observaciones, actualizado_en=now()
                         """), {"uid": op["campo_uid"], "cod": op["curr"]["cod_patrimonial"],
                                 "verificado": current_field["verificado"], "observaciones": current_field["observaciones"]})
+                        for campo, nuevo in op["campo_updates"].items():
+                            await _insert_campo_auditoria(
+                                db, usuario, "af.fct_verificacion_campo", op["curr"]["cod_patrimonial"],
+                                campo, (previous or {}).get(campo), nuevo, "IMPORTACION_CAMPO", motivo,
+                                id_lote=id_lote_creado,
+                            )
                         snapshot_records.append({"operacion": "CAMPO", "tabla": "VERIFICACION_CAMPO",
-                                                 "uid": op["campo_uid"], "valores_anteriores": previous})
+                                                 "uid": op["campo_uid"], "valores_anteriores": previous,
+                                                 "valores_nuevos": dict(op["campo_updates"])})
 
                 with open(backup_path, "w", encoding="utf-8") as bf:
                     json.dump(
@@ -5294,6 +5543,8 @@ async def importar_cambios_campo(
                             "motivo": motivo,
                             "fecha": datetime.now().isoformat(),
                             "registros": snapshot_records,
+                            "acuses_campo": [*already_current, *(digests[r["index"]] for r in preview_items
+                                             if r["index"] < len(digests) and r["status"] in {"CON_CAMBIOS", "NUEVO", "ELIMINACION"})],
                         },
                         bf,
                         ensure_ascii=False,
@@ -5301,23 +5552,8 @@ async def importar_cambios_campo(
                         default=str,
                     )
 
-                # Archivar paquete pendiente local si vino de INVENTARIO/pendientes
-                if payload.github_pending_path:
-                    try:
-                        pending_name = os.path.basename(payload.github_pending_path)
-                        pend_file = os.path.join(repo_root_dir, "INVENTARIO", "pendientes", pending_name)
-                        if os.path.exists(pend_file):
-                            proc_dir = os.path.join(repo_root_dir, "INVENTARIO", "procesados")
-                            os.makedirs(proc_dir, exist_ok=True)
-                            shutil.move(pend_file, os.path.join(proc_dir, pending_name))
-                    except Exception:
-                        pass
-
                 await db.commit()
-                try:
-                    asyncio.create_task(trigger_bg_sincronizar())
-                except Exception:
-                    pass
+                publication = await trigger_bg_sincronizar()
             else:
                 await db.rollback()
             return {
@@ -5330,7 +5566,11 @@ async def importar_cambios_campo(
                 "aplicados_regularizacion": aplicados_regularizacion,
                 "creados_regularizacion": creados_regularizacion,
                 "eliminados_sobrantes": eliminados_sobrantes,
+                "faltantes_registrados": faltantes_registrados,
+                "faltantes_cerrados": faltantes_cerrados,
                 "total_aplicados": total_ap,
+                "confirmados_sin_cambios": len(already_current),
+                "publicacion": publication,
                 "omitidos": sin_cambios,
                 "no_encontrados": no_encontrados,
                 "errores": con_errores,
@@ -5339,7 +5579,9 @@ async def importar_cambios_campo(
                     f"Se aplicaron {total_ap} registro(s) a la base de datos "
                     f"({aplicados_activos} Activos Fijos, {aplicados_regularizacion} Regularización, "
                     f"{creados_regularizacion} Altas nuevas, {eliminados_sobrantes} Sobrante(s) eliminado(s)). "
-                    f"Lote reversible: {codigo_lote}."
+                    f"Faltantes registrados: {faltantes_registrados}. Faltantes cerrados: {faltantes_cerrados}. "
+                    + (f"{len(already_current)} registro(s) ya coincidían con el inventario. " if already_current else "")
+                    + (f"Lote: {codigo_lote}." if codigo_lote else "")
                 ),
             }
 
@@ -5369,130 +5611,189 @@ class DescargarPendienteGithubRequest(BaseModel):
     download_url: Optional[str] = None
 
 
+class RechazarEnvioCampoRequest(BaseModel):
+    path: str
+    sha: str = Field(pattern=r"^[0-9a-f]{40}$")
+    huellas: List[str] = Field(min_length=1)
+    motivo: str = Field(min_length=1, max_length=400)
+
+
+_CAMPO_REMOTE = "https://api.github.com/repos/epspatrimonio/ACTIVOS-FIJOS/contents/INVENTARIO/pendientes?ref=main"
+_CAMPO_RAW = "https://raw.githubusercontent.com/epspatrimonio/ACTIVOS-FIJOS/main/INVENTARIO/pendientes/"
+_CAMPO_FILE = re.compile(r"[A-Za-z0-9_.-]+\.json", re.IGNORECASE)
+
+
+def _http_campo(url):
+    import urllib.request
+
+    request = urllib.request.Request(url, headers={"Cache-Control": "no-cache", "User-Agent": "EPS-ActivosFijos-App"})
+    with urllib.request.urlopen(request, timeout=8) as response:
+        return response.read()
+
+
+def _blob_campo(raw):
+    return hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+
+
+def _envio_campo(nombre, directorio, sha=None, remoto=True):
+    local = directorio / nombre
+    raw = local.read_bytes() if local.is_file() else None
+    if remoto and (not sha or raw is None or _blob_campo(raw) != sha):
+        try:
+            raw = _http_campo(_CAMPO_RAW + nombre)
+        except OSError:
+            if raw is None or sha:
+                raise
+    if raw is None:
+        raise FileNotFoundError(nombre)
+    if sha and _blob_campo(raw) != sha:
+        raise ValueError("La revisión del envío cambió. Actualiza la bandeja.")
+    parsed = json.loads(raw.decode("utf-8-sig"))
+    if isinstance(parsed, list):
+        parsed = {"cambios": parsed}
+    changes = parsed.get("cambios") if isinstance(parsed, dict) else None
+    if not isinstance(changes, list) or not changes or not all(isinstance(change, dict) for change in changes):
+        raise ValueError("El envío no tiene registros válidos.")
+    return parsed, _blob_campo(raw)
+
+
+def _cambios_pendientes_campo(paquete, nombre, sha, acuses):
+    if acuses["paquetes"].get(nombre) == sha:
+        return []
+    return [item for item in paquete["cambios"] if _huella_cambio_campo(item) not in acuses["operaciones"]]
+
+
+def _nombre_envio_campo(path):
+    name = path.rsplit("/", 1)[-1]
+    if not _CAMPO_FILE.fullmatch(name) or path != f"INVENTARIO/pendientes/{name}":
+        raise HTTPException(status_code=400, detail="Identificador de envío inválido.")
+    return name
+
+
 @router.get("/inventario/pendientes-github", tags=["Inventario Físico"])
 async def listar_pendientes_github_campo(
+    db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
-    """
-    Lista paquetes .json subidos por las sucursales a INVENTARIO/pendientes/ en GitHub
-    y archivos pendientes locales pendientes de aplicación.
-    """
-    import urllib.request
-    import urllib.error
+    from urllib.error import HTTPError
 
-    repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-    pend_dir = os.path.join(repo_root, "INVENTARIO", "pendientes")
-    items_by_name: Dict[str, Dict[str, Any]] = {}
-
-    if os.path.exists(pend_dir):
-        for fname in sorted(os.listdir(pend_dir), reverse=True):
-            if fname.lower().endswith(".json"):
-                fpath = os.path.join(pend_dir, fname)
-                items_by_name[fname] = {
-                    "nombre": fname,
-                    "path": f"INVENTARIO/pendientes/{fname}",
-                    "size": os.path.getsize(fpath),
-                    "origen": "LOCAL",
-                    "download_url": None,
-                    "sha": None,
-                }
-
-    api_status = "ok"
-    api_msg = ""
-    api_url = "https://api.github.com/repos/epspatrimonio/ACTIVOS-FIJOS/contents/INVENTARIO/pendientes?ref=main"
+    root = Path(__file__).resolve().parents[3]
+    directory = root / "INVENTARIO" / "pendientes"
+    receipts = await _acuses_campo(db, root)
+    files = {}
+    message = ""
     try:
-        req = urllib.request.Request(
-            api_url,
-            headers={
-                "Accept": "application/vnd.github+json",
-                "Cache-Control": "no-cache",
-                "User-Agent": "EPS-ActivosFijos-App",
-            },
-        )
-        with urllib.request.urlopen(req, timeout=8) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            if isinstance(data, list):
-                for entry in data:
-                    fname = entry.get("name") or ""
-                    if fname.lower().endswith(".json"):
-                        items_by_name[fname] = {
-                            "nombre": fname,
-                            "path": entry.get("path") or f"INVENTARIO/pendientes/{fname}",
-                            "size": entry.get("size") or 0,
-                            "origen": "GITHUB",
-                            "download_url": entry.get("download_url"),
-                            "sha": entry.get("sha"),
-                        }
-    except urllib.error.HTTPError as he:
-        if he.code == 404:
-            api_status = "empty"
-            api_msg = "Aún no existen envíos pendientes en GitHub (INVENTARIO/pendientes)."
-        else:
-            api_status = "offline"
-            api_msg = f"GitHub API devolvió código {he.code}."
-    except Exception as e:
-        api_status = "offline"
-        api_msg = f"Sin conexión con GitHub ({str(e)})."
+        listing = json.loads(await asyncio.to_thread(_http_campo, _CAMPO_REMOTE))
+        if not isinstance(listing, list):
+            raise ValueError("Respuesta de GitHub inválida")
+        files = {entry["name"]: entry.get("sha") for entry in listing
+                 if entry.get("type") == "file" and _CAMPO_FILE.fullmatch(entry.get("name", ""))}
+    except (OSError, ValueError) as error:
+        if not isinstance(error, HTTPError) or error.code != 404:
+            message = "GitHub no está disponible. Se muestran las copias locales pendientes."
+            files = {file.name: None for file in directory.glob("*.json") if _CAMPO_FILE.fullmatch(file.name)}
 
-    items = sorted(items_by_name.values(), key=lambda x: x["nombre"], reverse=True)
-    return {
-        "status": "ok" if items else api_status,
-        "message": api_msg,
-        "items": items,
-    }
+    limit = asyncio.Semaphore(6)
+
+    async def inspect_file(name, sha):
+        if sha and receipts["paquetes"].get(name) == sha:
+            return None
+        item = {"nombre": name, "path": f"INVENTARIO/pendientes/{name}", "sha": sha,
+                "origen": "GITHUB" if sha else "LOCAL"}
+        try:
+            async with limit:
+                package, blob = await asyncio.to_thread(_envio_campo, name, directory, sha, bool(sha))
+        except (OSError, ValueError):
+            return {**item, "error": "No se pudo verificar este envío. Actualiza la bandeja para reintentar."}
+        changes = _cambios_pendientes_campo(package, name, blob, receipts)
+        if not changes:
+            return None
+        return {**item, "sucursal": package.get("sucursal_origen_paquete"), "fecha_envio": package.get("generado_en"),
+                "nota": package.get("nota_envio"), "registros": len(changes)}
+
+    items = await asyncio.gather(*(inspect_file(name, sha) for name, sha in files.items()))
+    items = sorted((item for item in items if item), key=lambda item: item.get("fecha_envio") or "", reverse=True)
+    return {"status": "offline" if message else "ok", "message": message, "items": items}
 
 
 @router.post("/inventario/pendientes-github/descargar", tags=["Inventario Físico"])
 async def descargar_pendiente_github_campo(
     payload: DescargarPendienteGithubRequest,
+    db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
-    """
-    Descarga un paquete JSON pendiente desde GitHub (o lectura local) y lo guarda
-    temporalmente en INVENTARIO/pendientes/ para revisión Diff y posterior archivado.
-    """
-    import urllib.request
+    root = Path(__file__).resolve().parents[3]
+    name = _nombre_envio_campo(payload.path)
+    try:
+        package, sha = await asyncio.to_thread(_envio_campo, name, root / "INVENTARIO" / "pendientes")
+    except OSError:
+        raise HTTPException(status_code=404, detail="El envío ya no está disponible. Actualiza la bandeja.")
+    except ValueError:
+        raise HTTPException(status_code=422, detail="El contenido del envío no es válido.")
+    receipts = await _acuses_campo(db, root)
+    pending = _cambios_pendientes_campo(package, name, sha, receipts)
+    return {"nombre": name, "path": payload.path, "sha": sha,
+            "huellas": [_huella_cambio_campo(change) for change in pending],
+            "data": {**package, "cambios": pending}}
 
-    repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-    fname = os.path.basename(payload.path)
-    if not fname.lower().endswith(".json"):
-        raise HTTPException(status_code=400, detail="Solo se permiten archivos .json")
 
-    pend_dir = os.path.join(repo_root, "INVENTARIO", "pendientes")
-    local_file = os.path.join(pend_dir, fname)
+@router.post("/inventario/pendientes-github/rechazar", tags=["Inventario Físico"])
+async def rechazar_envio_campo(
+    payload: RechazarEnvioCampoRequest,
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    name = _nombre_envio_campo(payload.path)
+    reason = payload.motivo.strip()
+    if not reason:
+        raise HTTPException(status_code=422, detail="Indica el motivo del rechazo.")
+    root = Path(__file__).resolve().parents[3]
+    try:
+        package, sha = await asyncio.to_thread(_envio_campo, name, root / "INVENTARIO" / "pendientes", payload.sha)
+    except (ValueError, OSError):
+        raise HTTPException(status_code=409, detail="El envío cambió o dejó de estar disponible. Actualiza la bandeja.")
+    selected = set(payload.huellas)
+    entries = {_huella_cambio_campo(change): change for change in package["cambios"]}
+    if not selected <= entries.keys():
+        raise HTTPException(status_code=409, detail="La selección ya no coincide con el envío revisado.")
 
-    urls_to_try = []
-    if payload.download_url:
-        urls_to_try.append(payload.download_url)
-    urls_to_try.append(f"https://raw.githubusercontent.com/epspatrimonio/ACTIVOS-FIJOS/main/INVENTARIO/pendientes/{fname}")
+    await db.execute(text("SET LOCAL lock_timeout = '8s'"))
+    await db.execute(text("LOCK TABLE af.fct_lote_importacion IN SHARE ROW EXCLUSIVE MODE"))
+    receipts = await _acuses_campo(db, root)
+    if receipts["paquetes"].get(name) == sha or any(
+        receipts["operaciones"].get(key, {}).get("estado") == "SINCRONIZADO" for key in selected
+    ):
+        raise HTTPException(status_code=409, detail="La selección contiene cambios que ya se aplicaron. Actualiza la bandeja.")
+    username = current_user.get("email") or current_user.get("sub") or "SISTEMA"
+    count = 0
+    for key in sorted(selected):
+        entry = entries[key]
+        result = await db.execute(text("""
+            INSERT INTO af.fct_rechazo_campo (huella, archivo_origen, cod_patrimonial, motivo, usuario)
+            VALUES (:huella, :archivo, :codigo, :motivo, :usuario)
+            ON CONFLICT (huella) DO NOTHING RETURNING huella
+        """), {"huella": key, "archivo": name, "codigo": entry.get("cod_patrimonial") or entry.get("uid"),
+                "motivo": reason, "usuario": username})
+        if result.scalar_one_or_none():
+            count += 1
+    await db.commit()
+    if count:
+        asyncio.create_task(trigger_bg_sincronizar())
+    return {"rechazados": count}
 
-    raw_bytes = None
-    for url in urls_to_try:
-        try:
-            req = urllib.request.Request(url, headers={"Cache-Control": "no-cache", "User-Agent": "EPS-ActivosFijos-App"})
-            with urllib.request.urlopen(req, timeout=8) as r:
-                if r.status == 200:
-                    raw_bytes = r.read()
-                    break
-        except Exception:
-            continue
 
-    if raw_bytes is not None:
-        os.makedirs(pend_dir, exist_ok=True)
-        with open(local_file, "wb") as f:
-            f.write(raw_bytes)
-        parsed = json.loads(raw_bytes.decode("utf-8"))
-    elif os.path.exists(local_file):
-        with open(local_file, "r", encoding="utf-8") as f:
-            parsed = json.load(f)
-    else:
-        raise HTTPException(status_code=404, detail=f"No se pudo descargar el paquete '{fname}' desde GitHub ni localmente.")
-
-    return {
-        "nombre": fname,
-        "path": f"INVENTARIO/pendientes/{fname}",
-        "data": parsed,
-    }
+@router.get("/inventario/rechazos-campo", tags=["Inventario Físico"])
+async def listar_rechazos_campo(
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    result = await db.execute(text("""
+        SELECT huella, archivo_origen, cod_patrimonial, motivo, usuario, fecha_rechazo
+        FROM af.fct_rechazo_campo
+        WHERE retirado_historial_en IS NULL
+        ORDER BY fecha_rechazo DESC LIMIT 100
+    """))
+    return [dict(row) for row in result.mappings()]
 
 
 @router.get("/inventario/lotes-campo", tags=["Inventario Físico"])
@@ -5506,7 +5807,7 @@ async def listar_lotes_campo(
                usuario, fecha_carga, estado_lote, total_filas, filas_observadas,
                ruta_respaldo_bd, observaciones, revertido_at, revertido_por
         FROM af.fct_lote_importacion
-        WHERE codigo_lote LIKE 'CAMPO_%'
+        WHERE starts_with(codigo_lote, 'CAMPO_') AND retirado_historial_en IS NULL
         ORDER BY id_lote DESC
         LIMIT 50
     """))
@@ -5520,6 +5821,28 @@ async def listar_lotes_campo(
     return out
 
 
+@router.post("/inventario/historial-campo/vaciar", tags=["Inventario Físico"])
+async def vaciar_historial_campo(
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    usuario = current_user.get("email") or current_user.get("sub") or "SISTEMA"
+    await db.execute(text("SET LOCAL lock_timeout = '8s'"))
+    await db.execute(text("LOCK TABLE af.fct_lote_importacion, af.fct_rechazo_campo IN SHARE ROW EXCLUSIVE MODE"))
+    lotes = await db.execute(text("""
+        UPDATE af.fct_lote_importacion
+        SET retirado_historial_en = CURRENT_TIMESTAMP, retirado_historial_por = :usuario
+        WHERE starts_with(codigo_lote, 'CAMPO_') AND retirado_historial_en IS NULL
+    """), {"usuario": usuario})
+    rechazos = await db.execute(text("""
+        UPDATE af.fct_rechazo_campo
+        SET retirado_historial_en = CURRENT_TIMESTAMP, retirado_historial_por = :usuario
+        WHERE retirado_historial_en IS NULL
+    """), {"usuario": usuario})
+    await db.commit()
+    return {"lotes": lotes.rowcount, "rechazos": rechazos.rowcount}
+
+
 @router.post("/inventario/lotes-campo/{id_lote}/revertir", tags=["Inventario Físico"])
 async def revertir_lote_campo(
     id_lote: int,
@@ -5531,6 +5854,9 @@ async def revertir_lote_campo(
     de Activos Fijos o Regularización a sus valores anteriores exactos.
     """
     usuario = current_user.get("email") or current_user.get("sub") or "SISTEMA"
+    await db.execute(text("SET LOCAL lock_timeout = '8s'"))
+    await db.execute(text("LOCK TABLE af.fct_registro_activos, af.fct_regularizacion, "
+                          "af.fct_verificacion_campo, af.fct_lote_importacion IN SHARE ROW EXCLUSIVE MODE"))
     lote_row = (
         await db.execute(
             text("SELECT * FROM af.fct_lote_importacion WHERE id_lote = :id AND codigo_lote LIKE 'CAMPO_%'"),
@@ -5546,7 +5872,7 @@ async def revertir_lote_campo(
     restaurados_regularizacion = 0
     eliminados_alta = 0
     restaurados_sobrantes_eliminados = 0
-    INT_FIELDS = {"id_sucursal", "puesto_id", "estado_regulatorio"}
+    INT_FIELDS = {"id_sucursal", "puesto_id", "estado_regulatorio", "id_lote"}
 
     def _cast_val(col: str, val: Any):
         if val is None or val == "":
@@ -5561,6 +5887,14 @@ async def revertir_lote_campo(
             with open(backup_file, "r", encoding="utf-8") as bf:
                 snap = json.load(bf)
             for rec in snap.get("registros", []):
+                if rec.get("faltante_campo"):
+                    ficha_actual = (await db.execute(text("""
+                        SELECT sub_modulo, estado_regularizacion, id_lote FROM af.fct_regularizacion
+                        WHERE id_regularizacion = :id
+                    """), {"id": rec["id_registro"]})).first()
+                    expected = (rec.get("valores_nuevos") or {}).get("estado_regularizacion", "PENDIENTE")
+                    if not ficha_actual or tuple(ficha_actual) != ("FALTANTE", expected, id_lote):
+                        raise HTTPException(status_code=409, detail="La ficha de faltante cambió después de este lote.")
                 if rec.get("operacion") == "CAMPO":
                     previous = rec.get("valores_anteriores")
                     if previous is None:
@@ -5587,10 +5921,11 @@ async def revertir_lote_campo(
                                 status_code=400,
                                 detail=f"No se puede revertir el alta '{curr_reg.cod_patrimonial}' porque ya fue incorporada a Activos Fijos.",
                             )
-                        await db.execute(
-                            text("DELETE FROM af.fct_vehiculo_detalle WHERE cod_patrimonial = :cod"),
-                            {"cod": curr_reg.cod_patrimonial},
-                        )
+                        if rec.get("sub_modulo") != "FALTANTE":
+                            await db.execute(
+                                text("DELETE FROM af.fct_vehiculo_detalle WHERE cod_patrimonial = :cod"),
+                                {"cod": curr_reg.cod_patrimonial},
+                            )
                         await db.execute(
                             text("DELETE FROM af.fct_regularizacion WHERE id_regularizacion = :id"),
                             {"id": reg_id},

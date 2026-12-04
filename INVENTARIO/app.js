@@ -278,9 +278,12 @@
   async function fetchJsonWithFallback(filename) {
     const ts = `v=${Date.now()}`;
     const candidates = [`./${filename}?${ts}`, `../${filename}?${ts}`, `../public_dashboard/${filename}?${ts}`];
+    if (window.location.hostname === `${GH_OWNER}.github.io`) {
+      candidates.unshift(`https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/${GH_BRANCH}/INVENTARIO/${filename}?${ts}`);
+    }
     for (const url of candidates) {
       try {
-        const res = await fetch(url, { cache: "no-store" });
+        const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(6500) });
         if (res.ok) return await res.json();
       } catch (e) {}
     }
@@ -322,11 +325,11 @@
       populateStaticSelects();
     }
 
-    // Descarta solicitudes locales que ya no correspondan a un sobrante vigente.
+    // Una eliminación enviada se conserva hasta recibir su confirmación exacta.
     let cleanedDeletionDrafts = false;
     for (const uid of Object.keys(state.deletions)) {
       const item = state.items.find((it) => it.uid === uid);
-      if (!isSobranteDeletable(item)) {
+      if (!isSobranteDeletable(item) && !sentDrafts[uid]) {
         delete state.deletions[uid];
         cleanedDeletionDrafts = true;
       }
@@ -365,6 +368,7 @@
   const remoteWorkingFields = new Map();
   const remoteRevisions = new Set();
   const remotePackages = new Map();
+  const acknowledgedPackages = new Map();
   let acknowledgments = {};
   let remotePendingRequest;
   let refreshAfterEdit = false;
@@ -425,35 +429,56 @@
   }
 
   async function applyAcknowledgedChanges(receipts) {
+    if (!receipts || typeof receipts !== "object" || Array.isArray(receipts)) {
+      throw new Error("La confirmación de Inventario de Campo no es válida.");
+    }
     acknowledgments = receipts;
     const processed = receipts.operaciones || {};
-    const built = buildChangesPayload(false);
-    if (!built) return;
-    const fingerprints = await Promise.all(built.payload.cambios.map(async (entry) => {
-      const fingerprint = await changeFingerprint(entry);
-      if (processed[fingerprint] || !entry.tipo_operacion.startsWith("ALTA_")) return fingerprint;
-      const { created_at, updated_at, ...legacy } = entry;
-      return changeFingerprint(legacy);
-    }));
+    const entries = buildChangesPayload(false)?.payload.cambios || [];
+    const checked = await Promise.all(entries.map(async (entry) => ({
+      entry, revision: revisionText(entry), confirmed: await hasOperationReceipt(entry, processed),
+    })));
+    const unconfirmed = checked.filter(({ entry, revision, confirmed }) =>
+      !confirmed && sentDrafts[entry.uid] === revision);
+    if (unconfirmed.length) {
+      const shas = [...new Set(Object.values(receipts.paquetes || {}))].filter((sha) => /^[0-9a-f]{40}$/.test(sha));
+      const results = await Promise.allSettled(shas.map(async (sha) => {
+        if (!acknowledgedPackages.has(sha)) {
+          const payload = await fetchGitHubFieldJson(`git/blobs/${sha}`, "application/vnd.github.raw+json");
+          const changes = Array.isArray(payload) ? payload : payload.cambios;
+          if (!Array.isArray(changes)) throw new Error("El paquete confirmado no es válido.");
+          acknowledgedPackages.set(sha, changes.map(revisionText));
+        }
+        return acknowledgedPackages.get(sha);
+      }));
+      const confirmedRevisions = new Set(results.flatMap((result) => result.value || []));
+      for (const checkedEntry of unconfirmed) checkedEntry.confirmed = confirmedRevisions.has(checkedEntry.revision);
+    }
+    const current = new Map((buildChangesPayload(false)?.payload.cambios || []).map((entry) => [entry.uid, revisionText(entry)]));
+    let cleared = 0;
     let changed = false;
-    built.payload.cambios.forEach((entry, index) => {
-      if (!processed[fingerprints[index]]) return;
-      delete sentDrafts[entry.uid];
-      const draft = state.drafts[entry.uid];
-      if (entry.tipo_operacion === "MODIFICACION" && draft && draft.updated_at === entry.updated_at) {
-        delete state.drafts[entry.uid];
+    for (const { entry, revision, confirmed } of checked) {
+      if (!confirmed) continue;
+      if (sentDrafts[entry.uid] === revision) {
+        delete sentDrafts[entry.uid];
         changed = true;
       }
-      if (entry.tipo_operacion.startsWith("ALTA_")) {
-        state.newItems = state.newItems.filter((item) => item.uid !== entry.uid);
-        changed = true;
-      }
-      if (entry.tipo_operacion === "ELIMINACION_SOBRANTE" && state.deletions[entry.uid]?.deleted_at === entry.deleted_at) {
-        delete state.deletions[entry.uid];
-        changed = true;
-      }
-    });
+      if (current.get(entry.uid) !== revision) continue;
+      if (entry.tipo_operacion === "MODIFICACION") delete state.drafts[entry.uid];
+      else if (entry.tipo_operacion.startsWith("ALTA_")) state.newItems = state.newItems.filter((item) => item.uid !== entry.uid);
+      else if (entry.tipo_operacion === "ELIMINACION_SOBRANTE") delete state.deletions[entry.uid];
+      cleared++;
+      changed = true;
+    }
     if (changed) persistDrafts();
+    return cleared;
+  }
+
+  async function hasOperationReceipt(entry, processed) {
+    if (processed[await changeFingerprint(entry)]) return true;
+    if (!entry.tipo_operacion.startsWith("ALTA_")) return false;
+    const { created_at, updated_at, ...legacy } = entry;
+    return Boolean(processed[await changeFingerprint(legacy)]);
   }
 
   async function fetchGitHubFieldJson(path, accept = "application/vnd.github+json") {
@@ -497,14 +522,15 @@
     const banner = document.getElementById("remoteChangesBanner");
     const label = document.getElementById("remoteBannerText");
     try {
-      const [files, catalogs, receipts] = await Promise.all([
+      const [files, catalogs, freshReceipts] = await Promise.all([
         listRemotePendingFiles().catch((error) => {
           console.warn("No se pudieron consultar los envíos de GitHub:", error);
           return null;
         }),
         fetchJsonWithFallback("catalogos_inventario.json").catch(() => null),
-        fetchJsonWithFallback("sincronizacion_campo.json").catch(() => acknowledgments),
+        fetchJsonWithFallback("sincronizacion_campo.json").catch(() => null),
       ]);
+      const receipts = freshReceipts || acknowledgments;
       const listingAvailable = Array.isArray(files);
       const pending = (listingAvailable ? files : []).filter((file) => file.type === "file" &&
         file.name?.endsWith(".json") && /^[0-9a-f]{40}$/.test(file.sha) && receipts.paquetes?.[file.name] !== file.sha);
@@ -532,8 +558,8 @@
       }
       if (newCutoff || receivedConfirmation) {
         setPublishedInventory(newCutoff ? catalogs : null, updatedItems);
-        if (receivedConfirmation) await applyAcknowledgedChanges(receipts);
       }
+      const cleared = await applyAcknowledgedChanges(receipts);
       if (listingAvailable) {
         const activeShas = new Set(pending.map((file) => file.sha));
         for (const sha of remotePackages.keys()) if (!activeShas.has(sha)) remotePackages.delete(sha);
@@ -574,9 +600,10 @@
         ? `${remotePending.size} bien(es) con cambios enviados, pendientes de revisión en Activos Fijos.`
         : "", conflictingAssets ? `${conflictingAssets} bien(es) con propuestas incompatibles. Consulta los envíos pendientes.` : "",
         !catalogs ? "No se pudo comprobar el último corte de la base maestra." : "",
+        !freshReceipts ? "No se pudo comprobar la confirmación de Patrimonio." : "",
         !listingAvailable ? "No se pudo consultar los envíos de GitHub." : "",
         unavailable ? `${unavailable} envío(s) sin cargar. Vuelve a consultar GitHub.` : ""].filter(Boolean).join(" ");
-      const partial = !catalogs || !listingAvailable || unavailable > 0;
+      const partial = !catalogs || !freshReceipts || !listingAvailable || unavailable > 0;
       banner.classList.toggle("hidden", !remotePending.size && !partial);
       document.getElementById("btnViewRemoteChanges").classList.toggle("hidden", !remotePending.size);
       renderHeaderAndTabs();
@@ -585,8 +612,8 @@
         [...remoteProposals].some(([uid, proposals]) =>
           proposals.length !== previousProposals.get(uid)?.length ||
           proposals.some((proposal, index) => proposal.entry !== previousProposals.get(uid)[index].entry));
-      if (updatedItems || proposalsChanged) renderTable(true);
-      return partial ? "partial" : "ok";
+      if (updatedItems || proposalsChanged || cleared) renderTable(true);
+      return cleared ? { cleared } : partial ? "partial" : "ok";
     } catch (error) {
       console.warn("No se pudo consultar la cola de Inventario de Campo:", error);
       label.textContent = "No se pudo actualizar el inventario. Vuelve a intentar con Actualizar cambios.";
@@ -2798,7 +2825,9 @@
     document.getElementById("btnRefreshRemoteChanges").addEventListener("click", async () => {
       const previousCutoff = state.catalogos.generado_en;
       const result = await loadRemotePendingFromGitHub();
-      if (state.catalogos.generado_en !== previousCutoff) {
+      if (result?.cleared) {
+        showToast(`${result.cleared} registro(s) confirmados por Patrimonio y retirados del borrador.`);
+      } else if (state.catalogos.generado_en !== previousCutoff) {
         showToast("Base maestra actualizada desde APP Activos Fijos.");
       } else if (result === "ok") {
         showToast(remotePending.size ? `Base maestra al día · ${remotePending.size} bien(es) pendientes de revisión.` : "Base maestra al día. Sin envíos pendientes.");

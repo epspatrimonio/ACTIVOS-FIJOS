@@ -3,6 +3,8 @@ from datetime import date, datetime
 from typing import Optional, Literal, List
 from pydantic import BaseModel, ConfigDict, Field, computed_field
 
+ESTADOS_INVENTARIO = ("BUENO", "REGULAR", "MALO", "PARA BAJA", "BAJA", "FALTANTE")
+
 class ActivoBase(BaseModel):
     cod_patrimonial: str = Field(..., max_length=30, description="Código patrimonial único del activo")
     documento_tipo: Literal["COMPRA", "INCORPORACION", "OBRA"] = Field("COMPRA", description="Tipo de documento de adquisición")

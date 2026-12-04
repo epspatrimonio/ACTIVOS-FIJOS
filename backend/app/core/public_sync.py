@@ -14,7 +14,6 @@ PUBLIC_DATA_FILES = (
     "vehiculos_completo.json", "inventario_unificado.json", "catalogos_inventario.json",
 )
 PUBLIC_FILES = (
-    "index.html", "app.js",
     *PUBLIC_DATA_FILES,
     *(f"public_dashboard/{filename}" for filename in PUBLIC_DATA_FILES),
     "INVENTARIO/inventario_unificado.json", "INVENTARIO/catalogos_inventario.json",
@@ -56,7 +55,7 @@ def _publish_dashboard_once(repo_root):
             if paths:
                 run(work_git + ["add", "--"] + paths, cwd=repo_root)
             diff_paths = ["--name-only", "--no-renames", "-z"]
-            staged = run(git + ["diff", "--cached", *diff_paths, "pages-base", "--"]).stdout
+            staged = set(run(git + ["diff", "--cached", *diff_paths, "pages-base", "--"]).stdout.split("\0")) - {""}
             if not staged:
                 return {"status": "success", "message": "Los archivos publicados ya están actualizados."}
 
@@ -70,9 +69,21 @@ def _publish_dashboard_once(repo_root):
                 if local_head.returncode or local_head.stdout.strip() != base:
                     return {"status": "error", "message": "Actualiza la copia local desde main para iniciar la publicación."}
 
-            # Compare the staged snapshot, including files removed on main since the last publication.
+            # Only revisit the history for attachments about to be added back.
+            additions = set(run(git + ["diff", "--cached", "--diff-filter=A", *diff_paths, "pages-base", "--",
+                                       *PUBLIC_DIRECTORIES]).stdout.split("\0")) - {""}
+            preserved_deletions = {path for path in additions if run(git + [
+                "log", "-1", "--first-parent", "--diff-merges=first-parent", "--diff-filter=D", "--format=%H",
+                "pages-base", "--", f":(literal){path}",
+            ]).stdout.strip()}
+            if preserved_deletions:
+                run(work_git + ["update-index", "--force-remove", "--", *sorted(preserved_deletions)], cwd=repo_root)
+                staged -= preserved_deletions
+            if not staged:
+                return {"status": "success", "message": "Los archivos publicados ya están actualizados."}
+
             remote_changes = run(git + ["diff", *diff_paths, base, "pages-base", "--"]).stdout
-            conflicts = sorted(set(staged.rstrip("\0").split("\0")) & set(remote_changes.rstrip("\0").split("\0")))
+            conflicts = sorted(staged & set(remote_changes.split("\0")))
             if conflicts:
                 return {"status": "error", "message": "Hay cambios en la página que deben integrarse antes de publicar.", "detail": "\n".join(conflicts)}
 

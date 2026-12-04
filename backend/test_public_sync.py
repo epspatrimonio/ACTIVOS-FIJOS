@@ -73,14 +73,31 @@ class PublicSyncTest(unittest.TestCase):
             (app / "INVENTARIO/sincronizacion_campo.json").write_text(
                 '{"operaciones":{"prueba":{"estado":"SINCRONIZADO"}}}', encoding="utf-8"
             )
-            blocked = sync.publish_dashboard(str(app))
-            self.assertEqual(blocked["status"], "error")
-            self.assertEqual(blocked["detail"], "uploads/eliminado.pdf")
-            (app / "uploads/eliminado.pdf").unlink()
             self.assertEqual(sync.publish_dashboard(str(app))["status"], "success")
+            self.assertTrue((app / "uploads/eliminado.pdf").is_file())
             self.assertEqual(self.git("--git-dir", str(remote), "show", f"main:{package}"), '{"cambios":[{"uid":"PRUEBA"}]}')
             self.assertEqual(self.git("--git-dir", str(remote), "ls-tree", "main", "--", "uploads/eliminado.pdf"), "")
             self.assertIn("SINCRONIZADO", self.git("--git-dir", str(remote), "show", "main:INVENTARIO/sincronizacion_campo.json"))
+            head = self.git("--git-dir", str(remote), "rev-parse", "main")
+            self.assertEqual(sync.publish_dashboard(str(app))["status"], "success")
+            self.assertEqual(self.git("--git-dir", str(remote), "rev-parse", "main"), head)
+
+    def test_stale_local_dashboard_code_does_not_block_publication(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            remote, app, other = self.repositories(Path(tmp))
+            (app / "activos.json").write_text('[{"v":2}]', encoding="utf-8")
+            self.assertEqual(sync.publish_dashboard(str(app))["status"], "success")
+            self.clone_for_field(remote, other)
+            for name in ("index.html", "app.js"):
+                (app / name).write_text("versión anterior", encoding="utf-8")
+                (other / name).write_text("versión publicada", encoding="utf-8")
+            self.git("add", "index.html", "app.js", cwd=other)
+            self.git("commit", "-m", "Actualizar interfaz", cwd=other)
+            self.git("push", "origin", "main", cwd=other)
+            (app / "INVENTARIO/sincronizacion_campo.json").write_text('{"operaciones":{}}', encoding="utf-8")
+            self.assertEqual(sync.publish_dashboard(str(app))["status"], "success")
+            for name in ("index.html", "app.js"):
+                self.assertEqual(self.git("--git-dir", str(remote), "show", f"main:{name}"), "versión publicada")
 
     def test_first_publication_requires_current_main(self):
         with tempfile.TemporaryDirectory() as tmp:
