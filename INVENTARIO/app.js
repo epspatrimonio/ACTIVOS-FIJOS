@@ -748,6 +748,7 @@
           if (state.activePill === "OBRA" && it.tipo_origen !== "OBRA EN CURSO") return false;
           if (state.activePill === "CONCILIACION" && it.sub_modulo !== "CONCILIACION") return false;
           if (state.activePill === "SOBRANTE" && it.sub_modulo !== "SOBRANTE") return false;
+          if (state.activePill === "CONTROL" && it.sub_modulo !== "CONTROL") return false;
           if (state.activePill === "SIN_RESP") {
             const resp = normText(responsableVisible(it));
             if (resp && resp !== "SIN ASIGNAR" && resp !== "PENDIENTE DE UBICACION") return false;
@@ -1130,6 +1131,7 @@
       OBRA: 0,
       CONCILIACION: 0,
       SOBRANTE: 0,
+      CONTROL: 0,
       SIN_RESP: 0,
     };
     pillItems.forEach((it) => {
@@ -1137,6 +1139,7 @@
       if (it.tipo_origen === "OBRA EN CURSO") pillCounts.OBRA += 1;
       if (it.sub_modulo === "CONCILIACION") pillCounts.CONCILIACION += 1;
       if (it.sub_modulo === "SOBRANTE") pillCounts.SOBRANTE += 1;
+      if (it.sub_modulo === "CONTROL") pillCounts.CONTROL += 1;
       const resp = normText(responsableVisible(it));
       if (!resp || resp === "SIN ASIGNAR" || resp === "PENDIENTE DE UBICACION") pillCounts.SIN_RESP += 1;
     });
