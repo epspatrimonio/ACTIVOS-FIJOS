@@ -7,6 +7,7 @@
   const GH_OWNER = "epspatrimonio";
   const GH_REPO = "ACTIVOS-FIJOS";
   const GH_BRANCH = "main";
+  const CONTROL_REQUEST = "RECLASIFICACION_CONTROL";
   // Hash SHA-256 de la clave autorizada + validación directa para entornos HTTP LAN sin crypto.subtle
   const ACCESS_KEY_SHA256 = "6b4d18a060d1833674da885839e68ccf44ed05c0de1f610b13ce56bc0f614180";
   const ACCESS_FALLBACK_PLAIN = "patrimonio1996";
@@ -394,8 +395,8 @@
   }
 
   function modificationEntry(draft) {
-    const { sucursal_original, ...fields } = draft;
-    return { ...fields, tipo_operacion: "MODIFICACION" };
+    const { sucursal_original, solicitar_control, ...fields } = draft;
+    return { ...fields, tipo_operacion: solicitar_control ? CONTROL_REQUEST : "MODIFICACION" };
   }
 
   function editableDraft(uid) {
@@ -466,7 +467,7 @@
         changed = true;
       }
       if (current.get(entry.uid) !== revision) continue;
-      if (entry.tipo_operacion === "MODIFICACION") delete state.drafts[entry.uid];
+      if (entry.tipo_operacion === "MODIFICACION" || entry.tipo_operacion === CONTROL_REQUEST) delete state.drafts[entry.uid];
       else if (entry.tipo_operacion.startsWith("ALTA_")) state.newItems = state.newItems.filter((item) => item.uid !== entry.uid);
       else if (entry.tipo_operacion === "ELIMINACION_SOBRANTE") delete state.deletions[entry.uid];
       cleared++;
@@ -661,7 +662,7 @@
     const original = normalizeItemUnit(base);
     const values = {};
     const conflicts = new Set();
-    const ordered = proposals.filter(({ entry }) => entry.tipo_operacion === "MODIFICACION")
+    const ordered = proposals.filter(({ entry }) => entry.tipo_operacion === "MODIFICACION" || entry.tipo_operacion === CONTROL_REQUEST)
       .sort((a, b) => String(a.sentAt || "").localeCompare(String(b.sentAt || "")));
     for (const { entry } of ordered) {
       const changed = Array.isArray(entry.campos_modificados) ? entry.campos_modificados : EDITABLE_FIELDS;
@@ -699,6 +700,7 @@
       const details = remoteFields({ entry, current }).map(({ label, before, after }) =>
         `<li><strong>${escapeHtml(label)}</strong> · ${current ? `Vigente: ${escapeHtml(before)} · ` : ""}Propuesto: ${escapeHtml(after)}</li>`).join("");
       const operation = entry.tipo_operacion === "ELIMINACION_SOBRANTE" ? "Baja solicitada" :
+        entry.tipo_operacion === CONTROL_REQUEST ? "Paso a Control solicitado" :
         entry.tipo_operacion?.startsWith("ALTA_") ? "Alta solicitada" : "Modificación";
       const branch = state.sucursalById.get(Number(entry.id_sucursal || current?.id_sucursal))?.sucursal;
       return `<details class="info-box"><summary><strong>${escapeHtml(description || entry.uid)}</strong> · ${escapeHtml(entry.cod_patrimonial || "")} · ${escapeHtml(operation)} · ${escapeHtml(branch || "")} · ${escapeHtml(when)}</summary>${details ? `<ul>${details}</ul>` : ""}</details>`;
@@ -1290,6 +1292,13 @@
     return item[field] ?? "";
   }
 
+  function draftIdentity(base) {
+    return {
+      uid: base.uid, origen_tabla: base.origen_tabla, id_regularizacion: base.id_regularizacion || null,
+      cod_patrimonial: base.cod_patrimonial, sucursal_original: base.sucursal || "",
+    };
+  }
+
   function updateField(uid, fieldUpdates) {
     if (state.deletions[uid]) return;
     const newIdx = state.newItems.findIndex((x) => x.uid === uid);
@@ -1314,13 +1323,7 @@
     if (!base || isPreviousInventoryRecord(base)) return;
     const original = sharedItem(base);
     const editing = editableDraft(uid);
-    const prevDraft = editing || {
-      uid: base.uid,
-      origen_tabla: base.origen_tabla,
-      id_regularizacion: base.id_regularizacion || null,
-      cod_patrimonial: base.cod_patrimonial,
-      sucursal_original: base.sucursal || "",
-    };
+    const prevDraft = editing || draftIdentity(base);
 
     const nextDraft = { ...prevDraft };
     const previousValues = { ...prevDraft.valores_base };
@@ -1339,7 +1342,7 @@
       }
     }
     const changedFields = EDITABLE_FIELDS.filter((key) => Object.hasOwn(nextDraft, key));
-    if (changedFields.length === 0) {
+    if (changedFields.length === 0 && !nextDraft.solicitar_control) {
       if (!editing) return;
       delete state.drafts[uid];
     } else {
@@ -1386,10 +1389,59 @@
     );
   }
 
+  function hasControlRequest(uid) {
+    return Boolean(state.drafts[uid]?.solicitar_control ||
+      remoteProposals.get(uid)?.some(({ entry }) => entry.tipo_operacion === CONTROL_REQUEST));
+  }
+
+  function canRequestControl(item) {
+    if (!isSobranteDeletable(item) && !(item?._isNew && item.sub_modulo === "SOBRANTE")) return false;
+    const draft = state.drafts[item.uid];
+    const sent = item._isNew ? sentDrafts[item.uid] : draft && !editableDraft(item.uid);
+    return !state.deletions[item.uid] && !sent && !remotePending.has(item.uid);
+  }
+
+  function requestControl(uid) {
+    const item = findWorkingItemByUid(uid);
+    if (!canRequestControl(item)) return;
+    if (item._isNew) {
+      updateField(uid, { sub_modulo: "CONTROL", tipo_origen: "NUEVO BIEN CONTROL" });
+      if (state.activePill === "SOBRANTE") state.activePill = "CONTROL";
+      showToast("Borrador cambiado a Bien de Control.");
+    } else {
+      const draft = editableDraft(uid) || draftIdentity(item);
+      state.drafts[uid] = {
+        ...draft, solicitar_control: true, campos_modificados: draft.campos_modificados || [],
+        updated_at: new Date().toISOString(),
+      };
+      persistDrafts();
+      showToast("Solicitud guardada. Envíala para que Patrimonio asigne el código CON.");
+    }
+    renderAll();
+  }
+
+  function cancelControlRequest(uid) {
+    const draft = editableDraft(uid);
+    if (!draft?.solicitar_control) return;
+    if (draft.campos_modificados?.length) {
+      const { solicitar_control, ...remaining } = draft;
+      state.drafts[uid] = { ...remaining, updated_at: new Date().toISOString() };
+    } else {
+      delete state.drafts[uid];
+    }
+    persistDrafts();
+    renderAll();
+    showToast("Solicitud de Control retirada del borrador.");
+  }
+
   function queueSobranteDeletion(uid) {
     const base = state.items.find((x) => x.uid === uid);
     if (!isSobranteDeletable(base)) {
       showToast("Solo se pueden eliminar registros de Sobrantes.");
+      return;
+    }
+    if (hasControlRequest(uid)) {
+      showToast("La ficha tiene una solicitud para pasar a Control.");
       return;
     }
 
@@ -1557,6 +1609,7 @@
     const previousInventory = isPreviousInventoryRecord(it);
     const locked = isPendingDeletion || previousInventory ? "disabled" : "";
     const draft = editableDraft(it.uid);
+    const controlRequested = it.sub_modulo === "SOBRANTE" && hasControlRequest(it.uid);
     const chSet = new Set(it._changedFields || []);
     const isSelected = state.selectedUids.has(it.uid);
 
@@ -1596,11 +1649,15 @@
             ? `<div><span class="mod-tag" style="background:#fee2e2; color:#b91c1c; border-color:#fca5a5;">ELIMINACIÓN PENDIENTE</span> <button type="button" class="undo-btn" data-cancel-delete="${escapeHtml(it.uid)}" title="Cancelar eliminación">↺ Cancelar</button></div>`
             : isNew
             ? `<div><span class="mod-tag" style="background:#c7d2fe; color:#312e81; border-color:#818cf8;">NUEVO</span> <button type="button" class="undo-btn" data-delnew="${escapeHtml(it.uid)}" title="Eliminar este registro nuevo">🗑 Eliminar</button></div>`
-            : (draft
+            : (draft && (!draft.solicitar_control || draft.campos_modificados?.length)
               ? `<div><span class="mod-tag">MODIFICADO</span> <button type="button" class="undo-btn" data-undo="${escapeHtml(it.uid)}" title="Deshacer cambios de esta fila">↺</button></div>`
               : ""
             )}
-          ${!isPendingDeletion && isSobranteDeletable(it)
+          ${controlRequested
+            ? `<div><span class="mod-tag">${draft?.solicitar_control ? "CONTROL EN BORRADOR" : "CONTROL SOLICITADO"}</span>
+              ${draft?.solicitar_control ? `<button type="button" class="undo-btn" data-cancel-control="${escapeHtml(it.uid)}">Retirar solicitud</button>` : ""}</div>`
+            : canRequestControl(it) ? `<div><button type="button" class="undo-btn" data-request-control="${escapeHtml(it.uid)}">${isNew ? "Cambiar a Control" : "Solicitar pasar a Control"}</button></div>` : ""}
+          ${!isPendingDeletion && !controlRequested && isSobranteDeletable(it)
             ? `<div><button type="button" class="undo-btn" data-delete-sobrante="${escapeHtml(it.uid)}" title="Solicitar eliminación de este sobrante">🗑 Eliminar sobrante</button></div>`
             : ""}
         </td>
@@ -1861,7 +1918,8 @@
       generado_en: new Date().toISOString(),
       sucursal_origen_paquete: sucLabel,
       total_cambios: totalCount,
-      total_modificaciones: mappedDrafts.length,
+      total_modificaciones: mappedDrafts.filter((change) => change.tipo_operacion === "MODIFICACION").length,
+      total_reclasificaciones_control: mappedDrafts.filter((change) => change.tipo_operacion === CONTROL_REQUEST).length,
       total_altas_nuevas: mappedNews.length,
       total_eliminaciones_sobrantes: mappedDeletions.length,
       ...extraMeta,
@@ -1953,7 +2011,8 @@
       const item = itemsByUid.get(change.uid);
       const row = document.createElement("li");
       const type = change.tipo_operacion.startsWith("ALTA_") ? "Alta" :
-        change.tipo_operacion === "ELIMINACION_SOBRANTE" ? "Baja" : "Modificación";
+        change.tipo_operacion === "ELIMINACION_SOBRANTE" ? "Baja" :
+        change.tipo_operacion === CONTROL_REQUEST ? "Pasar a Control" : "Modificación";
       row.textContent = [type, change.cod_patrimonial || item?.cod_patrimonial, change.denominacion || item?.denominacion].filter(Boolean).join(" · ");
       review.appendChild(row);
     }
@@ -1980,6 +2039,7 @@
     const totalCount = changes.length;
     const payload = { ...built.payload, cambios: changes, total_cambios: totalCount,
       total_modificaciones: changes.filter((change) => change.tipo_operacion === "MODIFICACION").length,
+      total_reclasificaciones_control: changes.filter((change) => change.tipo_operacion === CONTROL_REQUEST).length,
       total_altas_nuevas: changes.filter((change) => change.tipo_operacion.startsWith("ALTA_")).length,
       total_eliminaciones_sobrantes: changes.filter((change) => change.tipo_operacion === "ELIMINACION_SOBRANTE").length,
     };
@@ -2570,6 +2630,16 @@
       }, 0);
     });
     tbody.addEventListener("click", (e) => {
+      const controlBtn = e.target.closest("[data-request-control]");
+      if (controlBtn) {
+        requestControl(controlBtn.dataset.requestControl);
+        return;
+      }
+      const cancelControlBtn = e.target.closest("[data-cancel-control]");
+      if (cancelControlBtn) {
+        cancelControlRequest(cancelControlBtn.dataset.cancelControl);
+        return;
+      }
       const cancelDeleteBtn = e.target.closest("[data-cancel-delete]");
       if (cancelDeleteBtn) {
         cancelSobranteDeletion(cancelDeleteBtn.dataset.cancelDelete);

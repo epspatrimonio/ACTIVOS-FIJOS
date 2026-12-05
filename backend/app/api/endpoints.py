@@ -4344,6 +4344,73 @@ async def _insert_campo_auditoria(
     )
 
 
+async def _cambiar_identidad_regularizacion(db, id_reg, codigo_actual, identidad):
+    params = {
+        **identidad, "id": id_reg, "codigo_actual": codigo_actual, "uid": f"REG:{id_reg}",
+    }
+    await db.execute(text("""
+        UPDATE af.fct_regularizacion
+        SET sub_modulo = :sub_modulo, cod_patrimonial = :cod_patrimonial,
+            cod_patrimonial_anterior = :cod_patrimonial_anterior
+        WHERE id_regularizacion = :id
+    """), params)
+    await db.execute(text("""
+        UPDATE af.fct_verificacion_campo SET cod_patrimonial = :cod_patrimonial WHERE uid = :uid
+    """), params)
+    for table in ("af.fct_vehiculo_detalle", "af.fct_soat"):
+        await db.execute(text(f"""
+            UPDATE {table} SET cod_patrimonial = :cod_patrimonial WHERE cod_patrimonial = :codigo_actual
+        """), params)
+
+
+async def _asignar_codigo_control(db, id_reg, actual, usuario, motivo, id_lote=None):
+    from app.api.regularizacion import generar_codigo_regularizacion
+
+    anterior = {key: actual[key] for key in ("sub_modulo", "cod_patrimonial", "cod_patrimonial_anterior")}
+    nuevo = {
+        "sub_modulo": "CONTROL",
+        "cod_patrimonial": (await generar_codigo_regularizacion("CONTROL", db=db))["codigo"],
+        "cod_patrimonial_anterior": anterior["cod_patrimonial_anterior"] or anterior["cod_patrimonial"],
+    }
+    await _cambiar_identidad_regularizacion(db, id_reg, anterior["cod_patrimonial"], nuevo)
+    for campo in ("sub_modulo", "cod_patrimonial"):
+        if anterior[campo] != nuevo[campo]:
+            await _insert_campo_auditoria(
+                db, usuario, "af.fct_regularizacion", nuevo["cod_patrimonial"], campo,
+                anterior[campo], nuevo[campo], "MODIFICACION", motivo, id_lote=id_lote,
+            )
+    return {
+        "operacion": "RECLASIFICACION_CONTROL", "tabla": "REGULARIZACION", "id_registro": id_reg,
+        "valores_anteriores": anterior, "valores_nuevos": nuevo,
+    }
+
+
+async def _revertir_identidad_control(db, rec, usuario, motivo, id_lote):
+    anterior = rec["valores_anteriores"]
+    nuevo = rec["valores_nuevos"]
+    reg_id = int(rec["id_registro"])
+    current = await db.execute(text("""
+        SELECT sub_modulo, cod_patrimonial, cod_patrimonial_anterior, estado_regularizacion
+        FROM af.fct_regularizacion WHERE id_regularizacion = :id
+    """), {"id": reg_id})
+    actual = current.mappings().one_or_none()
+    if (actual is None or actual["estado_regularizacion"] in {"DESCARTADO", "INCORPORADO"}
+            or any(actual[key] != nuevo[key] for key in nuevo)):
+        raise HTTPException(status_code=409, detail="La identidad del bien de Control cambió después de este lote.")
+    occupied = await db.execute(text("""
+        SELECT 1 FROM af.fct_regularizacion WHERE cod_patrimonial = :codigo AND id_regularizacion <> :id
+    """), {"codigo": anterior["cod_patrimonial"], "id": reg_id})
+    if occupied.scalar_one_or_none() is not None:
+        raise HTTPException(status_code=409, detail="El código anterior ya está en uso.")
+    await _cambiar_identidad_regularizacion(db, reg_id, nuevo["cod_patrimonial"], anterior)
+    for campo in ("sub_modulo", "cod_patrimonial"):
+        if nuevo[campo] != anterior[campo]:
+            await _insert_campo_auditoria(
+                db, usuario, "af.fct_regularizacion", anterior["cod_patrimonial"], campo,
+                nuevo[campo], anterior[campo], "REVERSION_CAMPO", motivo, id_lote=id_lote,
+            )
+
+
 @router.post("/regularizacion/{id_reg}/pasar-a-control", tags=["Regularización"])
 async def pasar_sobrante_a_control(
     id_reg: int,
@@ -4351,12 +4418,12 @@ async def pasar_sobrante_a_control(
     current_user: dict = Depends(get_current_user),
 ):
     """Asigna el correlativo de Control y conserva la ficha y su trazabilidad."""
-    from app.api.regularizacion import _serialize_row, generar_codigo_regularizacion
+    from app.api.regularizacion import _serialize_row
 
     await db.execute(text("SET LOCAL lock_timeout = '8s'"))
     await db.execute(text("LOCK TABLE af.fct_regularizacion IN SHARE ROW EXCLUSIVE MODE"))
     current = await db.execute(text("""
-        SELECT cod_patrimonial, sub_modulo, estado_regularizacion
+        SELECT cod_patrimonial, cod_patrimonial_anterior, sub_modulo, estado_regularizacion
         FROM af.fct_regularizacion WHERE id_regularizacion = :id
     """), {"id": id_reg})
     old = current.mappings().one_or_none()
@@ -4367,29 +4434,8 @@ async def pasar_sobrante_a_control(
 
     old_code = old["cod_patrimonial"]
     if old["sub_modulo"] == "SOBRANTE" or not re.fullmatch(r"CON-\d{5,}", old_code):
-        new_code = (await generar_codigo_regularizacion("CONTROL", db=db))["codigo"]
-        params = {"id": id_reg, "old_code": old_code, "new_code": new_code, "uid": f"REG:{id_reg}"}
-        await db.execute(text("""
-            UPDATE af.fct_regularizacion
-            SET sub_modulo = 'CONTROL', cod_patrimonial = :new_code,
-                cod_patrimonial_anterior = COALESCE(NULLIF(cod_patrimonial_anterior, ''), :old_code)
-            WHERE id_regularizacion = :id
-        """), params)
-        await db.execute(text("""
-            UPDATE af.fct_verificacion_campo SET cod_patrimonial = :new_code WHERE uid = :uid
-        """), params)
-        for table in ("af.fct_vehiculo_detalle", "af.fct_soat"):
-            await db.execute(text(f"UPDATE {table} SET cod_patrimonial = :new_code WHERE cod_patrimonial = :old_code"), params)
         usuario = current_user.get("email") or current_user.get("sub") or "SISTEMA"
-        if old["sub_modulo"] == "SOBRANTE":
-            await _insert_campo_auditoria(
-                db, usuario, "af.fct_regularizacion", new_code, "sub_modulo", "SOBRANTE", "CONTROL",
-                "MODIFICACION", "Reclasificación de sobrante a Control",
-            )
-        await _insert_campo_auditoria(
-            db, usuario, "af.fct_regularizacion", new_code, "cod_patrimonial", old_code, new_code,
-            "MODIFICACION", "Asignación de código de Control",
-        )
+        await _asignar_codigo_control(db, id_reg, old, usuario, "Reclasificación de sobrante a Control")
 
     view = await db.execute(text("""
         SELECT * FROM af.vw_regularizacion_detalle WHERE id_regularizacion = :id
@@ -4559,7 +4605,7 @@ async def listar_verificaciones_campo(db: AsyncSession = Depends(get_db), curren
 
 class CambioCampoItem(BaseModel):
     uid: Optional[str] = None
-    tipo_operacion: Optional[str] = "MODIFICACION"  # MODIFICACION | ALTA_* | ELIMINACION_SOBRANTE
+    tipo_operacion: Optional[str] = "MODIFICACION"  # MODIFICACION | ALTA_* | ELIMINACION_SOBRANTE | RECLASIFICACION_CONTROL
     sub_modulo: Optional[str] = None  # SOBRANTE | TERCERO | CONTROL
     origen_tabla: Optional[str] = None  # ACTIVO | REGULARIZACION | NUEVO_CAMPO
     id_regularizacion: Optional[int] = None
@@ -4654,6 +4700,7 @@ async def importar_cambios_campo(
     Previsualiza (preview=True) o aplica (preview=False) cambios y altas nuevas
     enviadas desde el portal remoto INVENTARIO comparándolos contra PostgreSQL,
     con detección anti-duplicados, snapshot previo y lote reversible en af.fct_lote_importacion.
+    Las solicitudes RECLASIFICACION_CONTROL conservan la ficha y reciben un código CON al aprobarse.
     """
     usuario = current_user.get("email") or current_user.get("sub") or "SISTEMA"
     motivo = (payload.motivo or "Importación de verificación de campo").strip()
@@ -4771,7 +4818,7 @@ async def importar_cambios_campo(
     act_by_cod = {str(r.cod_patrimonial).strip(): dict(r._mapping) for r in act_rows}
 
     reg_rows = (await db.execute(text("""
-        SELECT id_regularizacion, sub_modulo, cod_patrimonial, denominacion, id_sucursal, unidad,
+        SELECT id_regularizacion, sub_modulo, cod_patrimonial, cod_patrimonial_anterior, denominacion, id_sucursal, unidad,
                estado_regularizacion, origen_datos, id_lote,
                puesto_id, cod_personal, estado_activo, observaciones, caracteristicas_accesorios,
                marca, modelo, numero_serie, color
@@ -4857,7 +4904,8 @@ async def importar_cambios_campo(
                                       "error": "El bien aparece más de una vez en el mismo envío."})
                 continue
             operation = str(ch.tipo_operacion or "").strip().upper()
-            is_new = (
+            solicita_control = operation == "RECLASIFICACION_CONTROL"
+            is_new = not solicita_control and (
                 operation.startswith("ALTA")
                 or str(ch.origen_tabla or "").strip().upper() == "NUEVO_CAMPO"
             )
@@ -5116,8 +5164,25 @@ async def importar_cambios_campo(
             item_errors = []
             db_updates: Dict[str, Any] = {}
             modified_set = set(ch.campos_modificados) if ch.campos_modificados is not None else None
-            if cod and cod != str(curr.get("cod_patrimonial") or "").strip():
+            ficha_identificada = (
+                target_tipo == "REGULARIZACION" and origen_hint == "REGULARIZACION"
+                and ch.id_regularizacion == curr.get("id_regularizacion")
+                and ch.uid == f"REG:{ch.id_regularizacion}"
+            )
+            codigo_vigente = str(curr.get("cod_patrimonial") or "").strip()
+            alias_control = (
+                ficha_identificada and curr.get("sub_modulo") == "CONTROL"
+                and re.fullmatch(r"CON-\d{5,}", codigo_vigente)
+                and bool(cod) and cod == str(curr.get("cod_patrimonial_anterior") or "").strip()
+            )
+            if cod and cod != codigo_vigente and not alias_control:
                 item_errors.append("El código patrimonial no coincide con el registro indicado.")
+            reclasificar_control = solicita_control and curr.get("sub_modulo") == "SOBRANTE"
+            if solicita_control and (
+                not ficha_identificada or not cod or curr.get("estado_regularizacion") in {"DESCARTADO", "INCORPORADO"}
+                or not (reclasificar_control or alias_control)
+            ):
+                item_errors.append("Solo se pueden pasar a Control sobrantes vigentes identificados por ficha y código.")
 
             def _should_check(field_aliases: tuple[str, ...]) -> bool:
                 if modified_set is not None:
@@ -5341,6 +5406,12 @@ async def importar_cambios_campo(
                                       "antes": ficha_faltante["estado_regularizacion"] if ficha_faltante else "—",
                                       "despues": "CERRAR FICHA" if faltante_action == "CERRAR" else "PENDIENTE"})
 
+            if reclasificar_control:
+                cambios_campo.append({
+                    "campo": "sub_modulo", "label": "Clasificación y código", "antes": f"SOBRANTE · {codigo_vigente}",
+                    "despues": "CONTROL · Código CON al aprobar",
+                })
+
             if not cambios_campo:
                 sin_cambios += 1
                 can_confirm = bool(payload.github_pending_path and idx < len(digests))
@@ -5369,6 +5440,7 @@ async def importar_cambios_campo(
                 "denominacion": curr.get("denominacion"),
                 "status": "CON_CAMBIOS",
                 "cambios_campo": cambios_campo,
+                "reclasificacion_control": reclasificar_control,
             })
 
             if not payload.preview:
@@ -5381,6 +5453,7 @@ async def importar_cambios_campo(
                     "campo_updates": campo_updates,
                     "faltante_action": faltante_action,
                     "ficha_faltante": ficha_faltante,
+                    "reclasificar_control": reclasificar_control,
                 })
 
         if not payload.preview:
@@ -5389,6 +5462,7 @@ async def importar_cambios_campo(
             codigo_lote = None
             backup_path = None
             publication = None
+            controles = []
 
             if total_ap or already_current:
                 from app.api.regularizacion import generar_codigo_regularizacion, _upsert_vehiculo_detalle
@@ -5592,6 +5666,16 @@ async def importar_cambios_campo(
                                                  "uid": op["campo_uid"], "valores_anteriores": previous,
                                                  "valores_nuevos": dict(op["campo_updates"])})
 
+                    if op.get("reclasificar_control"):
+                        snapshot = await _asignar_codigo_control(
+                            db, op["curr"]["id_regularizacion"], op["curr"], usuario, motivo, id_lote=id_lote_creado,
+                        )
+                        snapshot_records.append(snapshot)
+                        controles.append({
+                            "anterior": snapshot["valores_anteriores"]["cod_patrimonial"],
+                            "nuevo": snapshot["valores_nuevos"]["cod_patrimonial"],
+                        })
+
                 with open(backup_path, "w", encoding="utf-8") as bf:
                     json.dump(
                         {
@@ -5626,6 +5710,7 @@ async def importar_cambios_campo(
                 "faltantes_registrados": faltantes_registrados,
                 "faltantes_cerrados": faltantes_cerrados,
                 "total_aplicados": total_ap,
+                "reclasificaciones_control": controles,
                 "confirmados_sin_cambios": len(already_current),
                 "publicacion": publication,
                 "omitidos": sin_cambios,
@@ -5927,6 +6012,7 @@ async def revertir_lote_campo(
 
     restaurados_activos = 0
     restaurados_regularizacion = 0
+    restaurados_control = 0
     eliminados_alta = 0
     restaurados_sobrantes_eliminados = 0
     INT_FIELDS = {"id_sucursal", "puesto_id", "estado_regulatorio", "id_lote"}
@@ -5944,6 +6030,10 @@ async def revertir_lote_campo(
             with open(backup_file, "r", encoding="utf-8") as bf:
                 snap = json.load(bf)
             for rec in snap.get("registros", []):
+                if rec.get("operacion") == "RECLASIFICACION_CONTROL":
+                    await _revertir_identidad_control(db, rec, usuario, f"Reversión lote {lote_row.codigo_lote}", id_lote)
+                    restaurados_control += 1
+                    continue
                 if rec.get("faltante_campo"):
                     ficha_actual = (await db.execute(text("""
                         SELECT sub_modulo, estado_regularizacion, id_lote FROM af.fct_regularizacion
@@ -6070,6 +6160,14 @@ async def revertir_lote_campo(
                         )
                     restaurados_regularizacion += 1
         else:
+            # La reclasificación requiere el respaldo para restaurar sus referencias.
+            has_control = await db.execute(text("""
+                SELECT 1 FROM af.fct_auditoria_campos
+                WHERE id_lote = :id AND tabla_origen = 'af.fct_regularizacion'
+                  AND campo_modificado = 'cod_patrimonial' LIMIT 1
+            """), {"id": id_lote})
+            if has_control.scalar_one_or_none() is not None:
+                raise HTTPException(status_code=409, detail="El respaldo de la reclasificación a Control no está disponible.")
             # Fallback reconstruyendo desde af.fct_auditoria_campos
             aud_rows = (
                 await db.execute(
@@ -6135,12 +6233,14 @@ async def revertir_lote_campo(
             "codigo_lote": lote_row.codigo_lote,
             "restaurados_activos": restaurados_activos,
             "restaurados_regularizacion": restaurados_regularizacion,
+            "restaurados_control": restaurados_control,
             "restaurados_sobrantes_eliminados": restaurados_sobrantes_eliminados,
             "eliminados_alta": eliminados_alta,
             "message": (
                 f"Lote '{lote_row.codigo_lote}' revertido exitosamente "
                 f"({restaurados_activos} Activos, {restaurados_regularizacion} Regularización restaurados, "
-                f"{restaurados_sobrantes_eliminados} Sobrante(s) restaurado(s), {eliminados_alta} Altas eliminadas)."
+                f"{restaurados_sobrantes_eliminados} Sobrante(s) restaurado(s), {eliminados_alta} Altas eliminadas, "
+                f"{restaurados_control} reclasificaciones a Control revertidas)."
             ),
         }
     except HTTPException:

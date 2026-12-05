@@ -491,6 +491,13 @@ export default function ImportarCambiosCampoModal({ open, onClose, onSuccess }) 
           <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2 text-center">
             <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
             <h4 className="text-sm font-extrabold text-emerald-900">{applyResult.message}</h4>
+            {applyResult.reclasificaciones_control?.length > 0 && (
+              <ul className="text-sm font-semibold text-emerald-900">
+                {applyResult.reclasificaciones_control.map(({ anterior, nuevo }) => (
+                  <li key={nuevo}>Control · {anterior} → {nuevo}</li>
+                ))}
+              </ul>
+            )}
             {applyResult.codigo_lote && <p className="text-xs text-emerald-700">
               Si necesitas deshacer esta actualización más adelante, puedes hacerlo en 1 clic desde la pestaña <strong>Historial y Reversión</strong> (Lote: <span className="font-mono font-bold">{applyResult.codigo_lote}</span>).
             </p>}
@@ -637,7 +644,7 @@ export default function ImportarCambiosCampoModal({ open, onClose, onSuccess }) 
                             ? 'bg-rose-100 text-rose-800 border border-rose-200'
                             : 'text-slate-500'
                         }`}>
-                          {it.status === 'ELIMINACION' ? 'ELIMINAR SOBRANTE' : it.origen_tabla}
+                          {it.reclasificacion_control ? 'PASAR A CONTROL' : it.status === 'ELIMINACION' ? 'ELIMINAR SOBRANTE' : it.origen_tabla}
                         </div>
                       </td>
                       <td className="p-2 align-top font-semibold text-slate-800 max-w-[200px]">
