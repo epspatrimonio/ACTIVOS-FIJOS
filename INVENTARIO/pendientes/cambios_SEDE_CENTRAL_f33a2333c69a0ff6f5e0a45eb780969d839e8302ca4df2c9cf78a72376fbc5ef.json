@@ -1,0 +1,348 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-05T01:25:19.568Z",
+  "sucursal_origen_paquete": "SEDE CENTRAL",
+  "total_cambios": 17,
+  "total_modificaciones": 11,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 6,
+  "cambios": [
+    {
+      "uid": "ACTIVO:500013001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500013001",
+      "unidad": "GERENCIA GENERAL",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "GERENTE GENERAL"
+      },
+      "updated_at": "2026-12-05T01:11:59.800Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5994",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5994,
+      "cod_patrimonial": "620041057",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "M041",
+        "responsable": "MILLAN CHAVEZ MANUEL AUGUSTO",
+        "unidad": "GERENCIA GENERAL",
+        "puesto_id": 32,
+        "puesto": "EXTERIORES"
+      },
+      "updated_at": "2026-12-05T01:12:53.865Z",
+      "unidad": "RRHH",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5993",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5993,
+      "cod_patrimonial": "620041058",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "M041",
+        "responsable": "MILLAN CHAVEZ MANUEL AUGUSTO",
+        "unidad": "GERENCIA GENERAL",
+        "puesto_id": 32,
+        "puesto": "EXTERIORES"
+      },
+      "updated_at": "2026-12-05T01:13:03.721Z",
+      "unidad": "RRHH",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5995",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5995,
+      "cod_patrimonial": "620041059",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "M041",
+        "responsable": "MILLAN CHAVEZ MANUEL AUGUSTO",
+        "unidad": "GERENCIA GENERAL",
+        "puesto_id": 32,
+        "puesto": "EXTERIORES"
+      },
+      "updated_at": "2026-12-05T01:13:11.457Z",
+      "unidad": "RRHH",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5996",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5996,
+      "cod_patrimonial": "620041060",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "M041",
+        "responsable": "MILLAN CHAVEZ MANUEL AUGUSTO",
+        "unidad": "GERENCIA GENERAL",
+        "puesto_id": 32,
+        "puesto": "EXTERIORES"
+      },
+      "updated_at": "2026-12-05T01:13:14.625Z",
+      "unidad": "RRHH",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339106005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339106005",
+      "cod_personal": "M041",
+      "responsable": "MILLAN CHAVEZ MANUEL AUGUSTO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-05T01:13:33.602Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5988",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5988,
+      "cod_patrimonial": "100011002",
+      "id_sucursal": 10,
+      "sucursal": "LA MERCED",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 1,
+        "sucursal": "SEDE CENTRAL",
+        "unidad": "GERENCIA GENERAL",
+        "puesto_id": 32,
+        "puesto": "EXTERIORES"
+      },
+      "updated_at": "2026-12-05T01:15:00.601Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5989",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5989,
+      "cod_patrimonial": "100011001",
+      "id_sucursal": 10,
+      "sucursal": "LA MERCED",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 1,
+        "sucursal": "SEDE CENTRAL",
+        "unidad": "GERENCIA GENERAL",
+        "puesto_id": 32,
+        "puesto": "EXTERIORES"
+      },
+      "updated_at": "2026-12-05T01:15:06.041Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5990",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5990,
+      "cod_patrimonial": "100021000",
+      "id_sucursal": 10,
+      "sucursal": "LA MERCED",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 1,
+        "sucursal": "SEDE CENTRAL",
+        "unidad": "GERENCIA GENERAL",
+        "puesto_id": 32,
+        "puesto": "EXTERIORES"
+      },
+      "updated_at": "2026-12-05T01:15:07.785Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5991",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5991,
+      "cod_patrimonial": "100011000",
+      "id_sucursal": 10,
+      "sucursal": "LA MERCED",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 1,
+        "sucursal": "SEDE CENTRAL",
+        "unidad": "GERENCIA GENERAL",
+        "puesto_id": 32,
+        "puesto": "EXTERIORES"
+      },
+      "updated_at": "2026-12-05T01:15:10.305Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5992",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5992,
+      "cod_patrimonial": "100021001",
+      "id_sucursal": 10,
+      "sucursal": "LA MERCED",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 1,
+        "sucursal": "SEDE CENTRAL",
+        "unidad": "GERENCIA GENERAL",
+        "puesto_id": 32,
+        "puesto": "EXTERIORES"
+      },
+      "updated_at": "2026-12-05T01:15:13.513Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6415",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6415,
+      "cod_patrimonial": "SOB-335-0046",
+      "denominacion": "SILLA FIJA",
+      "deleted_at": "2026-12-05T01:24:34.208Z"
+    },
+    {
+      "uid": "REG:6416",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6416,
+      "cod_patrimonial": "SOB-335-0047",
+      "denominacion": "SILLA FIJA",
+      "deleted_at": "2026-12-05T01:24:39.752Z"
+    },
+    {
+      "uid": "REG:6417",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6417,
+      "cod_patrimonial": "SOB-335-0048",
+      "denominacion": "SILLA FIJA",
+      "deleted_at": "2026-12-05T01:24:45.600Z"
+    },
+    {
+      "uid": "REG:6418",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6418,
+      "cod_patrimonial": "SOB-335-0049",
+      "denominacion": "SILLA FIJA",
+      "deleted_at": "2026-12-05T01:24:49.953Z"
+    },
+    {
+      "uid": "REG:6419",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6419,
+      "cod_patrimonial": "SOB-335-0050",
+      "denominacion": "SILLA FIJA",
+      "deleted_at": "2026-12-05T01:24:54.656Z"
+    },
+    {
+      "uid": "REG:6420",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6420,
+      "cod_patrimonial": "SOB-335-0051",
+      "denominacion": "SILLA FIJA",
+      "deleted_at": "2026-12-05T01:25:02.897Z"
+    }
+  ]
+}
