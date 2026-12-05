@@ -317,7 +317,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
     return items.map(i => ({
       ...i,
       _searchBlob: [
-        i.cod_patrimonial, i.denominacion, i.subcategoria, i.categoria,
+        i.cod_patrimonial, i.cod_patrimonial_anterior, i.denominacion, i.subcategoria, i.categoria,
         i.cuenta_contable, i.marca, i.modelo, i.numero_serie, i.placa,
         i.responsable, i.propietario_manual, i.puesto, i.unidad,
         i.sucursal, i.localidad, i.n_acta
@@ -708,7 +708,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
   };
 
   const handlePassToControl = async (item) => {
-    const confirmed = window.confirm(`¿Pasar a Control «${item.denominacion}» (${item.cod_patrimonial})? Se conservarán la ficha y el código.`);
+    const confirmed = window.confirm(`¿Pasar a Control «${item.denominacion}» (${item.cod_patrimonial})? Se asignará un código CON y se conservará el anterior como referencia.`);
     if (!confirmed) return;
     setPassingControlId(item.id_regularizacion);
     setError(null);
@@ -717,7 +717,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
       setItems((previous) => previous.map((entry) =>
         entry.id_regularizacion === result.item.id_regularizacion ? result.item : entry));
       setActiveSubTab('CONTROL');
-      showToast('Ficha reclasificada en Control.');
+      showToast(`Ficha reclasificada en Control con código ${result.item.cod_patrimonial}.`);
       if (result.publicacion?.status === 'error') {
         setError(`La ficha está en Control. La publicación en Inventario de Campo quedó pendiente. ${result.publicacion.message}`);
       }
@@ -1884,6 +1884,9 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
                         <span className="inline-block px-1.5 py-0.5 rounded font-mono font-bold text-[10.5px] bg-slate-100 text-slate-800 border border-slate-300">
                           {item.cod_patrimonial}
                         </span>
+                        {item.cod_patrimonial_anterior && (
+                          <div className="mt-0.5 text-[10px] text-slate-600">Antes: {item.cod_patrimonial_anterior}</div>
+                        )}
                       </td>
                       <td className="px-2 py-1.5 text-center align-middle whitespace-nowrap text-[10px]">
                         <div className="text-slate-700 font-medium leading-tight">Ing: <span className="text-slate-500 font-normal">{formatDate(item.fecha_ingreso)}</span></div>
@@ -2121,7 +2124,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <div>
                       <label className="block font-bold text-slate-600 mb-1">
-                        {form.sub_modulo === 'CONCILIACION' ? 'Código Patrimonial *' : 'Código de Referencia'}
+                        {form.sub_modulo === 'CONTROL' ? 'Código de Control' : form.sub_modulo === 'CONCILIACION' ? 'Código Patrimonial *' : 'Código de Referencia'}
                       </label>
                       <input
                         type="text"

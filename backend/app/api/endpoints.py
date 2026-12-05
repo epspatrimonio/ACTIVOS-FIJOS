@@ -1525,6 +1525,7 @@ async def _sincronizar_publico_unlocked(db: AsyncSession):
                     "id_regularizacion": id_reg,
                     "sub_modulo": sub,
                     "cod_patrimonial": cod or str(id_reg),
+                    "cod_patrimonial_anterior": (reg.get("cod_patrimonial_anterior") or "") if sub == "CONTROL" else "",
                     "tipo_origen": tipo_origen,
                     "n_doc": reg.get("n_acta") or cod or "",
                     "n_acta": reg.get("n_acta") or "",
@@ -4349,33 +4350,51 @@ async def pasar_sobrante_a_control(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
-    """Reclasifica la ficha vigente y conserva su identificación patrimonial."""
+    """Asigna el correlativo de Control y conserva la ficha y su trazabilidad."""
+    from app.api.regularizacion import _serialize_row, generar_codigo_regularizacion
+
     await db.execute(text("SET LOCAL lock_timeout = '8s'"))
-    result = await db.execute(text("""
-        UPDATE af.fct_regularizacion
-        SET sub_modulo = 'CONTROL'
-        WHERE id_regularizacion = :id AND sub_modulo = 'SOBRANTE'
-          AND estado_regularizacion NOT IN ('INCORPORADO', 'DESCARTADO')
-        RETURNING cod_patrimonial
+    await db.execute(text("LOCK TABLE af.fct_regularizacion IN SHARE ROW EXCLUSIVE MODE"))
+    current = await db.execute(text("""
+        SELECT cod_patrimonial, sub_modulo, estado_regularizacion
+        FROM af.fct_regularizacion WHERE id_regularizacion = :id
     """), {"id": id_reg})
-    changed_code = result.scalar_one_or_none()
+    old = current.mappings().one_or_none()
+    if old is None:
+        raise HTTPException(status_code=404, detail="No se encontró la ficha de Regularización.")
+    if old["sub_modulo"] not in {"SOBRANTE", "CONTROL"} or old["estado_regularizacion"] in {"INCORPORADO", "DESCARTADO"}:
+        raise HTTPException(status_code=409, detail="Solo se pueden pasar a Control los sobrantes vigentes.")
+
+    old_code = old["cod_patrimonial"]
+    if old["sub_modulo"] == "SOBRANTE" or not re.fullmatch(r"CON-\d{5,}", old_code):
+        new_code = (await generar_codigo_regularizacion("CONTROL", db=db))["codigo"]
+        params = {"id": id_reg, "old_code": old_code, "new_code": new_code, "uid": f"REG:{id_reg}"}
+        await db.execute(text("""
+            UPDATE af.fct_regularizacion
+            SET sub_modulo = 'CONTROL', cod_patrimonial = :new_code,
+                cod_patrimonial_anterior = COALESCE(NULLIF(cod_patrimonial_anterior, ''), :old_code)
+            WHERE id_regularizacion = :id
+        """), params)
+        await db.execute(text("""
+            UPDATE af.fct_verificacion_campo SET cod_patrimonial = :new_code WHERE uid = :uid
+        """), params)
+        for table in ("af.fct_vehiculo_detalle", "af.fct_soat"):
+            await db.execute(text(f"UPDATE {table} SET cod_patrimonial = :new_code WHERE cod_patrimonial = :old_code"), params)
+        usuario = current_user.get("email") or current_user.get("sub") or "SISTEMA"
+        if old["sub_modulo"] == "SOBRANTE":
+            await _insert_campo_auditoria(
+                db, usuario, "af.fct_regularizacion", new_code, "sub_modulo", "SOBRANTE", "CONTROL",
+                "MODIFICACION", "Reclasificación de sobrante a Control",
+            )
+        await _insert_campo_auditoria(
+            db, usuario, "af.fct_regularizacion", new_code, "cod_patrimonial", old_code, new_code,
+            "MODIFICACION", "Asignación de código de Control",
+        )
+
     view = await db.execute(text("""
         SELECT * FROM af.vw_regularizacion_detalle WHERE id_regularizacion = :id
     """), {"id": id_reg})
-    record = view.mappings().one_or_none()
-    if record is None:
-        raise HTTPException(status_code=404, detail="No se encontró la ficha de Regularización.")
-    if record["sub_modulo"] != "CONTROL" or record["estado_regularizacion"] in {"INCORPORADO", "DESCARTADO"}:
-        raise HTTPException(status_code=409, detail="Solo se pueden pasar a Control los sobrantes vigentes.")
-    if changed_code is not None:
-        usuario = current_user.get("email") or current_user.get("sub") or "SISTEMA"
-        await _insert_campo_auditoria(
-            db, usuario, "af.fct_regularizacion", changed_code, "sub_modulo", "SOBRANTE", "CONTROL",
-            "MODIFICACION", "Reclasificación de sobrante a Control",
-        )
-    from app.api.regularizacion import _serialize_row
-
-    item = _serialize_row(record)
+    item = _serialize_row(view.mappings().one())
     await db.commit()
     publication = await trigger_bg_sincronizar()
     return {"item": item, "publicacion": publication}

@@ -213,7 +213,7 @@
   }
 
   function getEffectiveItem(baseItem) {
-    const deletion = state.deletions[baseItem.uid];
+    const deletion = isSobranteDeletable(baseItem) ? state.deletions[baseItem.uid] : null;
     if (deletion) {
       return {
         ...baseItem,
@@ -227,7 +227,8 @@
     const draft = editableDraft(baseItem.uid);
     if (!draft) return shared;
     const fields = new Set([...(shared._changedFields || []), ...(draft.campos_modificados || [])]);
-    return normalizeItemUnit({ ...shared, ...draft, _isModified: true, _changedFields: [...fields] });
+    return normalizeItemUnit({ ...shared, ...draft, cod_patrimonial: baseItem.cod_patrimonial,
+      _isModified: true, _changedFields: [...fields] });
   }
 
   function getAllWorkingItems() {
@@ -245,10 +246,10 @@
   }
 
   function findWorkingItemByUid(uid) {
-    if (state.deletions[uid]) return null;
     const n = state.newItems.find((x) => x.uid === uid);
     if (n) return { ...n, _isNew: true, _isModified: true, _changedFields: n._changedFields || [] };
     const b = state.items.find((x) => x.uid === uid);
+    if (isSobranteDeletable(b) && state.deletions[uid]) return null;
     return b ? getEffectiveItem(b) : null;
   }
 
@@ -408,7 +409,8 @@
     const fields = remoteWorkingFields.get(base.uid);
     const sent = state.drafts[base.uid];
     if (sent && !editableDraft(base.uid) && !remoteProposals.has(base.uid)) {
-      return normalizeItemUnit({ ...base, ...sent, _changedFields: sent.campos_modificados || [] });
+      return normalizeItemUnit({ ...base, ...sent, cod_patrimonial: base.cod_patrimonial,
+        _changedFields: sent.campos_modificados || [] });
     }
     return normalizeItemUnit(fields ? { ...base, ...fields, _changedFields: Object.keys(fields) } : base);
   }
@@ -775,7 +777,7 @@
 
         if (qTokens.length > 0) {
           const blob = normText([
-            it.cod_patrimonial, it.denominacion, it.marca, it.modelo, it.numero_serie,
+            it.cod_patrimonial, it.cod_patrimonial_anterior, it.denominacion, it.marca, it.modelo, it.numero_serie,
             it.color, it.placa, responsableVisible(it), it.responsable, it.unidad, it.puesto, it.sucursal,
             it.caracteristicas_accesorios
           ].join(" "));
@@ -1146,6 +1148,7 @@
 
     document.querySelectorAll("#quickPills .q-pill[data-pill]").forEach((btn) => {
       const key = btn.dataset.pill;
+      btn.classList.toggle("active", key === state.activePill);
       const cnt = pillCounts[key] ?? 0;
       const cntSpan = btn.querySelector(".q-pill-cnt");
       if (cntSpan) cntSpan.textContent = `(${cnt})`;
@@ -1587,6 +1590,7 @@
         <td>
           <span class="code-badge">${escapeHtml(it.cod_patrimonial)}</span><br/>
           <span class="origin-tag ${originClass}"${previousInventory ? ' title="Edición disponible en APP Activos Fijos"' : ""}>${escapeHtml(it.tipo_origen || it.origen_tabla)}</span>
+          ${it.cod_patrimonial_anterior ? `<div class="ingreso-fecha">Antes: ${escapeHtml(it.cod_patrimonial_anterior)}</div>` : ""}
           <div class="ingreso-fecha">Ingreso: ${formatFechaIngreso(it.fecha_ingreso)}</div>
           ${isPendingDeletion
             ? `<div><span class="mod-tag" style="background:#fee2e2; color:#b91c1c; border-color:#fca5a5;">ELIMINACIÓN PENDIENTE</span> <button type="button" class="undo-btn" data-cancel-delete="${escapeHtml(it.uid)}" title="Cancelar eliminación">↺ Cancelar</button></div>`
@@ -2535,7 +2539,6 @@
       document.getElementById("searchInput").value = "";
       document.getElementById("searchClear").classList.add("hidden");
       document.getElementById("sortSelect").value = "JERARQUICO";
-      document.querySelectorAll("#quickPills .q-pill").forEach((b) => b.classList.toggle("active", b.dataset.pill === "ALL"));
       updateSortHeaderIndicators();
       refreshDynamicFilters();
       renderTable();
@@ -2552,7 +2555,6 @@
       const pill = e.target.closest(".q-pill");
       if (!pill || pill.disabled) return;
       state.activePill = pill.dataset.pill;
-      document.querySelectorAll("#quickPills .q-pill").forEach((b) => b.classList.toggle("active", b === pill));
       refreshDynamicFilters();
       renderTable();
     });
@@ -2904,7 +2906,13 @@
       warnEl.classList.remove("hidden");
     };
 
-    const openAddAssetModal = () => {
+    const setNewAssetType = (type) => {
+      document.getElementById("newSubModulo").value = type;
+      document.getElementById("newPropietarioWrap").classList.toggle("hidden", type !== "TERCERO");
+      document.getElementById("newEstado").value = type === "SOBRANTE" ? "REGULAR" : "BUENO";
+    };
+
+    const openAddAssetModal = (type) => {
       document.getElementById("addAssetForm").reset();
       document.getElementById("newAssetError").classList.add("hidden");
       document.getElementById("newSerieWarning").classList.add("hidden");
@@ -2927,21 +2935,18 @@
       populateNewAssetSubcategories("");
       populateNewAssetCascade();
 
-      document.getElementById("newPropietarioWrap").classList.add("hidden");
+      setNewAssetType(type);
       document.getElementById("newPlacaWrap").classList.add("hidden");
       document.getElementById("addAssetModal").classList.remove("hidden");
     };
 
-    document.getElementById("btnAddNewAsset").addEventListener("click", openAddAssetModal);
+    document.querySelectorAll("[data-new-asset]").forEach((button) => {
+      button.addEventListener("click", () => openAddAssetModal(button.dataset.newAsset));
+    });
     document.getElementById("btnCloseAddAsset").addEventListener("click", () => document.getElementById("addAssetModal").classList.add("hidden"));
     document.getElementById("btnCancelAddAsset").addEventListener("click", () => document.getElementById("addAssetModal").classList.add("hidden"));
 
-    document.getElementById("newSubModulo").addEventListener("change", (e) => {
-      const sub = e.target.value;
-      document.getElementById("newPropietarioWrap").classList.toggle("hidden", sub !== "TERCERO");
-      const estSel = document.getElementById("newEstado");
-      estSel.value = (sub === "TERCERO" || sub === "CONTROL") ? "BUENO" : "REGULAR";
-    });
+    document.getElementById("newSubModulo").addEventListener("change", (e) => setNewAssetType(e.target.value));
     document.getElementById("newSucursal").addEventListener("change", () => {
       document.getElementById("newUnidad").value = "";
       document.getElementById("newPuesto").value = "";
@@ -3045,7 +3050,7 @@
 
       state.newItems.unshift(newItem);
       persistDrafts();
-
+      if (subModulo === "SOBRANTE" || subModulo === "CONTROL") state.activePill = subModulo;
 
       if (state.activeSucursalId !== "ALL" && String(state.activeSucursalId) !== String(newItem.id_sucursal)) {
         state.activeSucursalId = String(newItem.id_sucursal);
