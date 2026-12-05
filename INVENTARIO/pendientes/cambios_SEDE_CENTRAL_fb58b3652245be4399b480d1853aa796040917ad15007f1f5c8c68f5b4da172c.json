@@ -1,0 +1,180 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-05T01:03:49.489Z",
+  "sucursal_origen_paquete": "SEDE CENTRAL",
+  "total_cambios": 11,
+  "total_modificaciones": 11,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "cambios": [
+    {
+      "uid": "ACTIVO:500031153",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031153",
+      "unidad": "",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ALMACÉN CENTRAL"
+      },
+      "updated_at": "2026-12-05T00:48:01.248Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031154",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031154",
+      "unidad": "",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ALMACÉN CENTRAL"
+      },
+      "updated_at": "2026-12-05T00:48:02.840Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031155",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031155",
+      "unidad": "",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ALMACÉN CENTRAL"
+      },
+      "updated_at": "2026-12-05T00:48:04.496Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031156",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031156",
+      "unidad": "",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ALMACÉN CENTRAL"
+      },
+      "updated_at": "2026-12-05T00:48:05.792Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031158",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031158",
+      "unidad": "",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ALMACÉN CENTRAL"
+      },
+      "updated_at": "2026-12-05T00:48:07.122Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5849",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5849,
+      "cod_patrimonial": "630011089",
+      "caracteristicas_accesorios": "INTEL CORE I7 / RAM 12 GB / TARJETA NVIDIA GEFORCE 1GB",
+      "campos_modificados": [
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": "INTEL CORE I7 / 12 GB / 1GB - NVIDIA GEFORCE 210"
+      },
+      "updated_at": "2026-12-05T00:50:10.619Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5855",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5855,
+      "cod_patrimonial": "630011142",
+      "caracteristicas_accesorios": "CPU: INTEL CORE I7 / RAM 16 GB / TARJETA RADEONX550 4GB",
+      "campos_modificados": [
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": "CPU: INTEL CORE I7 / 16 GB / 4GB - RADEONX550"
+      },
+      "updated_at": "2026-12-05T00:52:58.140Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5951",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5951,
+      "cod_patrimonial": "500031122",
+      "estado_activo": "REGULAR",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-05T00:52:59.032Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5858",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5858,
+      "cod_patrimonial": "630011162",
+      "estado_activo": "MALO",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "REGULAR"
+      },
+      "updated_at": "2026-12-05T00:56:44.648Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5857",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5857,
+      "cod_patrimonial": "630011158",
+      "caracteristicas_accesorios": "CPU: INTEL CORE I7 / RAM 8 GB / TARJETA NVIDIA GE FORCE GT1030 - 2 GB",
+      "campos_modificados": [
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": "CPU: INTEL CORE I7 / 8 GB / 2 GB - NVIDIA GE FORCE GT 1030"
+      },
+      "updated_at": "2026-12-05T00:57:22.611Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5853",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5853,
+      "cod_patrimonial": "630011082",
+      "cod_personal": "V032",
+      "responsable": "VEGA SEDANO THALIA DALINA",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "M005",
+        "responsable": "MANRIQUE BUJAICO GLADYS ANGELICA"
+      },
+      "updated_at": "2026-12-05T01:02:22.216Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
