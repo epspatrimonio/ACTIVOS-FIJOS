@@ -1,0 +1,22 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-05T01:42:20.953Z",
+  "sucursal_origen_paquete": "SEDE CENTRAL",
+  "total_cambios": 1,
+  "total_modificaciones": 0,
+  "total_reclasificaciones_control": 1,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "cambios": [
+    {
+      "uid": "REG:6445",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6445,
+      "cod_patrimonial": "SOB-336-0132",
+      "campos_modificados": [],
+      "updated_at": "2026-12-05T01:42:13.449Z",
+      "tipo_operacion": "RECLASIFICACION_CONTROL"
+    }
+  ]
+}
