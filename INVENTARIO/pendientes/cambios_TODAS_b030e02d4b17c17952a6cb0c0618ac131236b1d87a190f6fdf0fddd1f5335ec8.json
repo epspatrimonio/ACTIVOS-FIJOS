@@ -1,0 +1,27 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-05T01:05:27.207Z",
+  "sucursal_origen_paquete": "TODAS",
+  "total_cambios": 1,
+  "total_modificaciones": 1,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "cambios": [
+    {
+      "uid": "REG:5780",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5780,
+      "cod_patrimonial": "500011",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "OK — Listo para Conciliación"
+      },
+      "updated_at": "2026-12-05T01:05:24.291Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
