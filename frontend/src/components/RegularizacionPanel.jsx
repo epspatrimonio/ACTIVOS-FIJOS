@@ -15,6 +15,7 @@ import {
   fetchBuscarActivoParaFaltante,
   saveRegularizacion,
   deleteRegularizacion,
+  pasarSobranteAControl,
   incorporarRegularizacionAActivo,
   fetchLotesRegularizacion,
   importarExcelRegularizacion,
@@ -171,6 +172,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
   const [batchApplying, setBatchApplying] = useState(false);
   const [inlineEdit, setInlineEdit] = useState(null);
   const [inlineSaving, setInlineSaving] = useState(false);
+  const [passingControlId, setPassingControlId] = useState(null);
 
   // Modal Crear/Editar (específico por sub-pestaña)
   const [showFormModal, setShowFormModal] = useState(false);
@@ -705,6 +707,27 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
     }
   };
 
+  const handlePassToControl = async (item) => {
+    const confirmed = window.confirm(`¿Pasar a Control «${item.denominacion}» (${item.cod_patrimonial})? Se conservarán la ficha y el código.`);
+    if (!confirmed) return;
+    setPassingControlId(item.id_regularizacion);
+    setError(null);
+    try {
+      const result = await pasarSobranteAControl(item.id_regularizacion);
+      setItems((previous) => previous.map((entry) =>
+        entry.id_regularizacion === result.item.id_regularizacion ? result.item : entry));
+      setActiveSubTab('CONTROL');
+      showToast('Ficha reclasificada en Control.');
+      if (result.publicacion?.status === 'error') {
+        setError(`La ficha está en Control. La publicación en Inventario de Campo quedó pendiente. ${result.publicacion.message}`);
+      }
+    } catch (err) {
+      setError(err.message || 'No se pudo pasar la ficha a Control.');
+    } finally {
+      setPassingControlId(null);
+    }
+  };
+
   const handleDelete = async (item) => {
     if (!window.confirm(`¿Eliminar el registro ${item.cod_patrimonial} (${item.denominacion}) de ${item.sub_modulo}?`)) return;
     try {
@@ -1213,6 +1236,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
       );
     }
     const canIncorporar = item.sub_modulo === 'CONCILIACION' || item.sub_modulo === 'SOBRANTE';
+    const canPassToControl = item.sub_modulo === 'SOBRANTE' && !['INCORPORADO', 'DESCARTADO'].includes(item.estado_regularizacion);
     return (
       <td className="px-2 py-1.5 text-center align-middle whitespace-nowrap">
         <div className="flex items-center justify-center gap-1">
@@ -1225,6 +1249,16 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
             >
               {item.sub_modulo === 'CONCILIACION' ? <FileCheck2 className="w-3 h-3" /> : <ArrowRightCircle className="w-3 h-3" />}
               <span>{item.sub_modulo === 'CONCILIACION' ? 'Asociar O/C' : 'Incorporar'}</span>
+            </button>
+          )}
+          {canPassToControl && (
+            <button
+              type="button"
+              disabled={passingControlId !== null}
+              onClick={() => handlePassToControl(item)}
+              className="h-7 px-2 rounded-lg border border-sky-300 bg-sky-50 text-sky-800 text-[10px] font-semibold hover:bg-sky-100 disabled:opacity-50"
+            >
+              {passingControlId === item.id_regularizacion ? 'Publicando…' : 'Pasar a Control'}
             </button>
           )}
           <button

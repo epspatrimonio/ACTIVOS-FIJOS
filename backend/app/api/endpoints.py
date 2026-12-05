@@ -4343,6 +4343,44 @@ async def _insert_campo_auditoria(
     )
 
 
+@router.post("/regularizacion/{id_reg}/pasar-a-control", tags=["Regularización"])
+async def pasar_sobrante_a_control(
+    id_reg: int,
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    """Reclasifica la ficha vigente y conserva su identificación patrimonial."""
+    await db.execute(text("SET LOCAL lock_timeout = '8s'"))
+    result = await db.execute(text("""
+        UPDATE af.fct_regularizacion
+        SET sub_modulo = 'CONTROL'
+        WHERE id_regularizacion = :id AND sub_modulo = 'SOBRANTE'
+          AND estado_regularizacion NOT IN ('INCORPORADO', 'DESCARTADO')
+        RETURNING cod_patrimonial
+    """), {"id": id_reg})
+    changed_code = result.scalar_one_or_none()
+    view = await db.execute(text("""
+        SELECT * FROM af.vw_regularizacion_detalle WHERE id_regularizacion = :id
+    """), {"id": id_reg})
+    record = view.mappings().one_or_none()
+    if record is None:
+        raise HTTPException(status_code=404, detail="No se encontró la ficha de Regularización.")
+    if record["sub_modulo"] != "CONTROL" or record["estado_regularizacion"] in {"INCORPORADO", "DESCARTADO"}:
+        raise HTTPException(status_code=409, detail="Solo se pueden pasar a Control los sobrantes vigentes.")
+    if changed_code is not None:
+        usuario = current_user.get("email") or current_user.get("sub") or "SISTEMA"
+        await _insert_campo_auditoria(
+            db, usuario, "af.fct_regularizacion", changed_code, "sub_modulo", "SOBRANTE", "CONTROL",
+            "MODIFICACION", "Reclasificación de sobrante a Control",
+        )
+    from app.api.regularizacion import _serialize_row
+
+    item = _serialize_row(record)
+    await db.commit()
+    publication = await trigger_bg_sincronizar()
+    return {"item": item, "publicacion": publication}
+
+
 @router.post("/activos/edicion-lote", tags=["Activos"])
 async def edicion_lote_activos(
     payload: ActivosLoteUpdateRequest,
