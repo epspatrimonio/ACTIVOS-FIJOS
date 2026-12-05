@@ -1,0 +1,1709 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-05T00:19:53.423Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 76,
+  "total_modificaciones": 74,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 2,
+  "cambios": [
+    {
+      "uid": "ACTIVO:500031147",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031147",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "GERENTE OPERACIONAL"
+      },
+      "updated_at": "2026-12-04T23:55:43.831Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031148",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031148",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "GERENTE OPERACIONAL"
+      },
+      "updated_at": "2026-12-04T23:56:06.462Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031149",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031149",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "GERENTE OPERACIONAL"
+      },
+      "updated_at": "2026-12-04T23:56:23.510Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031150",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031150",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "GERENTE OPERACIONAL"
+      },
+      "updated_at": "2026-12-04T23:56:52.758Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031151",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031151",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "GERENTE OPERACIONAL"
+      },
+      "updated_at": "2026-12-04T23:57:07.550Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031152",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031152",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "GERENTE OPERACIONAL"
+      },
+      "updated_at": "2026-12-04T23:57:20.150Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031153",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031153",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "ALMACÉN CENTRAL"
+      },
+      "updated_at": "2026-12-04T23:59:19.934Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031154",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031154",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "ALMACÉN CENTRAL"
+      },
+      "updated_at": "2026-12-04T23:59:28.486Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031155",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031155",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "ALMACÉN CENTRAL"
+      },
+      "updated_at": "2026-12-04T23:59:34.494Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031156",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031156",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "ALMACÉN CENTRAL"
+      },
+      "updated_at": "2026-12-04T23:59:40.062Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031157",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031157",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "JEFE DE TESORERÍA"
+      },
+      "updated_at": "2026-12-04T23:59:46.782Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031158",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031158",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "ALMACÉN CENTRAL"
+      },
+      "updated_at": "2026-12-04T23:59:52.470Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031159",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031159",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "JEFE DE LOGÍSTICA"
+      },
+      "updated_at": "2026-12-04T23:59:57.942Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031160",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031160",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "JEFE DE LOGÍSTICA"
+      },
+      "updated_at": "2026-12-05T00:00:03.102Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031161",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031161",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "LOGÍSTICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "JEFE DE LOGÍSTICA",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-05T00:00:19.206Z",
+      "puesto_id": 63,
+      "puesto": "JEFE DE LOGÍSTICA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031162",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031162",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "TESORERÍA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "JEFE DE TESORERÍA",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-05T00:00:35.486Z",
+      "puesto_id": 77,
+      "puesto": "JEFE DE TESORERÍA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031163",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031163",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "GERENCIA COMERCIAL",
+      "puesto_id": 26,
+      "puesto": "GERENTE COMERCIAL",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "COMERCIAL",
+        "puesto_id": 5,
+        "puesto": "COMERCIALIZACIÓN"
+      },
+      "updated_at": "2026-12-05T00:00:55.342Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031164",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031164",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "ASISTENTE DE LOGÍSTICA 01"
+      },
+      "updated_at": "2026-12-05T00:01:17.326Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031165",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031165",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "LOGÍSTICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "ALMACÉN CENTRAL",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-05T00:01:51.006Z",
+      "puesto_id": 59,
+      "puesto": "ALMACÉN CENTRAL",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031168",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031168",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "ASISTENTE G. OPERACIONAL",
+        "puesto_id": "",
+        "puesto": "",
+        "cod_personal": "G047",
+        "responsable": "GRANZA GALINDO FANNY ELIZABETH"
+      },
+      "updated_at": "2026-12-05T00:02:40.846Z",
+      "puesto_id": 40,
+      "puesto": "ASISTENTE G. OPERACIONAL",
+      "cod_personal": "A051",
+      "responsable": "ARROYO TAKIGAWA JHONNY MANUEL",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031183",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031183",
+      "observaciones_inventario": "ASISTENTE CONTABLE 2",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "ASISTENTE CONTABLE 02"
+      },
+      "updated_at": "2026-12-05T00:04:03.747Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011216",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011216",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "ASISTENTE DE LOGÍSTICA 01"
+      },
+      "updated_at": "2026-12-05T00:04:05.771Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013056",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013056",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "ASISTENTE DE RRHH 1"
+      },
+      "updated_at": "2026-12-05T00:04:07.532Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011224",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011224",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "ASISTENTE DE RRHH 1"
+      },
+      "updated_at": "2026-12-05T00:04:09.565Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013055",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013055",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "ASISTENTE DE RRHH 1"
+      },
+      "updated_at": "2026-12-05T00:04:12.323Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031173",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031173",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "ASISTENTE DE RRHH 1"
+      },
+      "updated_at": "2026-12-05T00:04:13.763Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013058",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013058",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "ASISTENTE DE TESORERÍA 1"
+      },
+      "updated_at": "2026-12-05T00:04:15.268Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013057",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013057",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "ASISTENTE DE TESORERÍA 1"
+      },
+      "updated_at": "2026-12-05T00:04:17.099Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011220",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011220",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "ASISTENTE INFORMÁTICA 01"
+      },
+      "updated_at": "2026-12-05T00:04:32.518Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011218",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011218",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "COMERCIAL",
+        "puesto_id": 2,
+        "puesto": "ATENCIÓN AL CLIENTE"
+      },
+      "updated_at": "2026-12-05T00:05:11.940Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051055",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051055",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "COMERCIAL",
+        "puesto_id": 5,
+        "puesto": "COMERCIALIZACIÓN"
+      },
+      "updated_at": "2026-12-05T00:05:40.156Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011219",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011219",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "JEFE DE TESORERÍA"
+      },
+      "updated_at": "2026-12-05T00:05:54.742Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620011018",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620011018",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 35,
+        "puesto": "EXTERIORES"
+      },
+      "updated_at": "2026-12-05T00:06:08.335Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011237",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011237",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "COMERCIAL",
+        "puesto_id": 5,
+        "puesto": "COMERCIALIZACIÓN"
+      },
+      "updated_at": "2026-12-05T00:06:55.942Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011238",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011238",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "COMERCIAL",
+        "puesto_id": 5,
+        "puesto": "COMERCIALIZACIÓN"
+      },
+      "updated_at": "2026-12-05T00:06:57.694Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031180",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031180",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "COMERCIAL",
+        "puesto_id": 5,
+        "puesto": "COMERCIALIZACIÓN"
+      },
+      "updated_at": "2026-12-05T00:07:00.431Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031181",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031181",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "COMERCIAL",
+        "puesto_id": 5,
+        "puesto": "COMERCIALIZACIÓN"
+      },
+      "updated_at": "2026-12-05T00:07:02.247Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011230",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011230",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-05T00:07:16.254Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011225",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011225",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "JEFE DE CONTABILIDAD"
+      },
+      "updated_at": "2026-12-05T00:07:17.678Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011226",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011226",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "JEFE DE CONTABILIDAD"
+      },
+      "updated_at": "2026-12-05T00:07:19.406Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031175",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031175",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "JEFE DE LOGÍSTICA"
+      },
+      "updated_at": "2026-12-05T00:07:28.527Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051059",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051059",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "JEFE DE INFORMÁTICA"
+      },
+      "updated_at": "2026-12-05T00:07:40.231Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630016030",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630016030",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "JEFE DE INFORMÁTICA"
+      },
+      "updated_at": "2026-12-05T00:07:41.782Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031176",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031176",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-05T00:07:57.071Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011243",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011243",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "SECRETARÍA DE GERENCIA GENERAL"
+      },
+      "updated_at": "2026-12-05T00:07:58.431Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011231",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011231",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "GESTIÓN PRESUPUESTAL"
+      },
+      "updated_at": "2026-12-05T00:08:19.463Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011217",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011217",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "COMERCIAL",
+        "puesto_id": 5,
+        "puesto": "COMERCIALIZACIÓN"
+      },
+      "updated_at": "2026-12-05T00:08:31.327Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031177",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031177",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "JEFE DE OPDE"
+      },
+      "updated_at": "2026-12-05T00:08:47.342Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011223",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011223",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "JEFE DE OPDE"
+      },
+      "updated_at": "2026-12-05T00:08:49.230Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031179",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031179",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "JEFE DE IMAGEN"
+      },
+      "updated_at": "2026-12-05T00:08:50.855Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031174",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031174",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "GAF"
+      },
+      "updated_at": "2026-12-05T00:08:52.591Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011239",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011239",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-05T00:08:54.142Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6013",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6013,
+      "cod_patrimonial": "620041003",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L029",
+        "responsable": "LANAZCA HUAMAN JHONY KARSON"
+      },
+      "updated_at": "2026-12-05T00:09:28.362Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6017",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6017,
+      "cod_patrimonial": "620041020",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L029",
+        "responsable": "LANAZCA HUAMAN JHONY KARSON"
+      },
+      "updated_at": "2026-12-05T00:09:31.593Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6016",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6016,
+      "cod_patrimonial": "310041003",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L029",
+        "responsable": "LANAZCA HUAMAN JHONY KARSON"
+      },
+      "updated_at": "2026-12-05T00:09:33.438Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6015",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6015,
+      "cod_patrimonial": "620041038",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L029",
+        "responsable": "LANAZCA HUAMAN JHONY KARSON"
+      },
+      "updated_at": "2026-12-05T00:09:36.361Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6012",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6012,
+      "cod_patrimonial": "620061030",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L029",
+        "responsable": "LANAZCA HUAMAN JHONY KARSON"
+      },
+      "updated_at": "2026-12-05T00:09:41.614Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6014",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6014,
+      "cod_patrimonial": "320011026",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L029",
+        "responsable": "LANAZCA HUAMAN JHONY KARSON"
+      },
+      "updated_at": "2026-12-05T00:09:47.913Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6018",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6018,
+      "cod_patrimonial": "620061027",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L029",
+        "responsable": "LANAZCA HUAMAN JHONY KARSON"
+      },
+      "updated_at": "2026-12-05T00:09:49.945Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6011",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6011,
+      "cod_patrimonial": "620061026",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L029",
+        "responsable": "LANAZCA HUAMAN JHONY KARSON"
+      },
+      "updated_at": "2026-12-05T00:09:51.942Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011236",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011236",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-05T00:10:34.782Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011232",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011232",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "COMERCIAL",
+        "puesto_id": 5,
+        "puesto": "COMERCIALIZACIÓN"
+      },
+      "updated_at": "2026-12-05T00:10:48.167Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051058",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051058",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "JEFE DE RRHH"
+      },
+      "updated_at": "2026-12-05T00:11:06.847Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051051",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051051",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "JEFE DE RRHH"
+      },
+      "updated_at": "2026-12-05T00:11:08.278Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011234",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011234",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "JEFE DE RRHH"
+      },
+      "updated_at": "2026-12-05T00:11:09.614Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310051010",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310051010",
+      "cod_personal": "R045",
+      "responsable": "RAMIREZ PASSUNI ERICK HANS",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "G047",
+        "responsable": "GRANZA GALINDO FANNY ELIZABETH"
+      },
+      "updated_at": "2026-12-05T00:11:53.790Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310051011",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310051011",
+      "cod_personal": "R045",
+      "responsable": "RAMIREZ PASSUNI ERICK HANS",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "G047",
+        "responsable": "GRANZA GALINDO FANNY ELIZABETH"
+      },
+      "updated_at": "2026-12-05T00:12:05.566Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051056",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051056",
+      "cod_personal": "A051",
+      "responsable": "ARROYO TAKIGAWA JHONNY MANUEL",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "G047",
+        "responsable": "GRANZA GALINDO FANNY ELIZABETH",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "GERENTE OPERACIONAL"
+      },
+      "updated_at": "2026-12-05T00:14:01.135Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620021001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620021001",
+      "cod_personal": "A051",
+      "responsable": "ARROYO TAKIGAWA JHONNY MANUEL",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "G047",
+        "responsable": "GRANZA GALINDO FANNY ELIZABETH",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "GERENTE OPERACIONAL"
+      },
+      "updated_at": "2026-12-05T00:14:02.326Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011221",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011221",
+      "cod_personal": "A051",
+      "responsable": "ARROYO TAKIGAWA JHONNY MANUEL",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "G047",
+        "responsable": "GRANZA GALINDO FANNY ELIZABETH",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "JEFE DE CATASTRO TÉCNICO"
+      },
+      "updated_at": "2026-12-05T00:14:03.542Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011215",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011215",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "JEFE DE INGENIERÍA"
+      },
+      "updated_at": "2026-12-05T00:12:54.767Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500013001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500013001",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "GERENTE GENERAL"
+      },
+      "updated_at": "2026-12-05T00:12:59.630Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101017",
+      "marca": "AIWA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable",
+        "marca",
+        "modelo",
+        "color",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "marca": "",
+        "modelo": "",
+        "color": "",
+        "unidad": "",
+        "cod_personal": "",
+        "responsable": "Sin Asignar",
+        "puesto_id": "",
+        "puesto": "",
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-05T00:17:52.607Z",
+      "modelo": "AWSP15TWL",
+      "color": "NEGRO",
+      "unidad": "COMERCIAL",
+      "cod_personal": "R045",
+      "responsable": "RAMIREZ PASSUNI ERICK HANS",
+      "puesto_id": 79,
+      "puesto": "OTROS",
+      "observaciones_inventario": "PMO 2023",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101016",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101016",
+      "modelo": "50UR73",
+      "campos_modificados": [
+        "marca",
+        "modelo",
+        "color"
+      ],
+      "valores_base": {
+        "modelo": "",
+        "marca": "",
+        "color": ""
+      },
+      "updated_at": "2026-12-05T00:19:32.567Z",
+      "marca": "LG",
+      "color": "NEGRO",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6498",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6498,
+      "cod_patrimonial": "SOB-336-0147",
+      "denominacion": "TELEVISOR 55\" 4K UHD",
+      "deleted_at": "2026-12-05T00:19:44.022Z"
+    },
+    {
+      "uid": "REG:6483",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6483,
+      "cod_patrimonial": "SOB-336-0137",
+      "denominacion": "TELEVISOR 55\" 4K UHD",
+      "deleted_at": "2026-12-05T00:19:46.126Z"
+    }
+  ]
+}
