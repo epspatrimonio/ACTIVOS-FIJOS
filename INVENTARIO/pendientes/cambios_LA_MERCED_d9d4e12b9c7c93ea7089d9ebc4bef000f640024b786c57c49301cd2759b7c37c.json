@@ -1,0 +1,33 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-05T00:21:09.591Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 1,
+  "total_modificaciones": 1,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "cambios": [
+    {
+      "uid": "REG:6482",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6482,
+      "cod_patrimonial": "SOB-336-0136",
+      "modelo": "",
+      "campos_modificados": [
+        "marca",
+        "modelo",
+        "color"
+      ],
+      "valores_base": {
+        "modelo": "AWSP15TWL",
+        "color": "NEGRO",
+        "marca": "AIWA"
+      },
+      "updated_at": "2026-12-05T00:17:58.693Z",
+      "color": "",
+      "marca": "",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
