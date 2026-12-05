@@ -809,11 +809,37 @@ async def incorporar_a_activo_fijo(
 # ═══════════════════════════════════════════════════════════
 
 @router.get("/regularizacion/lotes", tags=["Regularización"])
-async def list_lotes(db: AsyncSession = Depends(get_db)):
+async def list_lotes(incluir_archivados: bool = False, db: AsyncSession = Depends(get_db)):
+    """Lista las cargas de Excel de Regularización. El archivo conserva sus estados y trazabilidad."""
     res = await db.execute(
-        text("SELECT * FROM af.fct_lote_importacion ORDER BY id_lote DESC")
+        text("""
+            SELECT * FROM af.fct_lote_importacion
+            WHERE starts_with(codigo_lote, 'LOTE_')
+              AND (:incluir_archivados OR retirado_historial_en IS NULL)
+            ORDER BY id_lote DESC
+        """),
+        {"incluir_archivados": incluir_archivados},
     )
     return [_serialize_row(r._mapping) for r in res.fetchall()]
+
+
+@router.post("/regularizacion/lotes/archivar", tags=["Regularización"])
+async def archivar_historial_excel(
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    """Retira de la vista principal únicamente los lotes de Excel concluidos."""
+    usuario = current_user.get("email") or current_user.get("sub") or "SISTEMA"
+    await db.execute(text("SET LOCAL lock_timeout = '8s'"))
+    result = await db.execute(text("""
+        UPDATE af.fct_lote_importacion
+        SET retirado_historial_en = CURRENT_TIMESTAMP, retirado_historial_por = :usuario
+        WHERE starts_with(codigo_lote, 'LOTE_')
+          AND estado_lote IN ('ACTIVO', 'REVERTIDO')
+          AND retirado_historial_en IS NULL
+    """), {"usuario": usuario})
+    await db.commit()
+    return {"archivados": result.rowcount}
 
 
 @router.post("/regularizacion/importar-homologado", tags=["Regularización"])
@@ -1061,7 +1087,7 @@ async def revertir_lote(
     """Revierte completamente un lote de importación (elimina los registros no incorporados de ese lote)."""
     usuario = current_user.get("email") or current_user.get("sub") or "usuario"
     lote_res = await db.execute(
-        text("SELECT codigo_lote, estado_lote FROM af.fct_lote_importacion WHERE id_lote = :id"),
+        text("SELECT codigo_lote, estado_lote FROM af.fct_lote_importacion WHERE id_lote = :id FOR UPDATE"),
         {"id": id_lote},
     )
     lote = lote_res.fetchone()
@@ -1069,8 +1095,12 @@ async def revertir_lote(
         raise HTTPException(status_code=404, detail="Lote no encontrado.")
     if lote.codigo_lote == "MIGRACION_OC_0000000":
         raise HTTPException(status_code=400, detail="Para revertir la migración inicial use el respaldo restaurar_punto_origen.bat.")
+    if not lote.codigo_lote.startswith("LOTE_"):
+        raise HTTPException(status_code=409, detail="Esta reversión se aplica a cargas de Excel de Regularización. Los lotes de Campo se gestionan desde Inventario.")
     if lote.estado_lote == "REVERTIDO":
         raise HTTPException(status_code=400, detail="Este lote ya fue revertido anteriormente.")
+    if lote.estado_lote != "ACTIVO":
+        raise HTTPException(status_code=409, detail="El lote debe estar activo para revertirlo.")
 
     inc_check = await db.execute(
         text("SELECT COUNT(*) FROM af.fct_regularizacion WHERE id_lote = :id AND estado_regularizacion = 'INCORPORADO'"),

@@ -18,6 +18,7 @@ import {
   pasarSobranteAControl,
   incorporarRegularizacionAActivo,
   fetchLotesRegularizacion,
+  archivarHistorialExcelRegularizacion,
   importarExcelRegularizacion,
   revertirLoteRegularizacion,
   edicionLoteRegularizacion,
@@ -200,6 +201,11 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
   const [soloSinErrores, setSoloSinErrores] = useState(false);
   const [importing, setImporting] = useState(false);
   const [loteMsg, setLoteMsg] = useState('');
+  const [mostrarArchivados, setMostrarArchivados] = useState(false);
+  const [archivando, setArchivando] = useState(false);
+  const lotesVisibles = lotes.filter(lote => !lote.retirado_historial_en);
+  const lotesArchivados = lotes.filter(lote => lote.retirado_historial_en);
+  const lotesArchivables = lotesVisibles.filter(lote => ['ACTIVO', 'REVERTIDO'].includes(lote.estado_lote)).length;
 
   const loadAll = useCallback(async () => {
     setLoading(true);
@@ -207,7 +213,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
     try {
       const [regData, lotesData, subcatData, sucData, locData, persData, ctaData, ccData, comprasData, allPuestosData] = await Promise.all([
         fetchRegularizacion('ALL', false),
-        fetchLotesRegularizacion().catch(() => []),
+        fetchLotesRegularizacion(true).catch(() => []),
         fetchSubcategorias().catch(() => []),
         fetchSucursales().catch(() => []),
         fetchLocalidades().catch(() => []),
@@ -829,13 +835,28 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
   };
 
   const handleRevertirLote = async (lote) => {
-    if (!window.confirm(`¿Revertir el lote ${lote.codigo_lote} (${lote.total_filas} filas)? Se eliminarán todos los registros de este lote.`)) return;
+    if (!window.confirm(`¿Revertir el lote ${lote.codigo_lote} (${lote.total_filas} filas cargadas)? Esta acción elimina los bienes de esa carga si el lote es elegible.`)) return;
     try {
       const res = await revertirLoteRegularizacion(lote.id_lote);
       setLoteMsg(`↩️ Lote ${res.codigo_lote} revertido (${res.eliminados} registros eliminados).`);
       await loadAll();
     } catch (err) {
       setLoteMsg(`❌ ${err.message}`);
+    }
+  };
+
+  const handleArchivarHistorial = async () => {
+    if (!lotesArchivables || !window.confirm(`¿Archivar ${lotesArchivables} carga(s) de Excel concluidas? Los bienes se conservan y las cargas siguen disponibles en «Ver archivados».`)) return;
+    setArchivando(true);
+    setLoteMsg('');
+    try {
+      const result = await archivarHistorialExcelRegularizacion();
+      setLotes(await fetchLotesRegularizacion(true));
+      setLoteMsg(`${result.archivados} carga(s) archivadas. Puedes consultarlas en «Ver archivados».`);
+    } catch (err) {
+      setLoteMsg(err.message || 'No se pudo archivar el historial de Excel.');
+    } finally {
+      setArchivando(false);
     }
   };
 
@@ -1309,11 +1330,11 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
           <>
             <button
               type="button"
-              onClick={() => { setLoteMsg(''); setShowLotesModal(true); }}
+              onClick={() => { setLoteMsg(''); setMostrarArchivados(false); setShowLotesModal(true); }}
               className="h-8 px-3 inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-lg text-xs shadow-2xs cursor-pointer border-none"
             >
               <Upload className="w-3.5 h-3.5" />
-              <span>Lotes / Excel ({lotes.filter(l => l.estado_lote === 'ACTIVO').length})</span>
+              <span>Lotes / Excel ({lotesVisibles.filter(l => l.estado_lote === 'ACTIVO').length})</span>
             </button>
             <button type="button" onClick={handleExportExcel} className={HEADER_BTN.excel}>
               <FileSpreadsheet className="w-3.5 h-3.5" /><span>Excel</span>
@@ -2726,7 +2747,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div>
               <h3 className="text-base font-extrabold text-slate-900">Cargas por Lote y Reversión Controlada</h3>
-              <p className="text-[11px] text-slate-500">Cargue el Excel homologado y revierta cualquier lote con 1 clic si requiere correcciones.</p>
+              <p className="text-[11px] text-slate-500">Carga el Excel homologado y consulta las cargas de Regularización.</p>
             </div>
             <button onClick={() => setShowLotesModal(false)} className="p-1 text-slate-400 hover:text-slate-600 cursor-pointer border-none bg-transparent">
               <X className="w-5 h-5" />
@@ -2755,7 +2776,28 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
                 {importing ? 'Importando...' : 'Ejecutar Carga en Lote'}
               </button>
             </div>
-            {loteMsg && <div className="text-xs font-bold pt-1 text-slate-800">{loteMsg}</div>}
+            {loteMsg && <div role="status" className="text-xs font-bold pt-1 text-slate-800">{loteMsg}</div>}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              disabled={archivando}
+              onClick={() => setMostrarArchivados(value => !value)}
+              className="text-xs font-bold text-sky-800 hover:underline disabled:opacity-50"
+            >
+              {mostrarArchivados ? 'Ver historial' : `Ver archivados (${lotesArchivados.length})`}
+            </button>
+            {!mostrarArchivados && (
+              <button
+                type="button"
+                disabled={!lotesArchivables || archivando || importing}
+                onClick={handleArchivarHistorial}
+                className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+              >
+                {archivando ? 'Archivando…' : 'Archivar historial'}
+              </button>
+            )}
           </div>
 
           <div className="max-h-64 overflow-y-auto border border-slate-200 rounded-xl">
@@ -2770,7 +2812,14 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {lotes.map(l => (
+                {(mostrarArchivados ? lotesArchivados : lotesVisibles).length === 0 && (
+                  <tr>
+                    <td colSpan={5} className="p-4 text-center text-slate-500">
+                      {mostrarArchivados ? 'No hay cargas de Excel archivadas.' : 'No hay cargas de Excel visibles.'}
+                    </td>
+                  </tr>
+                )}
+                {(mostrarArchivados ? lotesArchivados : lotesVisibles).map(l => (
                   <tr key={l.id_lote}>
                     <td className="p-2 font-mono font-bold text-slate-800">{l.codigo_lote}</td>
                     <td className="p-2 text-slate-600 truncate max-w-[200px]" title={l.archivo_origen}>{l.archivo_origen}</td>
@@ -2783,7 +2832,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
                       </span>
                     </td>
                     <td className="p-2 text-center">
-                      {l.estado_lote === 'ACTIVO' && l.codigo_lote !== 'MIGRACION_OC_0000000' ? (
+                      {l.estado_lote === 'ACTIVO' ? (
                         <button
                           type="button"
                           onClick={() => handleRevertirLote(l)}

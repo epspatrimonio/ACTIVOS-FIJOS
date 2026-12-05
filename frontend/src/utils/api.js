@@ -1279,9 +1279,19 @@ export async function incorporarRegularizacionAActivo(idRegularizacion, payload)
   return response.json();
 }
 
-export async function fetchLotesRegularizacion() {
-  const response = await fetch(`${API_BASE_URL}/regularizacion/lotes`);
+export async function fetchLotesRegularizacion(incluirArchivados = false) {
+  const query = incluirArchivados ? '?incluir_archivados=true' : '';
+  const response = await fetch(`${API_BASE_URL}/regularizacion/lotes${query}`);
   if (!response.ok) throw new Error('Error al cargar lotes de importación.');
+  return response.json();
+}
+
+export async function archivarHistorialExcelRegularizacion() {
+  const response = await fetch(`${API_BASE_URL}/regularizacion/lotes/archivar`, {
+    method: 'POST',
+    headers: getAuthHeaders(),
+  });
+  if (!response.ok) await handleResponseError(response, 'No se pudo archivar el historial de Excel.');
   return response.json();
 }
 
