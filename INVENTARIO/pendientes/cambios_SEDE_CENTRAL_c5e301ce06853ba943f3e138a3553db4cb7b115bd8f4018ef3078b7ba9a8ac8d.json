@@ -1,0 +1,113 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-05T02:04:25.225Z",
+  "sucursal_origen_paquete": "SEDE CENTRAL",
+  "total_cambios": 6,
+  "total_modificaciones": 5,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 1,
+  "cambios": [
+    {
+      "uid": "REG:5867",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5867,
+      "cod_patrimonial": "610056000",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "G035",
+        "responsable": "GUIA GASTELU LIDA FILOMENA",
+        "unidad": "SECRETARÍA GENERAL",
+        "puesto_id": 73,
+        "puesto": "ASISTENTE SECRETARÍA GENERAL"
+      },
+      "updated_at": "2026-12-05T01:57:39.610Z",
+      "unidad": "OTROS",
+      "puesto_id": 78,
+      "puesto": "OTROS",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6460",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6460,
+      "cod_patrimonial": "SOB-335-0082",
+      "observaciones_inventario": "OBSOLETO",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "DESGASTE POR AÑOS DE ANTIGÜEDAD"
+      },
+      "updated_at": "2026-12-05T01:58:21.689Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6461",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6461,
+      "cod_patrimonial": "SOB-335-0083",
+      "observaciones_inventario": "OBSOLETO",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "DESGASTE POR AÑOS DE ANTIGÜEDAD"
+      },
+      "updated_at": "2026-12-05T01:58:24.060Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5871",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5871,
+      "cod_patrimonial": "630011205",
+      "caracteristicas_accesorios": "INTEL CORE 7 / RAM 8GB / TARJETA: NVIDIA GEFORCE GT 710 - 2GB",
+      "campos_modificados": [
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": "INTEL CORE 7 / 8 RAM / 2GB / NVIDIA GEFORCE GT 710"
+      },
+      "updated_at": "2026-12-05T01:59:16.564Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011243",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011243",
+      "puesto_id": 74,
+      "puesto": "SECRETARÍA DE GERENCIA GENERAL",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-05T02:00:26.594Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6463",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6463,
+      "cod_patrimonial": "SOB-335-0085",
+      "denominacion": "MUEBLE BAJO",
+      "deleted_at": "2026-12-05T02:00:38.841Z"
+    }
+  ]
+}
