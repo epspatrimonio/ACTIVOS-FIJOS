@@ -1,0 +1,705 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-05T01:40:20.745Z",
+  "sucursal_origen_paquete": "SEDE CENTRAL",
+  "total_cambios": 45,
+  "total_modificaciones": 45,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "cambios": [
+    {
+      "uid": "ACTIVO:610051056",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051056",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "GERENTE OPERACIONAL"
+      },
+      "updated_at": "2026-12-05T01:29:04.096Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620021001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620021001",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "GERENTE OPERACIONAL"
+      },
+      "updated_at": "2026-12-05T01:29:07.545Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011231",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011231",
+      "unidad": "OPDE",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "GESTIÓN PRESUPUESTAL"
+      },
+      "updated_at": "2026-12-05T01:29:29.329Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011243",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011243",
+      "unidad": "SECRETARÍA GENERAL",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "SECRETARÍA DE GERENCIA GENERAL"
+      },
+      "updated_at": "2026-12-05T01:30:21.193Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011219",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011219",
+      "unidad": "TESORERÍA",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "JEFE DE TESORERÍA"
+      },
+      "updated_at": "2026-12-05T01:30:42.009Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031157",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031157",
+      "unidad": "TESORERÍA",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "JEFE DE TESORERÍA"
+      },
+      "updated_at": "2026-12-05T01:30:46.009Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051058",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051058",
+      "unidad": "RRHH",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "JEFE DE RRHH"
+      },
+      "updated_at": "2026-12-05T01:30:57.001Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051051",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051051",
+      "unidad": "RRHH",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "JEFE DE RRHH"
+      },
+      "updated_at": "2026-12-05T01:30:59.393Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011234",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011234",
+      "unidad": "RRHH",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "JEFE DE RRHH"
+      },
+      "updated_at": "2026-12-05T01:31:01.393Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011223",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011223",
+      "unidad": "OPDE",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "JEFE DE OPDE"
+      },
+      "updated_at": "2026-12-05T01:31:13.784Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031177",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031177",
+      "unidad": "OPDE",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "JEFE DE OPDE"
+      },
+      "updated_at": "2026-12-05T01:31:15.785Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031159",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031159",
+      "unidad": "LOGÍSTICA",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "JEFE DE LOGÍSTICA"
+      },
+      "updated_at": "2026-12-05T01:31:26.665Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031160",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031160",
+      "unidad": "LOGÍSTICA",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "JEFE DE LOGÍSTICA"
+      },
+      "updated_at": "2026-12-05T01:31:29.088Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031175",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031175",
+      "unidad": "LOGÍSTICA",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "JEFE DE LOGÍSTICA"
+      },
+      "updated_at": "2026-12-05T01:31:33.089Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011215",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011215",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "JEFE DE INGENIERÍA"
+      },
+      "updated_at": "2026-12-05T01:31:42.280Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051059",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051059",
+      "unidad": "INFORMÁTICA",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "JEFE DE INFORMÁTICA"
+      },
+      "updated_at": "2026-12-05T01:31:52.425Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630016030",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630016030",
+      "unidad": "INFORMÁTICA",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "JEFE DE INFORMÁTICA"
+      },
+      "updated_at": "2026-12-05T01:31:54.969Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011221",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011221",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "JEFE DE CATASTRO TÉCNICO"
+      },
+      "updated_at": "2026-12-05T01:32:10.945Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011225",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011225",
+      "unidad": "CONTABILIDAD",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "JEFE DE CONTABILIDAD"
+      },
+      "updated_at": "2026-12-05T01:32:14.233Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011226",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011226",
+      "unidad": "CONTABILIDAD",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "JEFE DE CONTABILIDAD"
+      },
+      "updated_at": "2026-12-05T01:32:18.785Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031179",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031179",
+      "unidad": "IMAGEN INSTITUCIONAL",
+      "puesto_id": 53,
+      "puesto": "JEFE DE IMAGEN",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "JEFE DE IMAGEN",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-05T01:32:22.769Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031153",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031153",
+      "unidad": "",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ALMACÉN CENTRAL"
+      },
+      "updated_at": "2026-12-05T01:32:33.961Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031154",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031154",
+      "unidad": "",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ALMACÉN CENTRAL"
+      },
+      "updated_at": "2026-12-05T01:32:35.289Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031155",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031155",
+      "unidad": "",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ALMACÉN CENTRAL"
+      },
+      "updated_at": "2026-12-05T01:32:36.360Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031156",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031156",
+      "unidad": "",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ALMACÉN CENTRAL"
+      },
+      "updated_at": "2026-12-05T01:32:37.681Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031158",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031158",
+      "unidad": "",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ALMACÉN CENTRAL"
+      },
+      "updated_at": "2026-12-05T01:32:38.729Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031183",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031183",
+      "unidad": "CONTABILIDAD",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ASISTENTE CONTABLE 02"
+      },
+      "updated_at": "2026-12-05T01:32:52.865Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011216",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011216",
+      "unidad": "LOGÍSTICA",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ASISTENTE DE LOGÍSTICA 01"
+      },
+      "updated_at": "2026-12-05T01:33:00.465Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031164",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031164",
+      "unidad": "LOGÍSTICA",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ASISTENTE DE LOGÍSTICA 01"
+      },
+      "updated_at": "2026-12-05T01:33:05.065Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013056",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013056",
+      "unidad": "RRHH",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ASISTENTE DE RRHH 1"
+      },
+      "updated_at": "2026-12-05T01:33:17.609Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011224",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011224",
+      "unidad": "RRHH",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ASISTENTE DE RRHH 1"
+      },
+      "updated_at": "2026-12-05T01:33:19.792Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013055",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013055",
+      "unidad": "RRHH",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ASISTENTE DE RRHH 1"
+      },
+      "updated_at": "2026-12-05T01:33:22.081Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031173",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031173",
+      "unidad": "RRHH",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ASISTENTE DE RRHH 1"
+      },
+      "updated_at": "2026-12-05T01:33:25.025Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013058",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013058",
+      "unidad": "TESORERÍA",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ASISTENTE DE TESORERÍA 1"
+      },
+      "updated_at": "2026-12-05T01:33:28.040Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013057",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013057",
+      "unidad": "TESORERÍA",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ASISTENTE DE TESORERÍA 1"
+      },
+      "updated_at": "2026-12-05T01:34:18.889Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011220",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011220",
+      "unidad": "INFORMÁTICA",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "ASISTENTE INFORMÁTICA 01"
+      },
+      "updated_at": "2026-12-05T01:34:23.145Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6257",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6257,
+      "cod_patrimonial": "SOB-336-0014",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": ""
+      },
+      "updated_at": "2026-12-05T01:34:42.578Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5818",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5818,
+      "cod_patrimonial": "630011081",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": ""
+      },
+      "updated_at": "2026-12-05T01:34:48.586Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6421",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6421,
+      "cod_patrimonial": "SOB-335-0052",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": ""
+      },
+      "updated_at": "2026-12-05T01:34:52.202Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6422",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6422,
+      "cod_patrimonial": "SOB-335-0053",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": ""
+      },
+      "updated_at": "2026-12-05T01:34:56.186Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011236",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011236",
+      "unidad": "CONTABILIDAD",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": ""
+      },
+      "updated_at": "2026-12-05T01:35:00.426Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011232",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011232",
+      "unidad": "GERENCIA COMERCIAL",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": ""
+      },
+      "updated_at": "2026-12-05T01:35:07.961Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051055",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051055",
+      "unidad": "GERENCIA COMERCIAL",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": ""
+      },
+      "updated_at": "2026-12-05T01:35:11.665Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011217",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011217",
+      "unidad": "GERENCIA COMERCIAL",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": ""
+      },
+      "updated_at": "2026-12-05T01:36:05.010Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011239",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011239",
+      "cod_personal": "E007",
+      "responsable": "ESPINOZA PUCA MARIA LUZ",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "M040",
+        "responsable": "MAGAN MARTINEZ SUSANA KATHERINE",
+        "unidad": "",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-05T01:40:05.226Z",
+      "unidad": "GAF",
+      "puesto_id": 16,
+      "puesto": "ASISTENTE GAF",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
