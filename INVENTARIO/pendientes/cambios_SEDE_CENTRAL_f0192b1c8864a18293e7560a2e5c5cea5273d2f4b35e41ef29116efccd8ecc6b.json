@@ -1,0 +1,28 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-05T01:54:36.544Z",
+  "sucursal_origen_paquete": "SEDE CENTRAL",
+  "total_cambios": 1,
+  "total_modificaciones": 1,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "cambios": [
+    {
+      "uid": "ACTIVO:630011233",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011233",
+      "numero_serie": "S8N0CV15V23934E",
+      "campos_modificados": [
+        "numero_serie"
+      ],
+      "valores_base": {
+        "numero_serie": ""
+      },
+      "updated_at": "2026-12-05T01:54:09.318Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
