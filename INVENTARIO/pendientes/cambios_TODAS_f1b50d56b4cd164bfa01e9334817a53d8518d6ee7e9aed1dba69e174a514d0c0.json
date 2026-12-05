@@ -1,0 +1,33 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-05T00:28:48.271Z",
+  "sucursal_origen_paquete": "TODAS",
+  "total_cambios": 1,
+  "total_modificaciones": 1,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "cambios": [
+    {
+      "uid": "ACTIVO:620011018",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620011018",
+      "unidad": "RRHH",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-05T00:28:36.263Z",
+      "puesto_id": 72,
+      "puesto": "JEFE DE RRHH",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
