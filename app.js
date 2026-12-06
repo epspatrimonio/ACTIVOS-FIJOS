@@ -3982,6 +3982,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Si existe backend FastAPI conectado, registrar primero vía /api/public/salidas para obtener el correlativo oficial
         const isLocalBackend = window.location.protocol.startsWith('http') && !window.location.hostname.includes('github.io');
+        let ghSent = false;
         if (isLocalBackend) {
           try {
             const ctrl = new AbortController();
@@ -3997,10 +3998,15 @@ document.addEventListener('DOMContentLoaded', () => {
               const serverData = await res.json();
               if (serverData && serverData.n_orden) {
                 payload = serverData;
+                ghSent = true;
               }
             }
           } catch (e) {}
+        } else {
+          const ghRes = await pushMovimientoToGitHub('SALIDA', payload);
+          ghSent = ghRes.ok;
         }
+        payload._ghSynced = ghSent;
 
         await generarOrdenSalidaPDF_Public(payload, true);
 
@@ -4014,9 +4020,12 @@ document.addEventListener('DOMContentLoaded', () => {
             localStorage.setItem('salidas_custom_history', JSON.stringify(localSaved));
           }
         } catch (e) {}
+        updateMovSyncBtn();
         applyFilters();
 
-        alert(`Orden de Salida ${payload.n_orden} generada y descargada con éxito.`);
+        alert(ghSent
+          ? `Orden de Salida ${payload.n_orden} generada, descargada y enviada a Sede Central.`
+          : `Orden de Salida ${payload.n_orden} generada y descargada.\nQuedó guardada como pendiente de envío a Sede Central (usa "Enviar a Sede Central" o exporta JSON).`);
 
         // Limpiar formulario
         if (document.getElementById('salida-motivo')) document.getElementById('salida-motivo').value = '';
@@ -4183,6 +4192,126 @@ document.addEventListener('DOMContentLoaded', () => {
       return pB.id - pA.id;
     });
   }
+
+  function getPublicGhToken() {
+    return (localStorage.getItem('gh_pat_token') || sessionStorage.getItem('gh_pat_token') || '').trim();
+  }
+
+  function updateMovSyncBtn() {
+    const btn = document.getElementById('btn-mov-gh-sync');
+    if (!btn) return;
+    const isLocalBackend = window.location.protocol.startsWith('http') && !window.location.hostname.includes('github.io');
+    if (isLocalBackend) {
+      btn.classList.add('hidden');
+      return;
+    }
+    btn.classList.remove('hidden');
+    let pendSal = 0;
+    let pendTr = 0;
+    try {
+      pendSal = JSON.parse(localStorage.getItem('salidas_custom_history') || '[]').filter(s => !s._ghSynced).length;
+      pendTr = JSON.parse(localStorage.getItem('transferencias_custom_history') || '[]').filter(t => !t._ghSynced).length;
+    } catch (e) {}
+    const totalPend = pendSal + pendTr;
+    const hasToken = Boolean(getPublicGhToken());
+    if (totalPend > 0) {
+      btn.textContent = hasToken ? `☁️ Enviar Pendientes (${totalPend})` : `🔑 Conectar GitHub (${totalPend})`;
+      btn.className = 'px-2.5 py-1 text-[11px] font-extrabold rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 cursor-pointer whitespace-nowrap';
+    } else if (hasToken) {
+      btn.textContent = '☁️ GitHub Conectado';
+      btn.className = 'px-2.5 py-1 text-[11px] font-bold rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 cursor-pointer whitespace-nowrap';
+    } else {
+      btn.textContent = '🔑 Conectar GitHub';
+      btn.className = 'px-2.5 py-1 text-[11px] font-bold rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 cursor-pointer whitespace-nowrap';
+    }
+  }
+
+  async function pushMovimientoToGitHub(tipoMovimiento, documento) {
+    const token = getPublicGhToken();
+    if (!token) return { ok: false, reason: 'no_token' };
+    try {
+      const codeRaw = documento.n_orden || documento.n_transferencia || Date.now();
+      const slug = String(codeRaw).replace(/[^A-Za-z0-9_-]+/g, '_');
+      const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 15);
+      const repoPath = `public_dashboard/pendientes_movimiento/mov_${tipoMovimiento.toLowerCase()}_${slug}_${stamp}.json`;
+      const bodyObj = {
+        version: '1.0',
+        origen: 'PUBLIC_DASHBOARD',
+        tipo_movimiento: tipoMovimiento,
+        generado_en: new Date().toISOString(),
+        documento
+      };
+      const jsonStr = JSON.stringify(bodyObj, null, 2);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      const contentB64 = btoa(bin);
+      const res = await fetch(`https://api.github.com/repos/epspatrimonio/ACTIVOS-FIJOS/contents/${repoPath}`, {
+        method: 'PUT',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          'X-GitHub-Api-Version': '2022-11-28'
+        },
+        body: JSON.stringify({
+          message: `Movimiento ${tipoMovimiento} ${codeRaw} desde Public Dashboard`,
+          content: contentB64,
+          branch: 'main'
+        })
+      });
+      if (!res.ok) return { ok: false, reason: `http_${res.status}` };
+      return { ok: true, path: repoPath };
+    } catch (err) {
+      return { ok: false, reason: err.message || 'network' };
+    }
+  }
+
+  (function initMovSyncButton() {
+    updateMovSyncBtn();
+    const btn = document.getElementById('btn-mov-gh-sync');
+    if (!btn) return;
+    btn.addEventListener('click', async () => {
+      let token = getPublicGhToken();
+      if (!token) {
+        const entered = window.prompt('Pega tu Token de GitHub (Contents: Read & Write) para enviar Salidas y Transferencias a Sede Central:');
+        if (!entered || !entered.trim()) return;
+        token = entered.trim();
+        localStorage.setItem('gh_pat_token', token);
+      }
+      let salList = [];
+      let trList = [];
+      try { salList = JSON.parse(localStorage.getItem('salidas_custom_history') || '[]'); } catch (e) {}
+      try { trList = JSON.parse(localStorage.getItem('transferencias_custom_history') || '[]'); } catch (e) {}
+      const pendSal = salList.filter(s => !s._ghSynced);
+      const pendTr = trList.filter(t => !t._ghSynced);
+      if (pendSal.length === 0 && pendTr.length === 0) {
+        updateMovSyncBtn();
+        alert('☁️ GitHub conectado. No hay documentos pendientes de envío.');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = '⏳ Enviando...';
+      let sent = 0;
+      for (const s of pendSal) {
+        const r = await pushMovimientoToGitHub('SALIDA', s);
+        if (r.ok) { s._ghSynced = true; sent++; }
+      }
+      for (const t of pendTr) {
+        const r = await pushMovimientoToGitHub('TRANSFERENCIA', t);
+        if (r.ok) { t._ghSynced = true; sent++; }
+      }
+      try {
+        localStorage.setItem('salidas_custom_history', JSON.stringify(salList));
+        localStorage.setItem('transferencias_custom_history', JSON.stringify(trList));
+      } catch (e) {}
+      btn.disabled = false;
+      updateMovSyncBtn();
+      alert(sent > 0
+        ? `✅ Se enviaron ${sent} documento(s) a Sede Central (GitHub).`
+        : '⚠️ No se pudo enviar a GitHub. Verifica tu token y conexión.');
+    });
+  })();
 
   function renderSalidasRows(data) {
     const tbody = document.getElementById('salidas-tbody');
@@ -5145,6 +5274,7 @@ document.addEventListener('DOMContentLoaded', () => {
       };
 
       const isLocalBackend = window.location.protocol.startsWith('http') && !window.location.hostname.includes('github.io');
+      let ghSent = false;
       if (isLocalBackend) {
         try {
           const ctrl = new AbortController();
@@ -5160,10 +5290,15 @@ document.addEventListener('DOMContentLoaded', () => {
             const serverData = await res.json();
             if (serverData && serverData.n_transferencia) {
               payload = serverData;
+              ghSent = true;
             }
           }
         } catch (e) {}
+      } else {
+        const ghRes = await pushMovimientoToGitHub('TRANSFERENCIA', payload);
+        ghSent = ghRes.ok;
       }
+      payload._ghSynced = ghSent;
 
       await generarTransferenciaPDF_Public(payload, true);
 
@@ -5177,9 +5312,12 @@ document.addEventListener('DOMContentLoaded', () => {
           localStorage.setItem('transferencias_custom_history', JSON.stringify(localSaved));
         }
       } catch (e) {}
+      updateMovSyncBtn();
       applyFilters();
 
-      alert(`Transferencia Interna ${payload.n_transferencia} generada y descargada con éxito.`);
+      alert(ghSent
+        ? `Transferencia Interna ${payload.n_transferencia} generada, descargada y enviada a Sede Central para su aprobación.`
+        : `Transferencia Interna ${payload.n_transferencia} generada y descargada.\nQuedó guardada como pendiente de envío a Sede Central (usa "Enviar a Sede Central" o exporta JSON).`);
       clearTransfForm();
       updateTransfCodigoBadge();
       if (btnSubtabHistory) btnSubtabHistory.click();
