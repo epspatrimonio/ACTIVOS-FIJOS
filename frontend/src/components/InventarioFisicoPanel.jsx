@@ -57,7 +57,12 @@ const parseDateParts = (dateVal) => {
 
 const getItemDateStr = (item) => {
   if (!item) return '';
-  return item.fecha_registro_contable || item.fecha_alta_factura || item.fecha_alta || item.fecha_ingreso || item.fecha_asignacion || item.created_at || '';
+  return item.fecha_registro_contable || item.fecha_alta_factura || item.fecha_alta || item.fecha_ingreso || item.created_at || '';
+};
+
+const getFechaIngresoInventario = (item) => {
+  if (item._sourceTable === 'REGULARIZACION' && item.id_regularizacion != null) return item.fecha_ingreso || '';
+  return item.fecha_alta_factura || item.fecha_registro_contable || item.fecha_ingreso || '';
 };
 
 const getItemSpecifications = (item) => item.caracteristicas_accesorios ?? item.especificaciones ?? item.especificacion ?? '';
@@ -255,9 +260,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
           n_doc: 'CONCILIACIÓN',
           cuenta_contable: reg.cuenta_contable || '—',
           centro_costo: reg.centro_costo || '—',
-          fecha_alta_factura: reg.fecha_alta_factura || reg.fecha_ingreso || '',
-          fecha_registro_contable: reg.fecha_registro_contable || reg.fecha_alta_factura || '',
-          fecha_asignacion: reg.fecha_asignacion || '',
+          fecha_alta: reg.fecha_alta_factura || '',
           sucursal: reg.sucursal || '—',
           localidad: reg.localidad || '—',
           fuente: 'CONCILIACIÓN',
@@ -286,9 +289,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
           n_doc: cod || 'SOBRANTE',
           cuenta_contable: '—',
           centro_costo: '—',
-          fecha_alta_factura: reg.fecha_ingreso || (reg.created_at ? String(reg.created_at).split('T')[0] : ''),
-          fecha_registro_contable: reg.fecha_ingreso || '',
-          fecha_asignacion: reg.fecha_asignacion || '',
+          fecha_alta: reg.fecha_alta_factura || '',
           sucursal: reg.sucursal || '—',
           localidad: reg.localidad || '—',
           fuente: 'SOBRANTE',
@@ -319,9 +320,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
           n_doc: cod || '—',
           cuenta_contable: '—',
           centro_costo: '—',
-          fecha_alta_factura: reg.fecha_ingreso || '',
-          fecha_registro_contable: reg.fecha_ingreso || '',
-          fecha_asignacion: reg.fecha_asignacion || reg.fecha_ingreso || '',
+          fecha_alta: reg.fecha_alta_factura || '',
           sucursal: reg.sucursal || 'SEDE CENTRAL',
           localidad: reg.localidad || 'LA MERCED',
           fuente: isTer ? 'Bienes de Terceros' : 'Bien de Control',
@@ -358,7 +357,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
         centro_costo: '—',
         fecha_alta_factura: ter.fecha_ingreso || (ter.created_at ? ter.created_at.split('T')[0] : ''),
         fecha_registro_contable: ter.fecha_ingreso || '',
-        fecha_asignacion: ter.fecha_ingreso || '',
+        fecha_asignacion: ter.fecha_asignacion || '',
         sucursal: ter.sucursal || 'SEDE CENTRAL',
         localidad: ter.localidad || 'LA MERCED',
         fuente: hasOwner ? 'Bienes de Terceros' : 'SOBRANTE',
@@ -653,7 +652,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
       case 'cod_patrimonial': return item.cod_patrimonial || '';
       case 'tipo_origen': return item.tipo_origen || '';
       case 'n_doc': return item.n_doc ? (item.documento_tipo === 'COMPRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'OBRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'INCORPORACION' ? `INC-${item.n_doc}` : item.n_doc) : '';
-      case 'fecha_ingreso': return formatDateValue(item.fecha_alta_factura || item.fecha_registro_contable || item.fecha_ingreso || '');
+      case 'fecha_ingreso': return formatDateValue(getFechaIngresoInventario(item));
       case 'ubicacion': return item.sucursal || '';
       case 'localidad': return item.localidad || '';
       case 'fuente': return getFinanciadoText(item);
@@ -725,8 +724,8 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
     if (sortConfig.key) {
       result.sort((a, b) => {
         if (sortConfig.key === 'fecha_ingreso') {
-          const rawA = String(a.fecha_alta_factura || a.fecha_registro_contable || a.fecha_ingreso || '');
-          const rawB = String(b.fecha_alta_factura || b.fecha_registro_contable || b.fecha_ingreso || '');
+          const rawA = String(getFechaIngresoInventario(a));
+          const rawB = String(getFechaIngresoInventario(b));
           const comp = rawA.localeCompare(rawB);
           return sortConfig.direction === 'asc' ? comp : -comp;
         }
@@ -828,8 +827,9 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
       "Documento": item.n_doc ? (item.documento_tipo === 'COMPRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'OBRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'INCORPORACION' ? `INC-${item.n_doc}` : item.n_doc) : "",
       "Cuenta Contable": item.cuenta_contable || "",
       "Centro Costo": item.centro_costo || "",
-      "Fecha Ingreso": formatDate(item.fecha_alta_factura || item.fecha_registro_contable || item.fecha_ingreso),
-      "Fecha Alta / Asig.": formatDate(item.fecha_asignacion || item.fecha_alta),
+      "Fecha Ingreso": formatDate(getFechaIngresoInventario(item)),
+      "Fecha Alta": formatDate(item.fecha_alta),
+      "Fecha Asignación": formatDate(item.fecha_asignacion),
       "Sucursal": item.sucursal || "",
       "Localidad": item.localidad || "",
       "Financiado / Fuente": getFinanciadoText(item) || item.fuente || "",
@@ -994,7 +994,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
     doc.setFontSize(8.5);
     
     doc.setFont("helvetica", "bold"); doc.text("Fec Ingreso:", marginX, posY);
-    doc.setFont("helvetica", "normal"); doc.text(formatDate(activo.fecha_alta_factura || activo.fecha_registro_contable || activo.fecha_ingreso), marginX + 22, posY);
+    doc.setFont("helvetica", "normal"); doc.text(formatDate(getFechaIngresoInventario(activo)), marginX + 22, posY);
     doc.setFont("helvetica", "bold"); doc.text("Histórico:", 105, posY);
     doc.setFont("helvetica", "normal"); doc.text(`S/. ${Number(activo.valor_en_libros || 0).toFixed(2)}`, 105 + 22, posY);
     doc.setFont("helvetica", "bold"); doc.text("Tipo ing:", 155, posY);
@@ -2022,11 +2022,16 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                       {/* Fechas */}
                       <td className="px-2 py-1 whitespace-nowrap text-center align-middle text-[10px]">
                         <p className="text-slate-700 font-medium leading-tight">
-                          Ingreso: <span className="text-slate-500 font-normal">{formatDate(item.fecha_alta_factura || item.fecha_registro_contable || item.fecha_ingreso)}</span>
+                          Ingreso: <span className="text-slate-500 font-normal">{formatDate(getFechaIngresoInventario(item))}</span>
                         </p>
                         <p className="text-slate-700 font-medium leading-tight mt-0.5">
-                          Alta: <span className="text-slate-500 font-normal">{formatDate(item.fecha_asignacion || item.fecha_alta)}</span>
+                          Alta: <span className="text-slate-500 font-normal">{formatDate(item.fecha_alta)}</span>
                         </p>
+                        {item.fecha_asignacion && (
+                          <p className="text-slate-700 font-medium leading-tight mt-0.5">
+                            Asig.: <span className="text-slate-500 font-normal">{formatDate(item.fecha_asignacion)}</span>
+                          </p>
+                        )}
                       </td>
 
                       {/* Ubicación / Financiado */}

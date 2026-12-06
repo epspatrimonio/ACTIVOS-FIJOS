@@ -154,7 +154,7 @@ export default function ActivosTable({
     // Fila 3
     posY += 5;
     doc.setFont("helvetica", "bold"); doc.text("Alta:", marginX, posY);
-    doc.setFont("helvetica", "normal"); doc.text(formatDateStr(activo.fecha_alta || activo.fecha_asignacion) || '—', marginX + 22, posY);
+    doc.setFont("helvetica", "normal"); doc.text(formatDateStr(activo.fecha_alta) || '—', marginX + 22, posY);
     
     doc.setFont("helvetica", "bold"); doc.text("Tasación:", 105, posY);
     doc.setFont("helvetica", "normal"); doc.text("0.00", 105 + 22, posY);
@@ -1138,8 +1138,13 @@ export default function ActivosTable({
                       Ingreso: <span className="text-slate-500 font-normal">{formatDate(activo.fecha_alta_factura || activo.fecha_registro_contable)}</span>
                     </p>
                     <p className="text-slate-700 font-medium leading-tight mt-0.5">
-                      Alta: <span className="text-slate-500 font-normal">{formatDate(activo.fecha_asignacion || activo.fecha_alta)}</span>
+                      Alta: <span className="text-slate-500 font-normal">{formatDate(activo.fecha_alta)}</span>
                     </p>
+                    {activo.fecha_asignacion && (
+                      <p className="text-slate-700 font-medium leading-tight mt-0.5">
+                        Asig.: <span className="text-slate-500 font-normal">{formatDate(activo.fecha_asignacion)}</span>
+                      </p>
+                    )}
                   </td>
                   
                   {/* Ubicación / Financiado */}
