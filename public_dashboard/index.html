@@ -522,7 +522,7 @@
           📱 Celulares
         </button>
         <button id="tab-salidas" class="px-2.5 py-1.5 text-[0.7rem] sm:text-xs font-bold rounded-lg transition-all border-none cursor-pointer flex items-center justify-center gap-1 text-slate-600 hover:bg-white hover:text-slate-900 bg-transparent whitespace-nowrap shrink-0 flex-1 text-center">
-          👤 Usuario
+          🔄 Movimiento
         </button>
         <button id="tab-asignacion" class="px-2.5 py-1.5 text-[0.7rem] sm:text-xs font-bold rounded-lg transition-all border-none cursor-pointer flex items-center justify-center gap-1 text-slate-600 hover:bg-white hover:text-slate-900 bg-transparent whitespace-nowrap shrink-0 flex-1 text-center">
           📋 Acta de Bienes
@@ -1234,7 +1234,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-white p-2 px-3 rounded-2xl border border-slate-200 shadow-xs shrink-0">
         <div class="flex items-center gap-2 flex-wrap">
           <span class="text-[10px] font-extrabold text-brand-700 uppercase tracking-wider bg-brand-50 border border-brand-200 px-2.5 py-1 rounded-xl">
-            👤 Trámites Usuario
+            🔄 Movimiento de Bienes
           </span>
           <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
             <button type="button" id="btn-usuario-mod-salida" class="px-3 py-1.5 text-xs font-extrabold rounded-lg transition-all border-none cursor-pointer bg-[#00B0F0] text-white shadow-xs whitespace-nowrap">
@@ -1245,9 +1245,14 @@
             </button>
           </div>
         </div>
-        <p id="usuario-mod-desc" class="text-[11px] font-medium text-slate-500 hidden lg:block">
-          Control de salida temporal de activos e ingreso por portería
-        </p>
+        <div class="flex items-center gap-2 flex-wrap">
+          <p id="usuario-mod-desc" class="text-[11px] font-medium text-slate-500 hidden lg:block">
+            Control de salida temporal de activos e ingreso por portería
+          </p>
+          <button type="button" id="btn-mov-gh-sync" class="px-2.5 py-1 text-[11px] font-bold rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 cursor-pointer whitespace-nowrap" title="Conectar token de GitHub o enviar documentos pendientes a Sede Central">
+            ☁️ Enviar a Sede Central
+          </button>
+        </div>
       </div>
 
       <!-- SUB-MÓDULO 1: SALIDA DE BIENES -->
@@ -2278,7 +2283,7 @@
           📱 Celulares
         </button>
         <button data-tab="salidas" class="mobile-menu-item w-full flex items-center gap-3 px-4 py-3 text-[0.875rem] font-bold rounded-xl transition-all border-none text-slate-700 hover:bg-slate-200/60 cursor-pointer text-left">
-          👤 Usuario
+          🔄 Movimiento
         </button>
         <button data-tab="asignacion" class="mobile-menu-item w-full flex items-center gap-3 px-4 py-3 text-[0.875rem] font-bold rounded-xl transition-all border-none text-slate-700 hover:bg-slate-200/60 cursor-pointer text-left">
           📋 Asignación de Bienes
