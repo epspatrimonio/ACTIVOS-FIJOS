@@ -461,7 +461,7 @@ document.addEventListener('DOMContentLoaded', () => {
         globalYearSelect.innerHTML = '<option value="">Todos</option>';
         const yearsSet = new Set();
         [...assets, ...regularizacion, ...vehiculosCompleto].forEach(item => {
-          const dateStr = item.fecha_registro_contable || item.fecha_alta_factura || item.fecha_alta || item.fecha_ingreso || item.fecha_asignacion;
+          const dateStr = item.fecha_registro_contable || item.fecha_alta_factura || item.fecha_alta || item.fecha_ingreso;
           if (dateStr) {
             const { year: y } = parseDateParts(dateStr);
             if (y && !isNaN(y)) yearsSet.add(y);
@@ -808,7 +808,7 @@ document.addEventListener('DOMContentLoaded', () => {
     item._sucKey = normUpperKey(item.sucursal);
     item._locKey = normUpperKey(item.localidad);
     item._estKey = normUpperKey(item.estado_activo || item.estado);
-    const dStr = item.fecha_registro_contable || item.fecha_alta_factura || item.fecha_alta || item.fecha_ingreso || item.fecha_asignacion || '';
+    const dStr = item.fecha_registro_contable || item.fecha_alta_factura || item.fecha_alta || item.fecha_ingreso || '';
     if (dStr) {
       const parts = parseDateParts(dStr);
       item._year = parts.year || 0;
@@ -1175,9 +1175,7 @@ document.addEventListener('DOMContentLoaded', () => {
           n_doc: 'CONCILIACIÓN',
           cuenta_contable: reg.cuenta_contable || '—',
           centro_costo: reg.centro_costo || '—',
-          fecha_alta_factura: reg.fecha_alta_factura || reg.fecha_ingreso || '',
-          fecha_registro_contable: reg.fecha_registro_contable || reg.fecha_alta_factura || '',
-          fecha_asignacion: reg.fecha_asignacion || '',
+          fecha_alta: reg.fecha_alta_factura || '',
           sucursal: reg.sucursal || '—',
           localidad: reg.localidad || '—',
           fuente: 'CONCILIACIÓN',
@@ -1204,9 +1202,7 @@ document.addEventListener('DOMContentLoaded', () => {
           n_doc: cod || 'SOBRANTE',
           cuenta_contable: '—',
           centro_costo: '—',
-          fecha_alta_factura: reg.fecha_ingreso || (reg.created_at ? String(reg.created_at).split('T')[0] : ''),
-          fecha_registro_contable: reg.fecha_ingreso || '',
-          fecha_asignacion: reg.fecha_asignacion || '',
+          fecha_alta: reg.fecha_alta_factura || '',
           sucursal: reg.sucursal || '—',
           localidad: reg.localidad || '—',
           fuente: 'SOBRANTE',
@@ -1234,9 +1230,7 @@ document.addEventListener('DOMContentLoaded', () => {
           n_doc: cod || '—',
           cuenta_contable: '—',
           centro_costo: '—',
-          fecha_alta_factura: reg.fecha_ingreso || '',
-          fecha_registro_contable: reg.fecha_ingreso || '',
-          fecha_asignacion: reg.fecha_asignacion || reg.fecha_ingreso || '',
+          fecha_alta: reg.fecha_alta_factura || '',
           sucursal: reg.sucursal || '—',
           localidad: reg.localidad || '—',
           fuente: isTer ? 'Bienes de Terceros' : 'Bien de Control',
@@ -1272,6 +1266,7 @@ document.addEventListener('DOMContentLoaded', () => {
         cuenta_contable: '—',
         centro_costo: '—',
         fecha_alta_factura: ter.fecha_ingreso || '',
+        fecha_asignacion: ter.fecha_asignacion || '',
         sucursal: ter.sucursal || '—',
         localidad: ter.localidad || '—',
         fuente: hasOwner ? 'Bienes de Terceros' : 'SOBRANTE',
@@ -2425,7 +2420,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       case 'cuenta_contable': return String(item.cuenta_contable || '').trim();
       case 'centro_costo': return String(item.centro_costo || '').trim();
-      case 'fecha_ingreso': return formatDate(item.fecha_alta_factura || item.fecha_registro_contable || item.fecha_ingreso || item.fecha_alta || '');
+      case 'fecha_ingreso': return formatDate(getFechaIngresoInventario(item));
       case 'fecha_asignacion': return formatDate(item.fecha_asignacion || '');
       case 'sucursal': return String(item.sucursal || '').trim();
       case 'localidad': return String(item.localidad || '').trim();
@@ -3418,7 +3413,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Fila 2
     posY += 5;
     doc.setFont("helvetica", "bold"); doc.text("Alta:", marginX, posY);
-    doc.setFont("helvetica", "normal"); doc.text(formatDateStr(activo.fecha_alta || activo.fecha_asignacion) || '—', marginX + 22, posY);
+    doc.setFont("helvetica", "normal"); doc.text(formatDateStr(activo.fecha_alta) || '—', marginX + 22, posY);
     doc.setFont("helvetica", "bold"); doc.text("Libros:", 105, posY);
     doc.setFont("helvetica", "normal"); doc.text(`S/. ${Number(activo.valor_en_libros || 0).toFixed(2)}`, 105 + 22, posY);
     doc.setFont("helvetica", "bold"); doc.text("Docum:", 155, posY);
@@ -5281,12 +5276,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </td>
         <td class="px-1.5 py-1 whitespace-nowrap text-center text-[0.65rem]">
-          <div class="text-slate-700 font-semibold leading-tight">
-            Ingreso: <span class="text-slate-500 font-normal">${formatDate(item.fecha_alta_factura || item.fecha_registro_contable)}</span>
-          </div>
-          <div class="text-slate-700 font-semibold leading-tight mt-0.5">
-            Alta: <span class="text-slate-500 font-normal">${formatDate(item.fecha_asignacion || item.fecha_alta)}</span>
-          </div>
+          ${renderFechasInventario(item)}
         </td>
         <td class="px-1.5 py-1 whitespace-nowrap text-center">
           <div class="font-bold text-slate-800 text-[0.72rem]">
@@ -5525,12 +5515,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </td>
         <td class="px-1.5 py-1 whitespace-nowrap text-center text-[0.65rem]">
-          <div class="text-slate-700 font-semibold leading-tight">
-            Ingreso: <span class="text-slate-500 font-normal">${formatDate(item.fecha_alta_factura || item.fecha_registro_contable)}</span>
-          </div>
-          <div class="text-slate-700 font-semibold leading-tight mt-0.5">
-            Alta: <span class="text-slate-500 font-normal">${formatDate(item.fecha_asignacion || item.fecha_alta)}</span>
-          </div>
+          ${renderFechasInventario(item)}
         </td>
         <td class="px-1.5 py-1 whitespace-nowrap text-center">
           <div class="font-bold text-slate-800 text-[0.72rem]">
@@ -6368,12 +6353,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </td>
         <td class="px-1.5 py-1 whitespace-nowrap text-center align-middle text-[9.5px]">
-          <div class="text-slate-700 font-medium leading-tight">
-            Ingreso: <span class="text-slate-500 font-normal">${formatDate(item.fecha_alta_factura || item.fecha_registro_contable)}</span>
-          </div>
-          <div class="text-slate-700 font-medium leading-tight mt-0.5">
-            Alta: <span class="text-slate-500 font-normal">${formatDate(item.fecha_asignacion || item.fecha_alta)}</span>
-          </div>
+          ${renderFechasInventario(item)}
         </td>
         <td class="px-1.5 py-1 whitespace-nowrap text-center align-middle">
           <div class="font-bold text-slate-800 text-[10px]">
@@ -6787,6 +6767,26 @@ document.addEventListener('DOMContentLoaded', () => {
     return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${style}">${estado || 'ACTIVO'}</span>`;
   }
 
+  function getFechaIngresoInventario(item) {
+    if (item.id_regularizacion != null) return item.fecha_ingreso || '';
+    return item.fecha_alta_factura || item.fecha_registro_contable || item.fecha_ingreso || '';
+  }
+
+  function renderFechasInventario(item) {
+    return `
+      <div class="text-slate-700 font-medium leading-tight">
+        Ingreso: <span class="text-slate-500 font-normal">${formatDate(getFechaIngresoInventario(item))}</span>
+      </div>
+      <div class="text-slate-700 font-semibold leading-tight mt-0.5">
+        Alta: <span class="text-slate-500 font-normal">${formatDate(item.fecha_alta)}</span>
+      </div>
+      ${item.fecha_asignacion ? `
+      <div class="text-slate-700 font-medium leading-tight mt-0.5">
+        Asig.: <span class="text-slate-500 font-normal">${formatDate(item.fecha_asignacion)}</span>
+      </div>` : ''}
+    `;
+  }
+
   function formatDate(dateString) {
     if (!dateString) return '—';
     const datePart = dateString.includes('T') ? dateString.split('T')[0] : dateString;
@@ -6874,7 +6874,9 @@ document.addEventListener('DOMContentLoaded', () => {
         "Puesto": item.puesto || item.unidad || "",
         "Responsable": item.responsable || "Sin Asignar",
         "N° Factura": item.numero_factura || "",
-        "Fecha Alta": item.fecha_alta_factura || "",
+        "Fecha Factura": item.fecha_alta_factura || "",
+        "Fecha Alta": item.fecha_alta || "",
+        "Fecha Asignación": item.fecha_asignacion || "",
         "Estado": item.estado_activo,
         "Valor en Libros (S/.)": Number(item.valor_en_libros) || 0,
         "Dep. Acumulada (S/.)": Number(item.depreciacion_acumulada) || 0,
@@ -6902,7 +6904,9 @@ document.addEventListener('DOMContentLoaded', () => {
         "Puesto": item.puesto || item.unidad || "",
         "Responsable": item.responsable || "Sin Asignar",
         "N° Factura": item.numero_factura || "",
-        "Fecha Alta": item.fecha_alta_factura || "",
+        "Fecha Factura": item.fecha_alta_factura || "",
+        "Fecha Alta": item.fecha_alta || "",
+        "Fecha Asignación": item.fecha_asignacion || "",
         "Estado": item.estado_activo,
         "Valor en Libros (S/.)": Number(item.valor_en_libros) || 0,
         "Dep. Acumulada (S/.)": Number(item.depreciacion_acumulada) || 0,
@@ -6990,8 +6994,9 @@ document.addEventListener('DOMContentLoaded', () => {
         "Documento": item.n_doc ? (item.documento_tipo === 'COMPRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'OBRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'INCORPORACION' ? `INC-${item.n_doc}` : item.n_doc) : "",
         "Cuenta Contable": item.cuenta_contable || "",
         "Centro de Costo": item.centro_costo || "",
-        "Fecha Ingreso": item.fecha_alta_factura || item.fecha_registro_contable || item.fecha_ingreso || "",
-        "Fecha Alta": item.fecha_asignacion || item.fecha_alta || "",
+        "Fecha Ingreso": getFechaIngresoInventario(item),
+        "Fecha Alta": item.fecha_alta || "",
+        "Fecha Asignación": item.fecha_asignacion || "",
         "Sucursal": item.sucursal || "",
         "Localidad": item.localidad || "",
         "Financiado / Fuente": getFinanciadoText(item) || item.fuente || "",

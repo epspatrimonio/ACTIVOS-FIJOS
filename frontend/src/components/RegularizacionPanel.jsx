@@ -883,6 +883,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
           'Valor Referencial (S/.)': Number(i.valor_en_libros) || 0,
           'Responsable': i.responsable || '',
           'Fecha Hallazgo': formatDate(i.fecha_ingreso),
+          'Fecha Asignación': formatDate(i.fecha_asignacion),
           'Observaciones': i.observaciones_calidad || i.observaciones || '',
         };
       }
@@ -1807,7 +1808,8 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
                         {renderEstadoCell(item)}
                         <td className="px-2 py-1.5 text-right align-middle whitespace-nowrap font-mono">
                           <div className="text-[10.5px] font-bold text-slate-800">S/. {formatMoney(item.valor_en_libros)}</div>
-                          {item.fecha_ingreso && <div className="text-[9px] text-slate-400">{formatDate(item.fecha_ingreso)}</div>}
+                          {item.fecha_ingreso && <div className="text-[9px] text-slate-500">Hallazgo: {formatDate(item.fecha_ingreso)}</div>}
+                          {item.fecha_asignacion && <div className="text-[9px] text-slate-500">Asig.: {formatDate(item.fecha_asignacion)}</div>}
                         </td>
                         {renderResponsableUnidadCell(item)}
                         {renderActionsCell(item)}
@@ -2368,21 +2370,26 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
                         options={personal.map(p => ({ value: p.value, label: p.label }))}
                         placeholder="Seleccionar..."
                       />
-                      <div>
-                        <label className="block font-bold text-slate-600 mb-1">
-                          {form.sub_modulo === 'SOBRANTE' ? 'Fecha de Hallazgo / Inventario' : 'Fecha de Asignación'}
-                        </label>
+                      <label className="block">
+                        <span className="block font-bold text-slate-600 mb-1">Fecha de Asignación</span>
                         <input
                           type="date"
-                          value={form.sub_modulo === 'SOBRANTE' ? form.fecha_ingreso : form.fecha_asignacion}
-                          onChange={e => setForm(f => (
-                            form.sub_modulo === 'SOBRANTE'
-                              ? { ...f, fecha_ingreso: e.target.value }
-                              : { ...f, fecha_asignacion: e.target.value }
-                          ))}
+                          value={form.fecha_asignacion}
+                          onChange={e => setForm(f => ({ ...f, fecha_asignacion: e.target.value }))}
                           className="w-full h-9 px-2.5 bg-white border border-slate-200 rounded-lg"
                         />
-                      </div>
+                      </label>
+                      {form.sub_modulo === 'SOBRANTE' && (
+                        <label className="block">
+                          <span className="block font-bold text-slate-600 mb-1">Fecha de Hallazgo / Inventario</span>
+                          <input
+                            type="date"
+                            value={form.fecha_ingreso}
+                            onChange={e => setForm(f => ({ ...f, fecha_ingreso: e.target.value }))}
+                            className="w-full h-9 px-2.5 bg-white border border-slate-200 rounded-lg"
+                          />
+                        </label>
+                      )}
                     </div>
                   )}
                 </div>
