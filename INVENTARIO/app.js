@@ -1457,7 +1457,7 @@
     };
     state.selectedUids.delete(uid);
     persistDrafts();
-    renderAll();
+    renderAll(true);
 
     showToast("Sobrante marcado para eliminación. Falta sincronizar y aprobar en Activos Fijos.");
   }
@@ -1466,7 +1466,7 @@
     if (!state.deletions[uid]) return;
     delete state.deletions[uid];
     persistDrafts();
-    renderAll();
+    renderAll(true);
     showToast("Eliminación de sobrante cancelada.");
   }
 
@@ -1838,11 +1838,11 @@
     updateFooterInfo();
   }
 
-  function renderAll() {
+  function renderAll(preserveScroll = false) {
     renderHeaderAndTabs();
     renderBatchBar();
     refreshDynamicFilters();
-    renderTable();
+    renderTable(preserveScroll);
   }
 
   // ── Exportaciones y Envío Seguro a GitHub ─────────────────────────────────
