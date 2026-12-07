@@ -1,0 +1,66 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-07T14:40:33.243Z",
+  "sucursal_origen_paquete": "TODAS",
+  "total_cambios": 4,
+  "total_modificaciones": 2,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 2,
+  "cambios": [
+    {
+      "uid": "ACTIVO:310036001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310036001",
+      "observaciones_inventario": "310016002",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "310036002"
+      },
+      "updated_at": "2026-12-07T14:13:13.204Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300086002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300086002",
+      "caracteristicas_accesorios": "",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": "SIN DAR USO",
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-07T14:30:49.204Z",
+      "observaciones_inventario": "SIN DAR USO",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6855",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6855,
+      "cod_patrimonial": "SOB-337-0056",
+      "denominacion": "MARTILLO DEMOLEDOR",
+      "deleted_at": "2026-12-07T14:16:59.244Z"
+    },
+    {
+      "uid": "REG:6856",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6856,
+      "cod_patrimonial": "SOB-337-0057",
+      "denominacion": "ROTOMARTILLO DEMOLEDOR",
+      "deleted_at": "2026-12-07T14:17:03.644Z"
+    }
+  ]
+}
