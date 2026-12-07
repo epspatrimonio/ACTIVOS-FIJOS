@@ -1,0 +1,34 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-07T15:00:46.859Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 1,
+  "total_modificaciones": 1,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "cambios": [
+    {
+      "uid": "ACTIVO:300076002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300076002",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-07T14:50:14.005Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
