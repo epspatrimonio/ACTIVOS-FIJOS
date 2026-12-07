@@ -1,0 +1,28 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-07T01:03:31.931Z",
+  "sucursal_origen_paquete": "TODAS",
+  "total_cambios": 1,
+  "total_modificaciones": 1,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "cambios": [
+    {
+      "uid": "REG:5822",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5822,
+      "cod_patrimonial": "630011176",
+      "observaciones_inventario": "USADO POR OAD",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-07T01:03:26.757Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
