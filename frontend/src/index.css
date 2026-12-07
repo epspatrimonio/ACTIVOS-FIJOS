@@ -197,6 +197,26 @@
   outline-offset: -2px;
 }
 
+#root .regularizacion-table thead th {
+  padding: 6px 4px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+#root .regularizacion-table thead th .group\/header > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#root .regularizacion-table tbody td {
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+#root .regularizacion-actions button {
+  flex-shrink: 0;
+}
+
 @media (max-width: 767px) {
   :root {
     --table-text: 12.5px;

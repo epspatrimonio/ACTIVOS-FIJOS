@@ -6677,11 +6677,11 @@ document.addEventListener('DOMContentLoaded', () => {
         <td class="px-2 py-1.5 text-center whitespace-nowrap">
           <span class="inline-block px-2 py-0.5 rounded-full text-[9.5px] font-extrabold border ${badgeCls}">${subMod}</span>
         </td>
-        <td class="px-2 py-1.5 text-center whitespace-nowrap">
+        <td class="px-2 py-1.5 text-center">
           <div class="font-bold text-slate-800 text-[10.5px]">${item.sucursal || '—'}</div>
           ${item.localidad ? `<div class="text-[9px] text-slate-500">(${item.localidad})</div>` : ''}
         </td>
-        <td class="px-2 py-1.5 min-w-[180px]">
+        <td class="px-2 py-1.5">
           <div class="font-bold text-slate-900 text-[11px] leading-tight">${item.denominacion || ''}</div>
           <div class="text-[9px] text-[#0077b6] font-bold italic uppercase mt-0.5">${item.subcategoria || item.categoria || '—'}</div>
         </td>
@@ -6694,12 +6694,12 @@ document.addEventListener('DOMContentLoaded', () => {
         <td class="px-2 py-1.5 text-center whitespace-nowrap">
           ${getEstadoBadgeHTML(item.estado_activo || 'REGULAR')}
         </td>
-        <td class="px-2 py-1.5 text-right whitespace-nowrap font-mono font-bold text-[10.5px] text-slate-800">
+        <td class="reg-valor py-1.5 text-right whitespace-nowrap font-mono font-bold text-[10.5px] text-slate-800">
           S/. ${formatMoney(item.valor_en_libros || 0)}
         </td>
         <td class="px-2 py-1.5">
-          <div class="font-bold text-slate-800 text-[10.5px] truncate max-w-[175px]">${item.responsable || item.propietario_manual || 'Sin Asignar'}</div>
-          ${unidadOrg ? `<div class="text-[9px] text-slate-500 uppercase truncate max-w-[175px]">${unidadOrg}</div>` : ''}
+          <div class="font-bold text-slate-800 text-[10.5px]">${item.responsable || item.propietario_manual || 'Sin Asignar'}</div>
+          ${unidadOrg ? `<div class="mt-0.5 text-[9px] text-slate-500 uppercase">${unidadOrg}</div>` : ''}
         </td>
       `;
       frag.appendChild(row);

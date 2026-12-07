@@ -46,6 +46,70 @@ const SUB_TABS = [
   { key: 'CONTROL', label: 'Control', desc: 'Bienes propios menores al umbral de capitalización con responsable asignado' },
 ];
 
+const TABLE_COLUMNS = {
+  contabilidad: { width: 108, filters: [['C. Contable', 'cuenta_contable'], ['C. Costo', 'centro_costo']] },
+  fechasAsignacion: { width: 104, filters: [['F. Ingreso', 'fecha_ingreso'], ['F. Asig.', 'fecha_asignacion']] },
+  ubicacion: { width: 104, filters: [['Sucursal', 'sucursal'], ['Localidad', 'localidad']] },
+  denominacion: { filters: [['Denominación', 'denominacion'], ['Subcategoría', 'subcategoria']] },
+  caracteristicas: { width: 'clamp(140px, 9vw, 180px)', filters: [['Características (Marca)', 'marca']] },
+  especificaciones: { width: 'clamp(145px, 11vw, 220px)', filters: [['Especificaciones', 'especificaciones']] },
+  estado: { width: 88, filters: [['Estado', 'estado_activo']] },
+  valorLibros: { width: 110, filters: [['Valor libros', 'valor_en_libros']] },
+  valorReferencial: { width: 110, filters: [['Valor ref. (S/.)', 'valor_en_libros']] },
+  responsable: { filters: [['Responsable', 'responsable'], ['Unidad orgánica / Puesto', 'unidad_organica']] },
+};
+
+const { contabilidad, fechasAsignacion, ubicacion, denominacion, caracteristicas, especificaciones, estado, valorLibros, valorReferencial, responsable } = TABLE_COLUMNS;
+
+const TABLE_LAYOUTS = {
+  CONCILIACION: {
+    minWidth: 1490,
+    actionsWidth: 170,
+    columns: [
+      { width: 112, filters: [['Cód. Patrimonial', 'cod_patrimonial']] },
+      contabilidad, fechasAsignacion, ubicacion, denominacion, caracteristicas, especificaciones, estado,
+      { ...valorLibros, filters: [...valorLibros.filters, ['Vida útil', 'vida_util_anios']] },
+      responsable,
+    ],
+  },
+  SOBRANTE: {
+    minWidth: 1280,
+    actionsWidth: 182,
+    columns: [
+      { width: 114, filters: [['Código ref.', 'cod_patrimonial']] },
+      ubicacion, denominacion, caracteristicas, especificaciones, estado, valorReferencial, responsable,
+    ],
+  },
+  FALTANTE: {
+    minWidth: 1340,
+    actionsWidth: 98,
+    columns: [
+      { width: 112, filters: [['Cód. Patrimonial', 'cod_patrimonial']] },
+      contabilidad, ubicacion, denominacion, caracteristicas, especificaciones, valorLibros, responsable,
+      { width: 132, filters: [['F. Detección', 'fecha_ingreso'], ['N° Acta', 'n_acta']] },
+    ],
+  },
+  TERCERO: {
+    minWidth: 1300,
+    actionsWidth: 98,
+    columns: [
+      { width: 112, filters: [['Código', 'cod_patrimonial']] },
+      { width: 104, filters: [['F. Ingreso', 'fecha_ingreso'], ['F. Salida', 'fecha_salida']] },
+      ubicacion, denominacion, caracteristicas, especificaciones, estado,
+      { width: 152, filters: [['Propietario (Tercero)', 'propietario_manual']] },
+      { filters: [['Custodia', 'responsable'], ['Unidad orgánica / Puesto', 'unidad_organica']] },
+    ],
+  },
+  CONTROL: {
+    minWidth: 1120,
+    actionsWidth: 98,
+    columns: [
+      { width: 112, filters: [['Código', 'cod_patrimonial']] },
+      fechasAsignacion, ubicacion, denominacion, especificaciones, estado, valorReferencial, responsable,
+    ],
+  },
+};
+
 const EMPTY_FORM = {
   sub_modulo: 'CONCILIACION',
   estado_regularizacion: 'PENDIENTE',
@@ -97,6 +161,15 @@ const formatDate = (dateString) => {
 
 const formatMoney = (val) => {
   return new Intl.NumberFormat('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(val) || 0);
+};
+
+const getEspecificaciones = (item) => {
+  const specs = item.caracteristicas_accesorios?.trim();
+  if (specs) return specs;
+  if (['CONCILIACION', 'SOBRANTE', 'CONTROL'].includes(item.sub_modulo) && !item.placa) {
+    return item.observaciones?.trim() || '';
+  }
+  return '';
 };
 
 const isVehicleCategory = (subcatObj, catName = '') => {
@@ -287,7 +360,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
     denominacion: (i) => i.denominacion || '',
     subcategoria: (i) => i.subcategoria || i.categoria || '',
     marca: (i) => i.marca || '',
-    especificaciones: (i) => i.placa || i.caracteristicas_accesorios || '',
+    especificaciones: (i) => [i.placa, i.nro_motor, i.nro_chasis, getEspecificaciones(i)].filter(Boolean).join(' · '),
     estado_activo: (i) => i.estado_activo || '',
     valor_en_libros: (i) => formatMoney(i.valor_en_libros),
     vida_util_anios: (i) => (i.vida_util_anios ? `${i.vida_util_anios} años` : ''),
@@ -325,6 +398,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
       _searchBlob: [
         i.cod_patrimonial, i.cod_patrimonial_anterior, i.denominacion, i.subcategoria, i.categoria,
         i.cuenta_contable, i.marca, i.modelo, i.numero_serie, i.placa,
+        i.nro_motor, i.nro_chasis, getEspecificaciones(i),
         i.responsable, i.propietario_manual, i.puesto, i.unidad,
         i.sucursal, i.localidad, i.n_acta
       ].filter(Boolean).join(' ').toLowerCase(),
@@ -990,7 +1064,9 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
   };
 
   const isConciliacionModal = incorporarItem?.sub_modulo === 'CONCILIACION';
-  const colSpanCount = activeSubTab === 'CONCILIACION' ? 12 : 10;
+  const tableLayout = TABLE_LAYOUTS[activeSubTab];
+  const colSpanCount = tableLayout.columns.length + 3;
+  const rowOffset = pageSize === 0 ? 0 : (safePage - 1) * pageSize;
 
   const selectedContexts = useMemo(() => {
     const ctxs = new Set();
@@ -1085,15 +1161,19 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
   };
 
   // Helpers de celdas reutilizables y consistentes (con soporte Inline Edit)
-  const renderCheckboxCell = (item) => (
-    <td className="px-2 py-1.5 text-center align-middle">
-      <input
-        type="checkbox"
-        checked={selectedIds.has(item.id_regularizacion)}
-        onChange={() => toggleSelectRow(item.id_regularizacion)}
-        className="rounded border-slate-300 text-[#00509d] cursor-pointer h-3.5 w-3.5"
-      />
-    </td>
+  const renderRowSelection = (item, index) => (
+    <>
+      <td className="text-center align-middle font-bold text-slate-600">{rowOffset + index + 1}</td>
+      <td className="text-center align-middle">
+        <input
+          type="checkbox"
+          checked={selectedIds.has(item.id_regularizacion)}
+          onChange={() => toggleSelectRow(item.id_regularizacion)}
+          aria-label={`Seleccionar ${item.cod_patrimonial || rowOffset + index + 1}`}
+          className="rounded border-slate-300 text-[#00509d] cursor-pointer h-3.5 w-3.5"
+        />
+      </td>
+    </>
   );
 
   const renderSucursalCell = (item) => {
@@ -1123,7 +1203,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
       );
     }
     return (
-      <td className="px-2 py-1.5 text-center align-middle whitespace-nowrap">
+      <td className="px-2 py-1.5 text-center align-middle">
         <div className="font-bold text-slate-800 text-[10.5px] leading-tight">{item.sucursal || '—'}</div>
         {item.localidad && <div className="text-[9px] text-slate-500 mt-0.5">({item.localidad})</div>}
       </td>
@@ -1137,7 +1217,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
           <select
             value={inlineEdit.estado_activo}
             onChange={(e) => setInlineEdit(prev => ({ ...prev, estado_activo: e.target.value }))}
-            className="h-7 px-1 text-[10.5px] font-bold bg-white border border-amber-400 rounded-md focus:outline-none"
+            className="w-full h-7 px-1 text-[10.5px] font-bold bg-white border border-amber-400 rounded-md focus:outline-none"
           >
             {VALID_ESTADOS_FISICOS.map(est => <option key={est} value={est}>{est}</option>)}
           </select>
@@ -1151,24 +1231,24 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
     );
   };
 
-  const renderEspecificacionesCell = (item) => (
-    <td className="px-2 py-1.5 align-middle text-[10px] leading-tight">
-      {item.placa ? (
-        <div className="space-y-0.5 text-slate-600">
+  const renderEspecificacionesCell = (item) => {
+    const specs = getEspecificaciones(item);
+    const hasVehicleDetails = item.placa || item.nro_motor || item.nro_chasis;
+    return (
+      <td className="px-2 py-1.5 align-middle text-[10px] leading-tight text-slate-700">
+        {item.placa && (
           <div>
             <span className="text-slate-400 font-semibold">Placa:</span>{' '}
             <span className="font-mono font-extrabold text-slate-900 bg-amber-100/90 px-1 rounded">{item.placa}</span>
           </div>
-          <div className="truncate"><span className="text-slate-400 font-semibold">Mot:</span> <span className="font-mono text-slate-800">{item.nro_motor || '—'}</span></div>
-          <div className="truncate"><span className="text-slate-400 font-semibold">Chas:</span> <span className="font-mono text-slate-800">{item.nro_chasis || '—'}</span></div>
-        </div>
-      ) : (
-        <div className="text-slate-700 line-clamp-2">
-          {item.caracteristicas_accesorios || item.observaciones || <span className="text-slate-300">—</span>}
-        </div>
-      )}
-    </td>
-  );
+        )}
+        {item.nro_motor && <div><span className="text-slate-400 font-semibold">Mot:</span> {item.nro_motor}</div>}
+        {item.nro_chasis && <div><span className="text-slate-400 font-semibold">Chas:</span> {item.nro_chasis}</div>}
+        {specs && <div className="whitespace-pre-line">{specs}</div>}
+        {!hasVehicleDetails && !specs && <span className="text-slate-300">—</span>}
+      </td>
+    );
+  };
 
   const renderResponsableUnidadCell = (item, fallback = 'Sin asignar') => {
     if (inlineEdit?.id_regularizacion === item.id_regularizacion) {
@@ -1176,7 +1256,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
       const unidades = Array.from(new Set(allPuestos.filter(p => p.tipo_contexto === ctx && p.departamento).map(p => p.departamento))).sort((a, b) => a.localeCompare(b));
       const puestos = allPuestos.filter(p => p.tipo_contexto === ctx && (!inlineEdit.unidad || p.departamento === inlineEdit.unidad));
       return (
-        <td className="px-2 py-1.5 align-middle min-w-[175px]">
+        <td className="px-2 py-1.5 align-middle">
           <div className="space-y-1">
             <select
               value={inlineEdit.cod_personal}
@@ -1217,11 +1297,11 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
     const unidadPuesto = formatUnidadPuesto(item);
     return (
       <td className="px-2 py-1.5 align-middle">
-        <div className="font-bold text-slate-800 text-[10.5px] truncate max-w-[175px]">
+        <div className="font-bold text-slate-800 text-[10.5px]">
           {item.responsable || fallback}
         </div>
         {unidadPuesto && (
-          <div className="text-[9px] text-slate-500 font-medium uppercase truncate max-w-[175px] mt-0.5" title={unidadPuesto}>
+          <div className="text-[9px] text-slate-500 font-medium uppercase mt-0.5">
             {unidadPuesto}
           </div>
         )}
@@ -1261,7 +1341,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
     const canPassToControl = item.sub_modulo === 'SOBRANTE' && !['INCORPORADO', 'DESCARTADO'].includes(item.estado_regularizacion);
     return (
       <td className="px-2 py-1.5 text-center align-middle whitespace-nowrap">
-        <div className="flex items-center justify-center gap-1">
+        <div className="regularizacion-actions flex flex-wrap items-center justify-center gap-1">
           {canIncorporar && (
             <button
               type="button"
@@ -1383,7 +1463,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#00B0F0]" />
           <input
             type="text"
-            placeholder="Buscar código, denominación, subcategoría, placa, serie, responsable..."
+            placeholder="Buscar código, denominación, especificaciones, placa, responsable..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full pl-8 pr-7 h-8 text-xs font-medium bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#00B0F0]/20 focus:border-[#00B0F0]"
@@ -1498,222 +1578,49 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
         applying={batchApplying}
       />
 
-      {/* TABLA DINÁMICA POR SUB-PESTAÑA CON FILTROS EN ENCABEZADOS */}
-      {(() => {
-        const renderColFilter = (title, colKey, align = 'center') => (
-          <ExcelHeaderFilter
-            title={title}
-            columnKey={colKey}
-            data={getFilterOptionsData(colKey)}
-            selectedValues={colFilters[colKey] || []}
-            onFilterChange={(vals) => handleColFilterChange(colKey, vals)}
-            currentSort={sortConfig}
-            onSortChange={handleSortChange}
-            getValue={COLUMN_GETTERS[colKey]}
-            className={align === 'center' ? 'justify-center' : align === 'right' ? 'justify-end' : 'justify-start'}
-          />
-        );
-        const renderSelectAllTh = () => (
-          <th className="px-2 py-2 text-center w-8">
-            <input
-              type="checkbox"
-              checked={paginatedItems.length > 0 && paginatedItems.every(i => selectedIds.has(i.id_regularizacion))}
-              onChange={(e) => toggleSelectPage(e.target.checked)}
-              title="Seleccionar todos los de esta página"
-              className="rounded border-white/60 text-[#00509d] cursor-pointer h-3.5 w-3.5"
-            />
-          </th>
-        );
-        return (
       <div className="flex-1 min-h-0 bg-white border border-slate-200 rounded-xl shadow-2xs overflow-hidden flex flex-col">
         <div className="flex-1 overflow-auto">
-          <table className={`${activeSubTab === 'CONCILIACION' ? 'min-w-[1440px]' : 'min-w-[1220px]'} w-full divide-y divide-slate-200 border-collapse text-xs`}>
+          <table
+            className="regularizacion-table numeracion-propia w-full table-fixed divide-y divide-slate-200 border-collapse text-xs"
+            style={{ minWidth: tableLayout.minWidth }}
+          >
             <thead className="sticky top-0 bg-[#00B0F0] text-white z-10 shadow-sm">
-              {activeSubTab === 'CONCILIACION' && (
-                <tr className="text-[10px] font-extrabold uppercase tracking-wider">
-                  {renderSelectAllTh()}
-                  <th className="px-2 py-2 text-center w-28">{renderColFilter('Cód. Patrimonial', 'cod_patrimonial', 'center')}</th>
-                  <th className="px-2 py-2 text-center w-28">
+              <tr className="text-[10px] font-extrabold uppercase tracking-wider">
+                <th scope="col" className="w-[34px]">N°</th>
+                <th scope="col" className="w-[30px]">
+                  <input
+                    type="checkbox"
+                    checked={paginatedItems.length > 0 && paginatedItems.every(i => selectedIds.has(i.id_regularizacion))}
+                    onChange={(e) => toggleSelectPage(e.target.checked)}
+                    title="Seleccionar todos los de esta página"
+                    className="rounded border-white/60 text-[#00509d] cursor-pointer h-3.5 w-3.5"
+                  />
+                </th>
+                {tableLayout.columns.map(({ width, filters }) => (
+                  <th scope="col" key={filters[0][1]} style={{ width }}>
                     <div className="flex flex-col items-center gap-0.5">
-                      {renderColFilter('C. Contable', 'cuenta_contable', 'center')}
-                      {renderColFilter('C. Costo', 'centro_costo', 'center')}
+                      {filters.map(([title, colKey]) => (
+                        <ExcelHeaderFilter
+                          key={colKey}
+                          title={title}
+                          columnKey={colKey}
+                          data={getFilterOptionsData(colKey)}
+                          selectedValues={colFilters[colKey] || []}
+                          onFilterChange={(vals) => handleColFilterChange(colKey, vals)}
+                          currentSort={sortConfig}
+                          onSortChange={handleSortChange}
+                          getValue={COLUMN_GETTERS[colKey]}
+                          className="justify-center max-w-full"
+                        />
+                      ))}
                     </div>
                   </th>
-                  <th className="px-2 py-2 text-center w-28">
-                    <div className="flex flex-col items-center gap-0.5">
-                      {renderColFilter('F. Ingreso', 'fecha_ingreso', 'center')}
-                      {renderColFilter('F. Asig.', 'fecha_asignacion', 'center')}
-                    </div>
-                  </th>
-                  <th className="px-2 py-2 text-center w-32">
-                    <div className="flex flex-col items-center gap-0.5">
-                      {renderColFilter('Sucursal', 'sucursal', 'center')}
-                      {renderColFilter('Localidad', 'localidad', 'center')}
-                    </div>
-                  </th>
-                  <th className="px-2.5 py-2 text-left min-w-[190px]">
-                    <div className="flex flex-col items-start gap-0.5">
-                      {renderColFilter('Denominación', 'denominacion', 'left')}
-                      {renderColFilter('Subcategoría', 'subcategoria', 'left')}
-                    </div>
-                  </th>
-                  <th className="px-2 py-2 text-left w-40">{renderColFilter('Características (Marca)', 'marca', 'left')}</th>
-                  <th className="px-2 py-2 text-left w-44">{renderColFilter('Especificaciones / Placa', 'especificaciones', 'left')}</th>
-                  <th className="px-2 py-2 text-center w-24">{renderColFilter('Estado', 'estado_activo', 'center')}</th>
-                  <th className="px-2 py-2 text-right w-28">
-                    <div className="flex flex-col items-end gap-0.5">
-                      {renderColFilter('Valor Libros', 'valor_en_libros', 'right')}
-                      {renderColFilter('Vida Útil', 'vida_util_anios', 'right')}
-                    </div>
-                  </th>
-                  <th className="px-2 py-2 text-left w-44">
-                    <div className="flex flex-col items-start gap-0.5">
-                      {renderColFilter('Responsable', 'responsable', 'left')}
-                      {renderColFilter('Puesto', 'unidad_organica', 'left')}
-                    </div>
-                  </th>
-                  <th className="px-2 py-2 text-center w-40">Acciones</th>
-                </tr>
-              )}
-              {activeSubTab === 'SOBRANTE' && (
-                <tr className="text-[10px] font-extrabold uppercase tracking-wider">
-                  {renderSelectAllTh()}
-                  <th className="px-2 py-2 text-center w-32">{renderColFilter('Código Ref.', 'cod_patrimonial', 'center')}</th>
-                  <th className="px-2 py-2 text-center w-32">
-                    <div className="flex flex-col items-center gap-0.5">
-                      {renderColFilter('Sucursal', 'sucursal', 'center')}
-                      {renderColFilter('Localidad', 'localidad', 'center')}
-                    </div>
-                  </th>
-                  <th className="px-2.5 py-2 text-left min-w-[200px]">
-                    <div className="flex flex-col items-start gap-0.5">
-                      {renderColFilter('Denominación', 'denominacion', 'left')}
-                      {renderColFilter('Subcategoría', 'subcategoria', 'left')}
-                    </div>
-                  </th>
-                  <th className="px-2 py-2 text-left w-44">{renderColFilter('Características (Marca)', 'marca', 'left')}</th>
-                  <th className="px-2 py-2 text-left w-48">{renderColFilter('Especificaciones / Vehículo', 'especificaciones', 'left')}</th>
-                  <th className="px-2 py-2 text-center w-24">{renderColFilter('Estado', 'estado_activo', 'center')}</th>
-                  <th className="px-2 py-2 text-right w-28">{renderColFilter('Valor Ref. (S/.)', 'valor_en_libros', 'right')}</th>
-                  <th className="px-2 py-2 text-left w-44">
-                    <div className="flex flex-col items-start gap-0.5">
-                      {renderColFilter('Responsable', 'responsable', 'left')}
-                      {renderColFilter('Puesto', 'unidad_organica', 'left')}
-                    </div>
-                  </th>
-                  <th className="px-2 py-2 text-center w-40">Acciones</th>
-                </tr>
-              )}
-              {activeSubTab === 'FALTANTE' && (
-                <tr className="text-[10px] font-extrabold uppercase tracking-wider">
-                  {renderSelectAllTh()}
-                  <th className="px-2 py-2 text-center w-28">{renderColFilter('Cód. Patrimonial', 'cod_patrimonial', 'center')}</th>
-                  <th className="px-2 py-2 text-center w-28">
-                    <div className="flex flex-col items-center gap-0.5">
-                      {renderColFilter('C. Contable', 'cuenta_contable', 'center')}
-                      {renderColFilter('C. Costo', 'centro_costo', 'center')}
-                    </div>
-                  </th>
-                  <th className="px-2 py-2 text-center w-32">
-                    <div className="flex flex-col items-center gap-0.5">
-                      {renderColFilter('Sucursal', 'sucursal', 'center')}
-                      {renderColFilter('Localidad', 'localidad', 'center')}
-                    </div>
-                  </th>
-                  <th className="px-2.5 py-2 text-left min-w-[190px]">
-                    <div className="flex flex-col items-start gap-0.5">
-                      {renderColFilter('Denominación', 'denominacion', 'left')}
-                      {renderColFilter('Subcategoría', 'subcategoria', 'left')}
-                    </div>
-                  </th>
-                  <th className="px-2 py-2 text-left w-44">{renderColFilter('Características (Marca)', 'marca', 'left')}</th>
-                  <th className="px-2 py-2 text-right w-28">{renderColFilter('Valor Libros', 'valor_en_libros', 'right')}</th>
-                  <th className="px-2 py-2 text-left w-44">
-                    <div className="flex flex-col items-start gap-0.5">
-                      {renderColFilter('Responsable', 'responsable', 'left')}
-                      {renderColFilter('Puesto', 'unidad_organica', 'left')}
-                    </div>
-                  </th>
-                  <th className="px-2 py-2 text-left w-48">
-                    <div className="flex flex-col items-start gap-0.5">
-                      {renderColFilter('F. Detección', 'fecha_ingreso', 'left')}
-                      {renderColFilter('N° Acta', 'n_acta', 'left')}
-                    </div>
-                  </th>
-                  <th className="px-2 py-2 text-center w-24">Acciones</th>
-                </tr>
-              )}
-              {activeSubTab === 'TERCERO' && (
-                <tr className="text-[10px] font-extrabold uppercase tracking-wider">
-                  {renderSelectAllTh()}
-                  <th className="px-2 py-2 text-center w-28">{renderColFilter('Código', 'cod_patrimonial', 'center')}</th>
-                  <th className="px-2 py-2 text-center w-28">
-                    <div className="flex flex-col items-center gap-0.5">
-                      {renderColFilter('F. Ingreso', 'fecha_ingreso', 'center')}
-                      {renderColFilter('F. Salida', 'fecha_salida', 'center')}
-                    </div>
-                  </th>
-                  <th className="px-2 py-2 text-center w-32">
-                    <div className="flex flex-col items-center gap-0.5">
-                      {renderColFilter('Sucursal', 'sucursal', 'center')}
-                      {renderColFilter('Localidad', 'localidad', 'center')}
-                    </div>
-                  </th>
-                  <th className="px-2.5 py-2 text-left min-w-[190px]">
-                    <div className="flex flex-col items-start gap-0.5">
-                      {renderColFilter('Denominación', 'denominacion', 'left')}
-                      {renderColFilter('Subcategoría', 'subcategoria', 'left')}
-                    </div>
-                  </th>
-                  <th className="px-2 py-2 text-left w-44">{renderColFilter('Características (Marca)', 'marca', 'left')}</th>
-                  <th className="px-2 py-2 text-center w-24">{renderColFilter('Estado', 'estado_activo', 'center')}</th>
-                  <th className="px-2 py-2 text-left w-44">{renderColFilter('Propietario (Tercero)', 'propietario_manual', 'left')}</th>
-                  <th className="px-2 py-2 text-left w-44">
-                    <div className="flex flex-col items-start gap-0.5">
-                      {renderColFilter('Custodia', 'responsable', 'left')}
-                      {renderColFilter('Puesto', 'unidad_organica', 'left')}
-                    </div>
-                  </th>
-                  <th className="px-2 py-2 text-center w-24">Acciones</th>
-                </tr>
-              )}
-              {activeSubTab === 'CONTROL' && (
-                <tr className="text-[10px] font-extrabold uppercase tracking-wider">
-                  {renderSelectAllTh()}
-                  <th className="px-2 py-2 text-center w-28">{renderColFilter('Código', 'cod_patrimonial', 'center')}</th>
-                  <th className="px-2 py-2 text-center w-28">
-                    <div className="flex flex-col items-center gap-0.5">
-                      {renderColFilter('F. Ingreso', 'fecha_ingreso', 'center')}
-                      {renderColFilter('F. Asig.', 'fecha_asignacion', 'center')}
-                    </div>
-                  </th>
-                  <th className="px-2 py-2 text-center w-32">
-                    <div className="flex flex-col items-center gap-0.5">
-                      {renderColFilter('Sucursal', 'sucursal', 'center')}
-                      {renderColFilter('Localidad', 'localidad', 'center')}
-                    </div>
-                  </th>
-                  <th className="px-2.5 py-2 text-left min-w-[190px]">
-                    <div className="flex flex-col items-start gap-0.5">
-                      {renderColFilter('Denominación', 'denominacion', 'left')}
-                      {renderColFilter('Subcategoría', 'subcategoria', 'left')}
-                    </div>
-                  </th>
-                  <th className="px-2 py-2 text-left w-44">{renderColFilter('Especificaciones', 'especificaciones', 'left')}</th>
-                  <th className="px-2 py-2 text-center w-24">{renderColFilter('Estado', 'estado_activo', 'center')}</th>
-                  <th className="px-2 py-2 text-right w-28">{renderColFilter('Valor Ref. (S/.)', 'valor_en_libros', 'right')}</th>
-                  <th className="px-2 py-2 text-left w-44">
-                    <div className="flex flex-col items-start gap-0.5">
-                      {renderColFilter('Responsable', 'responsable', 'left')}
-                      {renderColFilter('Puesto', 'unidad_organica', 'left')}
-                    </div>
-                  </th>
-                  <th className="px-2 py-2 text-center w-24">Acciones</th>
-                </tr>
-              )}
+                ))}
+                <th scope="col" style={{ width: tableLayout.actionsWidth }}>Acciones</th>
+              </tr>
             </thead>
 
-            <tbody className="divide-y divide-slate-100 bg-white" style={{ '--inicio-registros': pageSize === 0 ? 0 : (safePage - 1) * pageSize }}>
+            <tbody className="divide-y divide-slate-100 bg-white">
               {loading ? (
                 <tr>
                   <td colSpan={colSpanCount} className="p-10 text-center text-slate-400">
@@ -1735,7 +1642,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
                   if (activeSubTab === 'CONCILIACION') {
                     return (
                       <tr key={item.id_regularizacion} className={rowBg}>
-                        {renderCheckboxCell(item)}
+                        {renderRowSelection(item, idx)}
                         <td className="px-2 py-1.5 text-center align-middle whitespace-nowrap">
                           <span className="inline-block px-1.5 py-0.5 rounded font-mono font-bold text-[10.5px] bg-blue-50 text-[#00509d] border border-blue-200">
                             {item.cod_patrimonial}
@@ -1764,9 +1671,9 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
                           <div className="text-[9px] text-[#0077b6] font-bold italic uppercase mt-0.5">{item.subcategoria || item.categoria || '—'}</div>
                         </td>
                         <td className="px-2 py-1.5 align-middle text-[10px] text-slate-600 leading-tight">
-                          <div className="truncate"><span className="text-slate-400 font-semibold">Marca:</span> <span className="text-slate-800 font-medium">{item.marca || 'S/M'}</span></div>
-                          <div className="truncate"><span className="text-slate-400 font-semibold">Mod:</span> {item.modelo || '—'}</div>
-                          <div className="truncate font-mono"><span className="text-slate-400 font-semibold font-sans">Serie:</span> {item.numero_serie || 'S/S'}{item.color ? ` · ${item.color}` : ''}</div>
+                          <div><span className="text-slate-400 font-semibold">Marca:</span> <span className="text-slate-800 font-medium">{item.marca || 'S/M'}</span></div>
+                          <div><span className="text-slate-400 font-semibold">Mod:</span> {item.modelo || '—'}</div>
+                          <div className="font-mono"><span className="text-slate-400 font-semibold font-sans">Serie:</span> {item.numero_serie || 'S/S'}{item.color ? ` · ${item.color}` : ''}</div>
                         </td>
                         {renderEspecificacionesCell(item)}
                         {renderEstadoCell(item)}
@@ -1783,7 +1690,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
                   if (activeSubTab === 'SOBRANTE') {
                     return (
                       <tr key={item.id_regularizacion} className={rowBg}>
-                        {renderCheckboxCell(item)}
+                        {renderRowSelection(item, idx)}
                         <td className="px-2 py-1.5 text-center align-middle whitespace-nowrap">
                           <span className="inline-block px-1.5 py-0.5 rounded font-mono font-bold text-[10.5px] bg-amber-50 text-amber-800 border border-amber-200">
                             {item.cod_patrimonial}
@@ -1800,9 +1707,9 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
                           <div className="text-[9px] text-[#0077b6] font-bold italic uppercase mt-0.5">{item.subcategoria || item.categoria || '—'}</div>
                         </td>
                         <td className="px-2 py-1.5 align-middle text-[10px] text-slate-600 leading-tight">
-                          <div className="truncate"><span className="text-slate-400 font-semibold">Marca:</span> <span className="text-slate-800 font-medium">{item.marca || 'S/M'}</span></div>
-                          <div className="truncate"><span className="text-slate-400 font-semibold">Mod:</span> {item.modelo || '—'}</div>
-                          <div className="truncate font-mono"><span className="text-slate-400 font-semibold font-sans">Serie:</span> {item.numero_serie || 'S/S'}{item.color ? ` · ${item.color}` : ''}</div>
+                          <div><span className="text-slate-400 font-semibold">Marca:</span> <span className="text-slate-800 font-medium">{item.marca || 'S/M'}</span></div>
+                          <div><span className="text-slate-400 font-semibold">Mod:</span> {item.modelo || '—'}</div>
+                          <div className="font-mono"><span className="text-slate-400 font-semibold font-sans">Serie:</span> {item.numero_serie || 'S/S'}{item.color ? ` · ${item.color}` : ''}</div>
                         </td>
                         {renderEspecificacionesCell(item)}
                         {renderEstadoCell(item)}
@@ -1820,7 +1727,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
                   if (activeSubTab === 'FALTANTE') {
                     return (
                       <tr key={item.id_regularizacion} className={rowBg}>
-                        {renderCheckboxCell(item)}
+                        {renderRowSelection(item, idx)}
                         <td className="px-2 py-1.5 text-center align-middle whitespace-nowrap">
                           <span className="inline-block px-1.5 py-0.5 rounded font-mono font-bold text-[10.5px] bg-rose-50 text-rose-700 border border-rose-200">
                             {item.cod_patrimonial}
@@ -1836,14 +1743,10 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
                           <div className="text-[9px] text-[#0077b6] font-bold italic uppercase mt-0.5">{item.subcategoria || item.categoria || '—'}</div>
                         </td>
                         <td className="px-2 py-1.5 align-middle text-[10px] text-slate-600 leading-tight">
-                          {item.placa && (
-                            <div className="mb-0.5">
-                              <span className="font-mono font-extrabold text-slate-900 bg-amber-100/90 px-1 rounded">Placa: {item.placa}</span>
-                            </div>
-                          )}
-                          <div className="truncate"><span className="text-slate-400 font-semibold">Marca:</span> {item.marca || 'S/M'} · {item.modelo || '—'}</div>
-                          <div className="truncate font-mono"><span className="text-slate-400 font-semibold font-sans">Serie:</span> {item.numero_serie || 'S/S'}</div>
+                          <div><span className="text-slate-400 font-semibold">Marca:</span> {item.marca || 'S/M'} · {item.modelo || '—'}</div>
+                          <div className="font-mono"><span className="text-slate-400 font-semibold font-sans">Serie:</span> {item.numero_serie || 'S/S'}</div>
                         </td>
+                        {renderEspecificacionesCell(item)}
                         <td className="px-2 py-1.5 text-right align-middle whitespace-nowrap font-mono">
                           <div className="text-[10.5px] font-bold text-slate-800">S/. {formatMoney(item.valor_en_libros)}</div>
                         </td>
@@ -1863,7 +1766,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
                   if (activeSubTab === 'TERCERO') {
                     return (
                       <tr key={item.id_regularizacion} className={rowBg}>
-                        {renderCheckboxCell(item)}
+                        {renderRowSelection(item, idx)}
                         <td className="px-2 py-1.5 text-center align-middle whitespace-nowrap">
                           <span className="inline-block px-1.5 py-0.5 rounded font-mono font-bold text-[10.5px] bg-indigo-50 text-indigo-700 border border-indigo-200">
                             {item.cod_patrimonial}
@@ -1879,17 +1782,13 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
                           <div className="text-[9px] text-[#0077b6] font-bold italic uppercase mt-0.5">{item.subcategoria || item.categoria || '—'}</div>
                         </td>
                         <td className="px-2 py-1.5 align-middle text-[10px] text-slate-600 leading-tight">
-                          {item.placa && (
-                            <div className="mb-0.5">
-                              <span className="font-mono font-extrabold text-slate-900 bg-amber-100/90 px-1 rounded">Placa: {item.placa}</span>
-                            </div>
-                          )}
-                          <div className="truncate"><span className="text-slate-400 font-semibold">Marca:</span> {item.marca || 'S/M'} · {item.modelo || '—'}</div>
-                          <div className="truncate font-mono"><span className="text-slate-400 font-semibold font-sans">Serie:</span> {item.numero_serie || 'S/S'}</div>
+                          <div><span className="text-slate-400 font-semibold">Marca:</span> {item.marca || 'S/M'} · {item.modelo || '—'}</div>
+                          <div className="font-mono"><span className="text-slate-400 font-semibold font-sans">Serie:</span> {item.numero_serie || 'S/S'}</div>
                         </td>
+                        {renderEspecificacionesCell(item)}
                         {renderEstadoCell(item)}
                         <td className="px-2 py-1.5 align-middle">
-                          <div className="font-bold text-indigo-900 text-[10.5px] truncate max-w-[175px]">
+                          <div className="font-bold text-indigo-900 text-[10.5px]">
                             {item.propietario_manual || '—'}
                           </div>
                         </td>
@@ -1902,7 +1801,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
                   // CONTROL
                   return (
                     <tr key={item.id_regularizacion} className={rowBg}>
-                      {renderCheckboxCell(item)}
+                      {renderRowSelection(item, idx)}
                       <td className="px-2 py-1.5 text-center align-middle whitespace-nowrap">
                         <span className="inline-block px-1.5 py-0.5 rounded font-mono font-bold text-[10.5px] bg-slate-100 text-slate-800 border border-slate-300">
                           {item.cod_patrimonial}
@@ -1999,8 +1898,6 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
           </div>
         )}
       </div>
-        );
-      })()}
 
       {/* MODAL CREAR / EDITAR — FORMATO ESPECÍFICO POR SUB-PESTAÑA */}
       <Modal open={showFormModal} onClose={() => setShowFormModal(false)} maxWidth="760px">
