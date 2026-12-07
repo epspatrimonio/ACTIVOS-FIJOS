@@ -1,0 +1,23 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-07T01:00:43.444Z",
+  "sucursal_origen_paquete": "TODAS",
+  "total_cambios": 1,
+  "total_modificaciones": 0,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 1,
+  "cambios": [
+    {
+      "uid": "REG:6336",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6336,
+      "cod_patrimonial": "SOB-336-0083",
+      "denominacion": "IMPRESORA MULTIFUNCIONAL",
+      "deleted_at": "2026-12-07T01:00:40.636Z"
+    }
+  ]
+}
