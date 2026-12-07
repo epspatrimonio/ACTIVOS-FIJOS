@@ -1,0 +1,118 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-07T01:37:06.772Z",
+  "sucursal_origen_paquete": "TODAS",
+  "total_cambios": 7,
+  "total_modificaciones": 7,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "cambios": [
+    {
+      "uid": "ACTIVO:630015021",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630015021",
+      "observaciones_inventario": "APOYO CATASTRO COMERCIAL 01",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-07T01:17:29.869Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013072",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013072",
+      "observaciones_inventario": "APOYO CATASTRO COMERCIAL 02",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-07T01:17:17.733Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013075",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013075",
+      "observaciones_inventario": "APOYO CATASTRO COMERCIAL 01",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-07T01:18:09.243Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013060",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013060",
+      "observaciones_inventario": "APOYO CATASTRO TÉCNICO 01",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-07T01:33:38.979Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013071",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013071",
+      "observaciones_inventario": "APOYO CATASTRO COMERCIAL 03",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-07T01:35:31.715Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630014024",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630014024",
+      "observaciones_inventario": "APOYO CATASTRO COMERCIAL 04",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-07T01:35:59.005Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011249",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011249",
+      "observaciones_inventario": "APOYO CATASTRO TÉCNICO",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-07T01:36:48.867Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
