@@ -1,0 +1,28 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-07T15:05:03.626Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 1,
+  "total_modificaciones": 1,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "cambios": [
+    {
+      "uid": "ACTIVO:620046010",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620046010",
+      "caracteristicas_accesorios": "",
+      "campos_modificados": [
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": "REVISAR"
+      },
+      "updated_at": "2026-12-07T15:04:59.518Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
