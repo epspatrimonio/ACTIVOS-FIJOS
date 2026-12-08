@@ -6677,11 +6677,11 @@ document.addEventListener('DOMContentLoaded', () => {
         <td class="px-2 py-1.5 text-center whitespace-nowrap">
           <span class="inline-block px-2 py-0.5 rounded-full text-[9.5px] font-extrabold border ${badgeCls}">${subMod}</span>
         </td>
-        <td class="px-2 py-1.5 text-center whitespace-nowrap">
+        <td class="px-2 py-1.5 text-center">
           <div class="font-bold text-slate-800 text-[10.5px]">${item.sucursal || '—'}</div>
           ${item.localidad ? `<div class="text-[9px] text-slate-500">(${item.localidad})</div>` : ''}
         </td>
-        <td class="px-2 py-1.5 min-w-[180px]">
+        <td class="px-2 py-1.5">
           <div class="font-bold text-slate-900 text-[11px] leading-tight">${item.denominacion || ''}</div>
           <div class="text-[9px] text-[#0077b6] font-bold italic uppercase mt-0.5">${item.subcategoria || item.categoria || '—'}</div>
         </td>
@@ -6694,12 +6694,12 @@ document.addEventListener('DOMContentLoaded', () => {
         <td class="px-2 py-1.5 text-center whitespace-nowrap">
           ${getEstadoBadgeHTML(item.estado_activo || 'REGULAR')}
         </td>
-        <td class="px-2 py-1.5 text-right whitespace-nowrap font-mono font-bold text-[10.5px] text-slate-800">
+        <td class="reg-valor py-1.5 text-right whitespace-nowrap font-mono font-bold text-[10.5px] text-slate-800">
           S/. ${formatMoney(item.valor_en_libros || 0)}
         </td>
         <td class="px-2 py-1.5">
-          <div class="font-bold text-slate-800 text-[10.5px] truncate max-w-[175px]">${item.responsable || item.propietario_manual || 'Sin Asignar'}</div>
-          ${unidadOrg ? `<div class="text-[9px] text-slate-500 uppercase truncate max-w-[175px]">${unidadOrg}</div>` : ''}
+          <div class="font-bold text-slate-800 text-[10.5px]">${item.responsable || item.propietario_manual || 'Sin Asignar'}</div>
+          ${unidadOrg ? `<div class="mt-0.5 text-[9px] text-slate-500 uppercase">${unidadOrg}</div>` : ''}
         </td>
       `;
       frag.appendChild(row);
@@ -7258,19 +7258,33 @@ document.addEventListener('DOMContentLoaded', () => {
       if (currentTab === 'activos' || currentTab === 'obras') {
         headers = [
           [
-            "Cód. Patrimonial",
+            "N°",
+            "Código / Origen",
             "Documento\nCta Contable",
             "Fecha Ingreso",
             "Sucursal\nFinanciado",
             "Denominación del Activo\nCategoría del Activo",
             "Características\nEspecificaciones",
             "Estado",
-            "Valor Libros",
-            "Valor Neto",
-            "Responsable"
+            "Valor Activo\nValor Residual",
+            "Responsable\nPuesto"
           ]
         ];
-        data = currentFilteredData.map(item => {
+        const getTipoOrigenPublic = (v) => {
+          const codPat = String(v.cod_patrimonial || '').trim();
+          const ctaContable = String(v.cuenta_contable || '').trim();
+          const docTipo = (v.documento_tipo || '').toUpperCase().trim();
+          if (codPat.startsWith('339') || ctaContable.startsWith('339') || docTipo === 'OBRA') return 'OBRA EN CURSO';
+          if (docTipo === 'INCORPORACION') return 'INCORPORACIÓN';
+          return 'ACTIVO FIJO';
+        };
+        data = currentFilteredData.map((item, idx) => {
+          const tipoOrigen = getTipoOrigenPublic(item);
+          const codObj = {
+            content: `${item.cod_patrimonial || '—'}\n[${tipoOrigen}]`,
+            cod: item.cod_patrimonial || '—',
+            origen: tipoOrigen
+          };
           const docCode = item.n_doc ? (item.documento_tipo === 'COMPRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'OBRA' ? `OC-${item.n_doc}` : `INC-${item.n_doc}`) : '—';
           const docObj = {
             content: `${docCode}\n${item.cuenta_contable || '—'}`,
@@ -7337,10 +7351,24 @@ document.addEventListener('DOMContentLoaded', () => {
             especsFormatted = lines.join('\n');
           }
 
+          const catLabel = item.categoria
+            ? (item.subcategoria && item.subcategoria.toUpperCase() !== item.categoria.toUpperCase()
+              ? `${item.categoria} · ${item.subcategoria}`
+              : item.categoria)
+            : (item.subcategoria || '—');
+
           const denomObj = {
-            content: `${(item.denominacion || '').toUpperCase()}\n${(item.subcategoria || item.categoria || '—').toUpperCase()}`,
+            content: `${(item.denominacion || '').toUpperCase()}\n${catLabel.toUpperCase()}`,
             denom: item.denominacion || '',
-            cat: item.subcategoria || item.categoria || '—'
+            cat: catLabel
+          };
+
+          const valLibros = `S/. ${formatMoney(item.valor_en_libros)}`;
+          const valResidual = `S/. ${formatMoney(item.valor_residual ?? getNetValue(item))}`;
+          const valorObj = {
+            content: `${valLibros}\nV. Res.: ${valResidual}`,
+            valorActivo: valLibros,
+            valorResidual: valResidual
           };
 
           const respObj = {
@@ -7350,29 +7378,39 @@ document.addEventListener('DOMContentLoaded', () => {
           };
 
           return [
-            item.cod_patrimonial || '—',
+            String(idx + 1),
+            codObj,
             docObj,
             formatDate(item.fecha_alta_factura || item.fecha_registro_contable),
             ubiObj,
             denomObj,
             especsFormatted,
             item.estado_activo || '—',
-            `S/. ${formatMoney(item.valor_en_libros)}`,
-            `S/. ${formatMoney(getNetValue(item))}`,
+            valorObj,
             respObj
           ];
         });
+        const sumLibros = currentFilteredData.reduce((acc, item) => acc + (Number(item.valor_en_libros) || 0), 0);
+        const sumResidual = currentFilteredData.reduce((acc, item) => acc + (Number(item.valor_residual ?? getNetValue(item)) || 0), 0);
+        foot = [[
+          "",
+          `TOTAL: ${currentFilteredData.length}`,
+          "", "", "", "", "",
+          "TOTALES",
+          `S/. ${formatMoney(sumLibros)}\nV. Res.: S/. ${formatMoney(sumResidual)}`,
+          ""
+        ]];
         columnStyles = {
-          0: { cellWidth: 22, fontStyle: 'bold', halign: 'center' },
-          1: { cellWidth: 22, fontStyle: 'bold', halign: 'center' },
-          2: { cellWidth: 18, halign: 'center' },
-          3: { cellWidth: 30, halign: 'center' },
-          4: { cellWidth: 44 },
-          5: { cellWidth: 46 },
-          6: { cellWidth: 16, halign: 'center' },
-          7: { cellWidth: 24, halign: 'right' },
-          8: { cellWidth: 24, halign: 'right' },
-          9: { cellWidth: 28 }
+          0: { cellWidth: 8, fontStyle: 'bold', halign: 'center' },
+          1: { cellWidth: 24, fontStyle: 'bold', halign: 'center' },
+          2: { cellWidth: 21, fontStyle: 'bold', halign: 'center' },
+          3: { cellWidth: 17, halign: 'center' },
+          4: { cellWidth: 27, halign: 'center' },
+          5: { cellWidth: 45 },
+          6: { cellWidth: 48 },
+          7: { cellWidth: 16, halign: 'center', fontStyle: 'bold' },
+          8: { cellWidth: 30, halign: 'right' },
+          9: { cellWidth: 41 }
         };
       } else if (currentTab === 'vehiculos') {
         headers = [
@@ -7702,22 +7740,66 @@ document.addEventListener('DOMContentLoaded', () => {
         };
       }
 
+      const getPdfEstadoColor = (val) => {
+        const est = String(val || '').trim().toUpperCase();
+        if (est === 'BUENO') return [5, 150, 105];
+        if (est === 'REGULAR') return [217, 119, 6];
+        if (est === 'MALO') return [220, 38, 38];
+        if (est === 'PARA BAJA' || est === 'BAJA' || est === 'FALTANTE') return [153, 27, 27];
+        return null;
+      };
+      const getPdfOrigenColor = (origen) => {
+        const o = String(origen || '').trim().toUpperCase();
+        if (o.includes('OBRA')) return [180, 83, 9];
+        if (o.includes('INCORP')) return [67, 56, 202];
+        if (o.includes('SOBRANTE')) return [109, 40, 217];
+        if (o.includes('CONCIL')) return [15, 118, 110];
+        if (o.includes('FALTANTE')) return [190, 18, 60];
+        if (o.includes('CONTROL')) return [3, 105, 161];
+        if (o.includes('TERCERO')) return [124, 58, 237];
+        return [0, 80, 157];
+      };
+
       // Renderizar la tabla principal
       doc.autoTable({
         head: headers,
         body: data,
         foot: foot,
         footStyles: footStyles,
-        startY: 30,
+        startY: 28,
         theme: 'grid',
         pageBreak: 'auto',
         rowPageBreak: 'avoid',
-        styles: { fontSize: 7.5, cellPadding: 2.5, valign: 'middle' },
-        headStyles: { fillColor: [0, 176, 240], textColor: [255, 255, 255], fontStyle: 'bold', halign: 'center' },
+        styles: { fontSize: 7.0, cellPadding: 1.8, valign: 'middle', lineColor: [203, 213, 225], lineWidth: 0.2, textColor: [15, 23, 42] },
+        headStyles: { fillColor: [0, 80, 157], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 7.2, halign: 'center', valign: 'middle' },
+        alternateRowStyles: { fillColor: [248, 250, 252] },
         columnStyles: columnStyles,
-        margin: { top: 30, bottom: 42 },
+        margin: { top: 28, left: 10, right: 10, bottom: 42 },
+        didParseCell: function (data) {
+          if (data.section === 'body' && typeof data.cell.raw === 'string') {
+            const c = getPdfEstadoColor(data.cell.raw);
+            if (c) {
+              data.cell.styles.textColor = c;
+              data.cell.styles.fontStyle = 'bold';
+            }
+          }
+        },
         willDrawCell: function (data) {
-          if (data.section === 'body' && (currentTab === 'activos' || currentTab === 'obras') && (data.column.index === 1 || data.column.index === 3 || data.column.index === 4 || data.column.index === 9)) {
+          if (
+            data.section === 'body' &&
+            (currentTab === 'activos' || currentTab === 'obras') &&
+            data.cell.raw &&
+            typeof data.cell.raw === 'object' &&
+            !Array.isArray(data.cell.raw) &&
+            (
+              data.cell.raw.cod !== undefined ||
+              data.cell.raw.doc !== undefined ||
+              data.cell.raw.sucursal !== undefined ||
+              data.cell.raw.denom !== undefined ||
+              data.cell.raw.valorActivo !== undefined ||
+              data.cell.raw.resp !== undefined
+            )
+          ) {
             data.cell.customRaw = data.cell.raw;
             data.cell.text = [];
           }
@@ -7727,11 +7809,42 @@ document.addEventListener('DOMContentLoaded', () => {
             const cell = data.cell;
             const raw = cell.customRaw;
             const x = cell.x + cell.padding('left');
+            const rightEdge = cell.x + cell.width - cell.padding('right');
             const centerX = cell.x + cell.width / 2;
             const availWidth = cell.width - cell.padding('left') - cell.padding('right');
-            const lineStep = 3.2;
+            const lineStep = 3.1;
 
-            if (data.column.index === 1 && raw && raw.doc !== undefined) { // Documento / Cta Contable
+            if (raw.cod !== undefined) { // Código / Origen con color por tipo
+              doc.setFont("helvetica", "bold");
+              doc.setFontSize(7.4);
+              const codLines = doc.splitTextToSize(String(raw.cod || '—'), availWidth);
+
+              doc.setFont("helvetica", "bold");
+              doc.setFontSize(6.0);
+              const orgText = raw.origen ? `[${String(raw.origen).toUpperCase()}]` : '';
+              const orgLines = orgText ? doc.splitTextToSize(orgText, availWidth) : [];
+
+              const totalCount = codLines.length + orgLines.length;
+              let y = cell.y + (cell.height - (totalCount - 1) * lineStep) / 2 + 0.8;
+
+              doc.setFont("helvetica", "bold");
+              doc.setFontSize(7.4);
+              doc.setTextColor(15, 23, 42);
+              codLines.forEach(l => {
+                doc.text(l, centerX, y, { align: 'center' });
+                y += lineStep;
+              });
+
+              if (orgLines.length > 0) {
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(6.0);
+                doc.setTextColor(...getPdfOrigenColor(raw.origen));
+                orgLines.forEach(l => {
+                  doc.text(l, centerX, y, { align: 'center' });
+                  y += lineStep;
+                });
+              }
+            } else if (raw.doc !== undefined) { // Documento / Cta Contable
               doc.setFont("helvetica", "bold");
               doc.setFontSize(7.5);
               const docLines = doc.splitTextToSize(raw.doc, availWidth);
@@ -7758,7 +7871,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 doc.text(l, centerX, y, { align: 'center' });
                 y += lineStep;
               });
-            } else if (data.column.index === 3 && raw && raw.sucursal !== undefined) { // Ubicación / Financiado
+            } else if (raw.sucursal !== undefined) { // Ubicación / Financiado
               doc.setFont("helvetica", "normal");
               doc.setFontSize(7.5);
               const sucLines = doc.splitTextToSize(raw.sucursal.toUpperCase(), availWidth);
@@ -7793,34 +7906,63 @@ document.addEventListener('DOMContentLoaded', () => {
                   y += lineStep;
                 });
               }
-            } else if (data.column.index === 4 && raw && raw.denom !== undefined) { // Denominación / Categoría
+            } else if (raw.denom !== undefined) { // Denominación / Categoría
               doc.setFont("helvetica", "bold");
-              doc.setFontSize(7.5);
+              doc.setFontSize(7.4);
               const denomLines = doc.splitTextToSize((raw.denom || '').toUpperCase(), availWidth);
 
               doc.setFont("helvetica", "italic");
-              doc.setFontSize(6.5);
+              doc.setFontSize(6.1);
               const catLines = doc.splitTextToSize((raw.cat || '—').toUpperCase(), availWidth);
 
               const totalCount = denomLines.length + catLines.length;
               let y = cell.y + (cell.height - (totalCount - 1) * lineStep) / 2 + 0.8;
 
               doc.setFont("helvetica", "bold");
-              doc.setFontSize(7.5);
-              doc.setTextColor(30, 41, 59);
+              doc.setFontSize(7.4);
+              doc.setTextColor(15, 23, 42);
               denomLines.forEach(l => {
                 doc.text(l, x, y);
                 y += lineStep;
               });
 
               doc.setFont("helvetica", "italic");
-              doc.setFontSize(6.5);
-              doc.setTextColor(0, 176, 240);
+              doc.setFontSize(6.1);
+              doc.setTextColor(100, 116, 139); // Gris cursiva para diferenciar Categoría
               catLines.forEach(l => {
                 doc.text(l, x, y);
                 y += lineStep;
               });
-            } else if (data.column.index === 9 && raw && raw.resp !== undefined) { // Responsable / Puesto
+            } else if (raw.valorActivo !== undefined) { // Valor del Activo arriba + Valor Residual abajo
+              doc.setFont("helvetica", "bold");
+              doc.setFontSize(7.2);
+              const actLines = doc.splitTextToSize(String(raw.valorActivo || 'S/. 0.00'), availWidth);
+
+              doc.setFont("helvetica", "italic");
+              doc.setFontSize(6.0);
+              const resLines = raw.valorResidual ? doc.splitTextToSize(`V. Res.: ${raw.valorResidual}`, availWidth) : [];
+
+              const totalCount = actLines.length + resLines.length;
+              let y = cell.y + (cell.height - (totalCount - 1) * lineStep) / 2 + 0.8;
+
+              doc.setFont("helvetica", "bold");
+              doc.setFontSize(7.2);
+              doc.setTextColor(15, 23, 42);
+              actLines.forEach(l => {
+                doc.text(l, rightEdge, y, { align: 'right' });
+                y += lineStep;
+              });
+
+              if (resLines.length > 0) {
+                doc.setFont("helvetica", "italic");
+                doc.setFontSize(6.0);
+                doc.setTextColor(100, 116, 139);
+                resLines.forEach(l => {
+                  doc.text(l, rightEdge, y, { align: 'right' });
+                  y += lineStep;
+                });
+              }
+            } else if (raw.resp !== undefined) { // Responsable / Puesto
               doc.setFont("helvetica", "bold");
               doc.setFontSize(7);
               const respLines = doc.splitTextToSize((raw.resp || 'Sin Asignar').toUpperCase(), availWidth);
