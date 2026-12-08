@@ -840,6 +840,7 @@
       const aSel = activeSet.has(a);
       const bSel = activeSet.has(b);
       if (aSel !== bSel) return aSel ? -1 : 1;
+      if (colKey === "estado") return compareEstado(a, b);
       return a.localeCompare(b, "es", { numeric: true, sensitivity: "base" });
     });
 
@@ -1043,7 +1044,16 @@
     pop.querySelector("#ecf-apply").addEventListener("click", applyAndClose);
   }
 
-  function buildDynamicSelect(selectEl, items, getValue, allLabel, emptyLabel, currentVal) {
+  function compareEstado(a, b) {
+    const idxA = ESTADOS_INVENTARIO.indexOf(normText(a));
+    const idxB = ESTADOS_INVENTARIO.indexOf(normText(b));
+    if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+    if (idxA !== -1) return -1;
+    if (idxB !== -1) return 1;
+    return String(a).localeCompare(String(b), "es", { numeric: true, sensitivity: "base" });
+  }
+
+  function buildDynamicSelect(selectEl, items, getValue, allLabel, emptyLabel, currentVal, customSort = null) {
     const counts = new Map();
     let emptyCount = 0;
 
@@ -1074,7 +1084,7 @@
     }
 
     const sorted = Array.from(counts.values()).sort((a, b) =>
-      a.label.localeCompare(b.label, "es", { numeric: true, sensitivity: "base" })
+      customSort ? customSort(a.label, b.label) : a.label.localeCompare(b.label, "es", { numeric: true, sensitivity: "base" })
     );
 
     const opts = [`<option value="">${escapeHtml(allLabel)} (${items.length})</option>`]
@@ -1116,7 +1126,7 @@
       state.filterPuesto
     );
 
-    // 3. Estado real en la tabla filtrada
+    // 3. Estado real en la tabla filtrada (orden fijo: BUENO, REGULAR, MALO, PARA BAJA, BAJA, FALTANTE)
     const estadoItems = filterItemsExcluding({ estado: true });
     state.filterEstado = buildDynamicSelect(
       document.getElementById("filterEstado"),
@@ -1124,7 +1134,8 @@
       (it) => it.estado_activo,
       "Todos los Estados",
       "(Sin Estado)",
-      state.filterEstado
+      state.filterEstado,
+      compareEstado
     );
 
     // 4. Píldoras rápidas con conteos reales de la vista actual
