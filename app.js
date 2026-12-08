@@ -7259,15 +7259,14 @@ document.addEventListener('DOMContentLoaded', () => {
         headers = [
           [
             "N°",
-            "Código / Origen",
-            "Documento\nCta Contable",
+            "Cód. Patrimonial\nOrigen / Doc",
             "Fecha Ingreso",
             "Sucursal\nFinanciado",
-            "Denominación del Activo\nCategoría del Activo",
+            "Denominación del Activo\nCategoría",
             "Características\nEspecificaciones",
             "Estado",
-            "Valor Activo\nValor Residual",
-            "Responsable\nPuesto"
+            "Valor Libros\nValor Residual",
+            "Responsable\nUnidad / Puesto"
           ]
         ];
         const getTipoOrigenPublic = (v) => {
@@ -7280,16 +7279,14 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         data = currentFilteredData.map((item, idx) => {
           const tipoOrigen = getTipoOrigenPublic(item);
-          const codObj = {
-            content: `${item.cod_patrimonial || '—'}\n[${tipoOrigen}]`,
-            cod: item.cod_patrimonial || '—',
-            origen: tipoOrigen
-          };
           const docCode = item.n_doc ? (item.documento_tipo === 'COMPRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'OBRA' ? `OC-${item.n_doc}` : `INC-${item.n_doc}`) : '—';
-          const docObj = {
-            content: `${docCode}\n${item.cuenta_contable || '—'}`,
+          const ctaCode = item.cuenta_contable || '—';
+          const codObj = {
+            content: `${item.cod_patrimonial || '—'}\n[${tipoOrigen}]\n${[docCode, ctaCode].filter(v => v && v !== '—').join(' · ')}`,
+            cod: item.cod_patrimonial || '—',
+            origen: tipoOrigen,
             doc: docCode,
-            cta: item.cuenta_contable || '—'
+            cta: ctaCode
           };
 
           const getFinanciadoText = (v) => {
@@ -7351,11 +7348,7 @@ document.addEventListener('DOMContentLoaded', () => {
             especsFormatted = lines.join('\n');
           }
 
-          const catLabel = item.categoria
-            ? (item.subcategoria && item.subcategoria.toUpperCase() !== item.categoria.toUpperCase()
-              ? `${item.categoria} · ${item.subcategoria}`
-              : item.categoria)
-            : (item.subcategoria || '—');
+          const catLabel = item.categoria || '—';
 
           const denomObj = {
             content: `${(item.denominacion || '').toUpperCase()}\n${catLabel.toUpperCase()}`,
@@ -7371,16 +7364,16 @@ document.addEventListener('DOMContentLoaded', () => {
             valorResidual: valResidual
           };
 
+          const unidadPuestoText = formatUnidadPuesto(item);
           const respObj = {
-            content: `${item.responsable || 'Sin Asignar'}${formatUnidadPuesto(item) ? `\n${formatUnidadPuesto(item)}` : ''}`,
+            content: `${item.responsable || 'Sin Asignar'}${unidadPuestoText ? `\n${unidadPuestoText}` : ''}`,
             resp: item.responsable || 'Sin Asignar',
-            puesto: formatUnidadPuesto(item)
+            puesto: unidadPuestoText
           };
 
           return [
             String(idx + 1),
             codObj,
-            docObj,
             formatDate(item.fecha_alta_factura || item.fecha_registro_contable),
             ubiObj,
             denomObj,
@@ -7395,22 +7388,21 @@ document.addEventListener('DOMContentLoaded', () => {
         foot = [[
           "",
           `TOTAL: ${currentFilteredData.length}`,
-          "", "", "", "", "",
+          "", "", "", "",
           "TOTALES",
           `S/. ${formatMoney(sumLibros)}\nV. Res.: S/. ${formatMoney(sumResidual)}`,
           ""
         ]];
         columnStyles = {
           0: { cellWidth: 8, fontStyle: 'bold', halign: 'center' },
-          1: { cellWidth: 24, fontStyle: 'bold', halign: 'center' },
-          2: { cellWidth: 21, fontStyle: 'bold', halign: 'center' },
-          3: { cellWidth: 17, halign: 'center' },
-          4: { cellWidth: 27, halign: 'center' },
-          5: { cellWidth: 45 },
-          6: { cellWidth: 48 },
-          7: { cellWidth: 16, halign: 'center', fontStyle: 'bold' },
-          8: { cellWidth: 30, halign: 'right' },
-          9: { cellWidth: 41 }
+          1: { cellWidth: 26, fontStyle: 'bold', halign: 'center' },
+          2: { cellWidth: 17, halign: 'center' },
+          3: { cellWidth: 27, halign: 'center' },
+          4: { cellWidth: 47 },
+          5: { cellWidth: 51 },
+          6: { cellWidth: 17, halign: 'center', fontStyle: 'bold' },
+          7: { cellWidth: 34, halign: 'right' },
+          8: { cellWidth: 50 }
         };
       } else if (currentTab === 'vehiculos') {
         headers = [
@@ -7614,40 +7606,75 @@ document.addEventListener('DOMContentLoaded', () => {
       } else if (currentTab === 'inventario') {
         headers = [
           [
-            "Cód. Patrimonial",
-            "Origen / Doc",
-            "Denominación / Subcategoría",
+            "N°",
+            "Cód. Patrimonial\nOrigen / Doc",
+            "Denominación\nCategoría",
             "Características / Placa",
             "Sucursal",
             "Estado",
-            "Valor Libros",
-            "Responsable / Unidad Org."
+            "Valor Libros\nValor Residual",
+            "Responsable\nUnidad / Puesto"
           ]
         ];
-        data = currentFilteredData.map(item => {
+        data = currentFilteredData.map((item, idx) => {
           const cod = item.cod_patrimonial || '—';
-          const doc = item.n_doc ? (item.documento_tipo === 'COMPRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'OBRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'INCORPORACION' ? `INC-${item.n_doc}` : item.n_doc) : '—';
-          const origenDoc = doc === item.tipo_origen ? `${item.tipo_origen || 'ACTIVO'}` : `${item.tipo_origen || 'ACTIVO'}\n${doc}`;
-          const denom = `${item.denominacion || '—'}\n[${item.subcategoria || item.categoria || '—'}]`;
+          const origen = item.tipo_origen || 'ACTIVO FIJO';
+          const doc = item.n_doc ? (item.documento_tipo === 'COMPRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'OBRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'INCORPORACION' ? `INC-${item.n_doc}` : item.n_doc) : '';
+          const codObj = {
+            content: `${cod}\n[${origen}]${doc && doc !== origen ? `\n${doc}` : ''}`,
+            cod,
+            origen,
+            doc: doc && doc !== origen ? doc : ''
+          };
+          const catLabel = item.categoria || '—';
+          const denomObj = {
+            content: `${item.denominacion || '—'}\n${catLabel}`,
+            denom: item.denominacion || '—',
+            cat: catLabel
+          };
           const especs = `${item.placa ? `Placa: ${item.placa}\n` : ''}Marca: ${item.marca || 'S/M'}\nModelo: ${item.modelo || 'S/M'}\nSerie: ${item.numero_serie || 'S/S'}${item.color ? `\nCol: ${item.color}` : ''}`;
-          const ubi = `${item.sucursal || '—'}${item.localidad ? `\n(${item.localidad})` : ''}`;
+          const ubiObj = {
+            content: `${item.sucursal || '—'}${item.localidad ? `\n(${item.localidad})` : ''}`,
+            sucursal: item.sucursal || '—',
+            localidad: (item.localidad && item.localidad.trim().toUpperCase() !== (item.sucursal || '').trim().toUpperCase()) ? item.localidad.trim() : ''
+          };
           const estado = item.estado_activo || '—';
-          const valLibros = `S/. ${formatMoney(item.valor_en_libros || 0)}`;
+          const valLibrosStr = `S/. ${formatMoney(item.valor_en_libros || 0)}`;
+          const valResidualStr = `S/. ${formatMoney(item.valor_residual ?? getNetValue(item))}`;
+          const valorObj = {
+            content: `${valLibrosStr}\nV. Res.: ${valResidualStr}`,
+            valorActivo: valLibrosStr,
+            valorResidual: valResidualStr
+          };
           const unidadTxt = formatUnidadPuesto(item);
-          const resp = `${item.responsable || 'Sin Asignar'}${unidadTxt ? `\n(${unidadTxt})` : ''}`;
+          const respObj = {
+            content: `${item.responsable || 'Sin Asignar'}${unidadTxt ? `\n${unidadTxt}` : ''}`,
+            resp: item.responsable || 'Sin Asignar',
+            puesto: unidadTxt
+          };
 
-          return [cod, origenDoc, denom, especs, ubi, estado, valLibros, resp];
+          return [String(idx + 1), codObj, denomObj, especs, ubiObj, estado, valorObj, respObj];
         });
+        const sumInvLibros = currentFilteredData.reduce((acc, item) => acc + (Number(item.valor_en_libros) || 0), 0);
+        const sumInvResidual = currentFilteredData.reduce((acc, item) => acc + (Number(item.valor_residual ?? getNetValue(item)) || 0), 0);
+        foot = [[
+          "",
+          `TOTAL: ${currentFilteredData.length}`,
+          "", "", "",
+          "TOTALES",
+          `S/. ${formatMoney(sumInvLibros)}\nV. Res.: S/. ${formatMoney(sumInvResidual)}`,
+          ""
+        ]];
 
         columnStyles = {
-          0: { cellWidth: 26, fontStyle: 'bold', halign: 'center' },
-          1: { cellWidth: 26, halign: 'center' },
-          2: { cellWidth: 50 },
-          3: { cellWidth: 48 },
-          4: { cellWidth: 28, halign: 'center' },
-          5: { cellWidth: 22, halign: 'center', fontStyle: 'bold' },
-          6: { cellWidth: 24, halign: 'right' },
-          7: { cellWidth: 46 }
+          0: { cellWidth: 8, fontStyle: 'bold', halign: 'center' },
+          1: { cellWidth: 28, fontStyle: 'bold', halign: 'center' },
+          2: { cellWidth: 52 },
+          3: { cellWidth: 54 },
+          4: { cellWidth: 29, halign: 'center' },
+          5: { cellWidth: 19, halign: 'center', fontStyle: 'bold' },
+          6: { cellWidth: 34, halign: 'right' },
+          7: { cellWidth: 53 }
         };
       } else if (currentTab === 'terceros') {
         headers = [
@@ -7771,7 +7798,7 @@ document.addEventListener('DOMContentLoaded', () => {
         pageBreak: 'auto',
         rowPageBreak: 'avoid',
         styles: { fontSize: 7.0, cellPadding: 1.8, valign: 'middle', lineColor: [203, 213, 225], lineWidth: 0.2, textColor: [15, 23, 42] },
-        headStyles: { fillColor: [0, 80, 157], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 7.2, halign: 'center', valign: 'middle' },
+        headStyles: { fillColor: [0, 176, 240], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 7.2, halign: 'center', valign: 'middle' },
         alternateRowStyles: { fillColor: [248, 250, 252] },
         columnStyles: columnStyles,
         margin: { top: 28, left: 10, right: 10, bottom: 42 },
@@ -7787,7 +7814,7 @@ document.addEventListener('DOMContentLoaded', () => {
         willDrawCell: function (data) {
           if (
             data.section === 'body' &&
-            (currentTab === 'activos' || currentTab === 'obras') &&
+            (currentTab === 'activos' || currentTab === 'obras' || currentTab === 'inventario') &&
             data.cell.raw &&
             typeof data.cell.raw === 'object' &&
             !Array.isArray(data.cell.raw) &&
@@ -7805,7 +7832,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         },
         didDrawCell: function (data) {
-          if (data.section === 'body' && (currentTab === 'activos' || currentTab === 'obras') && data.cell.customRaw) {
+          if (data.section === 'body' && (currentTab === 'activos' || currentTab === 'obras' || currentTab === 'inventario') && data.cell.customRaw) {
             const cell = data.cell;
             const raw = cell.customRaw;
             const x = cell.x + cell.padding('left');
@@ -7814,7 +7841,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const availWidth = cell.width - cell.padding('left') - cell.padding('right');
             const lineStep = 3.1;
 
-            if (raw.cod !== undefined) { // Código / Origen con color por tipo
+            if (raw.cod !== undefined) { // Cód. Patrimonial / Origen / Doc con jerarquía UX
               doc.setFont("helvetica", "bold");
               doc.setFontSize(7.4);
               const codLines = doc.splitTextToSize(String(raw.cod || '—'), availWidth);
@@ -7824,7 +7851,12 @@ document.addEventListener('DOMContentLoaded', () => {
               const orgText = raw.origen ? `[${String(raw.origen).toUpperCase()}]` : '';
               const orgLines = orgText ? doc.splitTextToSize(orgText, availWidth) : [];
 
-              const totalCount = codLines.length + orgLines.length;
+              doc.setFont("helvetica", "italic");
+              doc.setFontSize(5.9);
+              const docStr = [raw.doc, raw.cta].filter(v => v && v !== '—').join(' · ');
+              const docMetaLines = docStr ? doc.splitTextToSize(docStr, availWidth) : [];
+
+              const totalCount = codLines.length + orgLines.length + docMetaLines.length;
               let y = cell.y + (cell.height - (totalCount - 1) * lineStep) / 2 + 0.8;
 
               doc.setFont("helvetica", "bold");
@@ -7840,6 +7872,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 doc.setFontSize(6.0);
                 doc.setTextColor(...getPdfOrigenColor(raw.origen));
                 orgLines.forEach(l => {
+                  doc.text(l, centerX, y, { align: 'center' });
+                  y += lineStep;
+                });
+              }
+
+              if (docMetaLines.length > 0) {
+                doc.setFont("helvetica", "italic");
+                doc.setFontSize(5.9);
+                doc.setTextColor(100, 116, 139);
+                docMetaLines.forEach(l => {
                   doc.text(l, centerX, y, { align: 'center' });
                   y += lineStep;
                 });
