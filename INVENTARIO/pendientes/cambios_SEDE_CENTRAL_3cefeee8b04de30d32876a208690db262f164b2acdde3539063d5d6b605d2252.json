@@ -1,0 +1,384 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-08T17:25:18.313Z",
+  "sucursal_origen_paquete": "SEDE CENTRAL",
+  "total_cambios": 21,
+  "total_modificaciones": 19,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 2,
+  "cambios": [
+    {
+      "uid": "ACTIVO:500013001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500013001",
+      "puesto_id": 34,
+      "puesto": "GERENTE GENERAL",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-08T17:14:41.066Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051058",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051058",
+      "puesto_id": 72,
+      "puesto": "JEFE DE RRHH",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-08T17:15:36.708Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051051",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051051",
+      "puesto_id": 72,
+      "puesto": "JEFE DE RRHH",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-08T17:15:40.738Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011234",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011234",
+      "puesto_id": 72,
+      "puesto": "JEFE DE RRHH",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-08T17:15:45.195Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031173",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031173",
+      "puesto_id": 70,
+      "puesto": "ASISTENTE DE RRHH 1",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-08T17:16:07.579Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013055",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013055",
+      "puesto_id": 70,
+      "puesto": "ASISTENTE DE RRHH 1",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-08T17:16:09.010Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011224",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011224",
+      "puesto_id": 70,
+      "puesto": "ASISTENTE DE RRHH 1",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-08T17:16:10.402Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630013056",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630013056",
+      "puesto_id": 70,
+      "puesto": "ASISTENTE DE RRHH 1",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-08T17:16:12.314Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620011018",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620011018",
+      "cod_personal": "F012",
+      "responsable": "FREYRE SEDANO SHIRLEY GIULIANA",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "B001",
+        "responsable": "BAUTISTA NAVARRO ELVIS MARCELINO"
+      },
+      "updated_at": "2026-12-08T17:16:41.247Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5994",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5994,
+      "cod_patrimonial": "620041057",
+      "unidad": "RRHH",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "GERENCIA GENERAL",
+        "puesto_id": 32,
+        "puesto": "EXTERIORES"
+      },
+      "updated_at": "2026-12-08T17:18:53.179Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5993",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5993,
+      "cod_patrimonial": "620041058",
+      "unidad": "RRHH",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "GERENCIA GENERAL",
+        "puesto_id": 32,
+        "puesto": "EXTERIORES"
+      },
+      "updated_at": "2026-12-08T17:18:55.955Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5995",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5995,
+      "cod_patrimonial": "620041059",
+      "unidad": "RRHH",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "GERENCIA GENERAL",
+        "puesto_id": 32,
+        "puesto": "EXTERIORES"
+      },
+      "updated_at": "2026-12-08T17:19:14.659Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5996",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5996,
+      "cod_patrimonial": "620041060",
+      "unidad": "RRHH",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "GERENCIA GENERAL",
+        "puesto_id": 32,
+        "puesto": "EXTERIORES"
+      },
+      "updated_at": "2026-12-08T17:19:18.155Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031178",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031178",
+      "puesto_id": 36,
+      "puesto": "INTERIORES",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 34,
+        "puesto": "GERENTE GENERAL"
+      },
+      "updated_at": "2026-12-08T17:19:40.571Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031171",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031171",
+      "puesto_id": 36,
+      "puesto": "INTERIORES",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 34,
+        "puesto": "GERENTE GENERAL"
+      },
+      "updated_at": "2026-12-08T17:19:42.538Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031169",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031169",
+      "puesto_id": 36,
+      "puesto": "INTERIORES",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 34,
+        "puesto": "GERENTE GENERAL"
+      },
+      "updated_at": "2026-12-08T17:19:44.747Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031172",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031172",
+      "puesto_id": 36,
+      "puesto": "INTERIORES",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 34,
+        "puesto": "GERENTE GENERAL"
+      },
+      "updated_at": "2026-12-08T17:19:47.395Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031170",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031170",
+      "puesto_id": 36,
+      "puesto": "INTERIORES",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 34,
+        "puesto": "GERENTE GENERAL"
+      },
+      "updated_at": "2026-12-08T17:19:49.995Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6413",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6413,
+      "cod_patrimonial": "SOB-335-0044",
+      "observaciones_inventario": "USO PARA APOYO O SOPORTE",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-08T17:21:16.725Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6255",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6255,
+      "cod_patrimonial": "SOB-335-0006",
+      "denominacion": "VENTILADOR",
+      "deleted_at": "2026-12-08T17:24:55.665Z"
+    },
+    {
+      "uid": "REG:6256",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6256,
+      "cod_patrimonial": "SOB-335-0007",
+      "denominacion": "VENTILADOR",
+      "deleted_at": "2026-12-08T17:24:57.969Z"
+    }
+  ]
+}
