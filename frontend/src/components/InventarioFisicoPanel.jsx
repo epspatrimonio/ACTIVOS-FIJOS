@@ -894,46 +894,111 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
       return;
     }
     const headers = [[
-      "Cód. Patrimonial",
-      "Origen / Doc",
-      "Denominación / Subcategoría",
+      "N°",
+      "Cód. Patrimonial\nOrigen / Doc",
+      "Denominación\nCategoría",
       "Características / Placa",
       "Sucursal",
       "Estado",
-      "Valor Libros",
-      "Responsable / Unidad Org."
+      "Valor Libros\nValor Residual",
+      "Responsable\nUnidad / Puesto"
     ]];
 
-    const tableRows = filteredAndSortedItems.map(item => {
+    const tableRows = filteredAndSortedItems.map((item, idx) => {
       const cod = item.cod_patrimonial || '—';
-      const doc = item.n_doc ? (item.documento_tipo === 'COMPRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'OBRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'INCORPORACION' ? `INC-${item.n_doc}` : item.n_doc) : (item.tipo_origen || '—');
-      const origenDoc = doc === item.tipo_origen ? `${item.tipo_origen || 'ACTIVO'}` : `${item.tipo_origen || 'ACTIVO'}\n${doc}`;
-      const denom = `${item.denominacion || '—'}\n[${item.subcategoria || item.categoria || '—'}]`;
-      const especs = `${item.placa ? `Placa: ${item.placa}\n` : ''}Marca: ${item.marca || 'S/M'}\nModelo: ${item.modelo || 'S/M'}\nSerie: ${item.numero_serie || 'S/S'}${item.color ? `\nCol: ${item.color}` : ''}`;
-      const ubi = `${item.sucursal || '—'}${item.localidad ? `\n(${item.localidad})` : ''}`;
-      const estado = item.estado_activo || '—';
-      const valLibros = `S/. ${formatCurrency(item.valor_en_libros || 0)}`;
-      const unidadTxt = formatUnidadPuesto(item);
-      const resp = `${responsableVisible(item)}${custodioObra(item) ? `\nCustodio: ${custodioObra(item)}` : ''}${unidadTxt ? `\n(${unidadTxt})` : ''}`;
+      const origen = item.tipo_origen || 'ACTIVO FIJO';
+      const doc = item.n_doc
+        ? (item.documento_tipo === 'COMPRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'OBRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'INCORPORACION' ? `INC-${item.n_doc}` : item.n_doc)
+        : '';
+      const codObj = {
+        content: `${cod}\n[${origen}]${doc && doc !== origen ? `\n${doc}` : ''}`,
+        cod,
+        origen,
+        doc: doc && doc !== origen ? doc : ''
+      };
 
-      return [cod, origenDoc, denom, especs, ubi, estado, valLibros, resp];
+      const catLabel = item.categoria || '—';
+      const denomObj = {
+        content: `${item.denominacion || '—'}\n${catLabel}`,
+        denom: item.denominacion || '—',
+        cat: catLabel
+      };
+
+      const especs = `${item.placa ? `Placa: ${item.placa}\n` : ''}Marca: ${item.marca || 'S/M'}\nModelo: ${item.modelo || 'S/M'}\nSerie: ${item.numero_serie || 'S/S'}${item.color ? `\nCol: ${item.color}` : ''}`;
+
+      const ubiObj = {
+        content: `${item.sucursal || '—'}${item.localidad ? `\n(${item.localidad})` : ''}`,
+        sucursal: item.sucursal || '—',
+        localidad: (item.localidad && item.localidad.trim().toUpperCase() !== (item.sucursal || '').trim().toUpperCase()) ? item.localidad.trim() : ''
+      };
+
+      const estado = item.estado_activo || '—';
+      const valLibrosNum = Number(item.valor_en_libros) || 0;
+      const valResidualNum = item.valor_residual !== undefined && item.valor_residual !== null
+        ? Number(item.valor_residual) || 0
+        : (item.valor_neto !== undefined && item.valor_neto !== null
+          ? Number(item.valor_neto) || 0
+          : Math.max(0, valLibrosNum - (Number(item.depreciacion_acumulada) || 0)));
+
+      const valLibrosStr = `S/. ${formatCurrency(valLibrosNum)}`;
+      const valResidualStr = `S/. ${formatCurrency(valResidualNum)}`;
+      const valorObj = {
+        content: `${valLibrosStr}\nV. Res.: ${valResidualStr}`,
+        valorActivo: valLibrosStr,
+        valorResidual: valResidualStr
+      };
+
+      const unidadTxt = formatUnidadPuesto(item);
+      const respObj = {
+        content: `${responsableVisible(item)}${custodioObra(item) ? `\nCustodio: ${custodioObra(item)}` : ''}${unidadTxt ? `\n${unidadTxt}` : ''}`,
+        resp: `${responsableVisible(item)}${custodioObra(item) ? ` (Cust.: ${custodioObra(item)})` : ''}`,
+        puesto: unidadTxt
+      };
+
+      return [String(idx + 1), codObj, denomObj, especs, ubiObj, estado, valorObj, respObj];
     });
 
+    const sumLibros = filteredAndSortedItems.reduce((a, it) => a + (Number(it.valor_en_libros) || 0), 0);
+    const sumResidual = filteredAndSortedItems.reduce((a, it) => {
+      const vl = Number(it.valor_en_libros) || 0;
+      const vr = it.valor_residual !== undefined && it.valor_residual !== null
+        ? Number(it.valor_residual) || 0
+        : (it.valor_neto !== undefined && it.valor_neto !== null
+          ? Number(it.valor_neto) || 0
+          : Math.max(0, vl - (Number(it.depreciacion_acumulada) || 0)));
+      return a + vr;
+    }, 0);
+
     const columnStyles = {
-      0: { cellWidth: 26, fontStyle: 'bold', halign: 'center' },
-      1: { cellWidth: 26, halign: 'center' },
-      2: { cellWidth: 50 },
-      3: { cellWidth: 48 },
-      4: { cellWidth: 28, halign: 'center' },
-      5: { cellWidth: 22, halign: 'center', fontStyle: 'bold' },
-      6: { cellWidth: 24, halign: 'right' },
-      7: { cellWidth: 46 }
+      0: { cellWidth: 8, fontStyle: 'bold', halign: 'center' },
+      1: { cellWidth: 28, fontStyle: 'bold', halign: 'center' },
+      2: { cellWidth: 52 },
+      3: { cellWidth: 54 },
+      4: { cellWidth: 29, halign: 'center' },
+      5: { cellWidth: 19, halign: 'center', fontStyle: 'bold' },
+      6: { cellWidth: 34, halign: 'right' },
+      7: { cellWidth: 53 }
     };
+
+    const foot = [[
+      "",
+      `TOTAL: ${filteredAndSortedItems.length}`,
+      "",
+      "",
+      "",
+      "TOTALES",
+      `S/. ${formatCurrency(sumLibros)}\nV. Res.: S/. ${formatCurrency(sumResidual)}`,
+      ""
+    ]];
+
+    const sucursalNombre = filtroSucursal
+      ? (sucursales.find(s => String(s.value) === String(filtroSucursal))?.label || filteredAndSortedItems[0]?.sucursal || filtroSucursal)
+      : null;
 
     const activeFiltersList = [];
     if (currentTab !== 'ALL') activeFiltersList.push(`TIPO: ${currentTab}`);
     if (filtroLocalidad) activeFiltersList.push(`LOCALIDAD: ${filtroLocalidad}`);
-    if (filtroSucursal) activeFiltersList.push(`SUCURSAL: ${filtroSucursal}`);
+    if (sucursalNombre) activeFiltersList.push(`SUCURSAL: ${sucursalNombre}`);
     if (filtroAnio) activeFiltersList.push(`AÑO: ${filtroAnio}`);
     if (filtroMeses.length > 0 && filtroMeses.length < MESES.length) {
       const mLabels = filtroMeses.map(m => MESES.find(x => x.value === m)?.label.slice(0, 3) || m).join(', ');
@@ -947,10 +1012,11 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
       subtitle: `INVENTARIO GENERAL DE ACTIVOS Y BIENES${filterSuffix}`,
       headers: headers,
       data: tableRows,
+      foot: foot,
       columnStyles: columnStyles,
       filename: `Reporte_Inventario_General${fileSuffix}_${new Date().toISOString().split('T')[0]}.pdf`,
       orientation: "landscape",
-      sucursalFilter: filtroLocalidad || filtroSucursal || null
+      sucursalFilter: filtroLocalidad || sucursalNombre || null
     });
   };
 
