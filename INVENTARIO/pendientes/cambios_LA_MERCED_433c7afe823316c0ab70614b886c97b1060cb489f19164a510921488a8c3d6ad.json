@@ -1,0 +1,1873 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-10T19:58:50.799Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 96,
+  "total_modificaciones": 96,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "cambios": [
+    {
+      "uid": "ACTIVO:620031012",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620031012",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T16:09:02.603Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620031013",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620031013",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T16:12:01.162Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620031014",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620031014",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T16:12:20.722Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620031015",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620031015",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T16:12:45.234Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620031016",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620031016",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T16:13:07.266Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6009",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6009,
+      "cod_patrimonial": "620061008",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "estado_activo",
+        "observaciones_inventario",
+        "verificado"
+      ],
+      "valores_base": {
+        "cod_personal": "S005",
+        "responsable": "SANCHEZ CONTRERAS FLORENTINO",
+        "estado_activo": "MALO",
+        "observaciones_inventario": "",
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T16:26:52.184Z",
+      "estado_activo": "PARA BAJA",
+      "observaciones_inventario": "IRREPARABLE",
+      "verificado": true,
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300081003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300081003",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-10T16:26:17.143Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300081004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300081004",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-10T16:26:08.679Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300081005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300081005",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-10T16:26:10.763Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620021002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620021002",
+      "observaciones_inventario": "CALIDAD",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "PTAP",
+        "puesto_id": 27,
+        "puesto": "LABORATORIO"
+      },
+      "updated_at": "2026-12-10T16:15:55.275Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6008",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6008,
+      "cod_patrimonial": "620031006",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "verificado"
+      ],
+      "valores_base": {
+        "cod_personal": "S005",
+        "responsable": "SANCHEZ CONTRERAS FLORENTINO",
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T16:22:29.019Z",
+      "verificado": true,
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6010",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6010,
+      "cod_patrimonial": "620031007",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "verificado"
+      ],
+      "valores_base": {
+        "cod_personal": "S005",
+        "responsable": "SANCHEZ CONTRERAS FLORENTINO",
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T16:23:36.731Z",
+      "verificado": true,
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6004",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6004,
+      "cod_patrimonial": "620031011",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "verificado"
+      ],
+      "valores_base": {
+        "cod_personal": "S005",
+        "responsable": "SANCHEZ CONTRERAS FLORENTINO",
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T16:23:08.506Z",
+      "verificado": true,
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300081001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300081001",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-10T16:26:52.047Z",
+      "observaciones_inventario": "REVISAR",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300081002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300081002",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-10T16:26:20.404Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6479",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6479,
+      "cod_patrimonial": "SOB-333-0001",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "S005",
+        "responsable": "SANCHEZ CONTRERAS FLORENTINO"
+      },
+      "updated_at": "2026-12-10T16:29:41.619Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6001",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6001,
+      "cod_patrimonial": "320011010",
+      "unidad": "PTA BOMBEO",
+      "puesto_id": 95,
+      "puesto": "PTA BOMBEO",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "verificado"
+      ],
+      "valores_base": {
+        "unidad": "PTAP",
+        "puesto_id": 13,
+        "puesto": "CTO BOMBAS",
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T17:48:40.819Z",
+      "verificado": true,
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5999",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5999,
+      "cod_patrimonial": "310011010",
+      "unidad": "PTA BOMBEO",
+      "puesto_id": 95,
+      "puesto": "PTA BOMBEO",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "PTAP",
+        "puesto_id": 13,
+        "puesto": "CTO BOMBAS"
+      },
+      "updated_at": "2026-12-10T16:30:56.500Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6000",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6000,
+      "cod_patrimonial": "310011007",
+      "unidad": "PTA BOMBEO",
+      "puesto_id": 95,
+      "puesto": "PTA BOMBEO",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "PTAP",
+        "puesto_id": 13,
+        "puesto": "CTO BOMBAS"
+      },
+      "updated_at": "2026-12-10T16:31:09.676Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310041007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310041007",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 97,
+      "puesto": "ALMACÉN MAQUINARIAS",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "verificado"
+      ],
+      "valores_base": {
+        "unidad": "PTAP",
+        "puesto_id": 13,
+        "puesto": "CTO BOMBAS",
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T17:30:59.604Z",
+      "verificado": true,
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041061",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041061",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 97,
+      "puesto": "ALMACÉN MAQUINARIAS",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "verificado"
+      ],
+      "valores_base": {
+        "unidad": "PTAP",
+        "puesto_id": 13,
+        "puesto": "CTO BOMBAS",
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T17:31:02.396Z",
+      "verificado": true,
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031011",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031011",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 97,
+      "puesto": "ALMACÉN MAQUINARIAS",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "PTAP",
+        "puesto_id": 13,
+        "puesto": "CTO BOMBAS"
+      },
+      "updated_at": "2026-12-10T17:31:04.461Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031005",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 97,
+      "puesto": "ALMACÉN MAQUINARIAS",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "PTAP",
+        "puesto_id": 13,
+        "puesto": "CTO BOMBAS"
+      },
+      "updated_at": "2026-12-10T17:31:08.468Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6003",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6003,
+      "cod_patrimonial": "620041040",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "S005",
+        "responsable": "SANCHEZ CONTRERAS FLORENTINO"
+      },
+      "updated_at": "2026-12-10T16:32:57.197Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300031003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300031003",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "PTAP",
+        "puesto_id": 13,
+        "puesto": "CTO BOMBAS"
+      },
+      "updated_at": "2026-12-10T16:33:39.692Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300031001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300031001",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "PTAP",
+        "puesto_id": 13,
+        "puesto": "CTO BOMBAS"
+      },
+      "updated_at": "2026-12-10T16:33:41.709Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041071",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041071",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "R045",
+        "responsable": "RAMIREZ PASSUNI ERICK HANS"
+      },
+      "updated_at": "2026-12-10T16:40:32.761Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6002",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6002,
+      "cod_patrimonial": "320011003",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "S005",
+        "responsable": "SANCHEZ CONTRERAS FLORENTINO"
+      },
+      "updated_at": "2026-12-10T16:40:34.356Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6005",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6005,
+      "cod_patrimonial": "620041039",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "S005",
+        "responsable": "SANCHEZ CONTRERAS FLORENTINO"
+      },
+      "updated_at": "2026-12-10T16:40:44.452Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300071001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300071001",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-10T16:40:55.741Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300071005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300071005",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-10T16:41:00.156Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300071006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300071006",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-10T16:41:02.057Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:320011035",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "320011035",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-10T16:41:05.013Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300071007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300071007",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-10T16:41:08.564Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310051010",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310051010",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "R045",
+        "responsable": "RAMIREZ PASSUNI ERICK HANS"
+      },
+      "updated_at": "2026-12-10T16:41:34.589Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310051011",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310051011",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "R045",
+        "responsable": "RAMIREZ PASSUNI ERICK HANS"
+      },
+      "updated_at": "2026-12-10T16:41:40.013Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6480",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6480,
+      "cod_patrimonial": "SOB-333-0002",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "S005",
+        "responsable": "SANCHEZ CONTRERAS FLORENTINO"
+      },
+      "updated_at": "2026-12-10T16:41:44.228Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6007",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6007,
+      "cod_patrimonial": "620041053",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "estado_activo",
+        "marca",
+        "verificado"
+      ],
+      "valores_base": {
+        "cod_personal": "S005",
+        "responsable": "SANCHEZ CONTRERAS FLORENTINO",
+        "marca": "POIWER FORCE",
+        "verificado": false,
+        "estado_activo": "MALO"
+      },
+      "updated_at": "2026-12-10T17:41:00.405Z",
+      "marca": "POWER FORCE",
+      "verificado": true,
+      "estado_activo": "PARA BAJA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6006",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6006,
+      "cod_patrimonial": "310021000",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "cod_personal": "S005",
+        "responsable": "SANCHEZ CONTRERAS FLORENTINO",
+        "estado_activo": "MALO"
+      },
+      "updated_at": "2026-12-10T17:41:39.109Z",
+      "estado_activo": "PARA BAJA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300031002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300031002",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-10T16:42:18.004Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011012",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011012",
+      "unidad": "PTAP",
+      "puesto_id": 17,
+      "puesto": "CTO DOSIFICACIÓN",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-10T16:44:02.891Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011013",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011013",
+      "unidad": "PTAP",
+      "puesto_id": 17,
+      "puesto": "CTO DOSIFICACIÓN",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-10T16:44:04.188Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011014",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011014",
+      "unidad": "PTAP",
+      "puesto_id": 17,
+      "puesto": "CTO DOSIFICACIÓN",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-10T16:44:05.860Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041062",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041062",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T16:46:39.739Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041067",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041067",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T16:48:04.163Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101011",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101011",
+      "unidad": "UNIDAD OPERATIVA",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": ""
+      },
+      "updated_at": "2026-12-10T16:49:26.564Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101012",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101012",
+      "unidad": "UNIDAD OPERATIVA",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": ""
+      },
+      "updated_at": "2026-12-10T16:49:32.171Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101009",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101009",
+      "unidad": "UNIDAD OPERATIVA",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": ""
+      },
+      "updated_at": "2026-12-10T16:49:42.916Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101018",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101018",
+      "unidad": "UNIDAD OPERATIVA",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": ""
+      },
+      "updated_at": "2026-12-10T16:49:46.060Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101016",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101016",
+      "unidad": "UNIDAD OPERATIVA",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": ""
+      },
+      "updated_at": "2026-12-10T16:49:48.436Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6020",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6020,
+      "cod_patrimonial": "620041035",
+      "verificado": true,
+      "campos_modificados": [
+        "numero_serie",
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false,
+        "numero_serie": ""
+      },
+      "updated_at": "2026-12-10T17:36:24.635Z",
+      "numero_serie": "430043303",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041070",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041070",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T17:10:59.307Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6022",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6022,
+      "cod_patrimonial": "310041002",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T17:11:38.212Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6021",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6021,
+      "cod_patrimonial": "620041045",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T17:12:13.051Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6023",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6023,
+      "cod_patrimonial": "620041019",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T17:13:33.963Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041068",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041068",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T17:13:34.691Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6481",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6481,
+      "cod_patrimonial": "SOB-337-0012",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T17:13:35.419Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300071002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300071002",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-10T17:17:53.269Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300071004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300071004",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-10T17:17:59.909Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300071003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300071003",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-10T17:18:05.949Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6025",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6025,
+      "cod_patrimonial": "620041056",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T17:20:33.667Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6024",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6024,
+      "cod_patrimonial": "620041029",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "estado_activo",
+        "marca",
+        "modelo",
+        "color"
+      ],
+      "valores_base": {
+        "cod_personal": "C003",
+        "responsable": "CARDENAS RODRIGO VICTOR",
+        "modelo": "PRO7SE",
+        "color": "AZUL",
+        "marca": "KHOLLER",
+        "estado_activo": "REGULAR"
+      },
+      "updated_at": "2026-12-10T17:41:31.045Z",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "modelo": "",
+      "color": "",
+      "marca": "",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031003",
+      "cod_personal": "C003",
+      "responsable": "CARDENAS RODRIGO VICTOR",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "marca",
+        "modelo",
+        "color",
+        "verificado"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar",
+        "modelo": "",
+        "marca": "",
+        "color": "",
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T17:24:04.779Z",
+      "modelo": "PRO7SE",
+      "marca": "KHOLLER",
+      "color": "AZUL",
+      "verificado": true,
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041069",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041069",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T17:25:04.779Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031009",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031009",
+      "observaciones_inventario": "REVISAR",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-10T17:31:55.944Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031010",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031010",
+      "observaciones_inventario": "REVISAR",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-10T17:31:56.772Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031004",
+      "observaciones_inventario": "REVISAR",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-10T17:31:57.828Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6016",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6016,
+      "cod_patrimonial": "310041003",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto",
+        "verificado"
+      ],
+      "valores_base": {
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO",
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T17:45:47.524Z",
+      "puesto_id": 97,
+      "puesto": "ALMACÉN MAQUINARIAS",
+      "verificado": true,
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6014",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6014,
+      "cod_patrimonial": "320011026",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "MALO",
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-10T17:32:23.748Z",
+      "puesto_id": 97,
+      "puesto": "ALMACÉN MAQUINARIAS",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6015",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6015,
+      "cod_patrimonial": "620041038",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable",
+        "verificado"
+      ],
+      "valores_base": {
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO",
+        "verificado": false,
+        "cod_personal": "",
+        "responsable": "Sin asignar"
+      },
+      "updated_at": "2026-12-10T17:47:54.379Z",
+      "puesto_id": 97,
+      "puesto": "ALMACÉN MAQUINARIAS",
+      "verificado": true,
+      "cod_personal": "C003",
+      "responsable": "CARDENAS RODRIGO VICTOR",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310021007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310021007",
+      "marca": "BOSCH",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "marca",
+        "modelo",
+        "numero_serie",
+        "color"
+      ],
+      "valores_base": {
+        "marca": "",
+        "modelo": "",
+        "color": "",
+        "cod_personal": "",
+        "responsable": "Sin Asignar",
+        "numero_serie": ""
+      },
+      "updated_at": "2026-12-10T17:36:04.364Z",
+      "modelo": "GWS 700",
+      "color": "AZUL",
+      "cod_personal": "C003",
+      "responsable": "CARDENAS RODRIGO VICTOR",
+      "numero_serie": "43100346",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6028",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6028,
+      "cod_patrimonial": "620041047",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-10T17:37:17.276Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041064",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041064",
+      "marca": "DYNAMIC",
+      "campos_modificados": [
+        "marca"
+      ],
+      "valores_base": {
+        "marca": "HONDA"
+      },
+      "updated_at": "2026-12-10T17:38:44.972Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6012",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6012,
+      "cod_patrimonial": "620061030",
+      "verificado": true,
+      "campos_modificados": [
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable",
+        "estado_activo",
+        "observaciones_inventario",
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false,
+        "estado_activo": "MALO",
+        "observaciones_inventario": "DETERIORADO - PARA BAJA",
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO",
+        "cod_personal": "",
+        "responsable": "Sin asignar"
+      },
+      "updated_at": "2026-12-10T17:40:47.381Z",
+      "estado_activo": "PARA BAJA",
+      "observaciones_inventario": "",
+      "puesto_id": 97,
+      "puesto": "ALMACÉN MAQUINARIAS",
+      "cod_personal": "C003",
+      "responsable": "CARDENAS RODRIGO VICTOR",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031008",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031008",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-10T17:41:32.741Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6013",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6013,
+      "cod_patrimonial": "620041003",
+      "puesto_id": 97,
+      "puesto": "ALMACÉN MAQUINARIAS",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto",
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO",
+        "estado_activo": "MALO",
+        "observaciones_inventario": "DETERIORADO - PARA BAJA"
+      },
+      "updated_at": "2026-12-10T17:43:12.874Z",
+      "estado_activo": "PARA BAJA",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5998",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5998,
+      "cod_patrimonial": "620041046",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable",
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "MALO",
+        "puesto_id": 9,
+        "puesto": "INTERIORES",
+        "cod_personal": "R045",
+        "responsable": "RAMIREZ PASSUNI ERICK HANS",
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-10T17:44:43.890Z",
+      "puesto_id": 97,
+      "puesto": "ALMACÉN MAQUINARIAS",
+      "cod_personal": "C003",
+      "responsable": "CARDENAS RODRIGO VICTOR",
+      "observaciones_inventario": "ELIMINAR",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5997",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5997,
+      "cod_patrimonial": "620041021",
+      "puesto_id": 97,
+      "puesto": "ALMACÉN MAQUINARIAS",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "puesto_id": 9,
+        "puesto": "INTERIORES",
+        "cod_personal": "R045",
+        "responsable": "RAMIREZ PASSUNI ERICK HANS"
+      },
+      "updated_at": "2026-12-10T17:44:02.948Z",
+      "cod_personal": "C003",
+      "responsable": "CARDENAS RODRIGO VICTOR",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011020",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011020",
+      "cod_personal": "C003",
+      "responsable": "CARDENAS RODRIGO VICTOR",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "estado_activo",
+        "color"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar",
+        "estado_activo": "BUENO",
+        "color": ""
+      },
+      "updated_at": "2026-12-10T17:44:30.172Z",
+      "estado_activo": "MALO",
+      "color": "NARANJA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310041010",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310041010",
+      "marca": "STHILL",
+      "campos_modificados": [
+        "estado_activo",
+        "marca",
+        "modelo",
+        "color",
+        "verificado"
+      ],
+      "valores_base": {
+        "marca": "",
+        "modelo": "",
+        "color": "",
+        "verificado": false,
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-10T17:48:22.053Z",
+      "modelo": "MS250",
+      "color": "NARANJA",
+      "verificado": true,
+      "estado_activo": "REGULAR",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011022",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011022",
+      "estado_activo": "REGULAR",
+      "campos_modificados": [
+        "estado_activo",
+        "marca",
+        "modelo",
+        "numero_serie",
+        "color",
+        "verificado"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "verificado": false,
+        "marca": "",
+        "modelo": "",
+        "color": "",
+        "numero_serie": ""
+      },
+      "updated_at": "2026-12-10T17:49:11.993Z",
+      "verificado": true,
+      "marca": "ROJO / BLANCO",
+      "modelo": "GX200",
+      "color": "ROJO",
+      "numero_serie": "17050259",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6032",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6032,
+      "cod_patrimonial": "620041048",
+      "observaciones_inventario": "ELIMINAR",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-10T17:49:16.016Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6017",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6017,
+      "cod_patrimonial": "620041020",
+      "puesto_id": 97,
+      "puesto": "ALMACÉN MAQUINARIAS",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-10T17:52:17.709Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6018",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6018,
+      "cod_patrimonial": "620061027",
+      "puesto_id": 97,
+      "puesto": "ALMACÉN MAQUINARIAS",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-10T17:52:19.749Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6011",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6011,
+      "cod_patrimonial": "620061026",
+      "puesto_id": 97,
+      "puesto": "ALMACÉN MAQUINARIAS",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-10T17:52:35.077Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6071",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6071,
+      "cod_patrimonial": "320011024",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-10T17:52:41.429Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6070",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6070,
+      "cod_patrimonial": "320011028",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-10T17:52:43.429Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6069",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6069,
+      "cod_patrimonial": "320011030",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-10T17:52:45.700Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6068",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6068,
+      "cod_patrimonial": "320011031",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-10T17:52:48.085Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6067",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6067,
+      "cod_patrimonial": "320011032",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-10T17:52:51.398Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6065",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6065,
+      "cod_patrimonial": "320011033",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-10T17:52:53.270Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6066",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6066,
+      "cod_patrimonial": "320011034",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-10T17:52:55.125Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:410011002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "410011002",
+      "estado_activo": "MALO",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "PARA BAJA"
+      },
+      "updated_at": "2026-12-10T17:55:55.029Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:1",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 1,
+      "cod_patrimonial": "410011000",
+      "observaciones_inventario": "GALERIA FILTRANTE",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-10T17:56:08.485Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6063",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6063,
+      "cod_patrimonial": "610051048",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 45,
+        "puesto": "VESTIDOR"
+      },
+      "updated_at": "2026-12-10T18:00:20.918Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051052",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051052",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 45,
+        "puesto": "VESTIDOR"
+      },
+      "updated_at": "2026-12-10T18:00:24.317Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
