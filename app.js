@@ -175,7 +175,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!assetsResponse.ok) {
         throw new Error('No se pudo encontrar el archivo de sincronización.');
       }
-      assets = await assetsResponse.json();
+      assets = (await assetsResponse.json()).map(activo => {
+        if (String(activo.documento_tipo || '').trim().toUpperCase() !== 'OBRA') return activo;
+        const custodio = String(activo.custodio || '').trim();
+        return custodio && !/^(oad|sin asignar|[-—])$/i.test(custodio)
+          ? { ...activo, responsable: custodio }
+          : activo;
+      });
       
       if (celularesResponse && celularesResponse.ok) {
         celulares = await celularesResponse.json();
@@ -3551,11 +3557,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const controlBottom = (selloImg ? stampTop : yLine - 12) - 7;
     if (posY + panelHeight > controlBottom) addPage();
 
-    const panels = [
-      { title: 'CONTROL DE SALIDA EN PORTERÍA', time: 'Hora de salida (HH:MM)' },
-      { title: 'CONTROL DE RETORNO / INGRESO', time: 'Hora de ingreso (HH:MM)' },
-    ];
-    panels.forEach(({ title, time }, index) => {
+    const panelTitles = ['CONTROL DE SALIDA EN PORTERÍA', 'CONTROL DE RETORNO / INGRESO'];
+    panelTitles.forEach((title, index) => {
       const x = marginX + index * (panelWidth + panelGap);
       const left = x + 5;
       const right = x + panelWidth - 5;
@@ -3567,11 +3570,12 @@ document.addEventListener('DOMContentLoaded', () => {
       doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(255, 255, 255);
       doc.text(title, x + panelWidth / 2, posY + 5.3, { align: 'center' });
       doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(51, 65, 85);
-      doc.text('Fecha (DD/MM/AAAA)', left, posY + 14);
-      doc.text(time, timeX, posY + 14);
+      const fieldsY = posY + 18;
+      doc.text('Fecha:', left, fieldsY);
+      doc.text('Hora:', timeX, fieldsY);
       doc.setDrawColor(100, 116, 139);
-      doc.line(left, posY + 22, timeX - 6, posY + 22);
-      doc.line(timeX, posY + 22, right, posY + 22);
+      doc.line(left + 10, fieldsY + 0.7, timeX - 6, fieldsY + 0.7);
+      doc.line(timeX + 9, fieldsY + 0.7, right, fieldsY + 0.7);
       doc.line(left, posY + 36.5, right, posY + 36.5);
       doc.text('Firma / V°B° del vigilante', x + panelWidth / 2, posY + 42, { align: 'center' });
     });
