@@ -3511,46 +3511,71 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     posY = doc.lastAutoTable.finalY + 6;
 
-    const obsText = salidaData.observaciones ? salidaData.observaciones.trim().toUpperCase() : 'SIN OBSERVACIONES ADICIONALES.';
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.text('OBSERVACIONES:', marginX, posY);
-    posY += 4;
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(30, 41, 59);
-    const splitObs = doc.splitTextToSize(obsText, 180);
-    doc.text(splitObs, marginX, posY);
-    posY += splitObs.length * 4 + 6;
-
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(0, 0, 0);
-    doc.text('NOTA', marginX, posY);
-    posY += 3.5;
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(6.2); doc.setTextColor(30, 41, 59);
-    const notaText = 'EL TRABAJADOR ES RESPONSABLE DIRECTO Y ABSOLUTO DE LA EXISTENCIA, PERMANENCIA, CONSERVACIÓN DEL BIEN EN USO, EVITAR PERDIDA, SUSTRACCIÓN, DETERIODO ETC. EN CASO DE PÉRDIDA, EXTRAVIO O DETERIORO POR EL MAL USO DE LOS BIENES PATRIMONIALES DESCRITOS, ESTOS SERÁN REPUESTOS O REPARADOS POR EL TRABAJADOR RESPONSABLE DE LOS MISMOS. CUALQUIER MOVIMIENTOS DENTRO O FUERA DE LA ENTIDAD DEBERA SER COMUNICADO AL RESPONSABLE DE CONTROL PATRIMONIAL, BAJO RESPONSABILIDAD.';
-    const splitNota = doc.splitTextToSize(notaText, 180);
-    doc.text(splitNota, marginX, posY);
-    posY += splitNota.length * 3.1 + 5;
-
-    // Recuadro de Control de Portería (Salida e Ingreso/Retorno)
     const pageHeight = doc.internal.pageSize.height;
-    if (posY + 24 > pageHeight - 62) {
+    const textBottom = pageHeight - 15;
+    const addPage = () => {
       doc.addPage();
       posY = 20;
-    }
-    doc.autoTable({
-      head: [[
-        { content: 'CONTROL DE SALIDA EN PORTERÍA (VIGILANCIA)', styles: { halign: 'center', fontStyle: 'bold' } },
-        { content: 'CONTROL DE RETORNO / INGRESO EN PORTERÍA', styles: { halign: 'center', fontStyle: 'bold' } }
-      ]],
-      body: [[
-        'Fecha: ____/____/20____    Hora Salida: ________\nV°B° / Firma Vigilante: _________________________',
-        'Fecha: ____/____/20____    Hora Ingreso: _______\nV°B° / Firma Vigilante: _________________________'
-      ]],
-      startY: posY,
-      theme: 'grid',
-      headStyles: { fillColor: [0, 76, 150], textColor: [255, 255, 255], fontSize: 7.2, cellPadding: 1.8 },
-      styles: { fontSize: 7, cellPadding: 2.5, textColor: [30, 41, 59], valign: 'middle' },
-      margin: { left: marginX, right: marginX },
+    };
+    const drawSection = (title, text, fontSize, lineHeight) => {
+      const headingGap = 4.5;
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(fontSize);
+      const lines = doc.splitTextToSize(text, 180);
+      let offset = 0;
+      while (offset < lines.length) {
+        if (posY + headingGap + lineHeight > textBottom) addPage();
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(15, 23, 42);
+        doc.text(offset ? `${title} (CONTINUACIÓN)` : title, marginX, posY);
+        posY += headingGap;
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(fontSize); doc.setTextColor(30, 41, 59);
+        const count = Math.min(lines.length - offset, Math.floor((textBottom - posY) / lineHeight));
+        for (const line of lines.slice(offset, offset + count)) {
+          doc.text(line, marginX, posY);
+          posY += lineHeight;
+        }
+        offset += count;
+      }
+      posY += 6;
+    };
+    const obsText = salidaData.observaciones?.trim().toUpperCase() || 'SIN OBSERVACIONES ADICIONALES.';
+    drawSection('OBSERVACIONES', obsText, 8, 3.8);
+    const notaText = 'EL TRABAJADOR ES RESPONSABLE DIRECTO Y ABSOLUTO DE LA EXISTENCIA, PERMANENCIA, CONSERVACIÓN DEL BIEN EN USO, EVITAR PERDIDA, SUSTRACCIÓN, DETERIODO ETC. EN CASO DE PÉRDIDA, EXTRAVIO O DETERIORO POR EL MAL USO DE LOS BIENES PATRIMONIALES DESCRITOS, ESTOS SERÁN REPUESTOS O REPARADOS POR EL TRABAJADOR RESPONSABLE DE LOS MISMOS. CUALQUIER MOVIMIENTOS DENTRO O FUERA DE LA ENTIDAD DEBERA SER COMUNICADO AL RESPONSABLE DE CONTROL PATRIMONIAL, BAJO RESPONSABILIDAD.';
+    drawSection('NOTA', notaText, 6.7, 3.3);
+
+    const yLine = pageHeight - 30;
+    const stampTop = yLine - 26;
+    const panelHeight = 45;
+    const headerHeight = 8;
+    const panelGap = 5;
+    const panelWidth = (180 - panelGap) / 2;
+    const controlBottom = (selloImg ? stampTop : yLine - 12) - 7;
+    if (posY + panelHeight > controlBottom) addPage();
+
+    const panels = [
+      { title: 'CONTROL DE SALIDA EN PORTERÍA', time: 'Hora de salida (HH:MM)' },
+      { title: 'CONTROL DE RETORNO / INGRESO', time: 'Hora de ingreso (HH:MM)' },
+    ];
+    panels.forEach(({ title, time }, index) => {
+      const x = marginX + index * (panelWidth + panelGap);
+      const left = x + 5;
+      const right = x + panelWidth - 5;
+      const timeX = x + 48;
+      doc.setDrawColor(203, 213, 225); doc.setLineWidth(0.25);
+      doc.rect(x, posY, panelWidth, panelHeight);
+      doc.setFillColor(0, 76, 150);
+      doc.rect(x, posY, panelWidth, headerHeight, 'F');
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(255, 255, 255);
+      doc.text(title, x + panelWidth / 2, posY + 5.3, { align: 'center' });
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(51, 65, 85);
+      doc.text('Fecha (DD/MM/AAAA)', left, posY + 14);
+      doc.text(time, timeX, posY + 14);
+      doc.setDrawColor(100, 116, 139);
+      doc.line(left, posY + 22, timeX - 6, posY + 22);
+      doc.line(timeX, posY + 22, right, posY + 22);
+      doc.line(left, posY + 36.5, right, posY + 36.5);
+      doc.text('Firma / V°B° del vigilante', x + panelWidth / 2, posY + 42, { align: 'center' });
     });
 
-    const yLine = pageHeight - 35;
     doc.setDrawColor(150, 150, 150); doc.setLineWidth(0.25);
     doc.line(15, yLine, 65, yLine);
     doc.line(80, yLine, 130, yLine);
@@ -3561,7 +3586,7 @@ document.addEventListener('DOMContentLoaded', () => {
     doc.text('RESPONSABLE A CARGO DE SALIDA', 105, yLine + 4, { align: 'center' });
     doc.setFont('helvetica', 'normal'); doc.text(`(${cargoSalidaText})`, 105, yLine + 7.5, { align: 'center' });
     doc.setFont('helvetica', 'bold'); doc.text('CONTROL PATRIMONIAL', 170, yLine + 4, { align: 'center' });
-    if (selloImg) doc.addImage(selloImg, 'PNG', 143, yLine - 26, 54, 25);
+    if (selloImg) doc.addImage(selloImg, 'PNG', 143, stampTop, 54, 25);
 
     const sanitize = (salidaData.responsable || 'RESPONSABLE').replace(/\s+/g, '_').toUpperCase();
     doc.save(`Orden_Salida_${salidaData.n_orden || 'SN'}_${sanitize}.pdf`);
@@ -4463,7 +4488,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </span>
         </td>
         <td class="px-4 py-3 text-center">
-          <button type="button" data-history-pdf="${idx}" class="btn-download-history-pdf px-2.5 py-1 bg-slate-900 hover:bg-slate-700 text-white font-extrabold rounded-lg text-[10px] transition-all cursor-pointer border-none shadow-xs">
+          <button type="button" data-history-pdf="${idx}" class="btn-download-history-pdf px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-extrabold rounded-lg text-[10px] transition-colors cursor-pointer">
             Descargar PDF
           </button>
         </td>
@@ -4956,7 +4981,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-extrabold ${badge.cls}">${badge.lbl}</span>
           </td>
           <td class="px-4 py-3 text-center">
-            <button type="button" data-transf-pdf="${idx}" class="btn-download-transf-pdf px-2.5 py-1 bg-slate-900 hover:bg-slate-700 text-white font-extrabold rounded-lg text-[10px] transition-all cursor-pointer border-none shadow-xs">
+            <button type="button" data-transf-pdf="${idx}" class="btn-download-transf-pdf px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-extrabold rounded-lg text-[10px] transition-colors cursor-pointer">
               Descargar PDF
             </button>
           </td>
