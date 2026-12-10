@@ -243,6 +243,34 @@
       line-height: 1.35;
     }
     .table-reading .regularizacion-table .reg-valor { padding-inline: 5px; }
+    .movimiento-vistas button {
+      padding: 6px 12px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .movimiento-vistas button[aria-pressed="true"] {
+      background: white;
+      color: #00509d;
+      border-color: #bae6fd;
+    }
+    .movimiento-filtros {
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .movimiento .movimiento-historial { min-width: 960px; table-layout: fixed; }
+    .movimiento .movimiento-historial th { text-align: center; }
+    .movimiento .movimiento-historial :is(td, th) {
+      padding: 8px;
+      overflow-wrap: anywhere;
+      line-height: 1.4;
+    }
+    .movimiento .movimiento-historial th:nth-child(6) { width: 115px; }
+    .movimiento :is(button, summary):focus-visible { outline: 2px solid #007eb0; outline-offset: 2px; }
+    .movimiento button:disabled { opacity: .6; cursor: wait; }
     .table-reading .phones-table { table-layout: fixed; }
     .table-reading .phones-table th:first-child { width: 8%; }
     .table-reading .phones-table th:nth-child(2) { width: 9%; }
@@ -1255,23 +1283,20 @@
       </div>
     </div>
 
-    <!-- Módulo: Usuario (Salida de Bienes + Transferencia Interna) -->
-    <div id="salidas-table-container" class="hidden flex-col flex-1 min-h-0 rounded-2xl shadow-sm border border-slate-200 bg-slate-50/50 p-3.5 space-y-3 overflow-y-auto smooth-scroll">
+    <!-- Módulo: Movimiento de bienes -->
+    <div id="salidas-table-container" class="movimiento hidden flex-col flex-1 min-h-0 rounded-2xl shadow-sm border border-slate-200 bg-slate-50/50 p-3.5 space-y-3 overflow-y-auto smooth-scroll">
 
       <datalist id="datalist-puestos-usuario"></datalist>
 
-      <!-- Barra de Selección de Trámite del Usuario -->
+      <!-- Barra de Selección de Trámite de Movimiento -->
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-white p-2 px-3 rounded-2xl border border-slate-200 shadow-xs shrink-0">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="text-[10px] font-extrabold text-brand-700 uppercase tracking-wider bg-brand-50 border border-brand-200 px-2.5 py-1 rounded-xl">
-            🔄 Movimiento de Bienes
-          </span>
           <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
-            <button type="button" id="btn-usuario-mod-salida" class="px-3 py-1.5 text-xs font-extrabold rounded-lg transition-all border-none cursor-pointer bg-[#00B0F0] text-white shadow-xs whitespace-nowrap">
-              📤 Salida de Bienes
+            <button type="button" id="btn-usuario-mod-salida" aria-pressed="true" aria-controls="usuario-modulo-salida" class="px-3 py-1.5 text-xs font-extrabold rounded-lg transition-all border-none cursor-pointer bg-[#00B0F0] text-white shadow-xs whitespace-nowrap">
+              Salida de bienes
             </button>
-            <button type="button" id="btn-usuario-mod-transferencia" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all border-none cursor-pointer text-slate-600 hover:bg-white hover:text-slate-900 bg-transparent whitespace-nowrap">
-              🔄 Transferencia Interna
+            <button type="button" id="btn-usuario-mod-transferencia" aria-pressed="false" aria-controls="usuario-modulo-transferencia" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all border-none cursor-pointer text-slate-600 hover:bg-white hover:text-slate-900 bg-transparent whitespace-nowrap">
+              Transferencia de bienes
             </button>
           </div>
         </div>
@@ -1287,22 +1312,18 @@
 
       <!-- SUB-MÓDULO 1: SALIDA DE BIENES -->
       <div id="usuario-modulo-salida" class="flex-1 flex flex-col space-y-3.5 min-h-0">
-        <!-- Bar Superior Unificada: Sub-navegación + Controles Horizontales -->
-        <div class="flex items-center justify-between gap-3 bg-white p-2.5 px-3.5 rounded-2xl border border-slate-200 shadow-xs shrink-0 overflow-x-auto">
-          <!-- Bloque Izquierdo: Subtabs + Filtros en línea horizontal -->
-          <div class="flex items-center gap-3 shrink-0">
-            <!-- Subtabs -->
-            <div class="flex items-center gap-3 border-r border-slate-200 pr-3 shrink-0">
-              <button type="button" id="btn-salidas-subtab-form" class="text-xs font-extrabold pb-0.5 border-b-2 border-brand-500 text-brand-600 transition-all cursor-pointer bg-transparent border-t-0 border-x-0 whitespace-nowrap">
-                ✍️ Registro
-              </button>
-              <button type="button" id="btn-salidas-subtab-history" class="text-xs font-bold pb-0.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-all cursor-pointer bg-transparent border-t-0 border-x-0 whitespace-nowrap">
-                📋 Consulta
-              </button>
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="movimiento-vistas inline-flex flex-wrap gap-1 rounded-xl bg-slate-100 p-1" role="group" aria-label="Salida de bienes">
+              <button type="button" id="btn-salidas-subtab-form" aria-pressed="true" aria-controls="salidas-form-view">Registrar salida</button>
+              <button type="button" id="btn-salidas-subtab-history" aria-pressed="false" aria-controls="salidas-history-view">Consultar salidas</button>
             </div>
-
-            <!-- Filtros Horizontales para Tablas y Consultas (al lado izquierdo) -->
-            <div id="salidas-history-filters" style="display: none;" class="items-center gap-2 shrink-0">
+            <div id="salidas-form-controls" style="display: flex;" class="items-center gap-2 rounded-lg bg-brand-50 px-2.5 py-1 text-xs text-brand-800">
+              <span>N.º de orden</span>
+              <span id="salida-codigo-badge" class="font-mono font-extrabold text-brand-700 text-xs">OS-2026-AUTO</span>
+            </div>
+          </div>
+          <div id="salidas-history-filters" style="display: none;" class="movimiento-filtros flex-wrap items-center gap-2" aria-label="Filtros de consulta">
               <div class="flex items-center gap-1 bg-slate-50 px-2.5 py-1 rounded-xl border border-slate-200 shrink-0">
                 <label for="filter-salida-sucursal" class="text-[10px] font-extrabold text-slate-500 uppercase whitespace-nowrap">SUCURSAL:</label>
                 <select id="filter-salida-sucursal" class="text-xs font-bold bg-transparent text-slate-700 focus:outline-none cursor-pointer">
@@ -1333,33 +1354,16 @@
                   <option value="12">Diciembre</option>
                 </select>
               </div>
-              <div class="relative shrink-0">
-                <input type="text" id="filter-salida-search" placeholder="🔍 Buscar orden..." class="w-36 text-xs font-semibold px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-brand-500 text-slate-700" />
+              <div class="relative flex-1 min-w-[220px]">
+                <input type="search" id="filter-salida-search" aria-label="Buscar por número, responsable o código del bien" placeholder="Buscar por número, responsable o código del bien" class="w-full text-xs font-semibold px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-brand-500 text-slate-700" />
               </div>
               <button type="button" id="btn-salida-history-clear" title="Limpiar filtros" class="px-2 py-1 text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-xl border border-rose-200 cursor-pointer whitespace-nowrap">
-                ✕ Limpiar
+                Limpiar filtros
               </button>
               <button type="button" id="btn-salidas-export-json" title="Exportar respaldo JSON de salidas" class="px-2.5 py-1 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl border border-slate-200 cursor-pointer whitespace-nowrap">
-                ⬇️ JSON
+                Exportar JSON
               </button>
-            </div>
-          </div>
-
-          <!-- Controles para Vista 1: Registro (N° Orden y Modo) a la derecha -->
-          <div id="salidas-form-controls" style="display: flex;" class="items-center gap-2.5 shrink-0">
-            <div class="flex items-center gap-1.5 bg-brand-50/80 px-2.5 py-1 rounded-xl border border-brand-200/80">
-              <span class="text-[10px] font-extrabold text-brand-700 uppercase tracking-wider">N° ORDEN:</span>
-              <span id="salida-codigo-badge" class="font-mono font-extrabold text-brand-700 text-xs">OS-2026-AUTO</span>
-            </div>
-
-            <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-xl shrink-0">
-              <button type="button" id="btn-salida-modo-sistema" class="px-2.5 py-1 text-xs font-bold rounded-lg transition-all border-none cursor-pointer bg-brand-500 text-white shadow-xs">
-                ⚡ Opción 1: Filtrar Sistema
-              </button>
-              <button type="button" id="btn-salida-modo-manual" class="px-2.5 py-1 text-xs font-bold rounded-lg transition-all border-none cursor-pointer text-slate-600 hover:bg-white bg-transparent">
-                ✍️ Opción 2: Manual
-              </button>
-            </div>
+            <span id="salidas-history-count" class="text-xs font-semibold text-slate-600" role="status"></span>
           </div>
         </div>
 
@@ -1448,23 +1452,24 @@
                     </span>
                   </div>
                 </div>
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5">
-                  <div id="salida-search-activo-wrapper" class="relative flex-1">
-                    <label class="block text-[10px] font-extrabold text-slate-500 uppercase tracking-wider mb-1">BUSCAR POR CÓDIGO PATRIMONIAL O DENOMINACIÓN</label>
-                    <input type="text" id="salida-search-activo" placeholder="🔍 Ej: 742205560002 o LAPTOP..." class="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-brand-500 bg-white" />
+                <div class="flex flex-wrap items-end gap-2.5">
+                  <div id="salida-search-activo-wrapper" class="relative flex-1 min-w-[220px]">
+                    <label for="salida-search-activo" class="block text-[10px] font-extrabold text-slate-500 uppercase tracking-wider mb-1">BUSCAR EN EL INVENTARIO</label>
+                    <input type="text" id="salida-search-activo" placeholder="Código, denominación, serie o responsable" autocomplete="off" class="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-brand-500 bg-white" />
                     <div id="salida-activo-sug" class="hidden absolute top-full left-0 right-0 z-30 bg-white border border-slate-200 rounded-xl shadow-lg mt-1 max-h-48 overflow-y-auto"></div>
                   </div>
-                  <button type="button" id="btn-salida-add-manual" class="hidden shrink-0 px-3.5 py-1.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-all border border-slate-300 cursor-pointer h-8">
-                    + Agregar Fila Manual
+                  <button type="button" id="btn-salida-add-manual" class="shrink-0 px-3.5 py-1.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-all border border-slate-300 cursor-pointer h-8">
+                    + Agregar bien manual
                   </button>
+                  <button type="button" id="btn-salida-cargar-asignados" class="shrink-0 px-3 py-1.5 text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 rounded-xl border border-brand-200 cursor-pointer h-8" title="Cargar los bienes del responsable para elegir cuáles incluir">Ver bienes del responsable</button>
                 </div>
                 <div class="overflow-x-auto border border-slate-200 rounded-xl">
-                  <table class="w-full text-left text-xs border-collapse">
+                  <table class="movimiento-bienes min-w-[840px] w-full text-left text-xs border-collapse">
                     <thead class="bg-slate-100 text-slate-700 font-extrabold uppercase text-[10px] tracking-wider">
                       <tr>
-                        <th id="col-salida-chk" class="p-2 w-10 text-center">Inc.</th>
+                        <th id="col-salida-chk" class="p-2 w-10 text-center">Incluir</th>
                         <th class="p-2 w-10 text-center">N°</th>
-                        <th class="p-2 w-28">Cód. Patrimonial</th>
+                        <th class="p-2 w-28">Código del bien</th>
                         <th class="p-2 min-w-[160px]">Denominación</th>
                         <th class="p-2 w-24">Color</th>
                         <th class="p-2 w-24">Marca</th>
@@ -1479,7 +1484,7 @@
                         <td colspan="10" class="p-6 text-center text-slate-400 font-medium">
                           <div class="flex flex-col items-center justify-center space-y-1.5">
                             <span class="text-2xl">📋</span>
-                            <p class="text-xs font-semibold">No se han agregado bienes a la orden. Búscalos arriba para agregarlos.</p>
+                            <p class="text-xs font-semibold">Busca un bien en el inventario o agrégalo manualmente.</p>
                           </div>
                         </td>
                       </tr>
@@ -1488,12 +1493,12 @@
                 </div>
               </div>
 
-              <div class="flex items-center justify-end gap-3 p-3 bg-white rounded-2xl border border-slate-200 shadow-xs">
+              <div class="flex flex-wrap items-center justify-end gap-3 p-3 bg-white rounded-2xl border border-slate-200 shadow-xs">
                 <button type="button" id="btn-salida-limpiar" class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold rounded-xl text-xs transition-all cursor-pointer shadow-xs">
                   Limpiar Formulario
                 </button>
                 <button type="button" id="btn-salida-generar-pdf" class="px-5 py-2 bg-[#00B0F0] hover:bg-[#009ad4] active:scale-[0.98] text-white font-extrabold rounded-xl text-xs shadow-md transition-all cursor-pointer border-none flex items-center gap-2">
-                  📄 Generar Orden de Salida (PDF)
+                  Registrar salida y descargar PDF
                 </button>
               </div>
 
@@ -1511,8 +1516,8 @@
         </div>
 
         <!-- VISTA 2: Tabla de Consulta de Salidas -->
-        <div id="salidas-history-view" class="hidden flex-1 overflow-x-auto overflow-y-auto smooth-scroll w-full bg-white rounded-2xl border border-slate-200">
-          <table class="min-w-[1200px] w-full divide-y divide-slate-200 border-collapse">
+        <div id="salidas-history-view" class="hidden flex-1 overflow-x-auto overflow-y-auto smooth-scroll w-full bg-white rounded-2xl border border-slate-200" tabindex="0" role="region" aria-label="Tabla de salidas de bienes">
+          <table class="movimiento-historial w-full divide-y divide-slate-200 border-collapse">
             <thead class="bg-[#00B0F0] text-white font-bold uppercase tracking-wider text-[10px] sticky top-0 z-10 shadow-md">
               <tr>
                 <th scope="col" class="px-4 py-3 text-left w-28">N° Orden</th>
@@ -1532,20 +1537,18 @@
 
       <!-- SUB-MÓDULO 2: TRANSFERENCIA INTERNA -->
       <div id="usuario-modulo-transferencia" class="hidden flex-1 flex-col space-y-3.5 min-h-0">
-        <!-- Barra Superior Unificada -->
-        <div class="flex items-center justify-between gap-3 bg-white p-2.5 px-3.5 rounded-2xl border border-slate-200 shadow-xs shrink-0 overflow-x-auto">
-          <div class="flex items-center gap-3 shrink-0">
-            <div class="flex items-center gap-3 border-r border-slate-200 pr-3 shrink-0">
-              <button type="button" id="btn-transf-subtab-form" class="text-xs font-extrabold pb-0.5 border-b-2 border-brand-500 text-brand-600 transition-all cursor-pointer bg-transparent border-t-0 border-x-0 whitespace-nowrap">
-                ✍️ Registro
-              </button>
-              <button type="button" id="btn-transf-subtab-history" class="text-xs font-bold pb-0.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-all cursor-pointer bg-transparent border-t-0 border-x-0 whitespace-nowrap">
-                📋 Consulta
-              </button>
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="movimiento-vistas inline-flex flex-wrap gap-1 rounded-xl bg-slate-100 p-1" role="group" aria-label="Transferencia de bienes">
+              <button type="button" id="btn-transf-subtab-form" aria-pressed="true" aria-controls="transf-form-view">Registrar transferencia</button>
+              <button type="button" id="btn-transf-subtab-history" aria-pressed="false" aria-controls="transf-history-view">Consultar transferencias</button>
             </div>
-
-            <!-- Filtros Horizontales Tablas y Consultas -->
-            <div id="transf-history-filters" style="display: none;" class="items-center gap-2 shrink-0">
+            <div id="transf-form-controls" style="display: flex;" class="items-center gap-2 rounded-lg bg-brand-50 px-2.5 py-1 text-xs text-brand-800">
+              <span>N.º de transferencia</span>
+              <span id="transf-codigo-badge" class="font-mono font-extrabold text-brand-700 text-xs">TR-001-2026</span>
+            </div>
+          </div>
+          <div id="transf-history-filters" style="display: none;" class="movimiento-filtros flex-wrap items-center gap-2" aria-label="Filtros de consulta">
               <div class="flex items-center gap-1 bg-slate-50 px-2.5 py-1 rounded-xl border border-slate-200 shrink-0">
                 <label for="filter-transf-sucursal" class="text-[10px] font-extrabold text-slate-500 uppercase whitespace-nowrap">SUCURSAL:</label>
                 <select id="filter-transf-sucursal" class="text-xs font-bold bg-transparent text-slate-700 focus:outline-none cursor-pointer">
@@ -1576,33 +1579,16 @@
                   <option value="12">Diciembre</option>
                 </select>
               </div>
-              <div class="relative shrink-0">
-                <input type="text" id="filter-transf-search" placeholder="🔍 Buscar transferencia..." class="w-40 text-xs font-semibold px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-brand-500 text-slate-700" />
+              <div class="relative flex-1 min-w-[220px]">
+                <input type="search" id="filter-transf-search" aria-label="Buscar por número, responsable o código del bien" placeholder="Buscar por número, responsable o código del bien" class="w-full text-xs font-semibold px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-brand-500 text-slate-700" />
               </div>
               <button type="button" id="btn-transf-history-clear" title="Limpiar filtros" class="px-2 py-1 text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-xl border border-rose-200 cursor-pointer whitespace-nowrap">
-                ✕ Limpiar
+                Limpiar filtros
               </button>
               <button type="button" id="btn-transf-export-json" title="Exportar JSON de transferencias" class="px-2.5 py-1 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl border border-slate-200 cursor-pointer whitespace-nowrap">
-                ⬇️ JSON
+                Exportar JSON
               </button>
-            </div>
-          </div>
-
-          <!-- Controles Formulario Transferencia -->
-          <div id="transf-form-controls" style="display: flex;" class="items-center gap-2.5 shrink-0">
-            <div class="flex items-center gap-1.5 bg-brand-50/80 px-2.5 py-1 rounded-xl border border-brand-200/80">
-              <span class="text-[10px] font-extrabold text-brand-700 uppercase tracking-wider">N° TRANSF.:</span>
-              <span id="transf-codigo-badge" class="font-mono font-extrabold text-brand-700 text-xs">TR-001-2026</span>
-            </div>
-
-            <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-xl shrink-0">
-              <button type="button" id="btn-transf-modo-sistema" class="px-2.5 py-1 text-xs font-bold rounded-lg transition-all border-none cursor-pointer bg-brand-500 text-white shadow-xs">
-                ⚡ Opción 1: Filtrar Sistema
-              </button>
-              <button type="button" id="btn-transf-modo-manual" class="px-2.5 py-1 text-xs font-bold rounded-lg transition-all border-none cursor-pointer text-slate-600 hover:bg-white bg-transparent">
-                ✍️ Opción 2: Manual
-              </button>
-            </div>
+            <span id="transf-history-count" class="text-xs font-semibold text-slate-600" role="status"></span>
           </div>
         </div>
 
@@ -1704,29 +1690,27 @@
                       0 Seleccionados
                     </span>
                   </div>
-                  <button type="button" id="btn-transf-add-manual-inline" class="px-3 py-1 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl border border-slate-300 cursor-pointer">
-                    + Bien Manual
-                  </button>
                 </div>
 
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5">
-                  <div id="transf-search-activo-wrapper" class="relative flex-1">
-                    <label class="block text-[10px] font-extrabold text-slate-500 uppercase tracking-wider mb-1">BUSCAR EN SISTEMA POR CÓDIGO PATRIMONIAL, DENOMINACIÓN O SERIE</label>
-                    <input type="text" id="transf-search-activo" placeholder="🔍 Ej: 742205560002 o ESCRITORIO..." class="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-brand-500 bg-white" />
+                <div class="flex flex-wrap items-end gap-2.5">
+                  <div id="transf-search-activo-wrapper" class="relative flex-1 min-w-[220px]">
+                    <label for="transf-search-activo" class="block text-[10px] font-extrabold text-slate-500 uppercase tracking-wider mb-1">BUSCAR EN EL INVENTARIO</label>
+                    <input type="text" id="transf-search-activo" placeholder="Código, denominación, serie o responsable" autocomplete="off" class="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-brand-500 bg-white" />
                     <div id="transf-activo-sug" class="hidden absolute top-full left-0 right-0 z-30 bg-white border border-slate-200 rounded-xl shadow-lg mt-1 max-h-48 overflow-y-auto"></div>
                   </div>
-                  <button type="button" id="btn-transf-add-manual" class="hidden shrink-0 px-3.5 py-1.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-all border border-slate-300 cursor-pointer h-8">
-                    + Agregar Fila Manual
+                  <button type="button" id="btn-transf-add-manual" class="shrink-0 px-3.5 py-1.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-all border border-slate-300 cursor-pointer h-8">
+                    + Agregar bien manual
                   </button>
+                  <button type="button" id="btn-transf-cargar-asignados" class="shrink-0 px-3 py-1.5 text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 rounded-xl border border-brand-200 cursor-pointer h-8" title="Cargar los bienes del responsable para elegir cuáles incluir">Ver bienes del responsable</button>
                 </div>
 
                 <div class="overflow-x-auto border border-slate-200 rounded-xl">
-                  <table class="w-full text-left text-xs border-collapse">
+                  <table class="movimiento-bienes min-w-[840px] w-full text-left text-xs border-collapse">
                     <thead class="bg-slate-100 text-slate-700 font-extrabold uppercase text-[10px] tracking-wider">
                       <tr>
-                        <th id="col-transf-chk" class="p-2 w-10 text-center">Inc.</th>
+                        <th id="col-transf-chk" class="p-2 w-10 text-center">Incluir</th>
                         <th class="p-2 w-8 text-center">N°</th>
-                        <th class="p-2 w-24">Cód. Pat.</th>
+                        <th class="p-2 w-24">Código del bien</th>
                         <th class="p-2 min-w-[150px]">Denominación</th>
                         <th class="p-2 w-20">Color</th>
                         <th class="p-2 w-20">Marca</th>
@@ -1742,7 +1726,7 @@
                         <td colspan="11" class="p-6 text-center text-slate-400 font-medium">
                           <div class="flex flex-col items-center justify-center space-y-1.5">
                             <span class="text-2xl">🔄</span>
-                            <p class="text-xs font-semibold">Seleccione el responsable cedente, busque bienes arriba o cambie a Modo Manual.</p>
+                            <p class="text-xs font-semibold">Busca un bien en el inventario o agrégalo manualmente.</p>
                           </div>
                         </td>
                       </tr>
@@ -1751,12 +1735,12 @@
                 </div>
               </div>
 
-              <div class="flex items-center justify-end gap-3 p-3 bg-white rounded-2xl border border-slate-200 shadow-xs">
+              <div class="flex flex-wrap items-center justify-end gap-3 p-3 bg-white rounded-2xl border border-slate-200 shadow-xs">
                 <button type="button" id="btn-transf-limpiar" class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold rounded-xl text-xs transition-all cursor-pointer shadow-xs">
                   Limpiar Formulario
                 </button>
                 <button type="button" id="btn-transf-generar-pdf" class="px-5 py-2 bg-[#00B0F0] hover:bg-[#009ad4] active:scale-[0.98] text-white font-extrabold rounded-xl text-xs shadow-md transition-all cursor-pointer border-none flex items-center gap-2">
-                  📄 Generar Acta de Transferencia Interna (PDF)
+                  Registrar transferencia y descargar PDF
                 </button>
               </div>
 
@@ -1774,8 +1758,8 @@
         </div>
 
         <!-- VISTA 2: Tabla de Consulta de Transferencias -->
-        <div id="transf-history-view" class="hidden flex-1 overflow-x-auto overflow-y-auto smooth-scroll w-full bg-white rounded-2xl border border-slate-200">
-          <table class="min-w-[1200px] w-full divide-y divide-slate-200 border-collapse">
+        <div id="transf-history-view" class="hidden flex-1 overflow-x-auto overflow-y-auto smooth-scroll w-full bg-white rounded-2xl border border-slate-200" tabindex="0" role="region" aria-label="Tabla de transferencias de bienes">
+          <table class="movimiento-historial w-full divide-y divide-slate-200 border-collapse">
             <thead class="bg-[#00B0F0] text-white font-bold uppercase tracking-wider text-[10px] sticky top-0 z-10 shadow-md">
               <tr>
                 <th scope="col" class="px-4 py-3 text-left w-28">N° Transf.</th>
@@ -2333,6 +2317,6 @@
   <!-- Popover flotante universal de filtros de columna tipo Excel -->
   <div id="excel-col-filter-popover" class="hidden fixed z-[9999] w-72 bg-white border border-slate-200 rounded-xl shadow-2xl text-slate-800 text-xs overflow-hidden"></div>
 
-  <script src="app.js?v=22"></script>
+  <script src="app.js?v=23"></script>
 </body>
 </html>
