@@ -213,6 +213,36 @@
       block-size: 11px;
       flex-basis: 11px;
     }
+    .table-reading .regularizacion-table {
+      min-width: 1170px;
+      table-layout: fixed;
+    }
+    .table-reading .regularizacion-table > thead > tr::before {
+      width: 34px;
+      padding-inline: 0;
+    }
+    .table-reading .regularizacion-table .reg-col-codigo,
+    .table-reading .regularizacion-table .reg-col-modulo,
+    .table-reading .regularizacion-table .reg-col-ubicacion { width: 112px; }
+    .table-reading .regularizacion-table .reg-col-caracteristicas { width: clamp(142px, 9vw, 180px); }
+    .table-reading .regularizacion-table .reg-col-especificaciones { width: clamp(146px, 11vw, 220px); }
+    .table-reading .regularizacion-table .reg-col-estado { width: 88px; }
+    .table-reading .regularizacion-table .reg-col-valor { width: 108px; }
+    .table-reading .regularizacion-table .excel-col-trigger {
+      justify-content: center;
+      gap: 3px;
+    }
+    .table-reading .regularizacion-table .excel-col-trigger > span:first-child {
+      min-width: 0;
+      white-space: normal;
+      overflow: visible;
+      text-align: center;
+    }
+    .table-reading .regularizacion-table > tbody > tr > td {
+      overflow-wrap: anywhere;
+      line-height: 1.35;
+    }
+    .table-reading .regularizacion-table .reg-valor { padding-inline: 5px; }
     .table-reading .phones-table { table-layout: fixed; }
     .table-reading .phones-table th:first-child { width: 8%; }
     .table-reading .phones-table th:nth-child(2) { width: 9%; }
@@ -1204,18 +1234,18 @@
         <button type="button" data-reg-subtab="CONTROL" class="reg-subtab-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-700 border border-slate-200 hover:border-slate-400 cursor-pointer">Control (<span id="reg-cnt-ctrl">0</span>)</button>
       </div>
       <div class="overflow-x-auto overflow-y-auto smooth-scroll w-full flex-1 min-h-0">
-        <table class="min-w-[1280px] w-full divide-y divide-slate-200 border-collapse">
+        <table class="regularizacion-table w-full divide-y divide-slate-200 border-collapse">
           <thead class="sticky top-0 bg-[#00B0F0] text-white z-20 shadow-md">
             <tr>
-              <th scope="col" data-col-filter="cod_patrimonial" class="px-2 py-2 text-center text-[0.625rem] font-extrabold text-white uppercase tracking-wide w-28">Cód. Patrimonial</th>
-              <th scope="col" data-col-filter="sub_modulo" class="px-2 py-2 text-center text-[0.625rem] font-extrabold text-white uppercase tracking-wide w-28">Sub-Módulo</th>
-              <th scope="col" data-col-filter="sucursal|localidad" data-col-labels="SUCURSAL|LOCALIDAD" class="px-2 py-2 text-center text-[0.625rem] font-extrabold text-white uppercase tracking-wide w-32">SUCURSAL<br/>LOCALIDAD</th>
-              <th scope="col" data-col-filter="denominacion|subcategoria" data-col-labels="DENOMINACIÓN|SUBCATEGORÍA" class="px-2 py-2 text-left text-[0.625rem] font-extrabold text-white uppercase tracking-wide min-w-[180px]">Denominación<br/>Subcategoría</th>
-              <th scope="col" data-col-filter="marca" class="px-2 py-2 text-left text-[0.625rem] font-extrabold text-white uppercase tracking-wide w-44">Características</th>
-              <th scope="col" data-col-filter="especificaciones" class="px-2 py-2 text-left text-[0.625rem] font-extrabold text-white uppercase tracking-wide w-48">Especificaciones / Placa</th>
-              <th scope="col" data-col-filter="estado_activo" class="px-2 py-2 text-center text-[0.625rem] font-extrabold text-white uppercase tracking-wide w-24">Estado</th>
-              <th scope="col" data-col-filter="valor_en_libros" class="px-2 py-2 text-right text-[0.625rem] font-extrabold text-white uppercase tracking-wide w-28">Valor Libros<br/>/ Ref. (S/.)</th>
-              <th scope="col" data-col-filter="responsable|puesto" data-col-labels="RESPONSABLE|UNIDAD ORG." class="px-2 py-2 text-left text-[0.625rem] font-extrabold text-white uppercase tracking-wide w-44">Responsable<br/>Unidad Org.</th>
+              <th scope="col" data-col-filter="cod_patrimonial" class="reg-col-codigo px-1 py-2 text-center text-[0.625rem] font-extrabold text-white uppercase tracking-wide">Cód. Patrimonial</th>
+              <th scope="col" data-col-filter="sub_modulo" class="reg-col-modulo px-1 py-2 text-center text-[0.625rem] font-extrabold text-white uppercase tracking-wide">Sub-Módulo</th>
+              <th scope="col" data-col-filter="sucursal|localidad" data-col-labels="Sucursal|Localidad" class="reg-col-ubicacion px-1 py-2 text-center text-[0.625rem] font-extrabold text-white uppercase tracking-wide">Sucursal<br/>Localidad</th>
+              <th scope="col" data-col-filter="denominacion|subcategoria" data-col-labels="Denominación|Subcategoría" class="px-1 py-2 text-center text-[0.625rem] font-extrabold text-white uppercase tracking-wide">Denominación<br/>Subcategoría</th>
+              <th scope="col" data-col-filter="marca" class="reg-col-caracteristicas px-1 py-2 text-center text-[0.625rem] font-extrabold text-white uppercase tracking-wide">Características</th>
+              <th scope="col" data-col-filter="especificaciones" class="reg-col-especificaciones px-1 py-2 text-center text-[0.625rem] font-extrabold text-white uppercase tracking-wide">Especificaciones / Placa</th>
+              <th scope="col" data-col-filter="estado_activo" class="reg-col-estado px-1 py-2 text-center text-[0.625rem] font-extrabold text-white uppercase tracking-wide">Estado</th>
+              <th scope="col" data-col-filter="valor_en_libros" data-col-labels="Valor libros / ref. (S/.)" class="reg-col-valor px-1 py-2 text-center text-[0.625rem] font-extrabold text-white uppercase tracking-wide">Valor libros / ref. (S/.)</th>
+              <th scope="col" data-col-filter="responsable|puesto" data-col-labels="Responsable|Unidad orgánica / Puesto" class="px-1 py-2 text-center text-[0.625rem] font-extrabold text-white uppercase tracking-wide">Responsable<br/>Unidad orgánica / Puesto</th>
             </tr>
           </thead>
           <tbody id="terceros-tbody" class="bg-white divide-y divide-slate-100">
@@ -2303,6 +2333,6 @@
   <!-- Popover flotante universal de filtros de columna tipo Excel -->
   <div id="excel-col-filter-popover" class="hidden fixed z-[9999] w-72 bg-white border border-slate-200 rounded-xl shadow-2xl text-slate-800 text-xs overflow-hidden"></div>
 
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=22"></script>
 </body>
 </html>

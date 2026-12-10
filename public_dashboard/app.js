@@ -7234,13 +7234,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     try {
+      const jsPDF = window.jspdf?.jsPDF;
+      if (typeof jsPDF !== 'function' || typeof jsPDF.API?.autoTable !== 'function') {
+        throw new Error('No se cargaron las librerías de exportación. Recarga la página e inténtalo de nuevo.');
+      }
+
       // Cargar imágenes en paralelo
       const [logoImg, selloImg] = await Promise.all([
         loadImage('logo_eps2.png').catch(() => null),
         loadImage('Sello Post Firma - CP1.png').catch(() => null)
       ]);
 
-      const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
 
       // Configurar metadatos del PDF
@@ -7254,6 +7258,8 @@ document.addEventListener('DOMContentLoaded', () => {
       let headers = [];
       let data = [];
       let columnStyles = {};
+      let foot;
+      let footStyles;
 
       if (currentTab === 'activos' || currentTab === 'obras') {
         headers = [
@@ -7607,24 +7613,24 @@ document.addEventListener('DOMContentLoaded', () => {
         headers = [
           [
             "N°",
-            "Cód. Patrimonial\nOrigen / Doc",
+            "Cód. Patrimonial\nOrigen / F. ingreso",
             "Denominación\nCategoría",
             "Características / Placa",
             "Sucursal",
             "Estado",
-            "Valor Libros\nValor Residual",
+            "Valor libros\nValor actual",
             "Responsable\nUnidad / Puesto"
           ]
         ];
         data = currentFilteredData.map((item, idx) => {
           const cod = item.cod_patrimonial || '—';
           const origen = item.tipo_origen || 'ACTIVO FIJO';
-          const doc = item.n_doc ? (item.documento_tipo === 'COMPRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'OBRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'INCORPORACION' ? `INC-${item.n_doc}` : item.n_doc) : '';
+          const fechaIngreso = formatDate(getFechaIngresoInventario(item));
           const codObj = {
-            content: `${cod}\n[${origen}]${doc && doc !== origen ? `\n${doc}` : ''}`,
+            content: `${cod}\n[${origen}]\n${fechaIngreso}`,
             cod,
             origen,
-            doc: doc && doc !== origen ? doc : ''
+            fechaIngreso
           };
           const catLabel = item.categoria || '—';
           const denomObj = {
@@ -7640,11 +7646,11 @@ document.addEventListener('DOMContentLoaded', () => {
           };
           const estado = item.estado_activo || '—';
           const valLibrosStr = `S/. ${formatMoney(item.valor_en_libros || 0)}`;
-          const valResidualStr = `S/. ${formatMoney(item.valor_residual ?? getNetValue(item))}`;
+          const valActualStr = `S/. ${formatMoney(getNetValue(item))}`;
           const valorObj = {
-            content: `${valLibrosStr}\nV. Res.: ${valResidualStr}`,
+            content: `${valLibrosStr}\nActual: ${valActualStr}`,
             valorActivo: valLibrosStr,
-            valorResidual: valResidualStr
+            valorActual: valActualStr
           };
           const unidadTxt = formatUnidadPuesto(item);
           const respObj = {
@@ -7655,17 +7661,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
           return [String(idx + 1), codObj, denomObj, especs, ubiObj, estado, valorObj, respObj];
         });
-        const sumInvLibros = currentFilteredData.reduce((acc, item) => acc + (Number(item.valor_en_libros) || 0), 0);
-        const sumInvResidual = currentFilteredData.reduce((acc, item) => acc + (Number(item.valor_residual ?? getNetValue(item)) || 0), 0);
-        foot = [[
-          "",
-          `TOTAL: ${currentFilteredData.length}`,
-          "", "", "",
-          "TOTALES",
-          `S/. ${formatMoney(sumInvLibros)}\nV. Res.: S/. ${formatMoney(sumInvResidual)}`,
-          ""
-        ]];
-
         columnStyles = {
           0: { cellWidth: 8, fontStyle: 'bold', halign: 'center' },
           1: { cellWidth: 28, fontStyle: 'bold', halign: 'center' },
@@ -7734,8 +7729,6 @@ document.addEventListener('DOMContentLoaded', () => {
         };
       }
 
-      let foot = undefined;
-      let footStyles = undefined;
       if (currentTab === 'contable') {
         let sumCost = 0;
         let sumDep = 0;
@@ -7841,7 +7834,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const availWidth = cell.width - cell.padding('left') - cell.padding('right');
             const lineStep = 3.1;
 
-            if (raw.cod !== undefined) { // Cód. Patrimonial / Origen / Doc con jerarquía UX
+            if (raw.cod !== undefined) { // Código, origen y detalle
               doc.setFont("helvetica", "bold");
               doc.setFontSize(7.4);
               const codLines = doc.splitTextToSize(String(raw.cod || '—'), availWidth);
@@ -7853,10 +7846,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
               doc.setFont("helvetica", "italic");
               doc.setFontSize(5.9);
-              const docStr = [raw.doc, raw.cta].filter(v => v && v !== '—').join(' · ');
-              const docMetaLines = docStr ? doc.splitTextToSize(docStr, availWidth) : [];
+              const detalle = raw.fechaIngreso ?? [raw.doc, raw.cta].filter(v => v && v !== '—').join(' · ');
+              const detalleLines = detalle ? doc.splitTextToSize(detalle, availWidth) : [];
 
-              const totalCount = codLines.length + orgLines.length + docMetaLines.length;
+              const totalCount = codLines.length + orgLines.length + detalleLines.length;
               let y = cell.y + (cell.height - (totalCount - 1) * lineStep) / 2 + 0.8;
 
               doc.setFont("helvetica", "bold");
@@ -7877,11 +7870,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
               }
 
-              if (docMetaLines.length > 0) {
+              if (detalleLines.length > 0) {
                 doc.setFont("helvetica", "italic");
                 doc.setFontSize(5.9);
                 doc.setTextColor(100, 116, 139);
-                docMetaLines.forEach(l => {
+                detalleLines.forEach(l => {
                   doc.text(l, centerX, y, { align: 'center' });
                   y += lineStep;
                 });
@@ -7975,16 +7968,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 doc.text(l, x, y);
                 y += lineStep;
               });
-            } else if (raw.valorActivo !== undefined) { // Valor del Activo arriba + Valor Residual abajo
+            } else if (raw.valorActivo !== undefined) {
               doc.setFont("helvetica", "bold");
               doc.setFontSize(7.2);
               const actLines = doc.splitTextToSize(String(raw.valorActivo || 'S/. 0.00'), availWidth);
 
               doc.setFont("helvetica", "italic");
               doc.setFontSize(6.0);
-              const resLines = raw.valorResidual ? doc.splitTextToSize(`V. Res.: ${raw.valorResidual}`, availWidth) : [];
+              const valorSecundario = raw.valorActual
+                ? `Actual: ${raw.valorActual}`
+                : raw.valorResidual ? `V. Res.: ${raw.valorResidual}` : '';
+              const detalleLines = valorSecundario ? doc.splitTextToSize(valorSecundario, availWidth) : [];
 
-              const totalCount = actLines.length + resLines.length;
+              const totalCount = actLines.length + detalleLines.length;
               let y = cell.y + (cell.height - (totalCount - 1) * lineStep) / 2 + 0.8;
 
               doc.setFont("helvetica", "bold");
@@ -7995,11 +7991,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 y += lineStep;
               });
 
-              if (resLines.length > 0) {
+              if (detalleLines.length > 0) {
                 doc.setFont("helvetica", "italic");
                 doc.setFontSize(6.0);
                 doc.setTextColor(100, 116, 139);
-                resLines.forEach(l => {
+                detalleLines.forEach(l => {
                   doc.text(l, rightEdge, y, { align: 'right' });
                   y += lineStep;
                 });
