@@ -15,7 +15,7 @@ import ExcelHeaderFilter from './ExcelHeaderFilter';
 import BatchReassignBar from './BatchReassignBar';
 import { CaracteristicasFila, EspecificacionesFila } from './CamposFisicosFila';
 import { cambiosEdicionFila, valoresEdicionFila } from '../utils/edicionFila';
-import { esObraEnCurso, responsableVisible, custodioObra } from '../utils/responsabilidad';
+import { esObraEnCurso, responsableVisible, custodioObra, responsableInventario } from '../utils/responsabilidad';
 
 const ESTADOS_INLINE = ['BUENO', 'REGULAR', 'MALO', 'PARA BAJA', 'BAJA', 'REGISTRADO'];
 
@@ -546,7 +546,7 @@ export default function ActivosTable({
       case 'estado': return item.estado_activo || '';
       case 'valor_en_libros': return Number(item.valor_en_libros) || 0;
       case 'valor_neto': return Number(item.valor_neto ?? ((Number(item.valor_en_libros) || 0) - (Number(item.depreciacion_acumulada) || 0))) || 0;
-      case 'responsable': return responsableVisible(item);
+      case 'responsable': return responsableInventario(item);
       case 'puesto': return formatUnidadPuesto(item);
       case 'unidad': return item.unidad || '';
       default: return '';
@@ -1288,7 +1288,7 @@ export default function ActivosTable({
                   <td className="px-2 py-1 min-w-[165px] align-middle">
                     {isInline ? (
                       <div className="space-y-1">
-                        {esObraEnCurso(activo) && <div className="text-[10px] font-bold text-sky-700">Responsable: OAD · Custodio:</div>}
+                        {esObraEnCurso(activo) && <div className="text-[10px] font-bold text-sky-700">Custodio de la obra</div>}
                         <select
                           value={inlineEdit.cod_personal}
                           onChange={(e) => setInlineEdit(prev => ({ ...prev, cod_personal: e.target.value }))}
@@ -1325,10 +1325,10 @@ export default function ActivosTable({
                     ) : (
                       <>
                         <div className="text-[10.5px] font-bold text-slate-800 leading-tight truncate">
-                          {responsableVisible(activo)}
+                          {responsableInventario(activo)}
                         </div>
                         {esObraEnCurso(activo) && custodioObra(activo) && (
-                          <div className="text-[9px] text-slate-500">Custodio: {custodioObra(activo)}</div>
+                          <div className="text-[9px] text-slate-500">Responsable institucional: {activo.responsable_institucional || 'OAD'}</div>
                         )}
                         {(activo.puesto || activo.unidad) && (
                           <div

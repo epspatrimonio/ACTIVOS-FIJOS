@@ -175,7 +175,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!assetsResponse.ok) {
         throw new Error('No se pudo encontrar el archivo de sincronización.');
       }
-      assets = await assetsResponse.json();
+      assets = (await assetsResponse.json()).map(activo => {
+        if (String(activo.documento_tipo || '').trim().toUpperCase() !== 'OBRA') return activo;
+        const custodio = String(activo.custodio || '').trim();
+        return custodio && !/^(oad|sin asignar|[-—])$/i.test(custodio)
+          ? { ...activo, responsable: custodio }
+          : activo;
+      });
       
       if (celularesResponse && celularesResponse.ok) {
         celulares = await celularesResponse.json();
@@ -1842,8 +1848,8 @@ document.addEventListener('DOMContentLoaded', () => {
       } else if (currentTab === 'salidas') {
         activeBtn = tabSalidas;
         moduleTitle.textContent = usuarioSubModulo === 'TRANSFERENCIA'
-          ? 'USUARIO — TRANSFERENCIA INTERNA DE BIENES'
-          : 'USUARIO — SALIDA DE BIENES';
+          ? 'MOVIMIENTO — TRANSFERENCIA INTERNA DE BIENES'
+          : 'MOVIMIENTO — SALIDA DE BIENES';
       } else if (currentTab === 'soat') {
         activeBtn = tabSoat;
         moduleTitle.textContent = 'MONITOREO DE SOAT Y REVISIÓN TÉCNICA VEHICULAR';
@@ -2185,14 +2191,13 @@ document.addEventListener('DOMContentLoaded', () => {
       filtered = baseData.filter(item => {
         if (usuarioSubModulo === 'TRANSFERENCIA') {
           const queryTr = (document.getElementById('filter-transf-search')?.value || '').trim();
-          const queryGlobal = (searchInput ? searchInput.value.trim() : '');
-          const tokens = normFastSearch(queryTr || queryGlobal).split(/\s+/).filter(Boolean);
+          const tokens = normFastSearch(queryTr).split(/\s+/).filter(Boolean);
           const bienes = getBienesFromTransferencia_Public(item);
           const trBlob = normFastSearch([
             item.n_transferencia, item.resp_origen, item.cargo_origen, item.sucursal_origen,
             item.resp_destino, item.cargo_destino, item.sucursal_destino, item.motivo,
             item.tipo_transferencia, item.estado_transferencia,
-            ...bienes.flatMap(b => [b.cod_patrimonial, b.denominacion, b.marca, b.modelo, b.numero_serie])
+            ...bienes.flatMap(b => [getCodigoMovimiento(b).codigo, b.denominacion, b.marca, b.modelo, b.numero_serie])
           ].filter(Boolean).join(' '));
           const searchMatch = tokens.length === 0 || tokens.every(t => trBlob.includes(t));
 
@@ -2223,12 +2228,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const querySalida = (document.getElementById('filter-salida-search')?.value || '').trim();
-        const queryGlobal = (searchInput ? searchInput.value.trim() : '');
-        const tokens = normFastSearch(querySalida || queryGlobal).split(/\s+/).filter(Boolean);
+        const tokens = normFastSearch(querySalida).split(/\s+/).filter(Boolean);
         const salBlob = normFastSearch([
           item.n_orden, item.responsable, item.cargo, item.ubicacion,
           item.motivo, item.tipo_salida, item.estado_devolucion,
-          ...(item.bienes || []).flatMap(b => [b.cod_patrimonial, b.denominacion, b.marca, b.modelo, b.numero_serie])
+          ...(item.bienes || []).flatMap(b => [getCodigoMovimiento(b).codigo, b.denominacion, b.marca, b.modelo, b.numero_serie])
         ].filter(Boolean).join(' '));
         const searchMatch = tokens.length === 0 || tokens.every(t => salBlob.includes(t));
 
@@ -3072,8 +3076,225 @@ document.addEventListener('DOMContentLoaded', () => {
   // ──────────────────────────────────────────────────────────────────────────────
   // SALIDA DE BIENES: PDF GENERATOR & FORM INTERACTION (PUBLIC DASHBOARD)
   // ──────────────────────────────────────────────────────────────────────────────
-  let salidaModo = 'SISTEMA';
   let salidaBienesSeleccionados = [];
+
+  function getCodigoMovimiento(bien) {
+    const codControl = String(bien.cod_control ?? '').trim().toUpperCase();
+    const codigo = [codControl, String(bien.cod_patrimonial ?? '').trim().toUpperCase()]
+      .find(value => value && !/^(?:MANUAL|SIN C[ÓO]DIGO|-|—|VARIOS\s*\(\d+\))$/.test(value)) || '';
+    const esControl = codigo && (
+      codControl === codigo || /^CON-/.test(codigo) ||
+      celulares.some(celular => normUpperKey(celular.cod_control) === codigo)
+    );
+    const tipo = esControl ? 'Código de control'
+      : codigo.startsWith('SOB-') ? 'Código de sobrante'
+      : codigo.startsWith('TER-') ? 'Código de tercero'
+      : 'Código patrimonial';
+    return { codigo, tipo };
+  }
+
+  function getColumnaCodigoMovimiento(bienes) {
+    const codigos = bienes.map(getCodigoMovimiento);
+    const tipos = new Set(codigos.map(item => item.tipo));
+    const titulo = tipos.size === 1 && codigos.every(item => item.codigo)
+      ? codigos[0].tipo
+      : 'Código patrimonial';
+    return {
+      titulo: titulo.toUpperCase(),
+      valores: codigos.map(({ codigo, tipo }) =>
+        codigo && tipo !== titulo ? `${codigo}\n${tipo}` : codigo || '—'),
+    };
+  }
+
+  function escaparMovimiento(valor) {
+    return String(valor ?? '').replace(/[&<>"']/g, caracter => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    })[caracter]);
+  }
+
+  function getCatalogoMovimiento(incluirCelulares) {
+    const bienes = getInventarioUnificado();
+    if (!incluirCelulares) return bienes;
+    return [...bienes, ...celulares.map(celular => ({
+      ...celular,
+      denominacion: ['CELULAR', celular.marca, celular.modelo].filter(Boolean).join(' '),
+      numero_serie: celular.imei || '',
+      estado_activo: 'BUENO',
+    }))];
+  }
+
+  function prepararBienMovimiento(bien, seleccionado = true) {
+    return {
+      cod_patrimonial: getCodigoMovimiento(bien).codigo,
+      denominacion: bien.denominacion || '',
+      color: bien.color || 'NEGRO',
+      marca: bien.marca || 'S/M',
+      modelo: bien.modelo || 'S/M',
+      numero_serie: bien.numero_serie || 'S/S',
+      estado_activo: bien.estado_activo || 'BUENO',
+      accesorios: bien.caracteristicas_accesorios || '',
+      seleccionado,
+    };
+  }
+
+  function agregarBienMovimiento(bien, seleccion, render) {
+    const nuevo = prepararBienMovimiento(bien);
+    const existente = seleccion.find(fila => getCodigoMovimiento(fila).codigo === nuevo.cod_patrimonial);
+    if (existente) existente.seleccionado = true;
+    else seleccion.push(nuevo);
+    render();
+  }
+
+  function cargarBienesAsignadosMovimiento(input, incluirCelulares, seleccion, render) {
+    const responsable = normUpperKey(input?.value);
+    if (!responsable) {
+      alert('Indica el responsable para consultar sus bienes.');
+      input?.focus();
+      return;
+    }
+    const existentes = new Set(seleccion.map(bien => getCodigoMovimiento(bien).codigo));
+    const asignados = getCatalogoMovimiento(incluirCelulares)
+      .filter(bien => normUpperKey(bien.responsable) === responsable)
+      .map(bien => prepararBienMovimiento(bien, false))
+      .filter(bien => {
+        if (!bien.cod_patrimonial || existentes.has(bien.cod_patrimonial)) return false;
+        existentes.add(bien.cod_patrimonial);
+        return true;
+      });
+    if (!asignados.length) {
+      alert('No se encontraron otros bienes asignados a este responsable.');
+      return;
+    }
+    seleccion.push(...asignados);
+    render();
+  }
+
+  async function descargarPDFMovimiento(generar, documento, sinConfirmar = false) {
+    try {
+      return await generar(documento, sinConfirmar);
+    } catch (error) {
+      console.error('Error al generar el PDF de Movimiento', error);
+      if (!sinConfirmar) alert('No se pudo descargar el PDF. Puedes volver a intentarlo desde el historial.');
+      return false;
+    }
+  }
+
+  async function guardarMovimientoPublico(tipo, documento) {
+    const esSalida = tipo === 'SALIDA';
+    const ruta = esSalida ? 'salidas' : 'transferencias';
+    const campoNumero = esSalida ? 'n_orden' : 'n_transferencia';
+    const historial = esSalida ? salidas : transferencias;
+    const esServidorLocal = !window.location.hostname.includes('github.io');
+    let sincronizado = false;
+    if (esServidorLocal && window.location.protocol.startsWith('http')) {
+      try {
+        const respuesta = await fetch(`/api/public/${ruta}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(documento),
+          signal: AbortSignal.timeout(4000),
+        });
+        if (respuesta.ok) {
+          const registrado = await respuesta.json();
+          if (registrado?.[campoNumero]) {
+            documento = registrado;
+            sincronizado = true;
+          }
+        }
+      } catch (error) {
+        console.warn('No se confirmó el registro en el servidor local', error);
+      }
+    } else if (!esServidorLocal) {
+      sincronizado = (await pushMovimientoToGitHub(tipo, documento)).ok;
+    }
+
+    documento._ghSynced = sincronizado;
+    if (!historial.some(item => item[campoNumero] === documento[campoNumero])) historial.unshift(documento);
+    let guardadoLocal = false;
+    try {
+      const clave = `${ruta}_custom_history`;
+      const anteriores = JSON.parse(localStorage.getItem(clave) || '[]');
+      localStorage.setItem(clave, JSON.stringify([
+        documento, ...anteriores.filter(item => item[campoNumero] !== documento[campoNumero]),
+      ]));
+      guardadoLocal = true;
+    } catch (error) {
+      console.warn('No se guardó el movimiento en el historial local', error);
+    }
+    updateMovSyncBtn();
+    return { documento, sincronizado, guardadoLocal };
+  }
+
+  function informarRegistroMovimiento(numero, sincronizado, guardadoLocal, pdf) {
+    const destino = sincronizado ? 'Enviado a Sede Central.'
+      : guardadoLocal ? 'Guardado en este navegador, pendiente de envío a Sede Central.'
+      : 'Disponible en el historial hasta que cierres la página. Exporta el respaldo JSON para conservarlo.';
+    const estadoPDF = pdf ? 'PDF descargado.' : 'Puedes reintentar la descarga del PDF desde el historial.';
+    alert(`${numero}\n${destino}\n${estadoPDF}`);
+  }
+
+  function conectarBusquedaMovimiento({ input, resultados, catalogo, agregar }) {
+    if (!input || !resultados) return;
+    const ocultar = () => resultados.classList.add('hidden');
+    input.addEventListener('input', () => {
+      const tokens = normFastSearch(input.value).split(/\s+/).filter(Boolean);
+      if (!tokens.length) return ocultar();
+      const coincidencias = catalogo().map(bien => ({ bien, ...getCodigoMovimiento(bien) }))
+        .filter(({ bien, codigo, tipo }) => {
+          const texto = normFastSearch([codigo, tipo, bien.denominacion, bien.numero_serie, bien.responsable].join(' '));
+          return codigo && tokens.every(token => texto.includes(token));
+        }).slice(0, 10);
+      resultados.replaceChildren();
+      for (const { bien, codigo, tipo } of coincidencias) {
+        const opcion = document.createElement('button');
+        opcion.type = 'button';
+        opcion.className = 'block w-full text-left p-2.5 text-xs bg-white hover:bg-brand-50 focus-visible:bg-brand-50 border-b border-slate-100 cursor-pointer';
+        opcion.innerHTML = `<strong class="text-brand-700">${escaparMovimiento(codigo)}</strong>
+          <span class="ml-1 text-slate-500">${tipo}</span>
+          <span class="block text-slate-800">${escaparMovimiento(bien.denominacion)}</span>
+          <span class="block text-slate-500">${escaparMovimiento([bien.sucursal, bien.responsable].filter(Boolean).join(' · '))}</span>`;
+        opcion.addEventListener('click', () => {
+          agregar(bien);
+          input.value = '';
+          ocultar();
+          input.focus();
+        });
+        resultados.append(opcion);
+      }
+      if (!coincidencias.length) resultados.textContent = 'No hay coincidencias en el inventario.';
+      resultados.classList.remove('hidden');
+    });
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Escape') ocultar();
+      if (event.key === 'ArrowDown' && !resultados.classList.contains('hidden')) {
+        event.preventDefault();
+        resultados.querySelector('button')?.focus();
+      }
+    });
+    resultados.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        ocultar();
+        input.focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (event.target !== input && !resultados.contains(event.target)) ocultar();
+    });
+  }
+
+  function renderBienesHistorialMovimiento(bienes) {
+    if (!bienes.length) return '—';
+    return `<details class="text-left">
+      <summary class="cursor-pointer font-bold text-brand-700 whitespace-nowrap">Ver bienes (${bienes.length})</summary>
+      <ul class="space-y-1 mt-1 text-[10px] text-slate-700">
+        ${bienes.map(bien => {
+          const { codigo, tipo } = getCodigoMovimiento(bien);
+          return `<li><strong>${escaparMovimiento(codigo ? `${tipo}: ${codigo}` : 'Sin código')}</strong>
+            <span class="block">${escaparMovimiento(bien.denominacion || '—')}</span></li>`;
+        }).join('')}
+      </ul>
+    </details>`;
+  }
 
   function loadImage(url) {
     return new Promise((resolve) => {
@@ -3169,7 +3390,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const verificado = confirm('¿Ha revisado y verificado que todos los datos consignados en la Orden de Salida de Bienes son correctos antes de generar e imprimir el documento PDF?');
       if (!verificado) return false;
     }
-    if (!window.jspdf?.jsPDF) { alert('La librería jsPDF no está disponible.'); return false; }
+    if (typeof window.jspdf?.jsPDF?.API?.autoTable !== 'function') { alert('No se cargaron las librerías del PDF.'); return false; }
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
     const marginX = 15;
@@ -3257,9 +3478,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.text('DESCRIPCIÓN DEL BIEN', marginX, posY);
     posY += 3;
+    const bienes = salidaData.bienes || [];
+    const columnaCodigo = getColumnaCodigoMovimiento(bienes);
     const headers = [
       [
         { content: 'N°', rowSpan: 2, styles: { halign: 'center', valign: 'middle', fontStyle: 'bold' } },
+        { content: columnaCodigo.titulo, rowSpan: 2, styles: { halign: 'center', valign: 'middle', fontStyle: 'bold' } },
         { content: 'DENOMINACIÓN', rowSpan: 2, styles: { halign: 'center', valign: 'middle', fontStyle: 'bold' } },
         { content: 'CARACTERÍSTICAS DEL BIEN', colSpan: 4, styles: { halign: 'center', fontStyle: 'bold' } },
         { content: 'ESTADO', rowSpan: 2, styles: { halign: 'center', valign: 'middle', fontStyle: 'bold' } },
@@ -3272,11 +3496,10 @@ document.addEventListener('DOMContentLoaded', () => {
         { content: 'SERIE', styles: { halign: 'center', fontStyle: 'bold' } },
       ],
     ];
-    const bienes = salidaData.bienes || [];
     doc.autoTable({
       head: headers,
       body: bienes.map((b, idx) => [
-        idx + 1, (b.denominacion || '').toUpperCase(),
+        idx + 1, columnaCodigo.valores[idx], (b.denominacion || '').toUpperCase(),
         (b.color || 'NEGRO').toUpperCase(), (b.marca || 'S/M').toUpperCase(),
         (b.modelo || 'S/M').toUpperCase(), (b.numero_serie || 'S/S').toUpperCase(),
         (b.estado_activo || 'BUENO').toUpperCase(), (b.accesorios || '—').toUpperCase(),
@@ -3285,54 +3508,78 @@ document.addEventListener('DOMContentLoaded', () => {
       styles: { fontSize: 7.5, cellPadding: 2, valign: 'middle' },
       headStyles: { fillColor: [0, 176, 240], textColor: [255, 255, 255] },
       columnStyles: {
-        0: { cellWidth: 12, halign: 'center', fontStyle: 'bold' }, 1: { cellWidth: 38 },
-        2: { cellWidth: 18 }, 3: { cellWidth: 20 }, 4: { cellWidth: 22 },
-        5: { cellWidth: 28 }, 6: { cellWidth: 18, halign: 'center' }, 7: { cellWidth: 24 },
+        0: { cellWidth: 8, halign: 'center', fontStyle: 'bold' },
+        1: { cellWidth: 24, halign: 'center' }, 2: { cellWidth: 35 },
+        3: { cellWidth: 15 }, 4: { cellWidth: 17 }, 5: { cellWidth: 19 },
+        6: { cellWidth: 24 }, 7: { cellWidth: 16, halign: 'center' }, 8: { cellWidth: 22 },
       },
       margin: { left: marginX, right: marginX },
     });
     posY = doc.lastAutoTable.finalY + 6;
 
-    const obsText = salidaData.observaciones ? salidaData.observaciones.trim().toUpperCase() : 'SIN OBSERVACIONES ADICIONALES.';
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.text('OBSERVACIONES:', marginX, posY);
-    posY += 4;
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(30, 41, 59);
-    const splitObs = doc.splitTextToSize(obsText, 180);
-    doc.text(splitObs, marginX, posY);
-    posY += splitObs.length * 4 + 6;
-
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(0, 0, 0);
-    doc.text('NOTA', marginX, posY);
-    posY += 3.5;
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(6.2); doc.setTextColor(30, 41, 59);
-    const notaText = 'EL TRABAJADOR ES RESPONSABLE DIRECTO Y ABSOLUTO DE LA EXISTENCIA, PERMANENCIA, CONSERVACIÓN DEL BIEN EN USO, EVITAR PERDIDA, SUSTRACCIÓN, DETERIODO ETC. EN CASO DE PÉRDIDA, EXTRAVIO O DETERIORO POR EL MAL USO DE LOS BIENES PATRIMONIALES DESCRITOS, ESTOS SERÁN REPUESTOS O REPARADOS POR EL TRABAJADOR RESPONSABLE DE LOS MISMOS. CUALQUIER MOVIMIENTOS DENTRO O FUERA DE LA ENTIDAD DEBERA SER COMUNICADO AL RESPONSABLE DE CONTROL PATRIMONIAL, BAJO RESPONSABILIDAD.';
-    const splitNota = doc.splitTextToSize(notaText, 180);
-    doc.text(splitNota, marginX, posY);
-    posY += splitNota.length * 3.1 + 5;
-
-    // Recuadro de Control de Portería (Salida e Ingreso/Retorno)
     const pageHeight = doc.internal.pageSize.height;
-    if (posY + 24 > pageHeight - 62) {
+    const textBottom = pageHeight - 15;
+    const addPage = () => {
       doc.addPage();
       posY = 20;
-    }
-    doc.autoTable({
-      head: [[
-        { content: 'CONTROL DE SALIDA EN PORTERÍA (VIGILANCIA)', styles: { halign: 'center', fontStyle: 'bold' } },
-        { content: 'CONTROL DE RETORNO / INGRESO EN PORTERÍA', styles: { halign: 'center', fontStyle: 'bold' } }
-      ]],
-      body: [[
-        'Fecha: ____/____/20____    Hora Salida: ________\nV°B° / Firma Vigilante: _________________________',
-        'Fecha: ____/____/20____    Hora Ingreso: _______\nV°B° / Firma Vigilante: _________________________'
-      ]],
-      startY: posY,
-      theme: 'grid',
-      headStyles: { fillColor: [0, 76, 150], textColor: [255, 255, 255], fontSize: 7.2, cellPadding: 1.8 },
-      styles: { fontSize: 7, cellPadding: 2.5, textColor: [30, 41, 59], valign: 'middle' },
-      margin: { left: marginX, right: marginX },
+    };
+    const drawSection = (title, text, fontSize, lineHeight) => {
+      const headingGap = 4.5;
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(fontSize);
+      const lines = doc.splitTextToSize(text, 180);
+      let offset = 0;
+      while (offset < lines.length) {
+        if (posY + headingGap + lineHeight > textBottom) addPage();
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(15, 23, 42);
+        doc.text(offset ? `${title} (CONTINUACIÓN)` : title, marginX, posY);
+        posY += headingGap;
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(fontSize); doc.setTextColor(30, 41, 59);
+        const count = Math.min(lines.length - offset, Math.floor((textBottom - posY) / lineHeight));
+        for (const line of lines.slice(offset, offset + count)) {
+          doc.text(line, marginX, posY);
+          posY += lineHeight;
+        }
+        offset += count;
+      }
+      posY += 6;
+    };
+    const obsText = salidaData.observaciones?.trim().toUpperCase() || 'SIN OBSERVACIONES ADICIONALES.';
+    drawSection('OBSERVACIONES', obsText, 8, 3.8);
+    const notaText = 'EL TRABAJADOR ES RESPONSABLE DIRECTO Y ABSOLUTO DE LA EXISTENCIA, PERMANENCIA, CONSERVACIÓN DEL BIEN EN USO, EVITAR PERDIDA, SUSTRACCIÓN, DETERIODO ETC. EN CASO DE PÉRDIDA, EXTRAVIO O DETERIORO POR EL MAL USO DE LOS BIENES PATRIMONIALES DESCRITOS, ESTOS SERÁN REPUESTOS O REPARADOS POR EL TRABAJADOR RESPONSABLE DE LOS MISMOS. CUALQUIER MOVIMIENTOS DENTRO O FUERA DE LA ENTIDAD DEBERA SER COMUNICADO AL RESPONSABLE DE CONTROL PATRIMONIAL, BAJO RESPONSABILIDAD.';
+    drawSection('NOTA', notaText, 6.7, 3.3);
+
+    const yLine = pageHeight - 30;
+    const stampTop = yLine - 26;
+    const panelHeight = 45;
+    const headerHeight = 8;
+    const panelGap = 5;
+    const panelWidth = (180 - panelGap) / 2;
+    const controlBottom = (selloImg ? stampTop : yLine - 12) - 7;
+    if (posY + panelHeight > controlBottom) addPage();
+
+    const panelTitles = ['CONTROL DE SALIDA EN PORTERÍA', 'CONTROL DE RETORNO / INGRESO'];
+    panelTitles.forEach((title, index) => {
+      const x = marginX + index * (panelWidth + panelGap);
+      const left = x + 5;
+      const right = x + panelWidth - 5;
+      const timeX = x + 48;
+      doc.setDrawColor(203, 213, 225); doc.setLineWidth(0.25);
+      doc.rect(x, posY, panelWidth, panelHeight);
+      doc.setFillColor(0, 76, 150);
+      doc.rect(x, posY, panelWidth, headerHeight, 'F');
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(255, 255, 255);
+      doc.text(title, x + panelWidth / 2, posY + 5.3, { align: 'center' });
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(51, 65, 85);
+      const fieldsY = posY + 18;
+      doc.text('Fecha:', left, fieldsY);
+      doc.text('Hora:', timeX, fieldsY);
+      doc.setDrawColor(100, 116, 139);
+      doc.line(left + 10, fieldsY + 0.7, timeX - 6, fieldsY + 0.7);
+      doc.line(timeX + 9, fieldsY + 0.7, right, fieldsY + 0.7);
+      doc.line(left, posY + 36.5, right, posY + 36.5);
+      doc.text('Firma / V°B° del vigilante', x + panelWidth / 2, posY + 42, { align: 'center' });
     });
 
-    const yLine = pageHeight - 35;
     doc.setDrawColor(150, 150, 150); doc.setLineWidth(0.25);
     doc.line(15, yLine, 65, yLine);
     doc.line(80, yLine, 130, yLine);
@@ -3343,10 +3590,11 @@ document.addEventListener('DOMContentLoaded', () => {
     doc.text('RESPONSABLE A CARGO DE SALIDA', 105, yLine + 4, { align: 'center' });
     doc.setFont('helvetica', 'normal'); doc.text(`(${cargoSalidaText})`, 105, yLine + 7.5, { align: 'center' });
     doc.setFont('helvetica', 'bold'); doc.text('CONTROL PATRIMONIAL', 170, yLine + 4, { align: 'center' });
-    if (selloImg) doc.addImage(selloImg, 'PNG', 143, yLine - 26, 54, 25);
+    if (selloImg) doc.addImage(selloImg, 'PNG', 143, stampTop, 54, 25);
 
     const sanitize = (salidaData.responsable || 'RESPONSABLE').replace(/\s+/g, '_').toUpperCase();
     doc.save(`Orden_Salida_${salidaData.n_orden || 'SN'}_${sanitize}.pdf`);
+    return true;
   }
 
   async function generarFichaPDF_Public(activo) {
@@ -3584,8 +3832,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const formView = document.getElementById('salidas-form-view');
     const historyView = document.getElementById('salidas-history-view');
 
-    const btnModoSistema = document.getElementById('btn-salida-modo-sistema');
-    const btnModoManual = document.getElementById('btn-salida-modo-manual');
 
     const fechaInput = document.getElementById('salida-fecha');
     if (fechaInput && !fechaInput.value) {
@@ -3643,8 +3889,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Subtab switching (Registro y Gestión vs Tablas y Consultas)
     if (btnSubtabForm && btnSubtabHistory && formView && historyView) {
       btnSubtabForm.addEventListener('click', () => {
-        btnSubtabForm.className = "text-xs font-extrabold pb-0.5 border-b-2 border-brand-500 text-brand-600 transition-all cursor-pointer bg-transparent border-t-0 border-x-0 whitespace-nowrap";
-        btnSubtabHistory.className = "text-xs font-bold pb-0.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-all cursor-pointer bg-transparent border-t-0 border-x-0 whitespace-nowrap";
+        btnSubtabForm.setAttribute('aria-pressed', 'true');
+        btnSubtabHistory.setAttribute('aria-pressed', 'false');
         formView.classList.remove('hidden');
         historyView.classList.add('hidden');
         const formCtrl = document.getElementById('salidas-form-controls');
@@ -3653,8 +3899,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (histFilt) histFilt.style.display = 'none';
       });
       btnSubtabHistory.addEventListener('click', () => {
-        btnSubtabHistory.className = "text-xs font-extrabold pb-0.5 border-b-2 border-brand-500 text-brand-600 transition-all cursor-pointer bg-transparent border-t-0 border-x-0 whitespace-nowrap";
-        btnSubtabForm.className = "text-xs font-bold pb-0.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-all cursor-pointer bg-transparent border-t-0 border-x-0 whitespace-nowrap";
+        btnSubtabHistory.setAttribute('aria-pressed', 'true');
+        btnSubtabForm.setAttribute('aria-pressed', 'false');
         historyView.classList.remove('hidden');
         formView.classList.add('hidden');
         const formCtrl = document.getElementById('salidas-form-controls');
@@ -3710,31 +3956,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Mode switching
-    if (btnModoSistema && btnModoManual) {
-      btnModoSistema.addEventListener('click', () => {
-        salidaModo = 'SISTEMA';
-        btnModoSistema.className = "px-3 py-1 text-xs font-bold rounded-lg transition-all border-none cursor-pointer bg-brand-500 text-white shadow-xs";
-        btnModoManual.className = "px-3 py-1 text-xs font-bold rounded-lg transition-all border-none cursor-pointer text-slate-600 hover:bg-white bg-transparent";
-        document.getElementById('salida-search-activo-wrapper')?.classList.remove('hidden');
-        document.getElementById('btn-salida-add-manual')?.classList.add('hidden');
-        document.getElementById('col-salida-chk')?.classList.remove('hidden');
-        salidaBienesSeleccionados = [];
-        renderSalidaBienesFormTable();
-      });
-
-      btnModoManual.addEventListener('click', () => {
-        salidaModo = 'MANUAL';
-        btnModoManual.className = "px-3 py-1 text-xs font-bold rounded-lg transition-all border-none cursor-pointer bg-brand-500 text-white shadow-xs";
-        btnModoSistema.className = "px-3 py-1 text-xs font-bold rounded-lg transition-all border-none cursor-pointer text-slate-600 hover:bg-white bg-transparent";
-        document.getElementById('salida-search-activo-wrapper')?.classList.add('hidden');
-        document.getElementById('btn-salida-add-manual')?.classList.remove('hidden');
-        document.getElementById('col-salida-chk')?.classList.add('hidden');
-        salidaBienesSeleccionados = [{ isManual: true, seleccionado: true, cod_patrimonial: '', denominacion: '', color: 'NEGRO', marca: 'S/M', modelo: 'S/M', numero_serie: 'S/S', estado_activo: 'BUENO' }];
-        renderSalidaBienesFormTable();
-      });
-    }
-
     // Autocompletado Responsable
     const respInput = document.getElementById('salida-responsable');
     const respSug = document.getElementById('salida-resp-sug');
@@ -3770,80 +3991,26 @@ document.addEventListener('DOMContentLoaded', () => {
             const name = el.getAttribute('data-val');
             respInput.value = name;
             respSug.classList.add('hidden');
-            if (salidaModo === 'SISTEMA') {
-              const nameWords = name.split(/\s+/).filter(Boolean);
-              const assigned = assets.filter(a => {
-                const rName = (a.responsable || '').trim().toUpperCase();
-                return nameWords.every(w => rName.includes(w));
-              });
-              if (assigned.length > 0) {
-                salidaBienesSeleccionados = assigned.map(a => ({
-                  cod_patrimonial: a.cod_patrimonial || '',
-                  denominacion: a.denominacion || '',
-                  color: a.color || 'NEGRO',
-                  marca: a.marca || 'S/M',
-                  modelo: a.modelo || 'S/M',
-                  numero_serie: a.numero_serie || 'S/S',
-                  estado_activo: a.estado_activo || 'BUENO',
-                  accesorios: '',
-                  seleccionado: true
-                }));
-                const cargoInput = document.getElementById('salida-cargo');
-                if (cargoInput && assigned[0].puesto) cargoInput.value = assigned[0].puesto.toUpperCase();
-                if (ubicacionSelect && assigned[0].sucursal) ubicacionSelect.value = assigned[0].sucursal.toUpperCase();
-                renderSalidaBienesFormTable();
-              }
+            const asignado = getCatalogoMovimiento(true).find(bien => normUpperKey(bien.responsable) === normUpperKey(name));
+            const cargoInput = document.getElementById('salida-cargo');
+            if (cargoInput && (asignado?.puesto || asignado?.unidad)) {
+              cargoInput.value = (asignado.puesto || asignado.unidad).toUpperCase();
             }
+            if (ubicacionSelect && asignado?.sucursal) ubicacionSelect.value = asignado.sucursal.toUpperCase();
           });
         });
       });
     }
 
-    // Autocompletado Búsqueda Activo
-    const activoInput = document.getElementById('salida-search-activo');
-    const activoSug = document.getElementById('salida-activo-sug');
-    if (activoInput && activoSug) {
-      activoInput.addEventListener('input', () => {
-        const q = activoInput.value.trim().toUpperCase();
-        if (!q) { activoSug.classList.add('hidden'); return; }
-        const matches = assets.filter(a =>
-          (a.cod_patrimonial || '').toUpperCase().includes(q) ||
-          (a.denominacion || '').toUpperCase().includes(q)
-        ).slice(0, 8);
-        if (matches.length === 0) { activoSug.classList.add('hidden'); return; }
-        activoSug.innerHTML = matches.map(a => `
-          <div class="p-2.5 hover:bg-brand-50 cursor-pointer text-xs border-b border-slate-100 last:border-b-0" data-code="${a.cod_patrimonial}">
-            <div class="font-extrabold text-brand-600 font-mono">${a.cod_patrimonial}</div>
-            <div class="font-semibold text-slate-800 truncate">${a.denominacion}</div>
-          </div>
-        `).join('');
-        activoSug.classList.remove('hidden');
-        activoSug.querySelectorAll('div').forEach(el => {
-          el.addEventListener('click', () => {
-            const code = el.getAttribute('data-code');
-            const found = assets.find(a => a.cod_patrimonial === code);
-            if (found) {
-              if (!salidaBienesSeleccionados.some(b => b.cod_patrimonial === found.cod_patrimonial)) {
-                salidaBienesSeleccionados.push({
-                  cod_patrimonial: found.cod_patrimonial || '',
-                  denominacion: found.denominacion || '',
-                  color: found.color || 'NEGRO',
-                  marca: found.marca || 'S/M',
-                  modelo: found.modelo || 'S/M',
-                  numero_serie: found.numero_serie || 'S/S',
-                  estado_activo: found.estado_activo || 'BUENO',
-                  accesorios: '',
-                  seleccionado: true
-                });
-                renderSalidaBienesFormTable();
-              }
-            }
-            activoInput.value = '';
-            activoSug.classList.add('hidden');
-          });
-        });
-      });
-    }
+    conectarBusquedaMovimiento({
+      input: document.getElementById('salida-search-activo'),
+      resultados: document.getElementById('salida-activo-sug'),
+      catalogo: () => getCatalogoMovimiento(true),
+      agregar: bien => agregarBienMovimiento(bien, salidaBienesSeleccionados, renderSalidaBienesFormTable),
+    });
+    document.getElementById('btn-salida-cargar-asignados')?.addEventListener('click', () => {
+      cargarBienesAsignadosMovimiento(respInput, true, salidaBienesSeleccionados, renderSalidaBienesFormTable);
+    });
 
     // Agregar manual row
     const btnAddManual = document.getElementById('btn-salida-add-manual');
@@ -3862,6 +4029,7 @@ document.addEventListener('DOMContentLoaded', () => {
           seleccionado: true
         });
         renderSalidaBienesFormTable();
+        document.querySelector('#salida-bienes-form-tbody tr:last-child [data-field="denominacion"]')?.focus();
       });
     }
 
@@ -3906,25 +4074,22 @@ document.addEventListener('DOMContentLoaded', () => {
   // Actualizar Badge cuando cambie la fecha
   document.getElementById('salida-fecha')?.addEventListener('change', updateSalidaCodigoBadge);
 
-  // Limpiar Formulario
-  const btnLimpiar = document.getElementById('btn-salida-limpiar');
-  if (btnLimpiar) {
-    btnLimpiar.addEventListener('click', () => {
-      if (confirm('¿Desea limpiar todos los campos del formulario?')) {
-        if (document.getElementById('salida-motivo')) document.getElementById('salida-motivo').value = '';
-        if (document.getElementById('salida-responsable')) document.getElementById('salida-responsable').value = '';
-        if (document.getElementById('salida-cargo')) document.getElementById('salida-cargo').value = '';
-        if (document.getElementById('salida-observaciones')) document.getElementById('salida-observaciones').value = '';
-        salidaBienesSeleccionados = [];
-        renderSalidaBienesFormTable();
-      }
-    });
-  }
+  const clearSalidaForm = () => {
+    for (const id of ['salida-motivo', 'salida-responsable', 'salida-cargo', 'salida-ubicacion', 'salida-observaciones', 'salida-search-activo']) {
+      const campo = document.getElementById(id);
+      if (campo) campo.value = '';
+    }
+    salidaBienesSeleccionados = [];
+    renderSalidaBienesFormTable();
+  };
+
+  document.getElementById('btn-salida-limpiar')?.addEventListener('click', () => {
+    if (confirm('¿Desea limpiar el formulario de salida?')) clearSalidaForm();
+  });
 
   // Cerrar sugerencias al hacer clic fuera
   document.addEventListener('click', (e) => {
     if (respInput && e.target !== respInput && respSug) respSug.classList.add('hidden');
-    if (activoInput && e.target !== activoInput && activoSug) activoSug.classList.add('hidden');
   });
 
   // Submit / Generar PDF
@@ -3946,7 +4111,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      const bienesAEnviar = salidaBienesSeleccionados.filter(b => b.seleccionado !== false);
+      const bienesAEnviar = salidaBienesSeleccionados
+        .filter(b => b.seleccionado !== false)
+        .map(b => ({ ...b, cod_patrimonial: getCodigoMovimiento(b).codigo, denominacion: String(b.denominacion || '').trim() }));
       if (bienesAEnviar.length === 0) {
         alert('Por favor seleccione o agregue al menos un bien patrimonial para la orden de salida.');
         return;
@@ -3966,84 +4133,34 @@ document.addEventListener('DOMContentLoaded', () => {
       const year = parsedY || new Date().getFullYear();
       const n_orden_local = generarProximoNumeroOrden(year);
 
-        let payload = {
-          n_orden: n_orden_local,
-          fecha_orden: fecha,
-          tipo_salida: tipo,
-          motivo: motivo,
-          responsable: responsable,
-          cargo: cargo,
-          ubicacion: ubicacion,
-          resp_tecnico: respTecnico,
-          observaciones: observaciones,
-          estado_devolucion: 'SALIDA',
-          bienes: bienesAEnviar
-        };
+      const payload = {
+        n_orden: n_orden_local,
+        fecha_orden: fecha,
+        tipo_salida: tipo,
+        motivo,
+        responsable,
+        cargo,
+        ubicacion,
+        resp_tecnico: respTecnico,
+        observaciones,
+        estado_devolucion: 'SALIDA',
+        bienes: bienesAEnviar,
+      };
 
-        // Si existe backend FastAPI conectado, registrar primero vía /api/public/salidas para obtener el correlativo oficial
-        const isLocalBackend = window.location.protocol.startsWith('http') && !window.location.hostname.includes('github.io');
-        let ghSent = false;
-        if (isLocalBackend) {
-          try {
-            const ctrl = new AbortController();
-            const tid = setTimeout(() => ctrl.abort(), 4000);
-            const res = await fetch('/api/public/salidas', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload),
-              signal: ctrl.signal
-            });
-            clearTimeout(tid);
-            if (res.ok) {
-              const serverData = await res.json();
-              if (serverData && serverData.n_orden) {
-                payload = serverData;
-                ghSent = true;
-              }
-            }
-          } catch (e) {}
-        } else {
-          const ghRes = await pushMovimientoToGitHub('SALIDA', payload);
-          ghSent = ghRes.ok;
-        }
-        payload._ghSynced = ghSent;
-
-        await generarOrdenSalidaPDF_Public(payload, true);
-
-        if (!salidas.some(s => s.n_orden === payload.n_orden)) {
-          salidas.unshift(payload);
-        }
-        try {
-          const localSaved = JSON.parse(localStorage.getItem('salidas_custom_history') || '[]');
-          if (!localSaved.some(s => s.n_orden === payload.n_orden)) {
-            localSaved.unshift(payload);
-            localStorage.setItem('salidas_custom_history', JSON.stringify(localSaved));
-          }
-        } catch (e) {}
-        updateMovSyncBtn();
-        applyFilters();
-
-        alert(ghSent
-          ? `Orden de Salida ${payload.n_orden} generada, descargada y enviada a Sede Central.`
-          : `Orden de Salida ${payload.n_orden} generada y descargada.\nQuedó guardada como pendiente de envío a Sede Central (usa "Enviar a Sede Central" o exporta JSON).`);
-
-        // Limpiar formulario
-        if (document.getElementById('salida-motivo')) document.getElementById('salida-motivo').value = '';
-        if (document.getElementById('salida-responsable')) document.getElementById('salida-responsable').value = '';
-        if (document.getElementById('salida-cargo')) document.getElementById('salida-cargo').value = '';
-        if (document.getElementById('salida-observaciones')) document.getElementById('salida-observaciones').value = '';
-        salidaBienesSeleccionados = [];
-        renderSalidaBienesFormTable();
-
-        // Actualizar N° Orden correlativo para el siguiente registro
+      btnGenerarPDF.disabled = true;
+      try {
+        const { documento, sincronizado, guardadoLocal } = await guardarMovimientoPublico('SALIDA', payload);
+        const pdf = await descargarPDFMovimiento(generarOrdenSalidaPDF_Public, documento, true);
+        clearSalidaForm();
         updateSalidaCodigoBadge();
-
-        // Cambiar automáticamente a la subpestaña "Tablas y Consultas" para mostrar el nuevo registro inmediatamente
-        if (btnSubtabHistory) {
-          btnSubtabHistory.click();
-        }
-      });
-    }
+        document.getElementById('btn-salida-history-clear')?.click();
+        btnSubtabHistory?.click();
+        informarRegistroMovimiento(`Orden de salida ${documento.n_orden}`, sincronizado, guardadoLocal, pdf);
+      } finally {
+        btnGenerarPDF.disabled = false;
+      }
+    });
+  }
   }
 
   function renderSalidaBienesFormTable() {
@@ -4052,14 +4169,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!tbody) return;
 
     if (headerCount) {
-      headerCount.textContent = `Descripción de los Bienes (${salidaBienesSeleccionados.length})`;
+      headerCount.textContent = `${salidaBienesSeleccionados.filter(bien => bien.seleccionado !== false).length} para la salida`;
     }
 
     if (salidaBienesSeleccionados.length === 0) {
       tbody.innerHTML = `
         <tr>
           <td colspan="10" class="p-6 text-center text-slate-400 font-medium">
-            No se han agregado bienes a la orden. Seleccione un responsable arriba o busque un bien.
+            Busca un bien en el inventario o agrégalo manualmente.
           </td>
         </tr>
       `;
@@ -4068,33 +4185,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
     tbody.innerHTML = salidaBienesSeleccionados.map((b, idx) => `
       <tr class="hover:bg-slate-50 transition-colors align-middle">
-        ${salidaModo === 'SISTEMA' ? `
           <td class="p-2.5 text-center">
-            <input type="checkbox" data-idx="${idx}" class="chk-salida-item w-4 h-4 text-brand-500 rounded border-slate-300 cursor-pointer" ${b.seleccionado !== false ? 'checked' : ''} />
+            <input type="checkbox" data-idx="${idx}" aria-label="Incluir bien ${idx + 1}" class="chk-salida-item w-4 h-4 text-brand-500 rounded border-slate-300 cursor-pointer" ${b.seleccionado !== false ? 'checked' : ''} />
           </td>
-        ` : ''}
         <td class="p-2.5 text-center font-bold text-slate-500 text-[11px]">${idx + 1}</td>
         <td class="p-2.5 font-mono font-bold text-brand-600">
           ${b.isManual ? `
-            <input type="text" data-field="cod_patrimonial" data-idx="${idx}" value="${b.cod_patrimonial || ''}" placeholder="Opcional" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded font-mono" />
-          ` : (b.cod_patrimonial || '—')}
+            <input type="text" data-field="cod_patrimonial" data-idx="${idx}" value="${escaparMovimiento(b.cod_patrimonial || '')}" placeholder="Opcional" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded font-mono" />
+          ` : (escaparMovimiento(getCodigoMovimiento(b).codigo) || '—')}
         </td>
         <td class="p-2.5">
           ${b.isManual ? `
-            <input type="text" data-field="denominacion" data-idx="${idx}" value="${b.denominacion || ''}" placeholder="Ej: LAPTOP..." class="salida-input-cell w-full px-2 py-1 text-xs font-semibold border border-slate-200 rounded" required />
-          ` : `<span class="font-semibold text-slate-800">${b.denominacion}</span>`}
+            <input type="text" data-field="denominacion" data-idx="${idx}" value="${escaparMovimiento(b.denominacion || '')}" placeholder="Ej: LAPTOP..." class="salida-input-cell w-full px-2 py-1 text-xs font-semibold border border-slate-200 rounded" required />
+          ` : `<span class="font-semibold text-slate-800">${escaparMovimiento(b.denominacion)}</span>`}
         </td>
         <td class="p-2.5">
-          <input type="text" data-field="color" data-idx="${idx}" value="${b.color || 'NEGRO'}" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" />
+          <input type="text" data-field="color" data-idx="${idx}" value="${escaparMovimiento(b.color || 'NEGRO')}" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" />
         </td>
         <td class="p-2.5">
-          <input type="text" data-field="marca" data-idx="${idx}" value="${b.marca || 'S/M'}" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" />
+          <input type="text" data-field="marca" data-idx="${idx}" value="${escaparMovimiento(b.marca || 'S/M')}" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" />
         </td>
         <td class="p-2.5">
-          <input type="text" data-field="modelo" data-idx="${idx}" value="${b.modelo || 'S/M'}" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" />
+          <input type="text" data-field="modelo" data-idx="${idx}" value="${escaparMovimiento(b.modelo || 'S/M')}" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" />
         </td>
         <td class="p-2.5">
-          <input type="text" data-field="numero_serie" data-idx="${idx}" value="${b.numero_serie || 'S/S'}" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" />
+          <input type="text" data-field="numero_serie" data-idx="${idx}" value="${escaparMovimiento(b.numero_serie || 'S/S')}" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" />
         </td>
         <td class="p-2.5 text-center">
           <select data-field="estado_activo" data-idx="${idx}" class="salida-select-cell px-2 py-1 text-[11px] font-bold border border-slate-200 rounded">
@@ -4104,7 +4219,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </select>
         </td>
         <td class="p-2.5 text-center">
-          <button type="button" data-del="${idx}" class="btn-del-salida-row p-1 hover:bg-rose-50 text-rose-600 rounded cursor-pointer border-none font-bold">✕</button>
+          <button type="button" data-del="${idx}" aria-label="Quitar bien ${idx + 1}" class="btn-del-salida-row p-1 hover:bg-rose-50 text-rose-600 rounded cursor-pointer border-none font-bold">✕</button>
         </td>
       </tr>
     `).join('');
@@ -4134,6 +4249,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const idx = Number(e.target.getAttribute('data-idx'));
         if (salidaBienesSeleccionados[idx]) {
           salidaBienesSeleccionados[idx].seleccionado = e.target.checked;
+          if (headerCount) {
+            headerCount.textContent = `${salidaBienesSeleccionados.filter(bien => bien.seleccionado !== false).length} para la salida`;
+          }
         }
       });
     });
@@ -4319,12 +4437,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Ordenamiento estricto de mayor a menor (más actual a más antiguo)
     const sortedData = sortSalidasDesc(data || []);
+    const count = document.getElementById('salidas-history-count');
+    if (count) count.textContent = `${sortedData.length} ${sortedData.length === 1 ? 'salida' : 'salidas'}`;
 
     if (sortedData.length === 0) {
       tbody.innerHTML = `
         <tr>
           <td colspan="8" class="p-8 text-center text-slate-400 font-medium">
-            No se encontraron órdenes de salida registradas.
+            No hay salidas que coincidan con la consulta.
           </td>
         </tr>
       `;
@@ -4362,9 +4482,9 @@ document.addEventListener('DOMContentLoaded', () => {
             ${s.tipo_salida || 'Mantenimiento'}
           </span>
         </td>
-        <td class="px-4 py-3 text-slate-700 font-medium max-w-[260px] truncate" title="${s.motivo || ''}">${s.motivo || '—'}</td>
+        <td class="px-3 py-2 text-slate-700 font-medium">${escaparMovimiento(s.motivo || '—')}</td>
         <td class="px-4 py-3 text-center font-bold text-slate-800">
-          <span class="bg-slate-100 px-2 py-0.5 rounded-lg text-[10px] font-extrabold border border-slate-200">${s.bienes ? s.bienes.length : 0}</span>
+          ${renderBienesHistorialMovimiento(s.bienes || [])}
         </td>
         <td class="px-4 py-3 text-center">
           <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-extrabold ${estadoBadge(s.estado_devolucion || 'SALIDA')}">
@@ -4372,8 +4492,8 @@ document.addEventListener('DOMContentLoaded', () => {
           </span>
         </td>
         <td class="px-4 py-3 text-center">
-          <button type="button" data-history-pdf="${idx}" class="btn-download-history-pdf px-2.5 py-1 bg-slate-900 hover:bg-slate-700 text-white font-extrabold rounded-lg text-[10px] transition-all cursor-pointer border-none shadow-xs">
-            📕 PDF
+          <button type="button" data-history-pdf="${idx}" class="btn-download-history-pdf px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-extrabold rounded-lg text-[10px] transition-colors cursor-pointer">
+            Descargar PDF
           </button>
         </td>
       </tr>
@@ -4383,7 +4503,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', (e) => {
         const idx = Number(e.currentTarget.getAttribute('data-history-pdf'));
         if (sortedData[idx]) {
-          generarOrdenSalidaPDF_Public(sortedData[idx]);
+          descargarPDFMovimiento(generarOrdenSalidaPDF_Public, sortedData[idx]);
         }
       });
     });
@@ -4392,7 +4512,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // ──────────────────────────────────────────────────────────────────────────────
   // USUARIO -> TRANSFERENCIA INTERNA & SELECTOR DE TRÁMITES (PUBLIC DASHBOARD)
   // ──────────────────────────────────────────────────────────────────────────────
-  let transfModo = 'SISTEMA';
   let transfBienesSeleccionados = [];
 
   function initUsuarioModuleSwitcher() {
@@ -4416,6 +4535,8 @@ document.addEventListener('DOMContentLoaded', () => {
           ? 'px-3 py-1.5 text-xs font-extrabold rounded-lg transition-all border-none cursor-pointer bg-[#00B0F0] text-white shadow-xs whitespace-nowrap'
           : 'px-3 py-1.5 text-xs font-bold rounded-lg transition-all border-none cursor-pointer text-slate-600 hover:bg-white hover:text-slate-900 bg-transparent whitespace-nowrap';
       }
+      btnSalida?.setAttribute('aria-pressed', String(!isTransf));
+      btnTransf?.setAttribute('aria-pressed', String(isTransf));
       if (panelSalida) panelSalida.classList.toggle('hidden', isTransf);
       if (panelTransf) panelTransf.classList.toggle('hidden', !isTransf);
       if (descEl) {
@@ -4425,8 +4546,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (currentTab === 'salidas' && moduleTitle) {
         moduleTitle.textContent = isTransf
-          ? 'USUARIO — TRANSFERENCIA INTERNA DE BIENES'
-          : 'USUARIO — SALIDA DE BIENES';
+          ? 'MOVIMIENTO — TRANSFERENCIA INTERNA DE BIENES'
+          : 'MOVIMIENTO — SALIDA DE BIENES';
       }
       if (currentTab === 'salidas') {
         applyFilters();
@@ -4503,7 +4624,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const verificado = confirm('¿Ha revisado y verificado que todos los datos consignados en el formato de Transferencia Interna son correctos antes de generar e imprimir el PDF?');
       if (!verificado) return false;
     }
-    if (!window.jspdf?.jsPDF) { alert('La librería jsPDF no está disponible.'); return false; }
+    if (typeof window.jspdf?.jsPDF?.API?.autoTable !== 'function') { alert('No se cargaron las librerías del PDF.'); return false; }
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
     const marginX = 15;
@@ -4602,10 +4723,11 @@ document.addEventListener('DOMContentLoaded', () => {
     posY += 3;
 
     const bienes = getBienesFromTransferencia_Public(transfData);
+    const columnaCodigo = getColumnaCodigoMovimiento(bienes);
     const headers = [
       [
         { content: 'N°', rowSpan: 2, styles: { halign: 'center', valign: 'middle', fontStyle: 'bold' } },
-        { content: 'CÓD. PAT.', rowSpan: 2, styles: { halign: 'center', valign: 'middle', fontStyle: 'bold' } },
+        { content: columnaCodigo.titulo, rowSpan: 2, styles: { halign: 'center', valign: 'middle', fontStyle: 'bold' } },
         { content: 'DENOMINACIÓN', rowSpan: 2, styles: { halign: 'center', valign: 'middle', fontStyle: 'bold' } },
         { content: 'CARACTERÍSTICAS DEL BIEN', colSpan: 4, styles: { halign: 'center', fontStyle: 'bold' } },
         { content: 'ESTADO', rowSpan: 2, styles: { halign: 'center', valign: 'middle', fontStyle: 'bold' } },
@@ -4623,7 +4745,7 @@ document.addEventListener('DOMContentLoaded', () => {
       head: headers,
       body: bienes.map((b, idx) => [
         idx + 1,
-        (b.cod_patrimonial || 'MANUAL').toUpperCase(),
+        columnaCodigo.valores[idx],
         (b.denominacion || '').toUpperCase(),
         (b.color || 'NEGRO').toUpperCase(),
         (b.marca || 'S/M').toUpperCase(),
@@ -4637,15 +4759,15 @@ document.addEventListener('DOMContentLoaded', () => {
       styles: { fontSize: 7, cellPadding: 1.8, valign: 'middle' },
       headStyles: { fillColor: [0, 176, 240], textColor: [255, 255, 255] },
       columnStyles: {
-        0: { cellWidth: 9, halign: 'center', fontStyle: 'bold' },
-        1: { cellWidth: 20, halign: 'center', fontStyle: 'bold' },
-        2: { cellWidth: 34 },
-        3: { cellWidth: 16 },
-        4: { cellWidth: 18 },
-        5: { cellWidth: 20 },
+        0: { cellWidth: 8, halign: 'center', fontStyle: 'bold' },
+        1: { cellWidth: 24, halign: 'center' },
+        2: { cellWidth: 35 },
+        3: { cellWidth: 15 },
+        4: { cellWidth: 17 },
+        5: { cellWidth: 19 },
         6: { cellWidth: 24 },
         7: { cellWidth: 16, halign: 'center' },
-        8: { cellWidth: 23 },
+        8: { cellWidth: 22 },
       },
       margin: { left: marginX, right: marginX },
     });
@@ -4722,14 +4844,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const selectedCount = transfBienesSeleccionados.filter(b => b.seleccionado !== false).length;
     if (headerCount) {
-      headerCount.textContent = `${selectedCount} Seleccionados`;
+      headerCount.textContent = `${selectedCount} para la transferencia`;
     }
 
     if (transfBienesSeleccionados.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="${transfModo === 'SISTEMA' ? 11 : 10}" class="p-6 text-center text-slate-400 font-medium text-xs">
-            No se han agregado bienes para transferir. Busque arriba o use "+ Agregar Fila Manual".
+          <td colspan="11" class="p-6 text-center text-slate-400 font-medium text-xs">
+            Busca un bien en el inventario o agrégalo manualmente.
           </td>
         </tr>
       `;
@@ -4738,26 +4860,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     tbody.innerHTML = transfBienesSeleccionados.map((b, idx) => `
       <tr class="hover:bg-slate-50 transition-colors align-middle">
-        ${transfModo === 'SISTEMA' ? `
           <td class="p-2 text-center">
-            <input type="checkbox" data-idx="${idx}" class="chk-transf-item w-4 h-4 text-brand-500 rounded border-slate-300 cursor-pointer" ${b.seleccionado !== false ? 'checked' : ''} />
+            <input type="checkbox" data-idx="${idx}" aria-label="Incluir bien ${idx + 1}" class="chk-transf-item w-4 h-4 text-brand-500 rounded border-slate-300 cursor-pointer" ${b.seleccionado !== false ? 'checked' : ''} />
           </td>
-        ` : ''}
         <td class="p-2 text-center font-bold text-slate-500 text-[11px]">${idx + 1}</td>
         <td class="p-2 font-mono font-bold text-brand-600">
           ${b.es_manual ? `
-            <input type="text" data-field="cod_patrimonial" data-idx="${idx}" value="${b.cod_patrimonial || ''}" placeholder="Opcional" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded font-mono" />
-          ` : (b.cod_patrimonial || '—')}
+            <input type="text" data-field="cod_patrimonial" data-idx="${idx}" value="${escaparMovimiento(b.cod_patrimonial || '')}" placeholder="Opcional" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded font-mono" />
+          ` : (escaparMovimiento(getCodigoMovimiento(b).codigo) || '—')}
         </td>
         <td class="p-2">
           ${b.es_manual ? `
-            <input type="text" data-field="denominacion" data-idx="${idx}" value="${b.denominacion || ''}" placeholder="Ej: ESCRITORIO..." class="transf-input-cell w-full px-2 py-1 text-xs font-semibold border border-slate-200 rounded" />
-          ` : `<span class="font-semibold text-slate-800">${b.denominacion}</span>`}
+            <input type="text" data-field="denominacion" data-idx="${idx}" value="${escaparMovimiento(b.denominacion || '')}" placeholder="Ej: ESCRITORIO..." class="transf-input-cell w-full px-2 py-1 text-xs font-semibold border border-slate-200 rounded" />
+          ` : `<span class="font-semibold text-slate-800">${escaparMovimiento(b.denominacion)}</span>`}
         </td>
-        <td class="p-2"><input type="text" data-field="color" data-idx="${idx}" value="${b.color || 'NEGRO'}" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
-        <td class="p-2"><input type="text" data-field="marca" data-idx="${idx}" value="${b.marca || 'S/M'}" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
-        <td class="p-2"><input type="text" data-field="modelo" data-idx="${idx}" value="${b.modelo || 'S/M'}" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
-        <td class="p-2"><input type="text" data-field="numero_serie" data-idx="${idx}" value="${b.numero_serie || 'S/S'}" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
+        <td class="p-2"><input type="text" data-field="color" data-idx="${idx}" value="${escaparMovimiento(b.color || 'NEGRO')}" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
+        <td class="p-2"><input type="text" data-field="marca" data-idx="${idx}" value="${escaparMovimiento(b.marca || 'S/M')}" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
+        <td class="p-2"><input type="text" data-field="modelo" data-idx="${idx}" value="${escaparMovimiento(b.modelo || 'S/M')}" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
+        <td class="p-2"><input type="text" data-field="numero_serie" data-idx="${idx}" value="${escaparMovimiento(b.numero_serie || 'S/S')}" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
         <td class="p-2 text-center">
           <select data-field="estado_activo" data-idx="${idx}" class="transf-select-cell px-2 py-1 text-[11px] font-bold border border-slate-200 rounded bg-white">
             <option value="BUENO" ${b.estado_activo === 'BUENO' ? 'selected' : ''}>BUENO</option>
@@ -4765,9 +4885,9 @@ document.addEventListener('DOMContentLoaded', () => {
             <option value="MALO" ${b.estado_activo === 'MALO' ? 'selected' : ''}>MALO</option>
           </select>
         </td>
-        <td class="p-2"><input type="text" data-field="accesorios" data-idx="${idx}" value="${b.accesorios || ''}" placeholder="Obs./Acces." class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
+        <td class="p-2"><input type="text" data-field="accesorios" data-idx="${idx}" value="${escaparMovimiento(b.accesorios)}" placeholder="Obs./Acces." class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
         <td class="p-2 text-center">
-          <button type="button" data-del="${idx}" class="btn-del-transf-row p-1 hover:bg-rose-50 text-rose-600 rounded cursor-pointer border-none font-bold">✕</button>
+          <button type="button" data-del="${idx}" aria-label="Quitar bien ${idx + 1}" class="btn-del-transf-row p-1 hover:bg-rose-50 text-rose-600 rounded cursor-pointer border-none font-bold">✕</button>
         </td>
       </tr>
     `).join('');
@@ -4795,7 +4915,7 @@ document.addEventListener('DOMContentLoaded', () => {
           transfBienesSeleccionados[idx].seleccionado = e.target.checked;
           if (headerCount) {
             const cnt = transfBienesSeleccionados.filter(x => x.seleccionado !== false).length;
-            headerCount.textContent = `${cnt} Seleccionados`;
+            headerCount.textContent = `${cnt} para la transferencia`;
           }
         }
       });
@@ -4814,12 +4934,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const tbody = document.getElementById('transf-tbody');
     if (!tbody) return;
     const sortedData = sortTransferenciasDesc(data || []);
+    const count = document.getElementById('transf-history-count');
+    if (count) count.textContent = `${sortedData.length} ${sortedData.length === 1 ? 'transferencia' : 'transferencias'}`;
 
     if (sortedData.length === 0) {
       tbody.innerHTML = `
         <tr>
           <td colspan="8" class="p-8 text-center text-slate-400 font-medium">
-            No se encontraron transferencias internas registradas.
+            No hay transferencias que coincidan con la consulta.
           </td>
         </tr>
       `;
@@ -4837,7 +4959,6 @@ document.addEventListener('DOMContentLoaded', () => {
     tbody.innerHTML = sortedData.map((t, idx) => {
       const bienes = getBienesFromTransferencia_Public(t);
       const badge = estadoBadge(t.estado_transferencia);
-      const bienesSummary = bienes.map(b => `${b.cod_patrimonial || 'MANUAL'}: ${b.denominacion}`).join(' | ');
       return `
         <tr class="hover:bg-slate-50/70 transition-colors align-middle">
           <td class="px-4 py-3 font-black text-brand-600 font-mono text-sm">
@@ -4853,19 +4974,19 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="font-bold text-emerald-700 text-xs">${(t.resp_destino || '—').toUpperCase()}</div>
             <div class="text-[10px] text-slate-500 mt-0.5">${t.cargo_destino || '—'} · ${t.sucursal_destino || '—'}</div>
           </td>
-          <td class="px-4 py-3 text-slate-700 font-medium max-w-[260px]" title="${t.motivo || ''}">
+          <td class="px-4 py-3 text-slate-700 font-medium">
             <div class="text-[10px] font-bold text-brand-700">${t.tipo_transferencia || 'Reasignación de personal'}</div>
             <div class="truncate">${t.motivo || '—'}</div>
           </td>
-          <td class="px-4 py-3 text-center font-bold text-slate-800" title="${bienesSummary}">
-            <span class="bg-slate-100 px-2 py-0.5 rounded-lg text-[10px] font-extrabold border border-slate-200">${bienes.length}</span>
+          <td class="px-4 py-3 text-center font-bold text-slate-800">
+            ${renderBienesHistorialMovimiento(bienes)}
           </td>
           <td class="px-4 py-3 text-center">
             <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-extrabold ${badge.cls}">${badge.lbl}</span>
           </td>
           <td class="px-4 py-3 text-center">
-            <button type="button" data-transf-pdf="${idx}" class="btn-download-transf-pdf px-2.5 py-1 bg-slate-900 hover:bg-slate-700 text-white font-extrabold rounded-lg text-[10px] transition-all cursor-pointer border-none shadow-xs">
-              📕 PDF
+            <button type="button" data-transf-pdf="${idx}" class="btn-download-transf-pdf px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-extrabold rounded-lg text-[10px] transition-colors cursor-pointer">
+              Descargar PDF
             </button>
           </td>
         </tr>
@@ -4876,7 +4997,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', (e) => {
         const idx = Number(e.currentTarget.getAttribute('data-transf-pdf'));
         if (sortedData[idx]) {
-          generarTransferenciaPDF_Public(sortedData[idx]);
+          descargarPDFMovimiento(generarTransferenciaPDF_Public, sortedData[idx]);
         }
       });
     });
@@ -4888,8 +5009,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const formView = document.getElementById('transf-form-view');
     const historyView = document.getElementById('transf-history-view');
 
-    const btnModoSistema = document.getElementById('btn-transf-modo-sistema');
-    const btnModoManual = document.getElementById('btn-transf-modo-manual');
     const fechaInput = document.getElementById('transf-fecha');
     if (fechaInput && !fechaInput.value) {
       fechaInput.value = new Date().toISOString().split('T')[0];
@@ -4938,8 +5057,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (btnSubtabForm && btnSubtabHistory && formView && historyView) {
       btnSubtabForm.addEventListener('click', () => {
-        btnSubtabForm.className = "text-xs font-extrabold pb-0.5 border-b-2 border-brand-500 text-brand-600 transition-all cursor-pointer bg-transparent border-t-0 border-x-0 whitespace-nowrap";
-        btnSubtabHistory.className = "text-xs font-bold pb-0.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-all cursor-pointer bg-transparent border-t-0 border-x-0 whitespace-nowrap";
+        btnSubtabForm.setAttribute('aria-pressed', 'true');
+        btnSubtabHistory.setAttribute('aria-pressed', 'false');
         formView.classList.remove('hidden');
         historyView.classList.add('hidden');
         const formCtrl = document.getElementById('transf-form-controls');
@@ -4948,8 +5067,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (histFilt) histFilt.style.display = 'none';
       });
       btnSubtabHistory.addEventListener('click', () => {
-        btnSubtabHistory.className = "text-xs font-extrabold pb-0.5 border-b-2 border-brand-500 text-brand-600 transition-all cursor-pointer bg-transparent border-t-0 border-x-0 whitespace-nowrap";
-        btnSubtabForm.className = "text-xs font-bold pb-0.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-all cursor-pointer bg-transparent border-t-0 border-x-0 whitespace-nowrap";
+        btnSubtabHistory.setAttribute('aria-pressed', 'true');
+        btnSubtabForm.setAttribute('aria-pressed', 'false');
         historyView.classList.remove('hidden');
         formView.classList.add('hidden');
         const formCtrl = document.getElementById('transf-form-controls');
@@ -4984,29 +5103,6 @@ document.addEventListener('DOMContentLoaded', () => {
         anchor.click();
         anchor.remove();
         alert(`✅ Se descargó transferencias.json con ${transferencias.length} registro(s).`);
-      });
-    }
-
-    if (btnModoSistema && btnModoManual) {
-      btnModoSistema.addEventListener('click', () => {
-        transfModo = 'SISTEMA';
-        btnModoSistema.className = "px-2.5 py-1 text-xs font-bold rounded-lg transition-all border-none cursor-pointer bg-brand-500 text-white shadow-xs";
-        btnModoManual.className = "px-2.5 py-1 text-xs font-bold rounded-lg transition-all border-none cursor-pointer text-slate-600 hover:bg-white bg-transparent";
-        document.getElementById('transf-search-activo-wrapper')?.classList.remove('hidden');
-        document.getElementById('btn-transf-add-manual')?.classList.add('hidden');
-        document.getElementById('col-transf-chk')?.classList.remove('hidden');
-        transfBienesSeleccionados = [];
-        renderTransfBienesFormTable();
-      });
-      btnModoManual.addEventListener('click', () => {
-        transfModo = 'MANUAL';
-        btnModoManual.className = "px-2.5 py-1 text-xs font-bold rounded-lg transition-all border-none cursor-pointer bg-brand-500 text-white shadow-xs";
-        btnModoSistema.className = "px-2.5 py-1 text-xs font-bold rounded-lg transition-all border-none cursor-pointer text-slate-600 hover:bg-white bg-transparent";
-        document.getElementById('transf-search-activo-wrapper')?.classList.add('hidden');
-        document.getElementById('btn-transf-add-manual')?.classList.remove('hidden');
-        document.getElementById('col-transf-chk')?.classList.add('hidden');
-        transfBienesSeleccionados = [{ es_manual: true, seleccionado: true, cod_patrimonial: '', denominacion: '', color: 'NEGRO', marca: 'S/M', modelo: 'S/M', numero_serie: 'S/S', estado_activo: 'BUENO', accesorios: '' }];
-        renderTransfBienesFormTable();
       });
     }
 
@@ -5055,34 +5151,11 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     bindPersonAutocomplete('transf-resp-origen', 'transf-resp-origen-sug', (name) => {
-      const words = name.split(/\s+/).filter(Boolean);
-      const assigned = assets.filter(a => {
-        const r = (a.responsable || '').trim().toUpperCase();
-        return r && words.every(w => r.includes(w));
-      });
-      if (assigned.length > 0) {
-        const cargoOrig = document.getElementById('transf-cargo-origen');
-        const sucOrig = document.getElementById('transf-sucursal-origen');
-        if (cargoOrig && (assigned[0].puesto || assigned[0].unidad)) {
-          cargoOrig.value = (assigned[0].puesto || assigned[0].unidad).toUpperCase();
-        }
-        if (sucOrig && assigned[0].sucursal) sucOrig.value = assigned[0].sucursal.toUpperCase();
-        if (transfModo === 'SISTEMA') {
-          transfBienesSeleccionados = assigned.map(a => ({
-            cod_patrimonial: a.cod_patrimonial || '',
-            denominacion: a.denominacion || '',
-            color: a.color || 'NEGRO',
-            marca: a.marca || 'S/M',
-            modelo: a.modelo || 'S/M',
-            numero_serie: a.numero_serie || 'S/S',
-            estado_activo: a.estado_activo || 'BUENO',
-            accesorios: a.caracteristicas_accesorios || '—',
-            es_manual: false,
-            seleccionado: true
-          }));
-          renderTransfBienesFormTable();
-        }
-      }
+      const asignado = getCatalogoMovimiento(false).find(bien => normUpperKey(bien.responsable) === normUpperKey(name));
+      const cargoOrig = document.getElementById('transf-cargo-origen');
+      const sucOrig = document.getElementById('transf-sucursal-origen');
+      if (cargoOrig && (asignado?.puesto || asignado?.unidad)) cargoOrig.value = (asignado.puesto || asignado.unidad).toUpperCase();
+      if (sucOrig && asignado?.sucursal) sucOrig.value = asignado.sucursal.toUpperCase();
     });
 
     bindPersonAutocomplete('transf-resp-destino', 'transf-resp-destino-sug', (name) => {
@@ -5099,63 +5172,28 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    const activoInp = document.getElementById('transf-search-activo');
-    const activoSug = document.getElementById('transf-activo-sug');
-    if (activoInp && activoSug) {
-      activoInp.addEventListener('input', () => {
-        const q = activoInp.value.trim().toUpperCase();
-        if (!q) { activoSug.classList.add('hidden'); return; }
-        const words = q.split(/\s+/).filter(Boolean);
-        const matches = assets.filter(a => {
-          const blob = `${a.cod_patrimonial || ''} ${a.denominacion || ''} ${a.numero_serie || ''}`.toUpperCase();
-          return words.every(w => blob.includes(w));
-        }).slice(0, 10);
-        if (matches.length === 0) { activoSug.classList.add('hidden'); return; }
-        activoSug.innerHTML = matches.map(a => `
-          <div class="p-2.5 hover:bg-brand-50 cursor-pointer text-xs border-b border-slate-100 last:border-b-0" data-code="${a.cod_patrimonial}">
-            <div class="flex justify-between font-extrabold text-brand-600 font-mono">
-              <span>${a.cod_patrimonial}</span>
-              <span class="text-[10px] text-slate-500 font-sans">${a.sucursal || ''}</span>
-            </div>
-            <div class="font-semibold text-slate-800 truncate">${a.denominacion}</div>
-            <div class="text-[10px] text-slate-400">Resp: ${a.responsable || 'SIN ASIGNAR'} · Serie: ${a.numero_serie || 'S/S'}</div>
-          </div>
-        `).join('');
-        activoSug.classList.remove('hidden');
-        activoSug.querySelectorAll('[data-code]').forEach(el => {
-          el.addEventListener('click', () => {
-            const code = el.getAttribute('data-code');
-            const found = assets.find(a => a.cod_patrimonial === code);
-            if (found && !transfBienesSeleccionados.some(b => b.cod_patrimonial === found.cod_patrimonial)) {
-              transfBienesSeleccionados.push({
-                cod_patrimonial: found.cod_patrimonial || '',
-                denominacion: found.denominacion || '',
-                color: found.color || 'NEGRO',
-                marca: found.marca || 'S/M',
-                modelo: found.modelo || 'S/M',
-                numero_serie: found.numero_serie || 'S/S',
-                estado_activo: found.estado_activo || 'BUENO',
-                accesorios: found.caracteristicas_accesorios || '—',
-                es_manual: false,
-                seleccionado: true
-              });
-              const rOrig = document.getElementById('transf-resp-origen');
-              const cOrig = document.getElementById('transf-cargo-origen');
-              const sOrig = document.getElementById('transf-sucursal-origen');
-              if (rOrig && !rOrig.value && found.responsable) rOrig.value = found.responsable.toUpperCase();
-              if (cOrig && !cOrig.value && (found.puesto || found.unidad)) cOrig.value = (found.puesto || found.unidad).toUpperCase();
-              if (sOrig && !sOrig.value && found.sucursal) sOrig.value = found.sucursal.toUpperCase();
-              renderTransfBienesFormTable();
-            }
-            activoInp.value = '';
-            activoSug.classList.add('hidden');
-          });
-        });
-      });
-      document.addEventListener('click', (e) => {
-        if (e.target !== activoInp) activoSug.classList.add('hidden');
-      });
-    }
+    conectarBusquedaMovimiento({
+      input: document.getElementById('transf-search-activo'),
+      resultados: document.getElementById('transf-activo-sug'),
+      catalogo: () => getCatalogoMovimiento(false),
+      agregar: bien => {
+        agregarBienMovimiento(bien, transfBienesSeleccionados, renderTransfBienesFormTable);
+        const camposOrigen = [
+          ['transf-resp-origen', bien.responsable],
+          ['transf-cargo-origen', bien.puesto || bien.unidad],
+          ['transf-sucursal-origen', bien.sucursal],
+        ];
+        for (const [id, valor] of camposOrigen) {
+          const campo = document.getElementById(id);
+          if (campo && !campo.value && valor) campo.value = valor.toUpperCase();
+        }
+      },
+    });
+    document.getElementById('btn-transf-cargar-asignados')?.addEventListener('click', () => {
+      cargarBienesAsignadosMovimiento(
+        document.getElementById('transf-resp-origen'), false, transfBienesSeleccionados, renderTransfBienesFormTable
+      );
+    });
 
     const addManualRowHandler = () => {
       transfBienesSeleccionados.push({
@@ -5171,9 +5209,9 @@ document.addEventListener('DOMContentLoaded', () => {
         accesorios: ''
       });
       renderTransfBienesFormTable();
+      document.querySelector('#transf-bienes-form-tbody tr:last-child [data-field="denominacion"]')?.focus();
     };
     document.getElementById('btn-transf-add-manual')?.addEventListener('click', addManualRowHandler);
-    document.getElementById('btn-transf-add-manual-inline')?.addEventListener('click', addManualRowHandler);
 
     function updateTransfCodigoBadge() {
       const badge = document.getElementById('transf-codigo-badge');
@@ -5186,7 +5224,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('transf-fecha')?.addEventListener('change', updateTransfCodigoBadge);
 
     const clearTransfForm = () => {
-      ['transf-motivo', 'transf-resp-origen', 'transf-cargo-origen', 'transf-resp-destino', 'transf-cargo-destino', 'transf-observaciones'].forEach(id => {
+      ['transf-motivo', 'transf-resp-origen', 'transf-cargo-origen', 'transf-resp-destino', 'transf-cargo-destino', 'transf-observaciones', 'transf-search-activo'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = '';
       });
@@ -5204,7 +5242,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    document.getElementById('btn-transf-generar-pdf')?.addEventListener('click', async () => {
+    const btnGenerarPDF = document.getElementById('btn-transf-generar-pdf');
+    btnGenerarPDF?.addEventListener('click', async () => {
       const fecha = document.getElementById('transf-fecha')?.value;
       const tipoInp = document.querySelector('input[name="transf_tipo_public"]:checked');
       const tipo = tipoInp ? tipoInp.value : 'Reasignación de personal';
@@ -5225,7 +5264,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const bienesAEnviar = transfBienesSeleccionados
         .filter(b => b.seleccionado !== false)
         .map(b => ({
-          cod_patrimonial: (b.cod_patrimonial || '').trim().toUpperCase() || null,
+          cod_patrimonial: getCodigoMovimiento(b).codigo || null,
           denominacion: (b.denominacion || '').trim().toUpperCase(),
           color: (b.color || 'NEGRO').trim().toUpperCase(),
           marca: (b.marca || 'S/M').trim().toUpperCase(),
@@ -5253,7 +5292,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const { year: parsedY } = parseDateParts(fecha);
       const nTransfLocal = generarProximoNumeroTransferencia(parsedY || new Date().getFullYear());
 
-      let payload = {
+      const payload = {
         n_transferencia: nTransfLocal,
         fecha_transferencia: fecha,
         tipo_transferencia: tipo,
@@ -5273,54 +5312,18 @@ document.addEventListener('DOMContentLoaded', () => {
         bienes: bienesAEnviar
       };
 
-      const isLocalBackend = window.location.protocol.startsWith('http') && !window.location.hostname.includes('github.io');
-      let ghSent = false;
-      if (isLocalBackend) {
-        try {
-          const ctrl = new AbortController();
-          const tid = setTimeout(() => ctrl.abort(), 4000);
-          const res = await fetch('/api/public/transferencias', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-            signal: ctrl.signal
-          });
-          clearTimeout(tid);
-          if (res.ok) {
-            const serverData = await res.json();
-            if (serverData && serverData.n_transferencia) {
-              payload = serverData;
-              ghSent = true;
-            }
-          }
-        } catch (e) {}
-      } else {
-        const ghRes = await pushMovimientoToGitHub('TRANSFERENCIA', payload);
-        ghSent = ghRes.ok;
-      }
-      payload._ghSynced = ghSent;
-
-      await generarTransferenciaPDF_Public(payload, true);
-
-      if (!transferencias.some(t => t.n_transferencia === payload.n_transferencia)) {
-        transferencias.unshift(payload);
-      }
+      btnGenerarPDF.disabled = true;
       try {
-        const localSaved = JSON.parse(localStorage.getItem('transferencias_custom_history') || '[]');
-        if (!localSaved.some(t => t.n_transferencia === payload.n_transferencia)) {
-          localSaved.unshift(payload);
-          localStorage.setItem('transferencias_custom_history', JSON.stringify(localSaved));
-        }
-      } catch (e) {}
-      updateMovSyncBtn();
-      applyFilters();
-
-      alert(ghSent
-        ? `Transferencia Interna ${payload.n_transferencia} generada, descargada y enviada a Sede Central para su aprobación.`
-        : `Transferencia Interna ${payload.n_transferencia} generada y descargada.\nQuedó guardada como pendiente de envío a Sede Central (usa "Enviar a Sede Central" o exporta JSON).`);
-      clearTransfForm();
-      updateTransfCodigoBadge();
-      if (btnSubtabHistory) btnSubtabHistory.click();
+        const { documento, sincronizado, guardadoLocal } = await guardarMovimientoPublico('TRANSFERENCIA', payload);
+        const pdf = await descargarPDFMovimiento(generarTransferenciaPDF_Public, documento, true);
+        clearTransfForm();
+        updateTransfCodigoBadge();
+        document.getElementById('btn-transf-history-clear')?.click();
+        btnSubtabHistory?.click();
+        informarRegistroMovimiento(`Transferencia interna ${documento.n_transferencia}`, sincronizado, guardadoLocal, pdf);
+      } finally {
+        btnGenerarPDF.disabled = false;
+      }
     });
   }
 

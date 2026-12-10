@@ -12,7 +12,7 @@ import BatchReassignBar from './BatchReassignBar';
 import ImportarCambiosCampoModal from './ImportarCambiosCampoModal';
 import { CaracteristicasFila, EspecificacionesFila } from './CamposFisicosFila';
 import { cambiosEdicionFila, valoresEdicionFila } from '../utils/edicionFila';
-import { esObraEnCurso, responsableVisible, custodioObra } from '../utils/responsabilidad';
+import { esObraEnCurso, responsableVisible, custodioObra, responsableInventario } from '../utils/responsabilidad';
 import { generateStandardPDF } from '../utils/pdfExportHelper';
 import { 
   fetchInventarioFisico, fetchVerificacionesCampo, saveInventarioFisico, deleteInventarioFisico, fetchGenerarCodigoSobrante,
@@ -475,7 +475,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
       it._searchBlob = [
         it.cod_patrimonial, it.denominacion, it.marca, it.modelo, it.numero_serie,
         it.subcategoria, it.categoria, it.localidad, it.sucursal,
-        responsableVisible(it), it.responsable, it.puesto, it.unidad, it.placa, it.n_doc,
+        responsableInventario(it), it.responsable_institucional, it.responsable, it.puesto, it.unidad, it.placa, it.n_doc,
         it.tipo_origen, it.estado_activo, getItemSpecifications(it)
       ].filter(Boolean).join(' ').toLowerCase();
     }
@@ -632,7 +632,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
     };
     const dateOrder = dateKey(b).localeCompare(dateKey(a));
     if (dateOrder) return dateOrder;
-    for (const key of [item => responsableVisible(item), item => item.puesto]) {
+    for (const key of [responsableInventario, item => item.puesto]) {
       const left = String(key(a) || '').trim();
       const right = String(key(b) || '').trim();
       if (!left !== !right) return left ? -1 : 1;
@@ -675,7 +675,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
       case 'estado': return item.estado_activo || '';
       case 'valor_en_libros': return Number(item.valor_en_libros) || 0;
       case 'valor_neto': return (Number(item.valor_en_libros) || 0) - (Number(item.depreciacion_acumulada) || 0);
-      case 'responsable': return responsableVisible(item);
+      case 'responsable': return responsableInventario(item);
       case 'puesto': return formatUnidadPuesto(item);
       default: return '';
     }
@@ -2236,7 +2236,7 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                       <td className="px-2 py-1 min-w-[165px] align-middle">
                         {isInline && isEditableSource ? (
                           <div className="space-y-1">
-                            {esObraEnCurso(item) && <div className="text-[10px] font-bold text-sky-700">Responsable: OAD · Custodio:</div>}
+                            {esObraEnCurso(item) && <div className="text-[10px] font-bold text-sky-700">Custodio de la obra</div>}
                             <select
                               value={inlineEdit.cod_personal}
                               onChange={(e) => setInlineEdit(prev => ({ ...prev, cod_personal: e.target.value }))}
@@ -2273,10 +2273,10 @@ export default function InventarioFisicoPanel({ activos: propActivos, onDataChan
                         ) : (
                           <>
                             <div className="inventory-row-detail font-semibold text-slate-800">
-                              {responsableVisible(item)}
+                              {responsableInventario(item)}
                             </div>
                             {esObraEnCurso(item) && custodioObra(item) && (
-                              <div className="text-[9px] text-slate-500">Custodio: {custodioObra(item)}</div>
+                              <div className="text-[9px] text-slate-500">Responsable institucional: {item.responsable_institucional || 'OAD'}</div>
                             )}
                             {(item.puesto || item.unidad) && (
                               <div
