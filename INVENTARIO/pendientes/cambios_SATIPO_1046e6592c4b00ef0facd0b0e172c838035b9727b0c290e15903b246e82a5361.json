@@ -1,0 +1,31 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-10T20:36:34.933Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 1,
+  "total_modificaciones": 1,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "cambios": [
+    {
+      "uid": "REG:6208",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6208,
+      "cod_patrimonial": "500036000",
+      "estado_activo": "MALO",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "REGULAR",
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-10T20:36:30.565Z",
+      "observaciones_inventario": "Cajones en mal estado",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
