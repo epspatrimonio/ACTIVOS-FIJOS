@@ -7234,13 +7234,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     try {
+      const jsPDF = window.jspdf?.jsPDF;
+      if (typeof jsPDF !== 'function' || typeof jsPDF.API?.autoTable !== 'function') {
+        throw new Error('No se cargaron las librerías de exportación. Recarga la página e inténtalo de nuevo.');
+      }
+
       // Cargar imágenes en paralelo
       const [logoImg, selloImg] = await Promise.all([
         loadImage('logo_eps2.png').catch(() => null),
         loadImage('Sello Post Firma - CP1.png').catch(() => null)
       ]);
 
-      const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
 
       // Configurar metadatos del PDF
@@ -7254,6 +7258,8 @@ document.addEventListener('DOMContentLoaded', () => {
       let headers = [];
       let data = [];
       let columnStyles = {};
+      let foot;
+      let footStyles;
 
       if (currentTab === 'activos' || currentTab === 'obras') {
         headers = [
@@ -7734,8 +7740,6 @@ document.addEventListener('DOMContentLoaded', () => {
         };
       }
 
-      let foot = undefined;
-      let footStyles = undefined;
       if (currentTab === 'contable') {
         let sumCost = 0;
         let sumDep = 0;
