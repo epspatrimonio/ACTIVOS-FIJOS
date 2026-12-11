@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let terceros = [];
   let regularizacion = [];
   let vehiculosCompleto = [];
+  const observacionesDeCampo = new Map();
   let salidas = [];
   let transferencias = [];
   let catalogosUsuario = { personal: [], sucursales: [], puestos: [] };
@@ -160,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       // cache: 'no-cache' permite validación ETag/304 con GitHub Pages CDN (carga instantánea en visitas repetidas sin datos obsoletos)
       const fetchOpts = { cache: 'no-cache' };
-      const [assetsResponse, celularesResponse, inventarioResponse, tercerosResponse, salidasResponse, transfResponse, catResponse, regResponse, vehCompResponse] = await Promise.all([
+      const [assetsResponse, celularesResponse, inventarioResponse, tercerosResponse, salidasResponse, transfResponse, catResponse, regResponse, vehCompResponse, campoResponse] = await Promise.all([
         fetch('./activos.json', fetchOpts),
         fetch('./celulares.json', fetchOpts).catch(() => null),
         fetch('./inventario_fisico.json', fetchOpts).catch(() => null),
@@ -169,7 +170,8 @@ document.addEventListener('DOMContentLoaded', () => {
         fetch('./transferencias.json', fetchOpts).catch(() => null),
         fetch('./catalogos_usuario.json', fetchOpts).catch(() => null),
         fetch('./regularizacion.json', fetchOpts).catch(() => null),
-        fetch('./vehiculos_completo.json', fetchOpts).catch(() => null)
+        fetch('./vehiculos_completo.json', fetchOpts).catch(() => null),
+        fetch('./inventario_unificado.json', fetchOpts).catch(() => null),
       ]);
       
       if (!assetsResponse.ok) {
@@ -183,6 +185,19 @@ document.addEventListener('DOMContentLoaded', () => {
           : activo;
       });
       
+      if (campoResponse?.ok) {
+        const campo = await campoResponse.json().catch(() => []);
+        if (Array.isArray(campo)) {
+          observacionesDeCampo.clear();
+          for (const item of campo) {
+            const observacion = String(item.observaciones_inventario || '').trim();
+            if (item.uid && observacion && observacion !== String(item.observaciones || '').trim()) {
+              observacionesDeCampo.set(item.uid, observacion);
+            }
+          }
+        }
+      }
+
       if (celularesResponse && celularesResponse.ok) {
         celulares = await celularesResponse.json();
       } else {
@@ -829,7 +844,7 @@ document.addEventListener('DOMContentLoaded', () => {
       item.cuenta_contable, item.centro_costo, item.sucursal, item.localidad,
       item.categoria, item.subcategoria, item.responsable, item.propietario_manual,
       item.puesto, item.unidad, item.imei, item.numero_linea, item.operador,
-      item.tipo_origen, item.sub_modulo, item.estado_activo, item.estado, item.n_acta, item.n_acta_entrega
+      item.tipo_origen, item.sub_modulo, item.estado_activo, item.estado, item.n_acta, item.n_acta_entrega, observacionCampo(item)
     ].filter(Boolean).join(' '));
   }
 
@@ -3106,7 +3121,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
-  function escaparMovimiento(valor) {
+  function escapeHtml(valor) {
     return String(valor ?? '').replace(/[&<>"']/g, caracter => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
     })[caracter]);
@@ -3249,10 +3264,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const opcion = document.createElement('button');
         opcion.type = 'button';
         opcion.className = 'block w-full text-left p-2.5 text-xs bg-white hover:bg-brand-50 focus-visible:bg-brand-50 border-b border-slate-100 cursor-pointer';
-        opcion.innerHTML = `<strong class="text-brand-700">${escaparMovimiento(codigo)}</strong>
+        opcion.innerHTML = `<strong class="text-brand-700">${escapeHtml(codigo)}</strong>
           <span class="ml-1 text-slate-500">${tipo}</span>
-          <span class="block text-slate-800">${escaparMovimiento(bien.denominacion)}</span>
-          <span class="block text-slate-500">${escaparMovimiento([bien.sucursal, bien.responsable].filter(Boolean).join(' · '))}</span>`;
+          <span class="block text-slate-800">${escapeHtml(bien.denominacion)}</span>
+          <span class="block text-slate-500">${escapeHtml([bien.sucursal, bien.responsable].filter(Boolean).join(' · '))}</span>`;
         opcion.addEventListener('click', () => {
           agregar(bien);
           input.value = '';
@@ -3289,8 +3304,8 @@ document.addEventListener('DOMContentLoaded', () => {
       <ul class="space-y-1 mt-1 text-[10px] text-slate-700">
         ${bienes.map(bien => {
           const { codigo, tipo } = getCodigoMovimiento(bien);
-          return `<li><strong>${escaparMovimiento(codigo ? `${tipo}: ${codigo}` : 'Sin código')}</strong>
-            <span class="block">${escaparMovimiento(bien.denominacion || '—')}</span></li>`;
+          return `<li><strong>${escapeHtml(codigo ? `${tipo}: ${codigo}` : 'Sin código')}</strong>
+            <span class="block">${escapeHtml(bien.denominacion || '—')}</span></li>`;
         }).join('')}
       </ul>
     </details>`;
@@ -4191,25 +4206,25 @@ document.addEventListener('DOMContentLoaded', () => {
         <td class="p-2.5 text-center font-bold text-slate-500 text-[11px]">${idx + 1}</td>
         <td class="p-2.5 font-mono font-bold text-brand-600">
           ${b.isManual ? `
-            <input type="text" data-field="cod_patrimonial" data-idx="${idx}" value="${escaparMovimiento(b.cod_patrimonial || '')}" placeholder="Opcional" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded font-mono" />
-          ` : (escaparMovimiento(getCodigoMovimiento(b).codigo) || '—')}
+            <input type="text" data-field="cod_patrimonial" data-idx="${idx}" value="${escapeHtml(b.cod_patrimonial || '')}" placeholder="Opcional" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded font-mono" />
+          ` : (escapeHtml(getCodigoMovimiento(b).codigo) || '—')}
         </td>
         <td class="p-2.5">
           ${b.isManual ? `
-            <input type="text" data-field="denominacion" data-idx="${idx}" value="${escaparMovimiento(b.denominacion || '')}" placeholder="Ej: LAPTOP..." class="salida-input-cell w-full px-2 py-1 text-xs font-semibold border border-slate-200 rounded" required />
-          ` : `<span class="font-semibold text-slate-800">${escaparMovimiento(b.denominacion)}</span>`}
+            <input type="text" data-field="denominacion" data-idx="${idx}" value="${escapeHtml(b.denominacion || '')}" placeholder="Ej: LAPTOP..." class="salida-input-cell w-full px-2 py-1 text-xs font-semibold border border-slate-200 rounded" required />
+          ` : `<span class="font-semibold text-slate-800">${escapeHtml(b.denominacion)}</span>`}
         </td>
         <td class="p-2.5">
-          <input type="text" data-field="color" data-idx="${idx}" value="${escaparMovimiento(b.color || 'NEGRO')}" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" />
+          <input type="text" data-field="color" data-idx="${idx}" value="${escapeHtml(b.color || 'NEGRO')}" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" />
         </td>
         <td class="p-2.5">
-          <input type="text" data-field="marca" data-idx="${idx}" value="${escaparMovimiento(b.marca || 'S/M')}" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" />
+          <input type="text" data-field="marca" data-idx="${idx}" value="${escapeHtml(b.marca || 'S/M')}" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" />
         </td>
         <td class="p-2.5">
-          <input type="text" data-field="modelo" data-idx="${idx}" value="${escaparMovimiento(b.modelo || 'S/M')}" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" />
+          <input type="text" data-field="modelo" data-idx="${idx}" value="${escapeHtml(b.modelo || 'S/M')}" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" />
         </td>
         <td class="p-2.5">
-          <input type="text" data-field="numero_serie" data-idx="${idx}" value="${escaparMovimiento(b.numero_serie || 'S/S')}" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" />
+          <input type="text" data-field="numero_serie" data-idx="${idx}" value="${escapeHtml(b.numero_serie || 'S/S')}" class="salida-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" />
         </td>
         <td class="p-2.5 text-center">
           <select data-field="estado_activo" data-idx="${idx}" class="salida-select-cell px-2 py-1 text-[11px] font-bold border border-slate-200 rounded">
@@ -4482,7 +4497,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ${s.tipo_salida || 'Mantenimiento'}
           </span>
         </td>
-        <td class="px-3 py-2 text-slate-700 font-medium">${escaparMovimiento(s.motivo || '—')}</td>
+        <td class="px-3 py-2 text-slate-700 font-medium">${escapeHtml(s.motivo || '—')}</td>
         <td class="px-4 py-3 text-center font-bold text-slate-800">
           ${renderBienesHistorialMovimiento(s.bienes || [])}
         </td>
@@ -4866,18 +4881,18 @@ document.addEventListener('DOMContentLoaded', () => {
         <td class="p-2 text-center font-bold text-slate-500 text-[11px]">${idx + 1}</td>
         <td class="p-2 font-mono font-bold text-brand-600">
           ${b.es_manual ? `
-            <input type="text" data-field="cod_patrimonial" data-idx="${idx}" value="${escaparMovimiento(b.cod_patrimonial || '')}" placeholder="Opcional" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded font-mono" />
-          ` : (escaparMovimiento(getCodigoMovimiento(b).codigo) || '—')}
+            <input type="text" data-field="cod_patrimonial" data-idx="${idx}" value="${escapeHtml(b.cod_patrimonial || '')}" placeholder="Opcional" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded font-mono" />
+          ` : (escapeHtml(getCodigoMovimiento(b).codigo) || '—')}
         </td>
         <td class="p-2">
           ${b.es_manual ? `
-            <input type="text" data-field="denominacion" data-idx="${idx}" value="${escaparMovimiento(b.denominacion || '')}" placeholder="Ej: ESCRITORIO..." class="transf-input-cell w-full px-2 py-1 text-xs font-semibold border border-slate-200 rounded" />
-          ` : `<span class="font-semibold text-slate-800">${escaparMovimiento(b.denominacion)}</span>`}
+            <input type="text" data-field="denominacion" data-idx="${idx}" value="${escapeHtml(b.denominacion || '')}" placeholder="Ej: ESCRITORIO..." class="transf-input-cell w-full px-2 py-1 text-xs font-semibold border border-slate-200 rounded" />
+          ` : `<span class="font-semibold text-slate-800">${escapeHtml(b.denominacion)}</span>`}
         </td>
-        <td class="p-2"><input type="text" data-field="color" data-idx="${idx}" value="${escaparMovimiento(b.color || 'NEGRO')}" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
-        <td class="p-2"><input type="text" data-field="marca" data-idx="${idx}" value="${escaparMovimiento(b.marca || 'S/M')}" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
-        <td class="p-2"><input type="text" data-field="modelo" data-idx="${idx}" value="${escaparMovimiento(b.modelo || 'S/M')}" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
-        <td class="p-2"><input type="text" data-field="numero_serie" data-idx="${idx}" value="${escaparMovimiento(b.numero_serie || 'S/S')}" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
+        <td class="p-2"><input type="text" data-field="color" data-idx="${idx}" value="${escapeHtml(b.color || 'NEGRO')}" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
+        <td class="p-2"><input type="text" data-field="marca" data-idx="${idx}" value="${escapeHtml(b.marca || 'S/M')}" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
+        <td class="p-2"><input type="text" data-field="modelo" data-idx="${idx}" value="${escapeHtml(b.modelo || 'S/M')}" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
+        <td class="p-2"><input type="text" data-field="numero_serie" data-idx="${idx}" value="${escapeHtml(b.numero_serie || 'S/S')}" class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
         <td class="p-2 text-center">
           <select data-field="estado_activo" data-idx="${idx}" class="transf-select-cell px-2 py-1 text-[11px] font-bold border border-slate-200 rounded bg-white">
             <option value="BUENO" ${b.estado_activo === 'BUENO' ? 'selected' : ''}>BUENO</option>
@@ -4885,7 +4900,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <option value="MALO" ${b.estado_activo === 'MALO' ? 'selected' : ''}>MALO</option>
           </select>
         </td>
-        <td class="p-2"><input type="text" data-field="accesorios" data-idx="${idx}" value="${escaparMovimiento(b.accesorios)}" placeholder="Obs./Acces." class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
+        <td class="p-2"><input type="text" data-field="accesorios" data-idx="${idx}" value="${escapeHtml(b.accesorios)}" placeholder="Obs./Acces." class="transf-input-cell w-full px-2 py-1 text-xs border border-slate-200 rounded" /></td>
         <td class="p-2 text-center">
           <button type="button" data-del="${idx}" aria-label="Quitar bien ${idx + 1}" class="btn-del-transf-row p-1 hover:bg-rose-50 text-rose-600 rounded cursor-pointer border-none font-bold">✕</button>
         </td>
@@ -6542,6 +6557,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </td>
         <td class="px-1.5 py-1 whitespace-nowrap text-center align-middle">
           ${getEstadoBadgeHTML(item.estado_activo)}
+          ${renderObservacionCampo(item)}
         </td>
         <td class="px-1.5 py-1 whitespace-nowrap text-right text-[10px] font-mono text-slate-600 align-middle">
           S/. ${valLibrosFormateado}
@@ -6590,6 +6606,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <h4 class="text-xs font-black text-slate-800 leading-snug">${item.denominacion || 'Sin denominación'}</h4>
         <div class="text-[10px] text-brand-600 font-semibold mt-0.5">${item.subcategoria || item.categoria || '—'}</div>
       </div>
+      ${renderObservacionCampo(item)}
       <div class="mt-2.5 grid grid-cols-2 gap-2 text-[10px] text-slate-600 bg-slate-50/80 p-2 rounded-lg border border-slate-150">
         <div>
           <span class="font-bold text-slate-400 block text-[9px] uppercase">Sucursal</span>
@@ -6696,6 +6713,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <td class="px-2 py-1.5">${especHtml}</td>
         <td class="px-2 py-1.5 text-center whitespace-nowrap">
           ${getEstadoBadgeHTML(item.estado_activo || 'REGULAR')}
+          ${renderObservacionCampo(item)}
         </td>
         <td class="reg-valor py-1.5 text-right whitespace-nowrap font-mono font-bold text-[10.5px] text-slate-800">
           S/. ${formatMoney(item.valor_en_libros || 0)}
@@ -6760,6 +6778,10 @@ document.addEventListener('DOMContentLoaded', () => {
           <dt class="font-semibold text-slate-400">Características / Accesorios</dt>
           <dd class="mt-0.5 text-slate-700">${item.caracteristicas_accesorios}</dd>
         </div>` : ''}
+        ${observacionCampo(item) ? `<div class="col-span-2">
+          <dt class="font-semibold text-slate-400">Observación de campo</dt>
+          <dd class="mt-0.5 text-slate-700">${escapeHtml(observacionCampo(item))}</dd>
+        </div>` : ''}
         ${item.observaciones ? `
         <div class="col-span-2">
           <dt class="font-semibold text-slate-400">Observaciones</dt>
@@ -6786,6 +6808,16 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ── Helper Badges & Formateadores ─────────────────────────────────────────
+  function observacionCampo(item) {
+    const uid = item.id_regularizacion != null ? `REG:${item.id_regularizacion}` : `ACTIVO:${item.cod_patrimonial}`;
+    return observacionesDeCampo.get(uid) || '';
+  }
+
+  function renderObservacionCampo(item) {
+    const observacion = observacionCampo(item);
+    return observacion ? `<div class="mt-1 whitespace-normal text-[10px] text-slate-600"><strong>Campo:</strong> ${escapeHtml(observacion)}</div>` : '';
+  }
+
   function getEstadoBadgeHTML(estado) {
     const styles = {
       BUENO: 'bg-emerald-50 text-emerald-700 border-emerald-200',
