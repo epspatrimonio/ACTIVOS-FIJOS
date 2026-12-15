@@ -1,0 +1,56 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-15T21:02:39.566Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 2,
+  "total_modificaciones": 2,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "PTA BOMBEO 2",
+  "cambios": [
+    {
+      "uid": "REG:6065",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6065,
+      "cod_patrimonial": "320011033",
+      "unidad": "PTAP",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-15T21:02:24.398Z",
+      "puesto_id": 15,
+      "puesto": "CTO CLORACIÓN",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6066",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6066,
+      "cod_patrimonial": "320011034",
+      "unidad": "PTAP",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-15T21:02:32.497Z",
+      "puesto_id": 15,
+      "puesto": "CTO CLORACIÓN",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
