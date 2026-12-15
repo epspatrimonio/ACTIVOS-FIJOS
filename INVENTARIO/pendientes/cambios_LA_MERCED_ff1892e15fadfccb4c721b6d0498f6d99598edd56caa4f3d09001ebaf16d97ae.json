@@ -1,0 +1,244 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-15T01:26:21.764Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 13,
+  "total_modificaciones": 13,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "cambios": [
+    {
+      "uid": "REG:6020",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6020,
+      "cod_patrimonial": "620041035",
+      "estado_activo": "BUENO",
+      "campos_modificados": [
+        "estado_activo",
+        "modelo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "REGULAR",
+        "observaciones_inventario": "",
+        "modelo": "GWS24-230"
+      },
+      "updated_at": "2026-12-11T21:40:15.190Z",
+      "observaciones_inventario": "SELLADO EN CAJA",
+      "modelo": "GWS 700",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310021007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310021007",
+      "observaciones_inventario": "EN USO",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-11T20:53:41.148Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041070",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041070",
+      "modelo": "ESMA 7-A3-2",
+      "campos_modificados": [
+        "modelo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "modelo": "",
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-11T20:54:19.315Z",
+      "observaciones_inventario": "SELLADO EN CAJA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310021006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310021006",
+      "marca": "BOSCH",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "marca",
+        "modelo",
+        "numero_serie",
+        "color"
+      ],
+      "valores_base": {
+        "marca": "",
+        "modelo": "",
+        "numero_serie": "",
+        "color": "",
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-11T21:40:46.848Z",
+      "modelo": "GWS24-230",
+      "numero_serie": "500 - 0025",
+      "color": "AZUL",
+      "cod_personal": "C003",
+      "responsable": "CARDENAS RODRIGO VICTOR",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6011",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6011,
+      "cod_patrimonial": "620061026",
+      "estado_activo": "PARA BAJA",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "MALO",
+        "observaciones_inventario": "DETERIORADO - PARA BAJA"
+      },
+      "updated_at": "2026-12-11T21:41:52.438Z",
+      "observaciones_inventario": "GALERIA FILTRANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041067",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041067",
+      "caracteristicas_accesorios": "50 L",
+      "campos_modificados": [
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": ""
+      },
+      "updated_at": "2026-12-11T21:42:15.062Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6022",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6022,
+      "cod_patrimonial": "310041002",
+      "observaciones_inventario": "ELIMINAR",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-11T21:42:23.102Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6023",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6023,
+      "cod_patrimonial": "620041019",
+      "marca": "DYNAMIC",
+      "campos_modificados": [
+        "estado_activo",
+        "marca",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "marca": "HONDA",
+        "estado_activo": "REGULAR",
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-11T21:43:29.302Z",
+      "estado_activo": "PARA BAJA",
+      "observaciones_inventario": "ALM TUBOS",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6481",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6481,
+      "cod_patrimonial": "SOB-337-0012",
+      "estado_activo": "PARA BAJA",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "REGULAR",
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-11T21:44:12.710Z",
+      "observaciones_inventario": "ALM TUBOS",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041068",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041068",
+      "caracteristicas_accesorios": "MOTOR PANTHER 3HP",
+      "campos_modificados": [
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": ""
+      },
+      "updated_at": "2026-12-11T21:44:26.102Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6012",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6012,
+      "cod_patrimonial": "620061030",
+      "observaciones_inventario": "PTAP - CTO MAQUINAS",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "DETERIORADO - PARA BAJA"
+      },
+      "updated_at": "2026-12-11T21:45:22.581Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041069",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041069",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-11T21:47:02.188Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031003",
+      "estado_activo": "REGULAR",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-11T21:47:30.316Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
