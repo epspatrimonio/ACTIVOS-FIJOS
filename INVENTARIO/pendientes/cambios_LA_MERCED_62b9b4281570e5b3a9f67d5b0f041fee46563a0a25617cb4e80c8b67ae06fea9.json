@@ -1,0 +1,218 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-15T20:11:52.006Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 10,
+  "total_modificaciones": 10,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "PTA BOMBEO",
+  "cambios": [
+    {
+      "uid": "ACTIVO:410021009",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "410021009",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 37,
+      "puesto": "HANGAR VEHICULAR",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "REDES DE AGUA",
+        "puesto_id": 91,
+        "puesto": "REDES DE AGUA"
+      },
+      "updated_at": "2026-12-15T20:10:47.550Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:410021010",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "410021010",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 37,
+      "puesto": "HANGAR VEHICULAR",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "REDES DE AGUA",
+        "puesto_id": 91,
+        "puesto": "REDES DE AGUA"
+      },
+      "updated_at": "2026-12-15T20:10:50.054Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6071",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6071,
+      "cod_patrimonial": "320011024",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-15T20:06:19.622Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6070",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6070,
+      "cod_patrimonial": "320011028",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-15T20:06:21.933Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6069",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6069,
+      "cod_patrimonial": "320011030",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-15T20:06:24.534Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6068",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6068,
+      "cod_patrimonial": "320011031",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-15T20:06:26.269Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6067",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6067,
+      "cod_patrimonial": "320011032",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-15T20:06:28.061Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6065",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6065,
+      "cod_patrimonial": "320011033",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-15T20:06:30.501Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6066",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6066,
+      "cod_patrimonial": "320011034",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-15T20:06:33.493Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101016",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101016",
+      "unidad": "COMERCIAL",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA"
+      },
+      "updated_at": "2026-12-15T20:11:25.102Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
