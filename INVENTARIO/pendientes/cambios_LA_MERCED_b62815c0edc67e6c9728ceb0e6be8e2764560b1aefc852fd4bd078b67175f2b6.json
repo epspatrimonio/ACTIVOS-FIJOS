@@ -1,0 +1,74 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-15T19:57:31.085Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 3,
+  "total_modificaciones": 3,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "PTA BOMBEO",
+  "cambios": [
+    {
+      "uid": "ACTIVO:610051072",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051072",
+      "cod_personal": "B020",
+      "responsable": "BLANCAS HUATUCO HELYN ROCIO",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-15T19:51:25.900Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101013",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101013",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "GERENCIA OPERACIONAL"
+      },
+      "updated_at": "2026-12-15T19:54:18.045Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310021001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310021001",
+      "color": "AMARILLO",
+      "campos_modificados": [
+        "marca",
+        "modelo",
+        "color"
+      ],
+      "valores_base": {
+        "color": "",
+        "modelo": "",
+        "marca": ""
+      },
+      "updated_at": "2026-12-15T19:57:19.560Z",
+      "modelo": "2354-MBQ",
+      "marca": "MODASA",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
