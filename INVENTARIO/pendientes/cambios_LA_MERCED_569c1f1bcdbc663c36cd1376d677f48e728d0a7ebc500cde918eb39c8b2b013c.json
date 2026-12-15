@@ -1,0 +1,50 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-15T19:43:53.341Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 2,
+  "total_modificaciones": 2,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "helen",
+  "cambios": [
+    {
+      "uid": "ACTIVO:630011229",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011229",
+      "puesto_id": 7,
+      "puesto": "RECAUDACIÓN",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 5,
+        "puesto": "COMERCIALIZACIÓN"
+      },
+      "updated_at": "2026-12-15T19:42:19.405Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011228",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011228",
+      "puesto_id": 7,
+      "puesto": "RECAUDACIÓN",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 5,
+        "puesto": "COMERCIALIZACIÓN"
+      },
+      "updated_at": "2026-12-15T19:42:24.077Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
