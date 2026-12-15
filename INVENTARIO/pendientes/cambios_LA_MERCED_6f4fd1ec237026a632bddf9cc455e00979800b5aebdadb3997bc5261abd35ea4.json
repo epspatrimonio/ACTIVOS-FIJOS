@@ -1,0 +1,122 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-15T19:35:57.414Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 6,
+  "total_modificaciones": 6,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "karla",
+  "cambios": [
+    {
+      "uid": "REG:6040",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6040,
+      "cod_patrimonial": "630011173",
+      "puesto_id": 5,
+      "puesto": "COMERCIALIZACIÓN",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 2,
+        "puesto": "ATENCIÓN AL CLIENTE"
+      },
+      "updated_at": "2026-12-15T19:35:05.106Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6493",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6493,
+      "cod_patrimonial": "SOB-335-0101",
+      "puesto_id": 5,
+      "puesto": "COMERCIALIZACIÓN",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 2,
+        "puesto": "ATENCIÓN AL CLIENTE"
+      },
+      "updated_at": "2026-12-15T19:35:17.357Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6039",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6039,
+      "cod_patrimonial": "500031102",
+      "puesto_id": 5,
+      "puesto": "COMERCIALIZACIÓN",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 2,
+        "puesto": "ATENCIÓN AL CLIENTE"
+      },
+      "updated_at": "2026-12-15T19:35:18.844Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6494",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6494,
+      "cod_patrimonial": "SOB-336-0143",
+      "puesto_id": 5,
+      "puesto": "COMERCIALIZACIÓN",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 2,
+        "puesto": "ATENCIÓN AL CLIENTE"
+      },
+      "updated_at": "2026-12-15T19:35:20.844Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6042",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6042,
+      "cod_patrimonial": "630011079",
+      "puesto_id": 5,
+      "puesto": "COMERCIALIZACIÓN",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 2,
+        "puesto": "ATENCIÓN AL CLIENTE"
+      },
+      "updated_at": "2026-12-15T19:35:21.980Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6041",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6041,
+      "cod_patrimonial": "630011146",
+      "puesto_id": 5,
+      "puesto": "COMERCIALIZACIÓN",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 2,
+        "puesto": "ATENCIÓN AL CLIENTE"
+      },
+      "updated_at": "2026-12-15T19:35:23.676Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
