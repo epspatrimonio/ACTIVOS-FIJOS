@@ -1,0 +1,50 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-15T21:10:50.925Z",
+  "sucursal_origen_paquete": "TODAS",
+  "total_cambios": 2,
+  "total_modificaciones": 2,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "ASD",
+  "cambios": [
+    {
+      "uid": "REG:6529",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6529,
+      "cod_patrimonial": "SOB-337-0014",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-15T21:08:39.222Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6530",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6530,
+      "cod_patrimonial": "SOB-335-0110",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-15T21:08:41.142Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
