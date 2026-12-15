@@ -1,0 +1,134 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-15T21:01:43.141Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 6,
+  "total_modificaciones": 6,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "PTA BOMBEO",
+  "cambios": [
+    {
+      "uid": "REG:6070",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6070,
+      "cod_patrimonial": "320011028",
+      "puesto_id": 15,
+      "puesto": "CTO CLORACIÓN",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO",
+        "unidad": "UNIDAD OPERATIVA"
+      },
+      "updated_at": "2026-12-15T21:01:36.823Z",
+      "unidad": "PTAP",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6069",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6069,
+      "cod_patrimonial": "320011030",
+      "puesto_id": 15,
+      "puesto": "CTO CLORACIÓN",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO",
+        "unidad": "UNIDAD OPERATIVA"
+      },
+      "updated_at": "2026-12-15T21:01:35.166Z",
+      "unidad": "PTAP",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6068",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6068,
+      "cod_patrimonial": "320011031",
+      "puesto_id": 15,
+      "puesto": "CTO CLORACIÓN",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO",
+        "unidad": "UNIDAD OPERATIVA"
+      },
+      "updated_at": "2026-12-15T21:01:33.368Z",
+      "unidad": "PTAP",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6067",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6067,
+      "cod_patrimonial": "320011032",
+      "puesto_id": 15,
+      "puesto": "CTO CLORACIÓN",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO",
+        "unidad": "UNIDAD OPERATIVA"
+      },
+      "updated_at": "2026-12-15T21:01:31.902Z",
+      "unidad": "PTAP",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6065",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6065,
+      "cod_patrimonial": "320011033",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-15T21:01:11.126Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6066",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6066,
+      "cod_patrimonial": "320011034",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 33,
+        "puesto": "ALMACÉN UO"
+      },
+      "updated_at": "2026-12-15T21:01:14.070Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
