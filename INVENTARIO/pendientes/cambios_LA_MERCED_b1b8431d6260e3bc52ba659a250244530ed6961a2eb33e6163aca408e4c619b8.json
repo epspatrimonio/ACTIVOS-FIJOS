@@ -1,0 +1,368 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-15T20:48:10.766Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 18,
+  "total_modificaciones": 18,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "PTA BOMBEO",
+  "cambios": [
+    {
+      "uid": "REG:6071",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6071,
+      "cod_patrimonial": "320011024",
+      "puesto_id": 15,
+      "puesto": "CTO CLORACIÓN",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-15T20:18:38.926Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6070",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6070,
+      "cod_patrimonial": "320011028",
+      "puesto_id": 15,
+      "puesto": "CTO CLORACIÓN",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-15T20:18:41.357Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6069",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6069,
+      "cod_patrimonial": "320011030",
+      "puesto_id": 15,
+      "puesto": "CTO CLORACIÓN",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-15T20:18:42.822Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6068",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6068,
+      "cod_patrimonial": "320011031",
+      "puesto_id": 15,
+      "puesto": "CTO CLORACIÓN",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-15T20:18:44.309Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6067",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6067,
+      "cod_patrimonial": "320011032",
+      "puesto_id": 15,
+      "puesto": "CTO CLORACIÓN",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-15T20:18:46.021Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6065",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6065,
+      "cod_patrimonial": "320011033",
+      "puesto_id": 15,
+      "puesto": "CTO CLORACIÓN",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-15T20:18:47.181Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6066",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6066,
+      "cod_patrimonial": "320011034",
+      "puesto_id": 15,
+      "puesto": "CTO CLORACIÓN",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-15T20:18:36.526Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033026",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033026",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-15T20:13:40.725Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033025",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033025",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-15T20:13:46.078Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033024",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033024",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-15T20:13:49.709Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033023",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033023",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-15T20:13:56.670Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033021",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033021",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-15T20:14:01.277Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033022",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033022",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-15T20:14:04.678Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033020",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033020",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-15T20:14:08.213Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033019",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033019",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-15T20:14:12.213Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033018",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033018",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-15T20:14:16.055Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033017",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-15T20:14:19.677Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610053009",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610053009",
+      "cod_personal": "L032",
+      "responsable": "LAURA VERGARA DENNIS EDDIE",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-15T20:19:53.831Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
