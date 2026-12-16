@@ -1,0 +1,155 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-16T14:19:22.784Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 7,
+  "total_modificaciones": 7,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "125",
+  "cambios": [
+    {
+      "uid": "REG:5990",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5990,
+      "cod_patrimonial": "100021000",
+      "unidad": "PTAP",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": ""
+      },
+      "updated_at": "2026-12-16T13:48:16.048Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5992",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5992,
+      "cod_patrimonial": "100021001",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-16T14:05:31.874Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5991",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5991,
+      "cod_patrimonial": "100011000",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-16T14:05:40.133Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5988",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5988,
+      "cod_patrimonial": "100011002",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-16T14:05:43.648Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5989",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5989,
+      "cod_patrimonial": "100011001",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-16T14:05:47.265Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101014",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101014",
+      "unidad": "REDES DE AGUA",
+      "puesto_id": 91,
+      "puesto": "REDES DE AGUA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-16T14:09:12.792Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101015",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101015",
+      "unidad": "REDES DE AGUA",
+      "puesto_id": 91,
+      "puesto": "REDES DE AGUA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-16T14:09:15.824Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
