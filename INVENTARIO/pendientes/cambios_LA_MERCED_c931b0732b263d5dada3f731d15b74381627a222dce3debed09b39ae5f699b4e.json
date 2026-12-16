@@ -1,0 +1,77 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-16T21:31:36.905Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 3,
+  "total_modificaciones": 3,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "455dd",
+  "cambios": [
+    {
+      "uid": "ACTIVO:300071002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300071002",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS",
+        "unidad": "UNIDAD OPERATIVA"
+      },
+      "updated_at": "2026-12-16T21:31:27.873Z",
+      "unidad": "PTAP",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300071003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300071003",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS",
+        "unidad": "UNIDAD OPERATIVA"
+      },
+      "updated_at": "2026-12-16T21:31:29.729Z",
+      "unidad": "PTAP",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300071004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300071004",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS",
+        "unidad": "UNIDAD OPERATIVA"
+      },
+      "updated_at": "2026-12-16T21:31:31.841Z",
+      "unidad": "PTAP",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
