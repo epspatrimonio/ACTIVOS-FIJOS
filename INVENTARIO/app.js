@@ -117,7 +117,9 @@
   }
 
   function responsableVisible(item) {
-    return esObraEnCurso(item) ? "OAD" : (item.responsable || "Sin Asignar");
+    if (esObraEnCurso(item)) return "OAD";
+    const responsable = String(item.responsable ?? "").trim();
+    return !responsable || normText(responsable) === "SIN ASIGNAR" ? "Sin Asignar" : responsable;
   }
 
   function custodioObra(item) {
