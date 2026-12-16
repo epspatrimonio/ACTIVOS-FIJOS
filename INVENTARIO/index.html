@@ -1090,13 +1090,14 @@
           <select id="filterEstado" class="f-select" title="Filtrar por Estado">
             <option value="">Todos los Estados</option>
           </select>
-          <select id="sortSelect" class="f-select" title="Ordenamiento jerárquico para verificación" style="border-color:#0284c7; background:#f0f9ff; color:#00509d;">
+          <select id="sortSelect" class="f-select" title="Orden de la tabla y del PDF" style="border-color:#0284c7; background:#f0f9ff; color:#00509d;">
             <option value="JERARQUICO" selected>Orden: Sucursal → Unidad → Puesto → Resp.</option>
             <option value="UNIDAD_PUESTO">Orden: Unidad Orgánica → Puesto</option>
             <option value="RESPONSABLE">Orden: Responsable (A-Z) → Puesto</option>
             <option value="CODIGO_ASC">Orden: Código Patrimonial (A-Z)</option>
             <option value="CODIGO_DESC">Orden: Código Patrimonial (Z-A)</option>
-            <option value="DENOMINACION">Orden: Categoría → Subcategoría → Denominación</option>
+            <option value="DENOMINACION">Orden: Denominación (A-Z)</option>
+            <option value="CLASIFICACION">Orden: Categoría → Subcategoría → Denominación</option>
             <option value="ESTADO">Orden: Estado</option>
             <option value="MODIFICADOS">Orden: Modificados primero</option>
           </select>
@@ -1416,6 +1417,6 @@
   <script src="./vendor/xlsx.full.min.js"></script>
   <script src="./vendor/jspdf.umd.min.js"></script>
   <script src="./vendor/jspdf.plugin.autotable.min.js"></script>
-  <script src="./app.js?v=48"></script>
+  <script src="./app.js?v=49"></script>
 </body>
 </html>

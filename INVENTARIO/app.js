@@ -1213,12 +1213,12 @@
       cmpText(a.unidad, b.unidad) ||
       cmpText(a.puesto, b.puesto) ||
       cmpText(responsableVisible(a), responsableVisible(b)) ||
-      compareDenominacion(a, b) ||
+      compareClasificacion(a, b) ||
       cmpText(a.cod_patrimonial, b.cod_patrimonial)
     );
   }
 
-  function compareDenominacion(a, b) {
+  function compareClasificacion(a, b) {
     return cmpText(a.categoria, b.categoria) ||
       cmpText(a.subcategoria, b.subcategoria) ||
       cmpText(a.denominacion, b.denominacion);
@@ -1230,7 +1230,7 @@
       const k = state.colSortKey;
       const dir = state.colSortDir === "desc" ? -1 : 1;
       arr.sort((a, b) => {
-        const c = k === "denominacion" ? compareDenominacion(a, b) : cmpText(a[k], b[k], true);
+        const c = cmpText(a[k], b[k]);
         if (c !== 0) return c * dir;
         return compareJerarquico(a, b);
       });
@@ -1242,7 +1242,7 @@
         arr.sort((a, b) =>
           cmpText(a.unidad, b.unidad) ||
           cmpText(a.puesto, b.puesto) ||
-          compareDenominacion(a, b) ||
+          compareClasificacion(a, b) ||
           cmpText(a.cod_patrimonial, b.cod_patrimonial)
         );
         break;
@@ -1250,7 +1250,7 @@
         arr.sort((a, b) =>
           cmpText(responsableVisible(a), responsableVisible(b)) ||
           cmpText(a.puesto, b.puesto) ||
-          compareDenominacion(a, b)
+          compareClasificacion(a, b)
         );
         break;
       case "CODIGO_ASC":
@@ -1260,7 +1260,10 @@
         arr.sort((a, b) => -cmpText(a.cod_patrimonial, b.cod_patrimonial));
         break;
       case "DENOMINACION":
-        arr.sort((a, b) => compareDenominacion(a, b) || cmpText(a.cod_patrimonial, b.cod_patrimonial));
+        arr.sort((a, b) => cmpText(a.denominacion, b.denominacion) || compareJerarquico(a, b));
+        break;
+      case "CLASIFICACION":
+        arr.sort((a, b) => compareClasificacion(a, b) || cmpText(a.cod_patrimonial, b.cod_patrimonial));
         break;
       case "ESTADO":
         arr.sort((a, b) => cmpText(a.estado_activo, b.estado_activo) || compareJerarquico(a, b));
