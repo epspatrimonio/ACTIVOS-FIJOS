@@ -1,0 +1,4108 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-16T15:52:03.667Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 173,
+  "total_modificaciones": 167,
+  "total_reclasificaciones_control": 1,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 5,
+  "nota_envio": "AAAA",
+  "cambios": [
+    {
+      "uid": "ACTIVO:500011023",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011023",
+      "cod_personal": "R045",
+      "responsable": "RAMIREZ PASSUNI ERICK HANS",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable",
+        "estado_activo",
+        "caracteristicas_accesorios",
+        "color"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "caracteristicas_accesorios": "",
+        "color": "",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T14:25:39.720Z",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 41,
+      "puesto": "ASISTENTE",
+      "caracteristicas_accesorios": "3 CAJONES",
+      "color": "MARRON",
+      "estado_activo": "REGULAR",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011021",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011021",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:18:38.710Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011020",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011020",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:18:49.726Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011032",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011032",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:18:53.950Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011037",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011037",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:18:55.702Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011044",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011044",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:18:57.557Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011022",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011022",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:18:59.760Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011025",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011025",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:19:01.118Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011028",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011028",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:19:03.982Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011030",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011030",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:19:06.264Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011033",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011033",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:19:08.016Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011040",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011040",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:19:10.918Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011046",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011046",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:19:12.510Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011047",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011047",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:19:14.816Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6503",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6503,
+      "cod_patrimonial": "SOB-336-0150",
+      "campos_modificados": [],
+      "updated_at": "2026-12-16T14:26:19.623Z",
+      "tipo_operacion": "RECLASIFICACION_CONTROL"
+    },
+    {
+      "uid": "ACTIVO:630011246",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011246",
+      "color": "NEGRO",
+      "campos_modificados": [
+        "color"
+      ],
+      "valores_base": {
+        "color": "BLANCO"
+      },
+      "updated_at": "2026-12-16T14:26:50.570Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610021004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610021004",
+      "marca": "VIEW SONIC",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable",
+        "estado_activo",
+        "marca",
+        "modelo",
+        "numero_serie",
+        "color"
+      ],
+      "valores_base": {
+        "marca": "",
+        "modelo": "",
+        "numero_serie": "",
+        "color": "",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "cod_personal": "",
+        "responsable": "Sin Asignar",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T14:51:00.369Z",
+      "modelo": "VA2261H2",
+      "numero_serie": "VTC205202978",
+      "color": "NEGRO",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "cod_personal": "R045",
+      "responsable": "RAMIREZ PASSUNI ERICK HANS",
+      "estado_activo": "PARA BAJA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610021002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610021002",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T14:52:29.248Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610021001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610021001",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T14:52:56.168Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610021010",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610021010",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T14:53:08.809Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610021003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610021003",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T14:53:13.769Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610021005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610021005",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T14:53:17.585Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610021006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610021006",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T14:53:22.625Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610021007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610021007",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T14:53:29.761Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610021008",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610021008",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T14:53:34.009Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610021009",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610021009",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T14:53:51.417Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033017",
+      "observaciones_inventario": "ARCHIVO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T14:57:14.281Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033018",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033018",
+      "observaciones_inventario": "ARCHIVO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T14:57:20.425Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033019",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033019",
+      "observaciones_inventario": "ARCHIVO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T14:58:02.058Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033020",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033020",
+      "observaciones_inventario": "ARCHIVO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T14:58:06.193Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033021",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033021",
+      "observaciones_inventario": "ARCHIVO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T14:57:36.185Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033022",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033022",
+      "observaciones_inventario": "ARCHIVO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T14:58:09.345Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033023",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033023",
+      "observaciones_inventario": "ARCHIVO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T14:57:57.353Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033024",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033024",
+      "observaciones_inventario": "ARCHIVO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T14:58:37.897Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033025",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033025",
+      "observaciones_inventario": "ARCHIVO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T14:58:28.186Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033026",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033026",
+      "observaciones_inventario": "ARCHIVO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T14:57:01.689Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500021002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500021002",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T14:56:56.130Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500021003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500021003",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T14:56:48.889Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500021005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500021005",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T14:56:22.065Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500021004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500021004",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T14:56:25.897Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101004",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-16T14:58:32.185Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6488",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6488,
+      "cod_patrimonial": "SOB-336-0140",
+      "cod_personal": "R045",
+      "responsable": "RAMIREZ PASSUNI ERICK HANS",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:30:14.265Z",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6049",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6049,
+      "cod_patrimonial": "610051027",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 7,
+        "puesto": "RECAUDACIÓN"
+      },
+      "updated_at": "2026-12-16T15:00:48.929Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:600011001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "600011001",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-16T15:01:21.512Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:600011002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "600011002",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-16T15:01:29.529Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620011016",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620011016",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 5,
+        "puesto": "COMERCIALIZACIÓN"
+      },
+      "updated_at": "2026-12-16T15:02:13.857Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101016",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101016",
+      "cod_personal": "R045",
+      "responsable": "RAMIREZ PASSUNI ERICK HANS",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-16T15:03:34.425Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051054",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051054",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:30:08.641Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:600011004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "600011004",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:08.524Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:600011005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "600011005",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:10.419Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:600011003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "600011003",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 97,
+      "puesto": "ALMACÉN MAQUINARIAS",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:30:35.985Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:600041006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "600041006",
+      "unidad": "OTROS",
+      "puesto_id": 100,
+      "campos_modificados": [
+        "unidad",
+        "puesto_id"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79
+      },
+      "updated_at": "2026-12-16T15:05:04.219Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:600041007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "600041007",
+      "unidad": "OTROS",
+      "puesto_id": 100,
+      "campos_modificados": [
+        "unidad",
+        "puesto_id"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79
+      },
+      "updated_at": "2026-12-16T15:05:09.099Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:600041002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "600041002",
+      "unidad": "OTROS",
+      "puesto_id": 100,
+      "campos_modificados": [
+        "unidad",
+        "puesto_id"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79
+      },
+      "updated_at": "2026-12-16T15:05:13.115Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:600021001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "600021001",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:18.347Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:600041001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "600041001",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:46:18.188Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:600041003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "600041003",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:17.084Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610031001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610031001",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:22.372Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610031002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610031002",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:26.220Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610031003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610031003",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:24.981Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610031004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610031004",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:29.212Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011004",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:30.548Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011006",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:32.484Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011012",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011012",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:39.046Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011008",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011008",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:35.387Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011017",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:40.700Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011021",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011021",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:47.836Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011018",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011018",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:43.052Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011007",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:34.051Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011011",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011011",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:37.348Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011019",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011019",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:44.732Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011023",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011023",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:53.076Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011020",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011020",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:46.420Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011022",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011022",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:50.844Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011005",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:56.532Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011024",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011024",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:55.308Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011016",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011016",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:47:58.700Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:600031001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "600031001",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:46:06.604Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011001",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:00.244Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011009",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011009",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:07.012Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610071004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610071004",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:15.163Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011003",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:05.581Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011002",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:02.180Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011013",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011013",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:10.173Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011015",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011015",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:13.388Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011014",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011014",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:12.307Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011025",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011025",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:03.348Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610071005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610071005",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:17.620Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610071006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610071006",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:22.036Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610071012",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610071012",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:23.444Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610071007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610071007",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:18.852Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011045",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011045",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable",
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "cod_personal": "",
+        "responsable": "Sin Asignar",
+        "caracteristicas_accesorios": ""
+      },
+      "updated_at": "2026-12-16T15:51:48.817Z",
+      "cod_personal": "R045",
+      "responsable": "RAMIREZ PASSUNI ERICK HANS",
+      "caracteristicas_accesorios": "BASE DE PLÁSTICO",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610041002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610041002",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:52.781Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011024",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011024",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:14:03.546Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051076",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051076",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:18.012Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610071009",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610071009",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:34.748Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610071017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610071017",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:31.339Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610071016",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610071016",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:29.116Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610071013",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610071013",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:32.917Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610071011",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610071011",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:39.076Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610071015",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610071015",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:41.084Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051071",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051071",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:44.043Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051065",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051065",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:45.413Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051060",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051060",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:47.520Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051061",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051061",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:48.748Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051062",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051062",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:50.308Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051064",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051064",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:52.140Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051084",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051084",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:53.275Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051063",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051063",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:55.035Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051085",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051085",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:56.316Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051093",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051093",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:58.212Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051066",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051066",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:48:59.508Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051067",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051067",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:01.092Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051068",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051068",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:03.756Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051069",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051069",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:05.163Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051070",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051070",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:07.764Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051073",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051073",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:08.949Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051074",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051074",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:11.388Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051094",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051094",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:12.780Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051095",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051095",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:15.084Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051075",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051075",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:16.267Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051077",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051077",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:19.508Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051078",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051078",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:21.732Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051079",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051079",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:23.004Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051080",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051080",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:25.212Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051081",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051081",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:28.124Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051082",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051082",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:26.812Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051092",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051092",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:30.235Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051083",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051083",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:31.420Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051087",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051087",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:33.525Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051088",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051088",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:35.172Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051089",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051089",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:36.771Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051090",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051090",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:38.836Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051091",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051091",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:39.956Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051086",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051086",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:47.407Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610041001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610041001",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T15:49:48.948Z",
+      "estado_activo": "FALTANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011026",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011026",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-16T15:17:59.590Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011034",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011034",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-16T15:18:05.918Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011035",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011035",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-16T15:18:12.520Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011036",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011036",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-16T15:18:17.127Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011039",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011039",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-16T15:18:21.566Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011041",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011041",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-16T15:18:25.510Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011042",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011042",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-16T15:18:29.583Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011029",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011029",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:19:17.734Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011031",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011031",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:20:56.446Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011038",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011038",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:20:58.422Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011043",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011043",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:20:59.886Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011048",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011048",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:21:02.519Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011027",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011027",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:21:07.086Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6043",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6043,
+      "cod_patrimonial": "610051014",
+      "cod_personal": "C091",
+      "responsable": "CASIMIRO ZAPATA KARLA ESTHEFANY",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "R045",
+        "responsable": "RAMIREZ PASSUNI ERICK HANS"
+      },
+      "updated_at": "2026-12-16T15:23:13.976Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610011010",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610011010",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:23:45.858Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610071010",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610071010",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:24:23.201Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610071008",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610071008",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:23:47.434Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610071001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610071001",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:24:15.770Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610071002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610071002",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:24:12.418Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610071003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610071003",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:24:05.857Z",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6033",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6033,
+      "cod_patrimonial": "630011181",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 41,
+      "puesto": "ASISTENTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-16T15:37:26.414Z",
+      "observaciones_inventario": "SOLO CPU",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610061006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610061006",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 43,
+        "puesto": "SERVIDOR",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-16T15:50:03.972Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610061005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610061005",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 43,
+        "puesto": "SERVIDOR",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-16T15:50:08.908Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011242",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011242",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 43,
+        "puesto": "SERVIDOR",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-16T15:50:12.003Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101011",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101011",
+      "cod_personal": "R045",
+      "responsable": "RAMIREZ PASSUNI ERICK HANS",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-16T15:29:38.921Z",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101012",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101012",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "UNIDAD OPERATIVA"
+      },
+      "updated_at": "2026-12-16T15:29:47.673Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101018",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101018",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "UNIDAD OPERATIVA"
+      },
+      "updated_at": "2026-12-16T15:29:56.337Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6050",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6050,
+      "cod_patrimonial": "630011190",
+      "observaciones_inventario": "SOLO MONITOR",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "caracteristicas_accesorios": "INTEL CORE 7, RAM 32, INTEL GRAPHICS 360"
+      },
+      "updated_at": "2026-12-16T15:34:56.842Z",
+      "caracteristicas_accesorios": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6038",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6038,
+      "cod_patrimonial": "610051028",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:43:10.337Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051072",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051072",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T15:43:16.969Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101006",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-16T15:45:55.388Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101008",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101008",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED"
+      },
+      "updated_at": "2026-12-16T15:45:58.348Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6484",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6484,
+      "cod_patrimonial": "SOB-335-0097",
+      "denominacion": "ESCRITORIO DE MADERA",
+      "deleted_at": "2026-12-16T14:24:46.608Z"
+    },
+    {
+      "uid": "REG:6494",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6494,
+      "cod_patrimonial": "SOB-336-0143",
+      "denominacion": "MONITOR",
+      "deleted_at": "2026-12-16T14:51:21.898Z"
+    },
+    {
+      "uid": "REG:6482",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6482,
+      "cod_patrimonial": "SOB-336-0136",
+      "denominacion": "EQUIPO DE SONIDO",
+      "deleted_at": "2026-12-16T15:02:41.536Z"
+    },
+    {
+      "uid": "REG:6497",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6497,
+      "cod_patrimonial": "SOB-336-0146",
+      "denominacion": "PARLANTE",
+      "deleted_at": "2026-12-16T15:02:56.464Z"
+    },
+    {
+      "uid": "REG:6500",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6500,
+      "cod_patrimonial": "SOB-335-0102",
+      "denominacion": "SILLA GIRATORIA",
+      "deleted_at": "2026-12-16T15:51:57.137Z"
+    }
+  ]
+}
