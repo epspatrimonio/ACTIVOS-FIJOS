@@ -2860,14 +2860,14 @@
         rerenderSingleRow(uid);
       } else if (field === "unidad") {
         const ctx = getContextForSucursal(eff.id_sucursal);
-        const validPuestos = getPuestosFor(ctx, val);
+        const validPuestos = val ? getPuestosFor(ctx, val) : [];
         const upd = { unidad: val };
         if (validPuestos.length === 1) {
           upd.puesto_id = validPuestos[0].puesto_id;
           upd.puesto = validPuestos[0].puesto;
         } else {
           const currP = eff.puesto_id ? state.puestoById.get(Number(eff.puesto_id)) : null;
-          if (!currP || currP.departamento !== val) {
+          if (!val || !currP || currP.departamento !== val) {
             upd.puesto_id = null;
             upd.puesto = "";
           }
