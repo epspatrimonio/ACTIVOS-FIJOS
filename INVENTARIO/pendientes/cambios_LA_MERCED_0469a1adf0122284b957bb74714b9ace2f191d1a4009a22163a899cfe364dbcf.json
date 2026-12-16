@@ -1,0 +1,95 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-16T21:13:00.912Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 3,
+  "total_modificaciones": 3,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "TSRAA44",
+  "cambios": [
+    {
+      "uid": "ACTIVO:620031017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620031017",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "PTAP",
+        "puesto_id": 27,
+        "puesto": "LABORATORIO"
+      },
+      "updated_at": "2026-12-16T21:10:32.169Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620033024",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620033024",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "PTAP",
+        "puesto_id": 27,
+        "puesto": "LABORATORIO"
+      },
+      "updated_at": "2026-12-16T21:10:34.673Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620033023",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620033023",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "PTAP",
+        "puesto_id": 27,
+        "puesto": "LABORATORIO"
+      },
+      "updated_at": "2026-12-16T21:10:36.536Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
