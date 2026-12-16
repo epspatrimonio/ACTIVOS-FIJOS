@@ -1,0 +1,29 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-16T00:47:01.857Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 1,
+  "total_modificaciones": 1,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "aas",
+  "cambios": [
+    {
+      "uid": "REG:6047",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6047,
+      "cod_patrimonial": "630011157",
+      "modelo": "MFP M426FDW",
+      "campos_modificados": [
+        "modelo"
+      ],
+      "valores_base": {
+        "modelo": "MFPM426FW"
+      },
+      "updated_at": "2026-12-16T00:46:45.451Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
