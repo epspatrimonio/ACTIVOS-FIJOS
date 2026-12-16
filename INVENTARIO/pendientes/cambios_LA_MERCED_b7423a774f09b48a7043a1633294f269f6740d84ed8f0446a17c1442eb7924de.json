@@ -1,0 +1,1313 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-16T00:33:47.989Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 65,
+  "total_modificaciones": 61,
+  "total_reclasificaciones_control": 1,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 3,
+  "nota_envio": "ASDREV",
+  "cambios": [
+    {
+      "uid": "REG:6049",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6049,
+      "cod_patrimonial": "610051027",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "REGULAR",
+        "cod_personal": "B020",
+        "responsable": "BLANCAS HUATUCO HELYN ROCIO"
+      },
+      "updated_at": "2026-12-15T23:58:40.105Z",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051072",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051072",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable",
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "observaciones_inventario": "",
+        "puesto_id": 7,
+        "puesto": "RECAUDACIÓN",
+        "unidad": "COMERCIAL",
+        "cod_personal": "B020",
+        "responsable": "BLANCAS HUATUCO HELYN ROCIO"
+      },
+      "updated_at": "2026-12-16T00:02:16.339Z",
+      "observaciones_inventario": "REVISAR",
+      "puesto_id": 100,
+      "puesto": "OTROS",
+      "unidad": "OTROS",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6506",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6506,
+      "cod_patrimonial": "SOB-335-0105",
+      "campos_modificados": [],
+      "updated_at": "2026-12-16T00:00:15.359Z",
+      "tipo_operacion": "RECLASIFICACION_CONTROL"
+    },
+    {
+      "uid": "REG:6505",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6505,
+      "cod_patrimonial": "SOB-335-0104",
+      "observaciones_inventario": "INESTABLE",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-16T00:01:06.148Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6038",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6038,
+      "cod_patrimonial": "610051028",
+      "puesto_id": 100,
+      "puesto": "OTROS",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "puesto_id": 7,
+        "puesto": "RECAUDACIÓN",
+        "unidad": "COMERCIAL",
+        "cod_personal": "B020",
+        "responsable": "BLANCAS HUATUCO HELYN ROCIO"
+      },
+      "updated_at": "2026-12-16T00:02:35.015Z",
+      "unidad": "OTROS",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6494",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6494,
+      "cod_patrimonial": "SOB-336-0143",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 5,
+        "puesto": "COMERCIALIZACIÓN",
+        "estado_activo": "REGULAR",
+        "cod_personal": "C091",
+        "responsable": "CASIMIRO ZAPATA KARLA ESTHEFANY"
+      },
+      "updated_at": "2026-12-16T00:03:22.671Z",
+      "estado_activo": "PARA BAJA",
+      "cod_personal": "R045",
+      "responsable": "RAMIREZ PASSUNI ERICK HANS",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031167",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031167",
+      "puesto_id": 41,
+      "puesto": "ASISTENTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "unidad": "COMERCIAL",
+        "cod_personal": "Q004",
+        "responsable": "QUISPE RODRIGUEZ WALTER RAUL"
+      },
+      "updated_at": "2026-12-16T00:10:22.881Z",
+      "unidad": "UNIDAD OPERATIVA",
+      "cod_personal": "R045",
+      "responsable": "RAMIREZ PASSUNI ERICK HANS",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031166",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031166",
+      "puesto_id": 5,
+      "puesto": "COMERCIALIZACIÓN",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "cod_personal": "Q004",
+        "responsable": "QUISPE RODRIGUEZ WALTER RAUL"
+      },
+      "updated_at": "2026-12-16T00:17:26.350Z",
+      "cod_personal": "C091",
+      "responsable": "CASIMIRO ZAPATA KARLA ESTHEFANY",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051053",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051053",
+      "puesto_id": 2,
+      "puesto": "ATENCIÓN AL CLIENTE",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-16T00:04:19.904Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610053009",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610053009",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE",
+        "estado_activo": "BUENO",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-16T00:10:56.609Z",
+      "estado_activo": "FALTANTE",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610051052",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610051052",
+      "cod_personal": "R045",
+      "responsable": "RAMIREZ PASSUNI ERICK HANS",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "marca",
+        "modelo",
+        "numero_serie",
+        "color"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE",
+        "marca": "",
+        "modelo": "",
+        "numero_serie": "",
+        "color": ""
+      },
+      "updated_at": "2026-12-16T00:08:19.335Z",
+      "marca": "WAYFU",
+      "modelo": "SP500",
+      "numero_serie": "2320766",
+      "color": "GRIS",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6063",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6063,
+      "cod_patrimonial": "610051048",
+      "cod_personal": "R045",
+      "responsable": "RAMIREZ PASSUNI ERICK HANS",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE",
+        "estado_activo": "REGULAR",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-16T00:07:19.856Z",
+      "estado_activo": "FALTANTE",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500011019",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011019",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "R045",
+        "responsable": "RAMIREZ PASSUNI ERICK HANS",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-16T00:08:49.816Z",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6503",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6503,
+      "cod_patrimonial": "SOB-336-0150",
+      "estado_activo": "MALO",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "REGULAR"
+      },
+      "updated_at": "2026-12-16T00:08:58.544Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6047",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6047,
+      "cod_patrimonial": "630011157",
+      "cod_personal": "C091",
+      "responsable": "CASIMIRO ZAPATA KARLA ESTHEFANY",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "R045",
+        "responsable": "RAMIREZ PASSUNI ERICK HANS",
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-16T00:17:53.209Z",
+      "unidad": "COMERCIAL",
+      "puesto_id": 5,
+      "puesto": "COMERCIALIZACIÓN",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6046",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6046,
+      "cod_patrimonial": "630011152",
+      "marca": "VIEW SONIC",
+      "campos_modificados": [
+        "marca"
+      ],
+      "valores_base": {
+        "marca": "VICEW SONIC"
+      },
+      "updated_at": "2026-12-16T00:09:47.811Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033026",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033026",
+      "puesto_id": 100,
+      "puesto": "OTROS",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO",
+        "unidad": "UNIDAD OPERATIVA"
+      },
+      "updated_at": "2026-12-16T00:12:08.856Z",
+      "unidad": "OTROS",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033025",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033025",
+      "puesto_id": 100,
+      "puesto": "OTROS",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO",
+        "unidad": "UNIDAD OPERATIVA"
+      },
+      "updated_at": "2026-12-16T00:12:07.400Z",
+      "unidad": "OTROS",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033017",
+      "unidad": "OTROS",
+      "puesto_id": 100,
+      "puesto": "OTROS",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-16T00:11:42.000Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033018",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033018",
+      "unidad": "OTROS",
+      "puesto_id": 100,
+      "puesto": "OTROS",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-16T00:11:45.920Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033019",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033019",
+      "unidad": "OTROS",
+      "puesto_id": 100,
+      "puesto": "OTROS",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-16T00:11:47.800Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033020",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033020",
+      "unidad": "OTROS",
+      "puesto_id": 100,
+      "puesto": "OTROS",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-16T00:11:49.216Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033021",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033021",
+      "unidad": "OTROS",
+      "puesto_id": 100,
+      "puesto": "OTROS",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-16T00:11:51.208Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033022",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033022",
+      "unidad": "OTROS",
+      "puesto_id": 100,
+      "puesto": "OTROS",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-16T00:11:53.576Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033023",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033023",
+      "unidad": "OTROS",
+      "puesto_id": 100,
+      "puesto": "OTROS",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-16T00:11:55.448Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500033024",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500033024",
+      "unidad": "OTROS",
+      "puesto_id": 100,
+      "puesto": "OTROS",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-16T00:11:56.776Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500021001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500021001",
+      "cod_personal": "Q004",
+      "responsable": "QUISPE RODRIGUEZ WALTER RAUL",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable",
+        "color"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "color": ""
+      },
+      "updated_at": "2026-12-16T00:13:03.627Z",
+      "puesto_id": 2,
+      "puesto": "ATENCIÓN AL CLIENTE",
+      "color": "MARRON",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500021005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500021005",
+      "unidad": "OTROS",
+      "puesto_id": 100,
+      "campos_modificados": [
+        "unidad",
+        "puesto_id"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79
+      },
+      "updated_at": "2026-12-16T00:13:44.392Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500021004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500021004",
+      "unidad": "OTROS",
+      "puesto_id": 100,
+      "campos_modificados": [
+        "unidad",
+        "puesto_id"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79
+      },
+      "updated_at": "2026-12-16T00:13:46.192Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500021003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500021003",
+      "unidad": "OTROS",
+      "puesto_id": 100,
+      "campos_modificados": [
+        "unidad",
+        "puesto_id"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79
+      },
+      "updated_at": "2026-12-16T00:13:48.776Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500021002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500021002",
+      "unidad": "OTROS",
+      "puesto_id": 100,
+      "campos_modificados": [
+        "unidad",
+        "puesto_id"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79
+      },
+      "updated_at": "2026-12-16T00:13:51.320Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610071014",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610071014",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "cod_personal": "",
+        "responsable": "Sin Asignar",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-16T00:16:25.504Z",
+      "cod_personal": "R045",
+      "responsable": "RAMIREZ PASSUNI ERICK HANS",
+      "estado_activo": "PARA BAJA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6051",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6051,
+      "cod_patrimonial": "630011199",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 43,
+        "puesto": "SERVIDOR"
+      },
+      "updated_at": "2026-12-16T00:16:32.632Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6050",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6050,
+      "cod_patrimonial": "630011190",
+      "puesto_id": 41,
+      "puesto": "ASISTENTE",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "puesto_id": 43,
+        "puesto": "SERVIDOR"
+      },
+      "updated_at": "2026-12-16T00:16:40.141Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610061006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610061006",
+      "observaciones_inventario": "ENTREGADO A INFORMÁTICA",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-16T00:16:51.680Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610061005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610061005",
+      "observaciones_inventario": "ENTREGADO A INFORMÁTICA",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-16T00:16:52.624Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:630011242",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "630011242",
+      "observaciones_inventario": "ENTREGADO A INFORMÁTICA",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-16T00:17:06.624Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6001",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6001,
+      "cod_patrimonial": "320011010",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE",
+        "observaciones_inventario": "SE ENCUENTRA EN EL TECHO"
+      },
+      "updated_at": "2026-12-16T00:19:31.683Z",
+      "observaciones_inventario": "UBC: TECHO",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6000",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6000,
+      "cod_patrimonial": "310011007",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE",
+        "estado_activo": "MALO",
+        "observaciones_inventario": "SE ENCUENTRAN INOPERATIVOS / SUJETO A REVISIÓN TÉCNICA"
+      },
+      "updated_at": "2026-12-16T00:19:15.454Z",
+      "estado_activo": "PARA BAJA",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5999",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5999,
+      "cod_patrimonial": "310011010",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE",
+        "estado_activo": "MALO",
+        "observaciones_inventario": "SE ENCUENTRAN INOPERATIVOS / SUJETO A REVISIÓN TÉCNICA"
+      },
+      "updated_at": "2026-12-16T00:19:18.828Z",
+      "estado_activo": "PARA BAJA",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:200021005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "200021005",
+      "marca": "MODASA",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "marca",
+        "modelo",
+        "numero_serie",
+        "color"
+      ],
+      "valores_base": {
+        "marca": "",
+        "modelo": "",
+        "color": "",
+        "numero_serie": "",
+        "cod_personal": "R045",
+        "responsable": "RAMIREZ PASSUNI ERICK HANS"
+      },
+      "updated_at": "2026-12-16T00:20:26.447Z",
+      "modelo": "MTTA 3 X400A",
+      "color": "GRIS",
+      "numero_serie": "X4324H",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310041009",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310041009",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "R045",
+        "responsable": "RAMIREZ PASSUNI ERICK HANS"
+      },
+      "updated_at": "2026-12-16T00:20:28.781Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310041008",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310041008",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "R045",
+        "responsable": "RAMIREZ PASSUNI ERICK HANS"
+      },
+      "updated_at": "2026-12-16T00:20:30.669Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310021001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310021001",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "modelo",
+        "numero_serie"
+      ],
+      "valores_base": {
+        "cod_personal": "R045",
+        "responsable": "RAMIREZ PASSUNI ERICK HANS",
+        "numero_serie": "",
+        "modelo": "2354-MBQ"
+      },
+      "updated_at": "2026-12-16T00:23:34.723Z",
+      "numero_serie": "X43253H",
+      "modelo": "MBQ-235I",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6064",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6064,
+      "cod_patrimonial": "500031040",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE",
+        "estado_activo": "MALO"
+      },
+      "updated_at": "2026-12-16T00:24:20.335Z",
+      "estado_activo": "PARA BAJA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6062",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6062,
+      "cod_patrimonial": "620011011",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE",
+        "estado_activo": "MALO"
+      },
+      "updated_at": "2026-12-16T00:24:18.639Z",
+      "estado_activo": "PARA BAJA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6052",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6052,
+      "cod_patrimonial": "500031106",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE"
+      },
+      "updated_at": "2026-12-16T00:23:50.420Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6053",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6053,
+      "cod_patrimonial": "500031107",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE"
+      },
+      "updated_at": "2026-12-16T00:23:51.908Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6054",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6054,
+      "cod_patrimonial": "500031108",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE"
+      },
+      "updated_at": "2026-12-16T00:23:53.452Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6055",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6055,
+      "cod_patrimonial": "500031109",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE"
+      },
+      "updated_at": "2026-12-16T00:23:55.740Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6057",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6057,
+      "cod_patrimonial": "500031111",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE"
+      },
+      "updated_at": "2026-12-16T00:23:57.604Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6058",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6058,
+      "cod_patrimonial": "500031112",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE"
+      },
+      "updated_at": "2026-12-16T00:23:59.956Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6059",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6059,
+      "cod_patrimonial": "500031113",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE"
+      },
+      "updated_at": "2026-12-16T00:24:01.900Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6061",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6061,
+      "cod_patrimonial": "500031027",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE"
+      },
+      "updated_at": "2026-12-16T00:24:03.544Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6060",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6060,
+      "cod_patrimonial": "500035002",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE"
+      },
+      "updated_at": "2026-12-16T00:24:10.745Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6056",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6056,
+      "cod_patrimonial": "500031110",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE"
+      },
+      "updated_at": "2026-12-16T00:24:17.653Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6036",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6036,
+      "cod_patrimonial": "630011156",
+      "numero_serie": "BRBSKBQ8Y4",
+      "campos_modificados": [
+        "numero_serie"
+      ],
+      "valores_base": {
+        "numero_serie": "BRBSKBQ8XV"
+      },
+      "updated_at": "2026-12-16T00:25:11.634Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:410011002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "410011002",
+      "observaciones_inventario": "PARA REVISIÓN TÉCNICA",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-16T00:29:41.304Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5,
+      "cod_patrimonial": "339100001",
+      "caracteristicas_accesorios": "MOTOR: 172MMRA041189",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": "",
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-16T00:31:00.209Z",
+      "observaciones_inventario": "PMO 2024",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:2",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 2,
+      "cod_patrimonial": "410021003",
+      "cod_personal": "B028",
+      "responsable": "BARRERA APONTE EDDY GILVER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "cod_personal": "L032",
+        "responsable": "LAURA VERGARA DENNIS EDDIE",
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-16T00:32:28.009Z",
+      "observaciones_inventario": "PARA CAMBIO DE MOTOR",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:4",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 4,
+      "cod_patrimonial": "410021006",
+      "observaciones_inventario": "SIN PLACA",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-16T00:32:08.238Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:410021009",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "410021009",
+      "observaciones_inventario": "KILOMETRAJE MALOGRADO",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-16T00:32:22.657Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6493",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6493,
+      "cod_patrimonial": "SOB-335-0101",
+      "denominacion": "SILLA FIJA",
+      "deleted_at": "2026-12-16T00:03:34.071Z"
+    },
+    {
+      "uid": "REG:6490",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6490,
+      "cod_patrimonial": "SOB-335-0100",
+      "denominacion": "SILLA GIRATORIA",
+      "deleted_at": "2026-12-16T00:05:57.495Z"
+    },
+    {
+      "uid": "REG:6499",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6499,
+      "cod_patrimonial": "SOB-334-0001",
+      "denominacion": "TRIMOTO CARGA",
+      "deleted_at": "2026-12-16T00:31:01.537Z"
+    }
+  ]
+}
