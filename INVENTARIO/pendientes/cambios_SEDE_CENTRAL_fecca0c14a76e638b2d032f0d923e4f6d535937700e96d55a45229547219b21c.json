@@ -1,0 +1,98 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-16T21:14:13.211Z",
+  "sucursal_origen_paquete": "SEDE CENTRAL",
+  "total_cambios": 4,
+  "total_modificaciones": 4,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "TSRAA445",
+  "cambios": [
+    {
+      "uid": "ACTIVO:620031017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620031017",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-16T21:13:42.953Z",
+      "puesto_id": 46,
+      "puesto": "JEFE DE CONTROL DE CALIDAD",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620033024",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620033024",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-16T21:13:49.577Z",
+      "puesto_id": 46,
+      "puesto": "JEFE DE CONTROL DE CALIDAD",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620033023",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620033023",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-16T21:13:56.337Z",
+      "puesto_id": 46,
+      "puesto": "JEFE DE CONTROL DE CALIDAD",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620021002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620021002",
+      "unidad": "GERENCIA OPERACIONAL",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-16T21:14:04.929Z",
+      "puesto_id": 46,
+      "puesto": "JEFE DE CONTROL DE CALIDAD",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
