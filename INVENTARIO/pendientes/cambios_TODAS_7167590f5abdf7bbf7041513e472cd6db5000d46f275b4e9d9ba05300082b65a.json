@@ -1,0 +1,29 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-16T20:16:19.151Z",
+  "sucursal_origen_paquete": "TODAS",
+  "total_cambios": 1,
+  "total_modificaciones": 1,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "DR",
+  "cambios": [
+    {
+      "uid": "REG:6003",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6003,
+      "cod_patrimonial": "620041040",
+      "observaciones_inventario": "REQUIERE 01 MOTOR DE CONTINGENCIA",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-16T19:43:47.543Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
