@@ -1373,7 +1373,7 @@
     if (state.drafts[uid]) {
       delete state.drafts[uid];
       persistDrafts();
-      renderAll();
+      renderAll(true);
       showToast(sentDrafts[uid] || remotePending.has(uid)
         ? "Borrador local descartado. El envío sigue pendiente de revisión en Activos Fijos."
         : "Registro restaurado a su valor original.");
@@ -1791,6 +1791,7 @@
     const tbody = document.getElementById("tableBody");
     const scrollBox = document.getElementById("tableScroll");
     const scrollTop = scrollBox?.scrollTop || 0;
+    const scrollLeft = scrollBox?.scrollLeft || 0;
     if (scrollBox && !preserveScroll) scrollBox.scrollTop = 0;
 
     if (state.filteredCache.length === 0) {
@@ -1804,7 +1805,7 @@
     const firstChunk = state.filteredCache.slice(0, preserveScroll ? Math.max(INITIAL_CHUNK, state.renderedCount) : INITIAL_CHUNK);
     state.renderedCount = firstChunk.length;
     tbody.innerHTML = firstChunk.map((it, index) => renderRowHtml(it, buildSucOpts, buildEstOpts, index)).join("");
-    if (scrollBox && preserveScroll) scrollBox.scrollTop = scrollTop;
+    if (scrollBox && preserveScroll) scrollBox.scrollTo({ top: scrollTop, left: scrollLeft, behavior: "instant" });
     updateFooterInfo();
   }
 
@@ -1828,7 +1829,7 @@
     const idx = state.filteredCache.findIndex((x) => x.uid === uid);
     if (idx === -1 || filterItemsExcluding({}, [eff]).length === 0) {
       refreshDynamicFilters();
-      renderTable();
+      renderTable(true);
       return;
     }
     state.filteredCache[idx] = eff;
@@ -2856,12 +2857,7 @@
           }
         }
         updateField(uid, upd);
-        if (state.activeSucursalId !== "ALL" && String(newSucId || "") !== String(state.activeSucursalId)) {
-          refreshDynamicFilters();
-          renderTable();
-        } else {
-          rerenderSingleRow(uid);
-        }
+        rerenderSingleRow(uid);
       } else if (field === "unidad") {
         const ctx = getContextForSucursal(eff.id_sucursal);
         const validPuestos = getPuestosFor(ctx, val);
@@ -3016,7 +3012,7 @@
       document.getElementById("batchEstado").value = "";
       state.selectedUids.clear();
       refreshBatchCascadeOptions();
-      renderAll();
+      renderAll(true);
       showToast(`Cambios aplicados a ${count} bien(es).`);
     });
 
