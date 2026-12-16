@@ -1,0 +1,29 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-16T00:38:59.994Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 1,
+  "total_modificaciones": 1,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "ASDREV5",
+  "cambios": [
+    {
+      "uid": "REG:6047",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6047,
+      "cod_patrimonial": "630011157",
+      "numero_serie": "BRBSKBQ8XV",
+      "campos_modificados": [
+        "numero_serie"
+      ],
+      "valores_base": {
+        "numero_serie": "BRBSKBQ8Y4"
+      },
+      "updated_at": "2026-12-16T00:38:50.170Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
