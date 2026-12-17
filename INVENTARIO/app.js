@@ -2242,10 +2242,12 @@
     const marginX = 10;
 
     const [logoData, selloData] = await Promise.all([loadLogoBase64(), loadSelloBase64()]);
-    const sigY = pageH - 13;
     const selloW = 36;
     const selloH = selloW * (216 / 391);
-    const footerMargin = pageH - sigY + (selloData ? selloH : 0) + 2.5;
+    const signatureGap = 2.5;
+    const sealSpace = selloData ? selloH : 0;
+    const footerMargin = 13 + sealSpace + signatureGap;
+    const tableBottomByPage = new Map();
     const sucObj = state.activeSucursalId !== "ALL" ? state.sucursalById.get(Number(state.activeSucursalId)) : null;
     const sucursales = [...new Set(filtered.map((it) => (it.sucursal || "").trim()))];
     const sucTitle = sucObj ? formatSucursalTitle(sucObj.sucursal)
@@ -2554,7 +2556,8 @@
           }
         }
       },
-      didDrawPage: () => {
+      didDrawPage: (data) => {
+        tableBottomByPage.set(data.pageNumber, data.cursor.y);
         drawPageHeader();
       },
     });
@@ -2568,6 +2571,7 @@
 
     for (let i = 1; i <= totalPages; i++) {
       doc.setPage(i);
+      const sigY = tableBottomByPage.get(i) + signatureGap + sealSpace;
 
       // Sello CP sobre la firma de CONTROL PATRIMONIAL
       if (selloData) {
