@@ -770,6 +770,13 @@
     .form-field { display: flex; flex-direction: column; gap: 4px; }
     .form-field.full { grid-column: 1 / -1; }
     .form-lbl { font-size: 11px; font-weight: 800; color: #334155; }
+    #customSort { width: min(600px, 92vw); max-height: 85dvh; border: 1px solid #cbd5e1; }
+    .sort-level { display: grid; grid-template-columns: minmax(0, 1fr) minmax(72px, 0.38fr) auto; gap: 8px; align-items: end; margin-bottom: 10px; }
+    .sort-level-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+    @media (max-width: 520px) {
+      .sort-level { grid-template-columns: minmax(0, 1fr) 85px; }
+      .sort-level-actions { grid-column: 1 / -1; }
+    }
     .form-req { color: #e11d48; }
     @media (max-width: 767px) {
       .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
@@ -1100,7 +1107,9 @@
             <option value="CLASIFICACION">Orden: Categoría → Subcategoría → Denominación</option>
             <option value="ESTADO">Orden: Estado</option>
             <option value="MODIFICADOS">Orden: Modificados primero</option>
+            <option value="PERSONALIZADO" disabled>Orden personalizado activo</option>
           </select>
+          <button id="btnCustomSort" type="button" class="btn btn-light" aria-haspopup="dialog">Orden personalizado</button>
           <button id="btnResetFilters" type="button" class="btn btn-light">Limpiar Filtros</button>
         </div>
 
@@ -1408,6 +1417,18 @@
   </div>
 
   <!-- Popover flotante de filtros de columna tipo Excel -->
+  <dialog id="customSort" class="modal-box" aria-labelledby="customSortTitle">
+    <form class="modal-body">
+      <h2 id="customSortTitle" style="margin-top:0;">Orden personalizado</h2>
+      <p>El primer nivel tiene prioridad. Los siguientes ordenan los empates.</p>
+      <div id="sortLevels"></div>
+      <button id="btnAddSortLevel" type="button" class="btn btn-light">Agregar nivel</button>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+        <button type="button" class="btn btn-light" data-sort-cancel>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Aplicar orden</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="assetDetails" class="modal-box" aria-labelledby="assetDetailsTitle" style="width:min(480px, 92vw); border:1px solid #cbd5e1;">
     <form class="modal-body">
       <h2 id="assetDetailsTitle" style="margin-top:0;">Editar datos del bien</h2>
@@ -1441,6 +1462,6 @@
   <script src="./vendor/xlsx.full.min.js"></script>
   <script src="./vendor/jspdf.umd.min.js"></script>
   <script src="./vendor/jspdf.plugin.autotable.min.js"></script>
-  <script src="./app.js?v=53"></script>
+  <script src="./app.js?v=54"></script>
 </body>
 </html>
