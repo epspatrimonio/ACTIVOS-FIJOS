@@ -59,6 +59,15 @@
   const ESTADOS_INVENTARIO = ["BUENO", "REGULAR", "MALO", "PARA BAJA", "BAJA", "FALTANTE"];
   const LOCATION_FIELDS = ["id_sucursal", "sucursal", "unidad", "puesto_id", "puesto"];
   const PERSON_FIELDS = ["cod_personal", "responsable"];
+  const SORT_COLUMNS = [
+    ["sucursal", "Sucursal"], ["unidad", "Unidad Orgánica"], ["puesto", "Puesto"],
+    ["responsable", "Responsable / Custodio"], ["cod_patrimonial", "Código patrimonial"],
+    ["tipo_origen", "Origen"], ["denominacion", "Denominación"], ["categoria", "Categoría"],
+    ["subcategoria", "Subcategoría"], ["fecha_ingreso", "Fecha de ingreso"], ["marca", "Marca"],
+    ["modelo", "Modelo"], ["numero_serie", "Serie"], ["color", "Color"],
+    ["caracteristicas_accesorios", "Especificaciones Técnicas"], ["estado_activo", "Estado"],
+    ["observaciones", "Observaciones"],
+  ];
   const EDITABLE_FIELDS = [...LOCATION_FIELDS, ...PERSON_FIELDS, "estado_activo", "observaciones",
     "caracteristicas_accesorios", "marca", "modelo", "numero_serie", "color", "observaciones_inventario", "verificado",
     "denominacion", "cod_categoria", "fecha_ingreso"];
@@ -80,8 +89,7 @@
     activePill: "ALL",
     filterModified: false,
     sortMode: "JERARQUICO",
-    colSortKey: null,
-    colSortDir: "asc",
+    sortLevels: [],
     colFilters: {}, // colKey -> [val1, val2, ...]
     activeColPopoverKey: null,
     personalLookup: new Map(), // norm(name) -> { cod_personal, personal }
@@ -851,6 +859,7 @@
     });
 
     const activeSet = new Set(state.colFilters[colKey] || []);
+    const sortLevel = state.sortLevels.find(({ key }) => key === colKey);
     const allUniqueVals = Array.from(valueCounts.keys()).sort((a, b) => {
       const aSel = activeSet.has(a);
       const bSel = activeSet.has(b);
@@ -871,8 +880,8 @@
         </div>
       </div>
       <div class="col-pop-sort">
-        <button type="button" id="ecf-sort-asc" class="${state.colSortKey === colKey && state.colSortDir === "asc" ? "active" : ""}">↑ A → Z</button>
-        <button type="button" id="ecf-sort-desc" class="${state.colSortKey === colKey && state.colSortDir === "desc" ? "active" : ""}">↓ Z → A</button>
+        <button type="button" id="ecf-sort-asc" class="${sortLevel?.direction === "asc" ? "active" : ""}">↑ A → Z</button>
+        <button type="button" id="ecf-sort-desc" class="${sortLevel?.direction === "desc" ? "active" : ""}">↓ Z → A</button>
       </div>
       <div class="col-pop-search">
         <input type="text" id="ecf-search" placeholder="Buscar valor... (Enter para aplicar)" />
@@ -1034,15 +1043,13 @@
       renderList();
     });
     pop.querySelector("#ecf-sort-asc").addEventListener("click", () => {
-      state.colSortKey = colKey;
-      state.colSortDir = "asc";
+      state.sortLevels = [{ key: colKey, direction: "asc" }];
       updateSortHeaderIndicators();
       closeColFilterPopover();
       renderTable();
     });
     pop.querySelector("#ecf-sort-desc").addEventListener("click", () => {
-      state.colSortKey = colKey;
-      state.colSortDir = "desc";
+      state.sortLevels = [{ key: colKey, direction: "desc" }];
       updateSortHeaderIndicators();
       closeColFilterPopover();
       renderTable();
@@ -1239,13 +1246,13 @@
 
   function sortItems(list) {
     const arr = [...list];
-    if (state.colSortKey) {
-      const k = state.colSortKey;
-      const dir = state.colSortDir === "desc" ? -1 : 1;
+    if (state.sortLevels.length) {
       arr.sort((a, b) => {
-        const c = cmpText(a[k], b[k]);
-        if (c !== 0) return c * dir;
-        return compareJerarquico(a, b);
+        for (const { key, direction } of state.sortLevels) {
+          const result = cmpText(getColFilterValue(a, key), getColFilterValue(b, key));
+          if (result !== 0) return direction === "desc" ? -result : result;
+        }
+        return state.sortLevels.length === 1 ? compareJerarquico(a, b) : 0;
       });
       return arr;
     }
@@ -1293,14 +1300,16 @@
   }
 
   function updateSortHeaderIndicators() {
+    document.getElementById("sortSelect").value = state.sortLevels.length ? "PERSONALIZADO" : state.sortMode;
+    const button = document.getElementById("btnCustomSort");
+    button.textContent = state.sortLevels.length ? `Orden personalizado (${state.sortLevels.length})` : "Orden personalizado";
     document.querySelectorAll("thead th.sortable-th").forEach((th) => {
       const ind = th.querySelector(".sort-ind");
       if (!ind) return;
-      if (state.colSortKey === th.dataset.sort) {
-        ind.textContent = state.colSortDir === "asc" ? "▲" : "▼";
-      } else {
-        ind.textContent = "";
-      }
+      const priority = state.sortLevels.findIndex(({ key }) => key === th.dataset.sort);
+      const level = state.sortLevels[priority];
+      ind.textContent = level ? (level.direction === "asc" ? "▲" : "▼") +
+        (state.sortLevels.length > 1 ? ` ${priority + 1}` : "") : "";
     });
   }
 
@@ -1846,7 +1855,9 @@
     const eff = findWorkingItemByUid(uid);
     if (!eff) return;
     const idx = state.filteredCache.findIndex((x) => x.uid === uid);
-    if (idx === -1 || filterItemsExcluding({}, [eff]).length === 0) {
+    const previous = state.filteredCache[idx];
+    if (!previous || filterItemsExcluding({}, [eff]).length === 0 ||
+        state.sortLevels.some(({ key }) => getColFilterValue(previous, key) !== getColFilterValue(eff, key))) {
       refreshDynamicFilters();
       renderTable(true);
       return;
@@ -2386,11 +2397,11 @@
           cellPadding: { top: 1.8, right: 1.5, bottom: 1.8, left: 1.5 } },
         denom: { cellWidth: 42, fontStyle: "bold" },
         identificacion: { cellWidth: 40, fontSize: 6.5 },
-        specs: { cellWidth: 48 },
+        specs: { cellWidth: 48, fontSize: 6.2 },
         resp: { cellWidth: 52, fontSize: 6.4 },
         est: { cellWidth: 16, halign: "center", fontStyle: "bold" },
         check: { cellWidth: 19, halign: "center" },
-        obs: { cellWidth: 27 },
+        obs: { cellWidth: 27, fontSize: 6.2 },
       },
       didParseCell: (data) => {
         if (data.section === "body") {
@@ -2710,9 +2721,79 @@
       refreshDynamicFilters();
       renderTable();
     });
+    const sortDialog = document.getElementById("customSort");
+    const levelList = document.getElementById("sortLevels");
+    const addLevel = document.getElementById("btnAddSortLevel");
+    let levels = [];
+
+    function renderSortLevels() {
+      levelList.innerHTML = levels.map(({ key, direction }, i) => {
+        const available = SORT_COLUMNS.filter(([column]) => column === key || !levels.some((level) => level.key === column));
+        return `<div class="sort-level" data-level="${i}">
+          <label class="form-field"><span class="form-lbl">${i === 0 ? "Ordenar por" : "Luego por"}</span>
+            <select data-sort-column class="cell-select">${available.map(([column, label]) =>
+              `<option value="${column}" ${column === key ? "selected" : ""}>${label}</option>`).join("")}</select>
+          </label>
+          <label class="form-field"><span class="form-lbl">Orden</span>
+            <select data-sort-direction class="cell-select">
+              <option value="asc" ${direction === "asc" ? "selected" : ""}>A a Z</option>
+              <option value="desc" ${direction === "desc" ? "selected" : ""}>Z a A</option>
+            </select>
+          </label>
+          <div class="sort-level-actions">
+            <button type="button" class="pg-btn" data-sort-action="up" aria-label="Subir nivel ${i + 1}" ${i === 0 ? "disabled" : ""}>↑</button>
+            <button type="button" class="pg-btn" data-sort-action="down" aria-label="Bajar nivel ${i + 1}" ${i === levels.length - 1 ? "disabled" : ""}>↓</button>
+            <button type="button" class="pg-btn" data-sort-action="remove" aria-label="Quitar nivel ${i + 1}" ${levels.length === 1 ? "disabled" : ""}>Quitar</button>
+          </div>
+        </div>`;
+      }).join("");
+      addLevel.disabled = levels.length === SORT_COLUMNS.length;
+    }
+
+    document.getElementById("btnCustomSort").addEventListener("click", () => {
+      levels = state.sortLevels.length ? state.sortLevels.map((level) => ({ ...level })) : [{ key: "sucursal", direction: "asc" }];
+      renderSortLevels();
+      sortDialog.showModal();
+    });
+    levelList.addEventListener("change", (event) => {
+      const index = Number(event.target.closest("[data-level]").dataset.level);
+      if (event.target.matches("[data-sort-direction]")) {
+        levels[index].direction = event.target.value;
+        return;
+      }
+      levels[index].key = event.target.value;
+      renderSortLevels();
+      levelList.querySelector(`[data-level="${index}"] [data-sort-column]`).focus();
+    });
+    levelList.addEventListener("click", (event) => {
+      const action = event.target.closest("[data-sort-action]")?.dataset.sortAction;
+      if (!action) return;
+      const index = Number(event.target.closest("[data-level]").dataset.level);
+      const destination = action === "up" ? index - 1 : index + 1;
+      const [level] = levels.splice(index, 1);
+      if (action !== "remove") levels.splice(destination, 0, level);
+      renderSortLevels();
+      const focusIndex = action === "remove" ? Math.min(index, levels.length - 1) : destination;
+      levelList.querySelector(`[data-level="${focusIndex}"] [data-sort-column]`).focus();
+    });
+    addLevel.addEventListener("click", () => {
+      const next = SORT_COLUMNS.find(([key]) => !levels.some((level) => level.key === key));
+      if (!next) return;
+      levels.push({ key: next[0], direction: "asc" });
+      renderSortLevels();
+      levelList.querySelector(`[data-level="${levels.length - 1}"] [data-sort-column]`).focus();
+    });
+    sortDialog.querySelector("[data-sort-cancel]").addEventListener("click", () => sortDialog.close());
+    sortDialog.querySelector("form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      state.sortLevels = levels;
+      sortDialog.close();
+      updateSortHeaderIndicators();
+      renderTable();
+    });
     document.getElementById("sortSelect").addEventListener("change", (e) => {
       state.sortMode = e.target.value;
-      state.colSortKey = null;
+      state.sortLevels = [];
       updateSortHeaderIndicators();
       renderTable();
     });
@@ -2726,12 +2807,9 @@
       const th = e.target.closest("th.sortable-th");
       if (!th) return;
       const key = th.dataset.sort;
-      if (state.colSortKey === key) {
-        state.colSortDir = state.colSortDir === "asc" ? "desc" : "asc";
-      } else {
-        state.colSortKey = key;
-        state.colSortDir = "asc";
-      }
+      const [current] = state.sortLevels;
+      const direction = current?.key === key && current.direction === "asc" ? "desc" : "asc";
+      state.sortLevels = [{ key, direction }];
       updateSortHeaderIndicators();
       renderTable();
     });
@@ -2753,14 +2831,12 @@
       state.activePill = "ALL";
       state.filterModified = false;
       state.sortMode = "JERARQUICO";
-      state.colSortKey = null;
-      state.colSortDir = "asc";
+      state.sortLevels = [];
       state.colFilters = {};
       closeColFilterPopover();
       updateColFilterIndicators();
       document.getElementById("searchInput").value = "";
       document.getElementById("searchClear").classList.add("hidden");
-      document.getElementById("sortSelect").value = "JERARQUICO";
       updateSortHeaderIndicators();
       refreshDynamicFilters();
       renderTable();
