@@ -1,0 +1,203 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-17T20:03:41.899Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 11,
+  "total_modificaciones": 11,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "AADF",
+  "cambios": [
+    {
+      "uid": "ACTIVO:310011018",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011018",
+      "campos_modificados": [
+        "modelo",
+        "numero_serie",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "modelo": "GSH-11",
+        "numero_serie": "",
+        "observaciones_inventario": "TALLER"
+      },
+      "updated_at": "2026-12-17T19:39:05.324Z",
+      "modelo": "GSH-11E",
+      "numero_serie": "70300226",
+      "observaciones_inventario": "TALLER - 620040131",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6031",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6031,
+      "cod_patrimonial": "620041037",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "estado_activo",
+        "numero_serie",
+        "color",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "TALLER",
+        "estado_activo": "MALO",
+        "numero_serie": "70300226",
+        "color": "AZUL"
+      },
+      "updated_at": "2026-12-17T19:38:09.179Z",
+      "estado_activo": "FALTANTE",
+      "numero_serie": "",
+      "color": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6030",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6030,
+      "cod_patrimonial": "620041055",
+      "observaciones_inventario": "TALLER",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-17T19:41:21.730Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610061004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610061004",
+      "denominacion": "GENERADOR ELÉCTRICO",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "GENERADOR"
+      },
+      "updated_at": "2026-12-17T19:45:12.433Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041069",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041069",
+      "denominacion": "GENERADOR ELÉCTRICO",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "GENERADOR ELÉCTRICO 1200W",
+        "caracteristicas_accesorios": ""
+      },
+      "updated_at": "2026-12-17T19:45:50.642Z",
+      "caracteristicas_accesorios": "1200W",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031008",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031008",
+      "denominacion": "GENERADOR ELÉCTRICO",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "marca",
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "GENERADOR POWER 6500W",
+        "caracteristicas_accesorios": "",
+        "marca": ""
+      },
+      "updated_at": "2026-12-17T19:46:42.108Z",
+      "caracteristicas_accesorios": "6500W",
+      "marca": "POWER",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310041007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310041007",
+      "denominacion": "MOTOBOMBA AUTOCEBANTE",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "MOTOBOMBA"
+      },
+      "updated_at": "2026-12-17T19:54:40.027Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041061",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041061",
+      "denominacion": "MOTOBOMBA AUTOCEBANTE 3\"",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "MOTOBOMBA 3X3"
+      },
+      "updated_at": "2026-12-17T19:55:00.835Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610060062",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610060062",
+      "observaciones_inventario": "JR LIMA",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-17T20:01:13.950Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610060063",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610060063",
+      "observaciones_inventario": "JR JUNÍN",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-17T20:01:18.398Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610061001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610061001",
+      "observaciones_inventario": "JR ROSALES",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-17T20:01:22.556Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
