@@ -1408,6 +1408,30 @@
   </div>
 
   <!-- Popover flotante de filtros de columna tipo Excel -->
+  <dialog id="assetDetails" class="modal-box" aria-labelledby="assetDetailsTitle" style="width:min(480px, 92vw); border:1px solid #cbd5e1;">
+    <form class="modal-body">
+      <h2 id="assetDetailsTitle" style="margin-top:0;">Editar datos del bien</h2>
+      <p id="assetDetailsCode"></p>
+      <div class="form-grid">
+        <label class="form-field full"><span class="form-lbl">Denominación</span>
+          <input name="denominacion" class="cell-input" type="text" maxlength="300" required>
+        </label>
+        <label class="form-field"><span class="form-lbl">Categoría</span>
+          <select name="categoria" class="cell-select"></select>
+        </label>
+        <label class="form-field"><span class="form-lbl">Subcategoría</span>
+          <select name="cod_categoria" class="cell-select"></select>
+        </label>
+        <label class="form-field"><span class="form-lbl">Fecha de ingreso</span>
+          <input name="fecha_ingreso" class="cell-input" type="date">
+        </label>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+        <button type="button" data-cancel class="btn btn-light">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar borrador</button>
+      </div>
+    </form>
+  </dialog>
   <div id="excel-col-filter-popover" class="col-popover hidden"></div>
 
   <!-- Datalist único compartido para autocompletado instantáneo de personal -->
@@ -1417,6 +1441,6 @@
   <script src="./vendor/xlsx.full.min.js"></script>
   <script src="./vendor/jspdf.umd.min.js"></script>
   <script src="./vendor/jspdf.plugin.autotable.min.js"></script>
-  <script src="./app.js?v=49"></script>
+  <script src="./app.js?v=50"></script>
 </body>
 </html>
