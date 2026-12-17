@@ -1,0 +1,95 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-17T00:25:22.954Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 4,
+  "total_modificaciones": 4,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "AAD55",
+  "cambios": [
+    {
+      "uid": "ACTIVO:620041062",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041062",
+      "cod_personal": "C003",
+      "responsable": "CARDENAS RODRIGO VICTOR",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "A058",
+        "responsable": "ARAUCO VELIZ OVIDIO CAYO"
+      },
+      "updated_at": "2026-12-17T00:23:07.942Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6019",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6019,
+      "cod_patrimonial": "610051042",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "C003",
+        "responsable": "CARDENAS RODRIGO VICTOR",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-17T00:23:31.665Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310021007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310021007",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-17T00:23:46.085Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310021006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310021006",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-17T00:23:46.717Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
