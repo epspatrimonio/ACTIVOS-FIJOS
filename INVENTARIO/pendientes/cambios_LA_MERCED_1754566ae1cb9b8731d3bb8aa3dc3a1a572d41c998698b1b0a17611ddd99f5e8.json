@@ -1,0 +1,176 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-17T17:22:00.910Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 10,
+  "total_modificaciones": 10,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "DFF",
+  "cambios": [
+    {
+      "uid": "ACTIVO:300071001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300071001",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALON DE CLOROGAS VACIO"
+      },
+      "updated_at": "2026-12-17T17:06:15.688Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6071",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6071,
+      "cod_patrimonial": "320011024",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALON DE CLOROGAS"
+      },
+      "updated_at": "2026-12-17T17:06:20.350Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6070",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6070,
+      "cod_patrimonial": "320011028",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALON DE CLOROGAS"
+      },
+      "updated_at": "2026-12-17T17:06:23.471Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6069",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6069,
+      "cod_patrimonial": "320011030",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALON DE CLOROGAS"
+      },
+      "updated_at": "2026-12-17T17:06:27.513Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6068",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6068,
+      "cod_patrimonial": "320011031",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALON DE CLOROGAS"
+      },
+      "updated_at": "2026-12-17T17:06:30.734Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6067",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6067,
+      "cod_patrimonial": "320011032",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALON DE CLOROGAS"
+      },
+      "updated_at": "2026-12-17T17:06:35.818Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6065",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6065,
+      "cod_patrimonial": "320011033",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALON DE CLOROGAS"
+      },
+      "updated_at": "2026-12-17T17:06:38.455Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6066",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6066,
+      "cod_patrimonial": "320011034",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALON DE CLOROGAS"
+      },
+      "updated_at": "2026-12-17T17:06:41.838Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031001",
+      "unidad": "",
+      "campos_modificados": [
+        "unidad"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA"
+      },
+      "updated_at": "2026-12-17T17:13:40.022Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300031002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300031002",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "A058",
+        "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+        "unidad": "PTAP",
+        "puesto_id": 19,
+        "puesto": "CTO MÁQUINAS"
+      },
+      "updated_at": "2026-12-17T17:14:37.382Z",
+      "unidad": "GALERÍA FILTRANTE",
+      "puesto_id": 104,
+      "puesto": "GALERÍA FILTRANTE",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
