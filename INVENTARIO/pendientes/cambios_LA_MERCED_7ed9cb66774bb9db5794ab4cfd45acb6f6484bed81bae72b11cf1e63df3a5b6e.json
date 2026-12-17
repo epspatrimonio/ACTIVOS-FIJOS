@@ -1,0 +1,981 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-17T15:21:45.160Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 49,
+  "total_modificaciones": 48,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 1,
+  "nota_envio": "FFD",
+  "cambios": [
+    {
+      "uid": "ACTIVO:310021007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310021007",
+      "observaciones_inventario": "",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "EN USO"
+      },
+      "updated_at": "2026-12-17T13:30:58.113Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011019",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011019",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-17T13:40:35.576Z",
+      "unidad": "GALERÍA FILTRANTE",
+      "puesto_id": 104,
+      "puesto": "GALERÍA FILTRANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6022",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6022,
+      "cod_patrimonial": "310041002",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable",
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "REGULAR",
+        "observaciones_inventario": "ELIMINAR",
+        "cod_personal": "C003",
+        "responsable": "CARDENAS RODRIGO VICTOR",
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-17T14:14:02.647Z",
+      "observaciones_inventario": "",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "unidad": "GALERÍA FILTRANTE",
+      "puesto_id": 104,
+      "puesto": "GALERÍA FILTRANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6023",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6023,
+      "cod_patrimonial": "620041019",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "C003",
+        "responsable": "CARDENAS RODRIGO VICTOR"
+      },
+      "updated_at": "2026-12-17T13:35:35.241Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011015",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011015",
+      "estado_activo": "PARA BAJA",
+      "campos_modificados": [
+        "estado_activo",
+        "marca",
+        "modelo",
+        "numero_serie",
+        "color",
+        "verificado"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "marca": "",
+        "modelo": "",
+        "numero_serie": "",
+        "color": "",
+        "verificado": false
+      },
+      "updated_at": "2026-12-17T14:33:39.630Z",
+      "marca": "KHOLLER",
+      "modelo": "CH440-0119",
+      "numero_serie": "4620004988",
+      "color": "AZUL",
+      "verificado": true,
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:600011003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "600011003",
+      "estado_activo": "REGULAR",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "estado_activo",
+        "verificado"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "cod_personal": "",
+        "responsable": "Sin Asignar",
+        "verificado": false
+      },
+      "updated_at": "2026-12-17T13:36:57.910Z",
+      "cod_personal": "C003",
+      "responsable": "CARDENAS RODRIGO VICTOR",
+      "verificado": true,
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031001",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-17T14:35:23.111Z",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6013",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6013,
+      "cod_patrimonial": "620041003",
+      "observaciones_inventario": "GALERIA FILTRANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario",
+        "verificado"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "DETERIORADO - PARA BAJA",
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS",
+        "verificado": false
+      },
+      "updated_at": "2026-12-17T14:46:29.190Z",
+      "unidad": "GALERÍA FILTRANTE",
+      "puesto_id": 104,
+      "puesto": "GALERÍA FILTRANTE",
+      "verificado": true,
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6011",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6011,
+      "cod_patrimonial": "620061026",
+      "unidad": "GALERÍA FILTRANTE",
+      "puesto_id": 104,
+      "puesto": "GALERÍA FILTRANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario",
+        "verificado"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS",
+        "observaciones_inventario": "GALERIA FILTRANTE",
+        "verificado": false
+      },
+      "updated_at": "2026-12-17T14:46:37.645Z",
+      "observaciones_inventario": "",
+      "verificado": true,
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6012",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6012,
+      "cod_patrimonial": "620061030",
+      "observaciones_inventario": "PTAP - ALM TUBOS",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "PTAP - CTO MAQUINAS"
+      },
+      "updated_at": "2026-12-17T14:35:00.777Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310021003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310021003",
+      "observaciones_inventario": "MANTENIMIENTO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "estado_activo": "BUENO",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-17T14:38:57.751Z",
+      "estado_activo": "REGULAR",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310021002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310021002",
+      "observaciones_inventario": "MANTENIMIENTO",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-17T14:39:13.223Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310021004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310021004",
+      "estado_activo": "REGULAR",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "observaciones_inventario": "",
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-17T14:39:24.295Z",
+      "observaciones_inventario": "MANTENIMIENTO",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041072",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041072",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-17T14:46:26.694Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620061040",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620061040",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-17T14:47:09.207Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011016",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011016",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-17T14:47:15.943Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011023",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011023",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-17T14:47:22.007Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011025",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011025",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-17T14:47:50.943Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011024",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011024",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-17T14:47:55.791Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5997",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5997,
+      "cod_patrimonial": "620041021",
+      "verificado": true,
+      "campos_modificados": [
+        "estado_activo",
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false,
+        "estado_activo": "MALO"
+      },
+      "updated_at": "2026-12-17T14:48:03.919Z",
+      "estado_activo": "PARA BAJA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011020",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011020",
+      "verificado": true,
+      "campos_modificados": [
+        "estado_activo",
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false,
+        "estado_activo": "MALO"
+      },
+      "updated_at": "2026-12-17T14:48:05.343Z",
+      "estado_activo": "PARA BAJA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310041007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310041007",
+      "estado_activo": "REGULAR",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-17T14:55:45.871Z",
+      "observaciones_inventario": "PRESENTA FALLAS",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041061",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041061",
+      "estado_activo": "PARA BAJA",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-17T14:55:35.850Z",
+      "observaciones_inventario": "ALM TUBOS",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6015",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6015,
+      "cod_patrimonial": "620041038",
+      "estado_activo": "PARA BAJA",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "MALO",
+        "observaciones_inventario": "DETERIORADO - PARA BAJA"
+      },
+      "updated_at": "2026-12-17T14:55:44.609Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6016",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6016,
+      "cod_patrimonial": "310041003",
+      "estado_activo": "PARA BAJA",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "MALO",
+        "observaciones_inventario": "DETERIORADO - PARA BAJA"
+      },
+      "updated_at": "2026-12-17T14:56:21.183Z",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031011",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031011",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-17T14:56:23.095Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031005",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-17T14:56:36.519Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310041011",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310041011",
+      "verificado": true,
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false,
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-17T14:56:53.279Z",
+      "cod_personal": "C003",
+      "responsable": "CARDENAS RODRIGO VICTOR",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031002",
+      "observaciones_inventario": "ALM MANTENIMIENTO",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-17T14:57:17.695Z",
+      "estado_activo": "PARA BAJA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6027",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6027,
+      "cod_patrimonial": "620041051",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "REGULAR",
+        "cod_personal": "C003",
+        "responsable": "CARDENAS RODRIGO VICTOR"
+      },
+      "updated_at": "2026-12-17T14:57:33.721Z",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310041010",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310041010",
+      "cod_personal": "C003",
+      "responsable": "CARDENAS RODRIGO VICTOR",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-17T14:58:53.171Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6028",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6028,
+      "cod_patrimonial": "620041047",
+      "estado_activo": "PARA BAJA",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "MALO"
+      },
+      "updated_at": "2026-12-17T14:59:30.239Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011021",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011021",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-17T15:00:06.311Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041065",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041065",
+      "verificado": true,
+      "campos_modificados": [
+        "numero_serie",
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false,
+        "numero_serie": "428000179"
+      },
+      "updated_at": "2026-12-17T15:14:13.873Z",
+      "numero_serie": "428000169",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041064",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041064",
+      "verificado": true,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": false
+      },
+      "updated_at": "2026-12-17T15:00:23.557Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6029",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6029,
+      "cod_patrimonial": "620041054",
+      "observaciones_inventario": "DERRAMA ACEITE",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-17T15:15:15.816Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6031",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6031,
+      "cod_patrimonial": "620041037",
+      "estado_activo": "MALO",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "REGULAR",
+        "observaciones_inventario": "EN REPARACIÓN (TALLER)"
+      },
+      "updated_at": "2026-12-17T15:15:45.534Z",
+      "observaciones_inventario": "TALLER",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6030",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6030,
+      "cod_patrimonial": "620041055",
+      "estado_activo": "PARA BAJA",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "REGULAR"
+      },
+      "updated_at": "2026-12-17T15:16:11.607Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6017",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6017,
+      "cod_patrimonial": "620041020",
+      "estado_activo": "PARA BAJA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "MALO",
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS",
+        "observaciones_inventario": "DETERIORADO - PARA BAJA"
+      },
+      "updated_at": "2026-12-17T15:17:47.481Z",
+      "unidad": "GALERÍA FILTRANTE",
+      "puesto_id": 104,
+      "puesto": "GALERÍA FILTRANTE",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6018",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6018,
+      "cod_patrimonial": "620061027",
+      "estado_activo": "PARA BAJA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "MALO",
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS",
+        "observaciones_inventario": "DETERIORADO - PARA BAJA"
+      },
+      "updated_at": "2026-12-17T15:17:37.385Z",
+      "unidad": "GALERÍA FILTRANTE",
+      "puesto_id": 104,
+      "puesto": "GALERÍA FILTRANTE",
+      "observaciones_inventario": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011018",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011018",
+      "observaciones_inventario": "TALLER",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "estado_activo": "BUENO",
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-17T15:17:57.350Z",
+      "estado_activo": "MALO",
+      "cod_personal": "C003",
+      "responsable": "CARDENAS RODRIGO VICTOR",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310021005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310021005",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-17T15:18:03.039Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610061002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610061002",
+      "unidad": "GALERÍA FILTRANTE",
+      "puesto_id": 104,
+      "puesto": "GALERÍA FILTRANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-17T15:18:08.039Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610061003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610061003",
+      "unidad": "GALERÍA FILTRANTE",
+      "puesto_id": 104,
+      "puesto": "GALERÍA FILTRANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-17T15:18:10.046Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031007",
+      "estado_activo": "REGULAR",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-17T15:18:22.115Z",
+      "cod_personal": "C003",
+      "responsable": "CARDENAS RODRIGO VICTOR",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011017",
+      "estado_activo": "PARA BAJA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO",
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-17T15:18:40.598Z",
+      "unidad": "GALERÍA FILTRANTE",
+      "puesto_id": 104,
+      "puesto": "GALERÍA FILTRANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011022",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011022",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-17T15:19:37.967Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031006",
+      "estado_activo": "FALTANTE",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-17T15:19:53.031Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6481",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6481,
+      "cod_patrimonial": "SOB-337-0012",
+      "denominacion": "CORTADORA DE CONCRETO",
+      "deleted_at": "2026-12-17T14:33:47.782Z"
+    }
+  ]
+}
