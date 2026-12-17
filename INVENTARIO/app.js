@@ -2242,6 +2242,10 @@
     const marginX = 10;
 
     const [logoData, selloData] = await Promise.all([loadLogoBase64(), loadSelloBase64()]);
+    const sigY = pageH - 13;
+    const selloW = 36;
+    const selloH = selloW * (216 / 391);
+    const footerMargin = pageH - sigY + (selloData ? selloH : 0) + 2.5;
     const sucObj = state.activeSucursalId !== "ALL" ? state.sucursalById.get(Number(state.activeSucursalId)) : null;
     const sucursales = [...new Set(filtered.map((it) => (it.sucursal || "").trim()))];
     const sucTitle = sucObj ? formatSucursalTitle(sucObj.sucursal)
@@ -2357,7 +2361,7 @@
 
     doc.autoTable({
       startY: 26,
-      margin: { top: 26, left: marginX, right: marginX, bottom: 41 },
+      margin: { top: 26, left: marginX, right: marginX, bottom: footerMargin },
       rowPageBreak: "avoid",
       columns: [
         { header: "N°", dataKey: "num" },
@@ -2558,7 +2562,6 @@
     // Firmas institucionales y numeración en CADA HOJA del documento
     const totalPages = doc.internal.getNumberOfPages();
     const sigWidth = 72;
-    const sigY = pageH - 14;
     const x1 = marginX + 6;
     const x2 = (pageW - sigWidth) / 2;
     const x3 = pageW - marginX - 6 - sigWidth;
@@ -2568,8 +2571,6 @@
 
       // Sello CP sobre la firma de CONTROL PATRIMONIAL
       if (selloData) {
-        const selloW = 46.8; // 1,3 veces el tamaño original de 36 mm
-        const selloH = selloW * (216 / 391);
         const selloX = x1 + (sigWidth - selloW) / 2;
         const selloY = sigY - selloH;
         try {
