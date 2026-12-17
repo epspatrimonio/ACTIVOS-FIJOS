@@ -1,0 +1,509 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-17T16:32:47.470Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 29,
+  "total_modificaciones": 29,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "aaasd",
+  "cambios": [
+    {
+      "uid": "ACTIVO:310011019",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011019",
+      "denominacion": "APISONADOR TIPO CANGUO",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "CANGURO COMPACTADOR CON MOTOR HONDA DE 5.5HP",
+        "caracteristicas_accesorios": ""
+      },
+      "updated_at": "2026-12-17T16:25:08.592Z",
+      "caracteristicas_accesorios": "MOTOR HONDA DE 5.5HP",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011015",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011015",
+      "denominacion": "CORTADORA DE CONCRETO",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "CORTADORA DE PAV. CON MOTOR HONDA",
+        "caracteristicas_accesorios": ""
+      },
+      "updated_at": "2026-12-17T16:25:38.861Z",
+      "caracteristicas_accesorios": "MOTOR HONDA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620061040",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620061040",
+      "cod_personal": "",
+      "responsable": "Sin Asignar",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "C003",
+        "responsable": "CARDENAS RODRIGO VICTOR"
+      },
+      "updated_at": "2026-12-17T16:07:32.557Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011023",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011023",
+      "denominacion": "MARTILLO DEMOLEDOR",
+      "campos_modificados": [
+        "marca",
+        "modelo",
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "MARTILLO DEMOLEDOR GSH 27VC- BOSCH",
+        "marca": "",
+        "modelo": ""
+      },
+      "updated_at": "2026-12-17T16:20:23.993Z",
+      "marca": "GSH 27VC",
+      "modelo": "BOSCH",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011025",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011025",
+      "denominacion": "MARTILLO DEMOLEDOR",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "MARTILLO ELÉCTRICO DE DEMOLICIÓN"
+      },
+      "updated_at": "2026-12-17T16:22:34.752Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011024",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011024",
+      "marca": "BOSCH",
+      "campos_modificados": [
+        "marca",
+        "color",
+        "denominacion"
+      ],
+      "valores_base": {
+        "marca": "",
+        "color": "",
+        "denominacion": "MARTILLO ELECTRICO HEXAG MARCA BOSH"
+      },
+      "updated_at": "2026-12-17T16:22:42.264Z",
+      "color": "AZUL",
+      "denominacion": "MARTILLO DEMOLEDOR",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011020",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011020",
+      "denominacion": "MEZCLADORA DE CONCRETO",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "MEZCLADORA MODELO TROMPO DYNAMIC CON MOTOR KOHLER DE 14 HP",
+        "caracteristicas_accesorios": ""
+      },
+      "updated_at": "2026-12-17T16:26:36.231Z",
+      "caracteristicas_accesorios": "MOTOR KHOLLER 14HP",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310041007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310041007",
+      "estado_activo": "MALO",
+      "campos_modificados": [
+        "estado_activo",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "estado_activo": "REGULAR",
+        "observaciones_inventario": "PRESENTA FALLAS"
+      },
+      "updated_at": "2026-12-17T16:08:37.001Z",
+      "observaciones_inventario": "NO FUNCIONA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041061",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041061",
+      "denominacion": "MOTOBOMBA 3X3",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "MOTOBOMBA 3X3 6HP",
+        "caracteristicas_accesorios": ""
+      },
+      "updated_at": "2026-12-17T16:27:04.154Z",
+      "caracteristicas_accesorios": "MOTOR 6HP",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6015",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6015,
+      "cod_patrimonial": "620041038",
+      "observaciones_inventario": "ALM TUBOS",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-17T16:10:33.982Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6016",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6016,
+      "cod_patrimonial": "310041003",
+      "observaciones_inventario": "ALM TUBOS",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-17T16:11:53.457Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031005",
+      "denominacion": "MOTOBOMBA AUTOCEBANTE",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "MOTOBOMBA CON MANGUERA",
+        "caracteristicas_accesorios": ""
+      },
+      "updated_at": "2026-12-17T16:29:54.527Z",
+      "caracteristicas_accesorios": "CON MANGUERA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031002",
+      "denominacion": "MOTOR KHOLER",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "MOTOR KHOLER DE 14 HP",
+        "caracteristicas_accesorios": ""
+      },
+      "updated_at": "2026-12-17T16:30:09.609Z",
+      "caracteristicas_accesorios": "14 HP",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310041010",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310041010",
+      "denominacion": "MOTOSIERRA",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "MOTOSIERRA MARCA STIHL"
+      },
+      "updated_at": "2026-12-17T16:30:21.805Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6028",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6028,
+      "cod_patrimonial": "620041047",
+      "observaciones_inventario": "RECUPERADO DE TALLER",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "REPARACIÓN ONEROSA"
+      },
+      "updated_at": "2026-12-17T16:13:44.317Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041065",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041065",
+      "numero_serie": "428000179",
+      "campos_modificados": [
+        "numero_serie"
+      ],
+      "valores_base": {
+        "numero_serie": "428000169"
+      },
+      "updated_at": "2026-12-17T16:14:00.496Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6029",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6029,
+      "cod_patrimonial": "620041054",
+      "denominacion": "MARTILLO DEMOLEDOR",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "ROTOMARTILLO DEMOLEDOR"
+      },
+      "updated_at": "2026-12-17T16:18:30.058Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6031",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6031,
+      "cod_patrimonial": "620041037",
+      "denominacion": "ROTOMARTILLO",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "ROTOMARTILLO DEMOLEDOR"
+      },
+      "updated_at": "2026-12-17T16:19:12.426Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6030",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6030,
+      "cod_patrimonial": "620041055",
+      "denominacion": "MARTILLO DEMOLEDOR",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "ROTOMARTILLO DEMOLEDOR"
+      },
+      "updated_at": "2026-12-17T16:18:56.338Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6017",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6017,
+      "cod_patrimonial": "620041020",
+      "denominacion": "MARTILLO DEMOLEDOR",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "ROTOMARTILLO DEMOLEDOR"
+      },
+      "updated_at": "2026-12-17T16:17:20.694Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6018",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6018,
+      "cod_patrimonial": "620061027",
+      "denominacion": "MARTILLO DEMOLEDOR",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "ROTOMARTILLO DEMOLEDOR"
+      },
+      "updated_at": "2026-12-17T16:17:27.291Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011018",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011018",
+      "denominacion": "ROTOMARTILLO",
+      "campos_modificados": [
+        "marca",
+        "modelo",
+        "color",
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "ROTOMARTILLO GSH-11 E-10.1K-1500W- BOSCH",
+        "marca": "",
+        "modelo": "",
+        "color": ""
+      },
+      "updated_at": "2026-12-17T16:19:46.317Z",
+      "marca": "BOSCH",
+      "modelo": "GSH-11",
+      "color": "AZUL",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310021005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310021005",
+      "denominacion": "TALADRO",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "marca",
+        "color",
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "TALADRO DE 800 W-BOSCH",
+        "caracteristicas_accesorios": "",
+        "marca": "",
+        "color": ""
+      },
+      "updated_at": "2026-12-17T16:31:23.011Z",
+      "caracteristicas_accesorios": "800",
+      "marca": "BOSCH",
+      "color": "AZUL",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011017",
+      "denominacion": "MEZCLADORA DE CONCRETO",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "TROMPO MEZCLADOR"
+      },
+      "updated_at": "2026-12-17T16:31:45.765Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310011022",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011022",
+      "denominacion": "VIBRADORA DE CONCRETO",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "VIBRADORA DE CONCRETO CON MOTOR HONDA MD 6X160 DE 5.5 HP",
+        "caracteristicas_accesorios": ""
+      },
+      "updated_at": "2026-12-17T16:32:09.266Z",
+      "caracteristicas_accesorios": "CON MOTOR HONDA MD 6X160 DE 5.5 HP",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031006",
+      "denominacion": "ZARANDA 3/4\"",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "ZARANDAS DE 3/4\" 2X1.50",
+        "caracteristicas_accesorios": ""
+      },
+      "updated_at": "2026-12-17T16:32:36.232Z",
+      "caracteristicas_accesorios": "3/4\" 2 X 1.50",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620041066",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620041066",
+      "denominacion": "MARTILLO DEMOLEDOR",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "ROTOMARTILLO"
+      },
+      "updated_at": "2026-12-17T16:18:03.011Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031003",
+      "denominacion": "GENERADOR ELÉCTRICO",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "GENERADOR KOHLER DE 7500 WATTS CON MOTOR KHOLER"
+      },
+      "updated_at": "2026-12-17T16:24:00.070Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310031011",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310031011",
+      "denominacion": "MOTOBOMBA AUTOCEBANTE DE 2\"",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "MOTOBOMBA AUTOCEBANTE DE 2 PULGADAS"
+      },
+      "updated_at": "2026-12-17T16:27:14.113Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
