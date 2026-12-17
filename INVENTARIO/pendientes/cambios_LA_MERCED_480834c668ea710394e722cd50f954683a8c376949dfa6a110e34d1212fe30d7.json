@@ -1,0 +1,240 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-17T00:19:38.939Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 12,
+  "total_modificaciones": 11,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 1,
+  "nota_envio": "AAD",
+  "cambios": [
+    {
+      "uid": "ACTIVO:500011019",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500011019",
+      "cod_personal": "R045",
+      "responsable": "RAMIREZ PASSUNI ERICK HANS",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-16T21:41:04.912Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500031185",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500031185",
+      "cod_personal": "Q004",
+      "responsable": "QUISPE RODRIGUEZ WALTER RAUL",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "R045",
+        "responsable": "RAMIREZ PASSUNI ERICK HANS"
+      },
+      "updated_at": "2026-12-16T21:41:35.088Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6046",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6046,
+      "cod_patrimonial": "630011152",
+      "observaciones_inventario": "SOLO CPU",
+      "campos_modificados": [
+        "marca",
+        "modelo",
+        "numero_serie",
+        "color",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "modelo": "VA2261H-2",
+        "marca": "VIEW SONIC",
+        "numero_serie": "VTC203000142",
+        "color": "NEGRO"
+      },
+      "updated_at": "2026-12-17T00:14:40.176Z",
+      "modelo": "",
+      "marca": "",
+      "numero_serie": "",
+      "color": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6045",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6045,
+      "cod_patrimonial": "500031096",
+      "caracteristicas_accesorios": "FORMA EN L / MUEBLE BAJO DE 3 CAJONES",
+      "campos_modificados": [
+        "caracteristicas_accesorios"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": "FORMA EN L / 3 CAJONES"
+      },
+      "updated_at": "2026-12-17T00:07:15.791Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620011014",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620011014",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-17T00:08:45.259Z",
+      "observaciones_inventario": "GALERIA FILTRANTE",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620011015",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620011015",
+      "observaciones_inventario": "UBC: UO",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-17T00:09:29.394Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620011013",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620011013",
+      "observaciones_inventario": "UBC: 04 UO / 03 PTAP",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-17T00:09:22.578Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6026",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6026,
+      "cod_patrimonial": "620041022",
+      "observaciones_inventario": "ENTREGADO A INFORMATICA",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "SE DIO DE BAJA POR INFORMATICA"
+      },
+      "updated_at": "2026-12-17T00:09:47.079Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101016",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101016",
+      "observaciones_inventario": "PMO 2023",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-17T00:10:35.246Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610021004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610021004",
+      "marca": "VIEW SONIC",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "estado_activo",
+        "marca",
+        "modelo",
+        "numero_serie",
+        "color"
+      ],
+      "valores_base": {
+        "marca": "",
+        "modelo": "",
+        "numero_serie": "",
+        "color": "",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS",
+        "estado_activo": "BUENO"
+      },
+      "updated_at": "2026-12-17T00:14:50.981Z",
+      "modelo": "VA2261H-2",
+      "numero_serie": "VTC203000142",
+      "color": "NEGRO",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "estado_activo": "PARA BAJA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6038",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6038,
+      "cod_patrimonial": "610051028",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "id_sucursal": 10,
+        "sucursal": "LA MERCED",
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-17T00:15:42.595Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6488",
+      "tipo_operacion": "ELIMINACION_SOBRANTE",
+      "sub_modulo": "SOBRANTE",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6488,
+      "cod_patrimonial": "SOB-336-0140",
+      "denominacion": "ESTABILIZADOR",
+      "deleted_at": "2026-12-16T23:59:54.996Z"
+    }
+  ]
+}
