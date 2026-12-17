@@ -2310,20 +2310,20 @@
       };
 
       const identificacion = [
-        [["Marca", it.marca], ["Modelo", it.modelo]],
-        [["Serie", it.numero_serie], ["Color", it.color]],
-      ].map((linea) => linea.filter(([, valor]) => valor?.trim())
-        .map(([label, valor]) => `${label}: ${valor.trim()}`).join(" · "))
-        .filter(Boolean).join("\n");
+        `Marca: ${it.marca?.trim() || "—"}`,
+        `Modelo: ${it.modelo?.trim() || "—"}`,
+        `Serie: ${it.numero_serie?.trim() || "—"}`,
+        `Color: ${it.color?.trim() || "—"}`,
+      ].join("\n");
 
       const unidadPuesto = [it.unidad, it.puesto].filter(Boolean).join(" · ");
       const custodio = custodioObra(it);
-      const responsable = [
-        responsableVisible(it),
-        unidadPuesto,
-        custodio && `Custodio: ${custodio}`,
-        sucursales.length > 1 && formatSucursalTitle(it.sucursal),
-      ].filter(Boolean).join("\n");
+      const lineasResponsable = [
+        { texto: responsableVisible(it) },
+        { texto: unidadPuesto, ubicacion: true },
+        { texto: custodio && `Custodio: ${custodio}` },
+        { texto: sucursales.length > 1 && formatSucursalTitle(it.sucursal) },
+      ].filter(({ texto }) => texto);
 
       const rawObs = it.observaciones_inventario ?? it.observaciones ?? "";
       const prefixTag = it._isNew ? "[NUEVO] " : "";
@@ -2333,9 +2333,9 @@
         num: String(idx + 1),
         cod: codObj,
         denom: denomObj,
-        identificacion: identificacion || "—",
+        identificacion,
         specs: (it.caracteristicas_accesorios || "").trim() || "—",
-        resp: responsable,
+        resp: { content: lineasResponsable.map(({ texto }) => texto).join("\n"), lineasResponsable },
         est: it.estado_activo || "—",
         check: "",
         _verificado: Boolean(it.verificado),
@@ -2364,7 +2364,7 @@
       styles: {
         font: "helvetica",
         fontSize: 7.0,
-        cellPadding: { top: 1.8, right: 2, bottom: 1.8, left: 2 },
+        cellPadding: { top: 1.5, right: 2, bottom: 1.5, left: 2 },
         lineColor: [203, 213, 225],
         lineWidth: 0.2,
         textColor: [15, 23, 42],
@@ -2385,12 +2385,12 @@
         cod: { cellWidth: 25, halign: "center", fontStyle: "bold",
           cellPadding: { top: 1.8, right: 1.5, bottom: 1.8, left: 1.5 } },
         denom: { cellWidth: 42, fontStyle: "bold" },
-        identificacion: { cellWidth: 38 },
-        specs: { cellWidth: 49 },
-        resp: { cellWidth: 52 },
+        identificacion: { cellWidth: 40, fontSize: 6.5 },
+        specs: { cellWidth: 48 },
+        resp: { cellWidth: 52, fontSize: 6.4 },
         est: { cellWidth: 16, halign: "center", fontStyle: "bold" },
         check: { cellWidth: 19, halign: "center" },
-        obs: { cellWidth: 28 },
+        obs: { cellWidth: 27 },
       },
       didParseCell: (data) => {
         if (data.section === "body") {
@@ -2412,7 +2412,7 @@
           data.cell.raw &&
           typeof data.cell.raw === "object" &&
           !Array.isArray(data.cell.raw) &&
-          (data.cell.raw.cod !== undefined || data.cell.raw.denom !== undefined)
+          (data.cell.raw.cod !== undefined || data.cell.raw.denom !== undefined || data.cell.raw.lineasResponsable)
         ) {
           data.cell.customRaw = data.cell.raw;
           data.cell.text = [];
@@ -2484,6 +2484,21 @@
               doc.setFontSize(5.9);
               doc.setTextColor(180, 83, 9);
               placaLines.forEach((l) => { doc.text(l, x, y); y += lineStep; });
+            }
+          } else if (raw.lineasResponsable) {
+            const fontSize = cell.styles.fontSize;
+            const step = fontSize * doc.getLineHeightFactor() / doc.internal.scaleFactor;
+            doc.setFontSize(fontSize);
+            const lineas = raw.lineasResponsable.flatMap(({ texto, ubicacion }) => {
+              doc.setFont("helvetica", ubicacion ? "italic" : "normal");
+              return doc.splitTextToSize(texto, availWidth).map((linea) => ({ linea, ubicacion }));
+            });
+            let y = cell.y + (cell.height - (lineas.length - 1) * step) / 2 + step / 3;
+            for (const { linea, ubicacion } of lineas) {
+              doc.setFont("helvetica", ubicacion ? "italic" : "normal");
+              doc.setTextColor(...(ubicacion ? [100, 116, 139] : [15, 23, 42]));
+              doc.text(linea, x, y);
+              y += step;
             }
           }
         }
