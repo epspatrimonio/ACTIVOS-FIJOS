@@ -2164,7 +2164,7 @@
     });
   }
 
-  function loadSelloBase64() {
+  function loadSelloPDF() {
     return new Promise((resolve) => {
       const img = new Image();
       img.crossOrigin = "anonymous";
@@ -2173,8 +2173,32 @@
           const c = document.createElement("canvas");
           c.width = img.naturalWidth;
           c.height = img.naturalHeight;
-          c.getContext("2d").drawImage(img, 0, 0);
-          resolve(c.toDataURL("image/png"));
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          const { data } = ctx.getImageData(0, 0, c.width, c.height);
+          let left = c.width;
+          let top = c.height;
+          let right = -1;
+          let bottom = -1;
+          for (let y = 0; y < c.height; y++) {
+            for (let x = 0; x < c.width; x++) {
+              if (!data[(y * c.width + x) * 4 + 3]) continue;
+              left = Math.min(left, x);
+              top = Math.min(top, y);
+              right = Math.max(right, x);
+              bottom = Math.max(bottom, y);
+            }
+          }
+          if (right < left) {
+            resolve(null);
+            return;
+          }
+          const width = right - left + 1;
+          const height = bottom - top + 1;
+          c.width = width;
+          c.height = height;
+          ctx.drawImage(img, left, top, width, height, 0, 0, width, height);
+          resolve({ image: c.toDataURL("image/png"), aspectRatio: height / width });
         } catch (e) {
           resolve(null);
         }
@@ -2201,13 +2225,12 @@
     const pageH = doc.internal.pageSize.getHeight();
     const marginX = 10;
 
-    const [logoData, selloData] = await Promise.all([loadLogoBase64(), loadSelloBase64()]);
-    const selloW = 36;
-    const selloH = selloW * (216 / 391);
-    const signatureGap = 2.5;
-    const sealSpace = selloData ? selloH : 0;
-    const footerMargin = 13 + sealSpace + signatureGap;
-    const tableBottomByPage = new Map();
+    const [logoData, sello] = await Promise.all([loadLogoBase64(), loadSelloPDF()]);
+    const selloW = 39;
+    const selloH = selloW * (sello?.aspectRatio ?? 0);
+    const signatureBottom = 13;
+    const sigY = pageH - signatureBottom;
+    const footerMargin = signatureBottom + selloH + 2.5;
     const sucObj = state.activeSucursalId !== "ALL" ? state.sucursalById.get(Number(state.activeSucursalId)) : null;
     const sucursales = [...new Set(filtered.map((it) => (it.sucursal || "").trim()))];
     const sucTitle = sucObj ? formatSucursalTitle(sucObj.sucursal)
@@ -2516,8 +2539,7 @@
           }
         }
       },
-      didDrawPage: (data) => {
-        tableBottomByPage.set(data.pageNumber, data.cursor.y);
+      didDrawPage: () => {
         drawPageHeader();
       },
     });
@@ -2531,14 +2553,13 @@
 
     for (let i = 1; i <= totalPages; i++) {
       doc.setPage(i);
-      const sigY = tableBottomByPage.get(i) + signatureGap + sealSpace;
 
       // Sello CP sobre la firma de CONTROL PATRIMONIAL
-      if (selloData) {
+      if (sello) {
         const selloX = x1 + (sigWidth - selloW) / 2;
         const selloY = sigY - selloH;
         try {
-          doc.addImage(selloData, "PNG", selloX, selloY, selloW, selloH);
+          doc.addImage(sello.image, "PNG", selloX, selloY, selloW, selloH);
         } catch (e) { /* imagen no disponible */ }
       }
 
