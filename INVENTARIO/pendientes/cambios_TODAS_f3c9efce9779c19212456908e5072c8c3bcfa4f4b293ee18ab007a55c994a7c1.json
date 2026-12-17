@@ -1,0 +1,148 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-17T21:17:36.041Z",
+  "sucursal_origen_paquete": "TODAS",
+  "total_cambios": 8,
+  "total_modificaciones": 7,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 1,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "ass",
+  "cambios": [
+    {
+      "uid": "ACTIVO:300071005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300071005",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "CILINDRO DE ACERO PARA CLORO DE 68KG"
+      },
+      "updated_at": "2026-12-17T21:03:02.120Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300071006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300071006",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "CILINDRO DE ACERO PARA CLORO DE 68KG"
+      },
+      "updated_at": "2026-12-17T21:03:05.301Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:320011035",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "320011035",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "CILINDRO DE ACERO PARA CLORO DE 68KG"
+      },
+      "updated_at": "2026-12-17T21:03:08.534Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300071002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300071002",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BOTELLAS DE GLORO GAS 68KG"
+      },
+      "updated_at": "2026-12-17T21:03:11.964Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300071003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300071003",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BOTELLAS DE GLORO GAS 68KG"
+      },
+      "updated_at": "2026-12-17T21:03:14.844Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300071004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300071004",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BOTELLAS DE GLORO GAS 68KG"
+      },
+      "updated_at": "2026-12-17T21:03:17.964Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6002",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6002,
+      "cod_patrimonial": "320011003",
+      "observaciones_inventario": "REPOSICIÓN POR ELECTRÓNICA",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "REPOSICIÓN ELECTRÓNICA"
+      },
+      "updated_at": "2026-12-17T21:04:36.333Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "NEW:1797541820950-ve0v",
+      "tipo_operacion": "ALTA_CONTROL",
+      "sub_modulo": "CONTROL",
+      "origen_tabla": "NUEVO_CAMPO",
+      "cod_categoria": 60004,
+      "categoria": "EQUIPOS DIVERSOS",
+      "subcategoria": "EQUIPOS DE REGISTRO CONTROL Y SEGURIDAD",
+      "denominacion": "CAMARA DE SEGURIDAD (03 UNIDADES)",
+      "id_sucursal": 10,
+      "sucursal": "LA MERCED",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "cod_personal": "A058",
+      "responsable": "ARAUCO VELIZ OVIDIO CAYO",
+      "propietario_manual": "",
+      "estado_activo": "BUENO",
+      "observaciones": "UBICACIÓN: LABORATORIO / ALMACÉN / POZO DE TRATAMIENTO",
+      "observaciones_inventario": "UBICACIÓN: LABORATORIO / ALMACÉN / POZO DE TRATAMIENTO",
+      "verificado": false,
+      "marca": "",
+      "modelo": "",
+      "numero_serie": "",
+      "color": "",
+      "placa": "",
+      "created_at": "2026-12-17T21:10:20.950Z",
+      "updated_at": "2026-12-17T21:10:20.950Z"
+    }
+  ]
+}
