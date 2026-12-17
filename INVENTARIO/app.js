@@ -2226,7 +2226,7 @@
     const marginX = 10;
 
     const [logoData, sello] = await Promise.all([loadLogoBase64(), loadSelloPDF()]);
-    const selloW = 39;
+    const selloW = 45;
     const selloH = selloW * (sello?.aspectRatio ?? 0);
     const signatureBottom = 13;
     const sigY = pageH - signatureBottom;
@@ -2548,6 +2548,7 @@
     const totalPages = doc.internal.getNumberOfPages();
     const sigWidth = 72;
     const x1 = marginX + 6;
+    const controlSignatureCenter = x1 + sigWidth / 2;
     const x2 = (pageW - sigWidth) / 2;
     const x3 = pageW - marginX - 6 - sigWidth;
 
@@ -2556,7 +2557,7 @@
 
       // Sello CP sobre la firma de CONTROL PATRIMONIAL
       if (sello) {
-        const selloX = x1 + (sigWidth - selloW) / 2;
+        const selloX = controlSignatureCenter - selloW / 2;
         const selloY = sigY - selloH;
         try {
           doc.addImage(sello.image, "PNG", selloX, selloY, selloW, selloH);
@@ -2574,7 +2575,7 @@
       doc.setFont("helvetica", "bold");
       doc.setFontSize(7.5);
       doc.setTextColor(15, 23, 42);
-      doc.text("CONTROL PATRIMONIAL", x1 + sigWidth / 2, sigY + 3.8, { align: "center" });
+      doc.text("CONTROL PATRIMONIAL", controlSignatureCenter, sigY + 3.8, { align: "center" });
       doc.text("RESPONSABLE DEL ACTIVO", x2 + sigWidth / 2, sigY + 3.8, { align: "center" });
       doc.text("JEFE O GERENTE DE ÁREA", x3 + sigWidth / 2, sigY + 3.8, { align: "center" });
 
@@ -2582,7 +2583,7 @@
       doc.setFont("helvetica", "normal");
       doc.setFontSize(6.5);
       doc.setTextColor(100, 116, 139);
-      doc.text("Nombre, Firma y Fecha", x1 + sigWidth / 2, sigY + 7.2, { align: "center" });
+      doc.text("Nombre, Firma y Fecha", controlSignatureCenter, sigY + 7.2, { align: "center" });
       doc.text("Nombre, Firma y Sello", x2 + sigWidth / 2, sigY + 7.2, { align: "center" });
       doc.text("Nombre, Firma y Sello", x3 + sigWidth / 2, sigY + 7.2, { align: "center" });
 
