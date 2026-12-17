@@ -1,0 +1,539 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-17T17:45:20.565Z",
+  "sucursal_origen_paquete": "TODAS",
+  "total_cambios": 35,
+  "total_modificaciones": 35,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "addd",
+  "cambios": [
+    {
+      "uid": "ACTIVO:320014013",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "320014013",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BOTELLA DE CLOROGAS 68KG"
+      },
+      "updated_at": "2026-12-17T17:06:45.052Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:320014014",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "320014014",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BOTELLA DE CLOROGAS 68KG"
+      },
+      "updated_at": "2026-12-17T17:06:48.870Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300074001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300074001",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALON DE CLOROGAS VACIO"
+      },
+      "updated_at": "2026-12-17T17:06:51.850Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6122",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6122,
+      "cod_patrimonial": "320013003",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 65KG"
+      },
+      "updated_at": "2026-12-17T17:10:54.270Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:320013025",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "320013025",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "CILINDRO DE ACERO PARA CLOROGAS"
+      },
+      "updated_at": "2026-12-17T17:07:08.829Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:320013026",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "320013026",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "CILINDRO DE ACERO PARA CLOROGAS"
+      },
+      "updated_at": "2026-12-17T17:07:12.682Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:320013027",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "320013027",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "CILINDRO DE ACERO PARA CLOROGAS"
+      },
+      "updated_at": "2026-12-17T17:07:16.418Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300073001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300073001",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALON DE CLOROGAS VACIO"
+      },
+      "updated_at": "2026-12-17T17:07:19.511Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300072001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300072001",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALON DE CLOROGAS VACIO"
+      },
+      "updated_at": "2026-12-17T17:07:22.695Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6174",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6174,
+      "cod_patrimonial": "320016010",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 68KG"
+      },
+      "updated_at": "2026-12-17T17:07:27.328Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6175",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6175,
+      "cod_patrimonial": "320016011",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 68KG"
+      },
+      "updated_at": "2026-12-17T17:07:30.781Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6176",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6176,
+      "cod_patrimonial": "320016012",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 68KG"
+      },
+      "updated_at": "2026-12-17T17:07:34.072Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6177",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6177,
+      "cod_patrimonial": "320016013",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 68KG"
+      },
+      "updated_at": "2026-12-17T17:07:37.542Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6178",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6178,
+      "cod_patrimonial": "320016014",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 68KG"
+      },
+      "updated_at": "2026-12-17T17:08:10.600Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6179",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6179,
+      "cod_patrimonial": "320016015",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 68KG"
+      },
+      "updated_at": "2026-12-17T17:08:16.591Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300076001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300076001",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALON DE CLOROGAS VACIO"
+      },
+      "updated_at": "2026-12-17T17:08:20.940Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:320016017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "320016017",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "CILINDRO DE ACERO PARA CLOROGAS"
+      },
+      "updated_at": "2026-12-17T17:08:24.705Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:320016018",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "320016018",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "CILINDRO DE ACERO PARA CLOROGAS"
+      },
+      "updated_at": "2026-12-17T17:08:31.605Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6765",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6765,
+      "cod_patrimonial": "SOB-333-0063",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 65KG"
+      },
+      "updated_at": "2026-12-17T17:11:12.043Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6767",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6767,
+      "cod_patrimonial": "SOB-333-0065",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 65KG"
+      },
+      "updated_at": "2026-12-17T17:08:42.287Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6768",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6768,
+      "cod_patrimonial": "SOB-333-0066",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 65KG"
+      },
+      "updated_at": "2026-12-17T17:08:46.807Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6769",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6769,
+      "cod_patrimonial": "SOB-333-0067",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 65KG"
+      },
+      "updated_at": "2026-12-17T17:11:09.124Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6770",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6770,
+      "cod_patrimonial": "SOB-333-0068",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 65KG"
+      },
+      "updated_at": "2026-12-17T17:11:05.676Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6771",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6771,
+      "cod_patrimonial": "SOB-333-0069",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 65KG"
+      },
+      "updated_at": "2026-12-17T17:11:20.162Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6772",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6772,
+      "cod_patrimonial": "SOB-333-0070",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 65KG"
+      },
+      "updated_at": "2026-12-17T17:11:24.073Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6773",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6773,
+      "cod_patrimonial": "SOB-333-0071",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 65KG"
+      },
+      "updated_at": "2026-12-17T17:11:28.345Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6777",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6777,
+      "cod_patrimonial": "SOB-333-0075",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 65KG"
+      },
+      "updated_at": "2026-12-17T17:09:53.975Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6774",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6774,
+      "cod_patrimonial": "SOB-333-0072",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 65KG"
+      },
+      "updated_at": "2026-12-17T17:11:32.183Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6778",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6778,
+      "cod_patrimonial": "SOB-333-0076",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 65KG"
+      },
+      "updated_at": "2026-12-17T17:09:57.175Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6779",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6779,
+      "cod_patrimonial": "SOB-333-0077",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 65KG"
+      },
+      "updated_at": "2026-12-17T17:10:00.257Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6780",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6780,
+      "cod_patrimonial": "SOB-333-0078",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 65KG"
+      },
+      "updated_at": "2026-12-17T17:10:03.800Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6781",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6781,
+      "cod_patrimonial": "SOB-333-0079",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 65KG"
+      },
+      "updated_at": "2026-12-17T17:10:07.408Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6782",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6782,
+      "cod_patrimonial": "SOB-333-0080",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 65KG"
+      },
+      "updated_at": "2026-12-17T17:10:10.599Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300075001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300075001",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALON DE CLOROGAS VACIO"
+      },
+      "updated_at": "2026-12-17T17:10:14.121Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6766",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6766,
+      "cod_patrimonial": "SOB-333-0064",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALÓN DE CLOROGAS 65KG"
+      },
+      "updated_at": "2026-12-17T17:10:58.620Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
