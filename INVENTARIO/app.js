@@ -2386,11 +2386,11 @@
           cellPadding: { top: 1.8, right: 1.5, bottom: 1.8, left: 1.5 } },
         denom: { cellWidth: 42, fontStyle: "bold" },
         identificacion: { cellWidth: 40, fontSize: 6.5 },
-        specs: { cellWidth: 48 },
+        specs: { cellWidth: 48, fontSize: 6.2 },
         resp: { cellWidth: 52, fontSize: 6.4 },
         est: { cellWidth: 16, halign: "center", fontStyle: "bold" },
         check: { cellWidth: 19, halign: "center" },
-        obs: { cellWidth: 27 },
+        obs: { cellWidth: 27, fontSize: 6.2 },
       },
       didParseCell: (data) => {
         if (data.section === "body") {
