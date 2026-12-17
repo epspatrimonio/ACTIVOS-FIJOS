@@ -2232,7 +2232,9 @@
 
     const [logoData, selloData] = await Promise.all([loadLogoBase64(), loadSelloBase64()]);
     const sucObj = state.activeSucursalId !== "ALL" ? state.sucursalById.get(Number(state.activeSucursalId)) : null;
-    const sucTitle = sucObj ? formatSucursalTitle(sucObj.sucursal) : "Todas las Sucursales";
+    const sucursales = [...new Set(filtered.map((it) => (it.sucursal || "").trim()))];
+    const sucTitle = sucObj ? formatSucursalTitle(sucObj.sucursal)
+      : sucursales.length === 1 && sucursales[0] ? formatSucursalTitle(sucursales[0]) : "Todas las Sucursales";
     const modCount = filtered.filter(hasPendingChanges).length;
 
     const filterBadges = [`Sucursal: ${sucTitle}`];
@@ -2307,20 +2309,21 @@
         placa: placaText,
       };
 
-      const specsText = [
-        `Marca: ${it.marca || "—"}`,
-        `Modelo: ${it.modelo || "—"}`,
-        `Serie: ${it.numero_serie || "—"}`,
-        `Color: ${it.color || "—"}`,
+      const identificacion = [
+        `Marca: ${it.marca?.trim() || "—"}`,
+        `Modelo: ${it.modelo?.trim() || "—"}`,
+        `Serie: ${it.numero_serie?.trim() || "—"}`,
+        `Color: ${it.color?.trim() || "—"}`,
       ].join("\n");
 
-      const sucName = formatSucursalTitle(it.sucursal);
       const unidadPuesto = [it.unidad, it.puesto].filter(Boolean).join(" · ");
-      const ubicObj = {
-        content: `${sucName}${unidadPuesto ? `\n${unidadPuesto}` : ""}`,
-        sucursal: sucName,
-        unidadPuesto,
-      };
+      const custodio = custodioObra(it);
+      const lineasResponsable = [
+        { texto: responsableVisible(it) },
+        { texto: unidadPuesto, ubicacion: true },
+        { texto: custodio && `Custodio: ${custodio}` },
+        { texto: sucursales.length > 1 && formatSucursalTitle(it.sucursal) },
+      ].filter(({ texto }) => texto);
 
       const rawObs = it.observaciones_inventario ?? it.observaciones ?? "";
       const prefixTag = it._isNew ? "[NUEVO] " : "";
@@ -2330,9 +2333,9 @@
         num: String(idx + 1),
         cod: codObj,
         denom: denomObj,
-        specs: specsText,
-        ubic: ubicObj,
-        resp: `${responsableVisible(it)}${custodioObra(it) ? `\nCustodio: ${custodioObra(it)}` : ""}`,
+        identificacion,
+        specs: (it.caracteristicas_accesorios || "").trim() || "—",
+        resp: { content: lineasResponsable.map(({ texto }) => texto).join("\n"), lineasResponsable },
         est: it.estado_activo || "—",
         check: "",
         _verificado: Boolean(it.verificado),
@@ -2349,9 +2352,9 @@
         { header: "N°", dataKey: "num" },
         { header: "Cód. Patrimonial\nOrigen / Ingreso", dataKey: "cod" },
         { header: "Denominación\nCategoría", dataKey: "denom" },
-        { header: "Marca / Modelo / Serie / Color", dataKey: "specs" },
-        { header: "Sucursal\nUnidad / Puesto", dataKey: "ubic" },
-        { header: "Responsable", dataKey: "resp" },
+        { header: "Marca / Modelo\nSerie / Color", dataKey: "identificacion" },
+        { header: "Especificaciones\nTécnicas", dataKey: "specs" },
+        { header: "Responsable / Custodio\nUnidad Orgánica / Puesto", dataKey: "resp" },
         { header: "Estado", dataKey: "est" },
         { header: "Verificación", dataKey: "check" },
         { header: "Observaciones", dataKey: "obs" },
@@ -2361,7 +2364,7 @@
       styles: {
         font: "helvetica",
         fontSize: 7.0,
-        cellPadding: { top: 1.8, right: 2, bottom: 1.8, left: 2 },
+        cellPadding: { top: 1.5, right: 2, bottom: 1.5, left: 2 },
         lineColor: [203, 213, 225],
         lineWidth: 0.2,
         textColor: [15, 23, 42],
@@ -2379,15 +2382,15 @@
       alternateRowStyles: { fillColor: [248, 250, 252] },
       columnStyles: {
         num: { cellWidth: 8, halign: "center", fontStyle: "bold" },
-        cod: { cellWidth: 26, halign: "center", fontStyle: "bold",
+        cod: { cellWidth: 25, halign: "center", fontStyle: "bold",
           cellPadding: { top: 1.8, right: 1.5, bottom: 1.8, left: 1.5 } },
-        denom: { cellWidth: 44, fontStyle: "bold" },
-        specs: { cellWidth: 51 },
-        ubic: { cellWidth: 42 },
-        resp: { cellWidth: 36 },
+        denom: { cellWidth: 42, fontStyle: "bold" },
+        identificacion: { cellWidth: 40, fontSize: 6.5 },
+        specs: { cellWidth: 48 },
+        resp: { cellWidth: 52, fontSize: 6.4 },
         est: { cellWidth: 16, halign: "center", fontStyle: "bold" },
         check: { cellWidth: 19, halign: "center" },
-        obs: { cellWidth: 35 },
+        obs: { cellWidth: 27 },
       },
       didParseCell: (data) => {
         if (data.section === "body") {
@@ -2409,7 +2412,7 @@
           data.cell.raw &&
           typeof data.cell.raw === "object" &&
           !Array.isArray(data.cell.raw) &&
-          (data.cell.raw.cod !== undefined || data.cell.raw.denom !== undefined || data.cell.raw.sucursal !== undefined)
+          (data.cell.raw.cod !== undefined || data.cell.raw.denom !== undefined || data.cell.raw.lineasResponsable)
         ) {
           data.cell.customRaw = data.cell.raw;
           data.cell.text = [];
@@ -2482,27 +2485,20 @@
               doc.setTextColor(180, 83, 9);
               placaLines.forEach((l) => { doc.text(l, x, y); y += lineStep; });
             }
-          } else if (raw.sucursal !== undefined) {
-            doc.setFont("helvetica", "bold");
-            doc.setFontSize(7.1);
-            const sucLines = doc.splitTextToSize(String(raw.sucursal || "—"), availWidth);
-            doc.setFont("helvetica", "italic");
-            doc.setFontSize(6.0);
-            const upLines = raw.unidadPuesto ? doc.splitTextToSize(String(raw.unidadPuesto).toUpperCase(), availWidth) : [];
-
-            const total = sucLines.length + upLines.length;
-            let y = cell.y + (cell.height - (total - 1) * lineStep) / 2 + 0.8;
-
-            doc.setFont("helvetica", "bold");
-            doc.setFontSize(7.1);
-            doc.setTextColor(15, 23, 42);
-            sucLines.forEach((l) => { doc.text(l, x, y); y += lineStep; });
-
-            if (upLines.length > 0) {
-              doc.setFont("helvetica", "italic");
-              doc.setFontSize(6.0);
-              doc.setTextColor(100, 116, 139);
-              upLines.forEach((l) => { doc.text(l, x, y); y += lineStep; });
+          } else if (raw.lineasResponsable) {
+            const fontSize = cell.styles.fontSize;
+            const step = fontSize * doc.getLineHeightFactor() / doc.internal.scaleFactor;
+            doc.setFontSize(fontSize);
+            const lineas = raw.lineasResponsable.flatMap(({ texto, ubicacion }) => {
+              doc.setFont("helvetica", ubicacion ? "italic" : "normal");
+              return doc.splitTextToSize(texto, availWidth).map((linea) => ({ linea, ubicacion }));
+            });
+            let y = cell.y + (cell.height - (lineas.length - 1) * step) / 2 + step / 3;
+            for (const { linea, ubicacion } of lineas) {
+              doc.setFont("helvetica", ubicacion ? "italic" : "normal");
+              doc.setTextColor(...(ubicacion ? [100, 116, 139] : [15, 23, 42]));
+              doc.text(linea, x, y);
+              y += step;
             }
           }
         }

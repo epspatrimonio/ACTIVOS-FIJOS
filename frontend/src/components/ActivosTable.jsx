@@ -518,7 +518,7 @@ export default function ActivosTable({
     switch (key) {
       case 'cod_patrimonial': return item.cod_patrimonial || '';
       case 'n_doc': return item.n_doc ? (item.documento_tipo === 'COMPRA' ? `OC-${item.n_doc}` : item.documento_tipo === 'OBRA' ? `OC-${item.n_doc}` : `INC-${item.n_doc}`) : '';
-      case 'fecha_ingreso': return formatDateValue(item.fecha_alta_factura || item.fecha_registro_contable || '');
+      case 'fecha_ingreso': return formatDateValue(item.fecha_ingreso || item.fecha_alta_factura || item.fecha_registro_contable || '');
       case 'ubicacion': return item.sucursal || '';
       case 'localidad': return item.localidad || '';
       case 'fuente': return getFinanciadoText(item);
@@ -528,7 +528,7 @@ export default function ActivosTable({
       case 'subcategoria': return item.subcategoria || item.categoria || '';
       case 'n_acta': {
         if (!item.n_acta) return '';
-        const dateStr = item.fecha_alta_factura || item.fecha_registro_contable || item.fecha_ingreso || item.fecha_asignacion;
+        const dateStr = item.fecha_ingreso || item.fecha_alta_factura || item.fecha_registro_contable || item.fecha_asignacion;
         let year = new Date().getFullYear();
         if (dateStr) {
           const y = new Date(dateStr).getFullYear();
@@ -580,8 +580,8 @@ export default function ActivosTable({
     if (sortConfig.key) {
       result.sort((a, b) => {
         if (sortConfig.key === 'fecha_ingreso') {
-          const rawA = String(a.fecha_alta_factura || a.fecha_registro_contable || '');
-          const rawB = String(b.fecha_alta_factura || b.fecha_registro_contable || '');
+          const rawA = String(a.fecha_ingreso || a.fecha_alta_factura || a.fecha_registro_contable || '');
+          const rawB = String(b.fecha_ingreso || b.fecha_alta_factura || b.fecha_registro_contable || '');
           const comp = rawA.localeCompare(rawB);
           return sortConfig.direction === 'asc' ? comp : -comp;
         }
@@ -1122,7 +1122,7 @@ export default function ActivosTable({
                   {/* Fecha de Ingreso y Fecha de Alta */}
                   <td className="px-2 py-1 whitespace-nowrap text-center align-middle text-[10px]">
                     <p className="text-slate-700 font-medium leading-tight">
-                      Ingreso: <span className="text-slate-500 font-normal">{formatDate(activo.fecha_alta_factura || activo.fecha_registro_contable)}</span>
+                      Ingreso: <span className="text-slate-500 font-normal">{formatDate(activo.fecha_ingreso || activo.fecha_alta_factura || activo.fecha_registro_contable)}</span>
                     </p>
                     <p className="text-slate-700 font-medium leading-tight mt-0.5">
                       Alta: <span className="text-slate-500 font-normal">{formatDate(activo.fecha_alta)}</span>
@@ -1186,7 +1186,7 @@ export default function ActivosTable({
                     {activo.n_acta && (
                       <div className="text-[9px] text-amber-600 font-mono font-semibold mt-0.5">
                         {(() => {
-                          const dateStr = activo.fecha_alta_factura || activo.fecha_registro_contable || activo.fecha_ingreso || activo.fecha_asignacion;
+                          const dateStr = activo.fecha_ingreso || activo.fecha_alta_factura || activo.fecha_registro_contable || activo.fecha_asignacion;
                           let year = new Date().getFullYear();
                           if (dateStr) {
                             const y = new Date(dateStr).getFullYear();

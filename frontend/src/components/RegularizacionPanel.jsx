@@ -352,7 +352,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
     cod_patrimonial: (i) => i.cod_patrimonial || '',
     cuenta_contable: (i) => i.cuenta_contable || '',
     centro_costo: (i) => i.centro_costo || '',
-    fecha_ingreso: (i) => formatDate(i.fecha_alta_factura || i.fecha_ingreso),
+    fecha_ingreso: (i) => formatDate(i.fecha_ingreso || i.fecha_alta_factura),
     fecha_asignacion: (i) => formatDate(i.fecha_asignacion),
     fecha_salida: (i) => formatDate(i.fecha_salida),
     sucursal: (i) => i.sucursal || '',
@@ -987,7 +987,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
         'Código Patrimonial': i.cod_patrimonial,
         'Cuenta Contable': i.cuenta_contable || '',
         'Centro Costo': i.centro_costo || '',
-        'Fecha Ingreso': formatDate(i.fecha_alta_factura || i.fecha_ingreso),
+        'Fecha Ingreso': formatDate(i.fecha_ingreso || i.fecha_alta_factura),
         'Fecha Asignación': formatDate(i.fecha_asignacion),
         'Sucursal': i.sucursal || '',
         'Localidad': i.localidad || '',
@@ -1659,7 +1659,7 @@ export default function RegularizacionPanel({ onActivoIncorporado = null }) {
                         </td>
                         <td className="px-2 py-1.5 text-center align-middle whitespace-nowrap text-[10px]">
                           <div className="text-slate-700 font-medium leading-tight">
-                            Ing: <span className="text-slate-500 font-normal">{formatDate(item.fecha_alta_factura || item.fecha_ingreso)}</span>
+                            Ing: <span className="text-slate-500 font-normal">{formatDate(item.fecha_ingreso || item.fecha_alta_factura)}</span>
                           </div>
                           <div className="text-slate-700 font-medium leading-tight mt-0.5">
                             Asig: <span className="text-slate-500 font-normal">{formatDate(item.fecha_asignacion)}</span>
