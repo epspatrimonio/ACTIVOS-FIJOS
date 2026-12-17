@@ -88,7 +88,6 @@
     filterEstado: "",
     activePill: "ALL",
     filterModified: false,
-    sortMode: "JERARQUICO",
     sortLevels: [],
     colFilters: {}, // colKey -> [val1, val2, ...]
     activeColPopoverKey: null,
@@ -1257,51 +1256,12 @@
       return arr;
     }
 
-    switch (state.sortMode) {
-      case "UNIDAD_PUESTO":
-        arr.sort((a, b) =>
-          cmpText(a.unidad, b.unidad) ||
-          cmpText(a.puesto, b.puesto) ||
-          compareClasificacion(a, b) ||
-          cmpText(a.cod_patrimonial, b.cod_patrimonial)
-        );
-        break;
-      case "RESPONSABLE":
-        arr.sort((a, b) =>
-          cmpText(responsableVisible(a), responsableVisible(b)) ||
-          cmpText(a.puesto, b.puesto) ||
-          compareClasificacion(a, b)
-        );
-        break;
-      case "CODIGO_ASC":
-        arr.sort((a, b) => cmpText(a.cod_patrimonial, b.cod_patrimonial));
-        break;
-      case "CODIGO_DESC":
-        arr.sort((a, b) => -cmpText(a.cod_patrimonial, b.cod_patrimonial));
-        break;
-      case "DENOMINACION":
-        arr.sort((a, b) => cmpText(a.denominacion, b.denominacion) || compareJerarquico(a, b));
-        break;
-      case "CLASIFICACION":
-        arr.sort((a, b) => compareClasificacion(a, b) || cmpText(a.cod_patrimonial, b.cod_patrimonial));
-        break;
-      case "ESTADO":
-        arr.sort((a, b) => cmpText(a.estado_activo, b.estado_activo) || compareJerarquico(a, b));
-        break;
-      case "MODIFICADOS":
-        arr.sort((a, b) => Number(hasPendingChanges(b)) - Number(hasPendingChanges(a)) || compareJerarquico(a, b));
-        break;
-      case "JERARQUICO":
-      default:
-        arr.sort(compareJerarquico);
-        break;
-    }
-    return arr;
+    return arr.sort(compareJerarquico);
   }
 
   function updateSortHeaderIndicators() {
-    document.getElementById("sortSelect").value = state.sortLevels.length ? "PERSONALIZADO" : state.sortMode;
     const button = document.getElementById("btnCustomSort");
+    button.classList.toggle("sort-active", state.sortLevels.length > 0);
     button.textContent = state.sortLevels.length ? `Orden personalizado (${state.sortLevels.length})` : "Orden personalizado";
     document.querySelectorAll("thead th.sortable-th").forEach((th) => {
       const ind = th.querySelector(".sort-ind");
@@ -2729,6 +2689,7 @@
     const sortDialog = document.getElementById("customSort");
     const levelList = document.getElementById("sortLevels");
     const addLevel = document.getElementById("btnAddSortLevel");
+    const clearOrder = document.getElementById("btnClearCustomSort");
     let levels = [];
 
     function renderSortLevels() {
@@ -2757,6 +2718,7 @@
 
     document.getElementById("btnCustomSort").addEventListener("click", () => {
       levels = state.sortLevels.length ? state.sortLevels.map((level) => ({ ...level })) : [{ key: "sucursal", direction: "asc" }];
+      clearOrder.classList.toggle("hidden", state.sortLevels.length === 0);
       renderSortLevels();
       sortDialog.showModal();
     });
@@ -2796,9 +2758,9 @@
       updateSortHeaderIndicators();
       renderTable();
     });
-    document.getElementById("sortSelect").addEventListener("change", (e) => {
-      state.sortMode = e.target.value;
+    clearOrder.addEventListener("click", () => {
       state.sortLevels = [];
+      sortDialog.close();
       updateSortHeaderIndicators();
       renderTable();
     });
@@ -2835,7 +2797,6 @@
       state.filterEstado = "";
       state.activePill = "ALL";
       state.filterModified = false;
-      state.sortMode = "JERARQUICO";
       state.sortLevels = [];
       state.colFilters = {};
       closeColFilterPopover();
