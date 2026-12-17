@@ -60,7 +60,8 @@
   const LOCATION_FIELDS = ["id_sucursal", "sucursal", "unidad", "puesto_id", "puesto"];
   const PERSON_FIELDS = ["cod_personal", "responsable"];
   const EDITABLE_FIELDS = [...LOCATION_FIELDS, ...PERSON_FIELDS, "estado_activo", "observaciones",
-    "caracteristicas_accesorios", "marca", "modelo", "numero_serie", "color", "observaciones_inventario", "verificado"];
+    "caracteristicas_accesorios", "marca", "modelo", "numero_serie", "color", "observaciones_inventario", "verificado",
+    "denominacion", "cod_categoria", "fecha_ingreso"];
   const state = {
     catalogos: { sucursales: [], puestos: [], personal: [], categorias: [], estados: ESTADOS_INVENTARIO },
     items: [],
@@ -117,7 +118,9 @@
   }
 
   function responsableVisible(item) {
-    return esObraEnCurso(item) ? "OAD" : (item.responsable || "Sin Asignar");
+    if (esObraEnCurso(item)) return "OAD";
+    const responsable = String(item.responsable ?? "").trim();
+    return !responsable || normText(responsable) === "SIN ASIGNAR" ? "Sin Asignar" : responsable;
   }
 
   function custodioObra(item) {
@@ -213,6 +216,12 @@
     return item.unidad === puesto.departamento ? item : { ...item, unidad: puesto.departamento };
   }
 
+  function normalizeItemCategory(item) {
+    const entry = state.categoriaById.get(Number(item.cod_categoria));
+    if (!entry || (entry.categoria === item.categoria && entry.subcategoria === item.subcategoria)) return item;
+    return { ...item, categoria: entry.categoria, subcategoria: entry.subcategoria };
+  }
+
   function getEffectiveItem(baseItem) {
     const deletion = isSobranteDeletable(baseItem) ? state.deletions[baseItem.uid] : null;
     if (deletion) {
@@ -228,17 +237,17 @@
     const draft = editableDraft(baseItem.uid);
     if (!draft) return shared;
     const fields = new Set([...(shared._changedFields || []), ...(draft.campos_modificados || [])]);
-    return normalizeItemUnit({ ...shared, ...draft, cod_patrimonial: baseItem.cod_patrimonial,
-      _isModified: true, _changedFields: [...fields] });
+    return normalizeItemCategory(normalizeItemUnit({ ...shared, ...draft, cod_patrimonial: baseItem.cod_patrimonial,
+      _isModified: true, _changedFields: [...fields] }));
   }
 
   function getAllWorkingItems() {
-    const news = state.newItems.map((n) => normalizeItemUnit({
+    const news = state.newItems.map((n) => normalizeItemCategory(normalizeItemUnit({
       ...n,
       _isNew: true,
       _isModified: true,
       _changedFields: Array.isArray(n._changedFields) ? n._changedFields : [],
-    }));
+    })));
     return news.concat(state.items.map(getEffectiveItem));
   }
 
@@ -248,7 +257,7 @@
 
   function findWorkingItemByUid(uid) {
     const n = state.newItems.find((x) => x.uid === uid);
-    if (n) return { ...n, _isNew: true, _isModified: true, _changedFields: n._changedFields || [] };
+    if (n) return normalizeItemCategory({ ...n, _isNew: true, _isModified: true, _changedFields: n._changedFields || [] });
     const b = state.items.find((x) => x.uid === uid);
     if (isSobranteDeletable(b) && state.deletions[uid]) return null;
     return b ? getEffectiveItem(b) : null;
@@ -410,10 +419,10 @@
     const fields = remoteWorkingFields.get(base.uid);
     const sent = state.drafts[base.uid];
     if (sent && !editableDraft(base.uid) && !remoteProposals.has(base.uid)) {
-      return normalizeItemUnit({ ...base, ...sent, cod_patrimonial: base.cod_patrimonial,
-        _changedFields: sent.campos_modificados || [] });
+      return normalizeItemCategory(normalizeItemUnit({ ...base, ...sent, cod_patrimonial: base.cod_patrimonial,
+        _changedFields: sent.campos_modificados || [] }));
     }
-    return normalizeItemUnit(fields ? { ...base, ...fields, _changedFields: Object.keys(fields) } : base);
+    return normalizeItemCategory(normalizeItemUnit(fields ? { ...base, ...fields, _changedFields: Object.keys(fields) } : base));
   }
 
   function unsentChanges(built) {
@@ -630,7 +639,8 @@
     id_sucursal: "Sucursal", sucursal: "Sucursal", unidad: "Unidad", puesto_id: "Puesto", puesto: "Puesto",
     cod_personal: "Responsable", responsable: "Responsable", estado_activo: "Estado", marca: "Marca",
     modelo: "Modelo", numero_serie: "Serie", color: "Color", placa: "Placa", denominacion: "Denominación",
-    categoria: "Categoría", subcategoria: "Subcategoría",
+    categoria: "Categoría", subcategoria: "Subcategoría", cod_categoria: "Categoría / Subcategoría",
+    fecha_ingreso: "Fecha de ingreso",
     observaciones_inventario: "Observaciones", observaciones: "Observaciones",
     caracteristicas_accesorios: "Características", verificado: "Verificado",
   };
@@ -642,6 +652,11 @@
     const format = (key, value) => {
       if (key === "id_sucursal") value = state.sucursalById.get(Number(value))?.sucursal ?? value;
       if (key === "puesto_id") value = state.puestoById.get(Number(value))?.puesto ?? value;
+      if (key === "cod_categoria") {
+        const category = state.categoriaById.get(Number(value));
+        if (category) value = `${category.categoria} / ${category.subcategoria}`;
+      }
+      if (key === "fecha_ingreso") return formatFechaIngreso(value);
       if (key === "cod_personal" && value) {
         const personnel = state.catalogos?.personal || [];
         value = personnel.find((person) => String(person.cod_personal) === String(value))?.personal ?? value;
@@ -1211,12 +1226,12 @@
       cmpText(a.unidad, b.unidad) ||
       cmpText(a.puesto, b.puesto) ||
       cmpText(responsableVisible(a), responsableVisible(b)) ||
-      compareDenominacion(a, b) ||
+      compareClasificacion(a, b) ||
       cmpText(a.cod_patrimonial, b.cod_patrimonial)
     );
   }
 
-  function compareDenominacion(a, b) {
+  function compareClasificacion(a, b) {
     return cmpText(a.categoria, b.categoria) ||
       cmpText(a.subcategoria, b.subcategoria) ||
       cmpText(a.denominacion, b.denominacion);
@@ -1228,7 +1243,7 @@
       const k = state.colSortKey;
       const dir = state.colSortDir === "desc" ? -1 : 1;
       arr.sort((a, b) => {
-        const c = k === "denominacion" ? compareDenominacion(a, b) : cmpText(a[k], b[k], true);
+        const c = cmpText(a[k], b[k]);
         if (c !== 0) return c * dir;
         return compareJerarquico(a, b);
       });
@@ -1240,7 +1255,7 @@
         arr.sort((a, b) =>
           cmpText(a.unidad, b.unidad) ||
           cmpText(a.puesto, b.puesto) ||
-          compareDenominacion(a, b) ||
+          compareClasificacion(a, b) ||
           cmpText(a.cod_patrimonial, b.cod_patrimonial)
         );
         break;
@@ -1248,7 +1263,7 @@
         arr.sort((a, b) =>
           cmpText(responsableVisible(a), responsableVisible(b)) ||
           cmpText(a.puesto, b.puesto) ||
-          compareDenominacion(a, b)
+          compareClasificacion(a, b)
         );
         break;
       case "CODIGO_ASC":
@@ -1258,7 +1273,10 @@
         arr.sort((a, b) => -cmpText(a.cod_patrimonial, b.cod_patrimonial));
         break;
       case "DENOMINACION":
-        arr.sort((a, b) => compareDenominacion(a, b) || cmpText(a.cod_patrimonial, b.cod_patrimonial));
+        arr.sort((a, b) => cmpText(a.denominacion, b.denominacion) || compareJerarquico(a, b));
+        break;
+      case "CLASIFICACION":
+        arr.sort((a, b) => compareClasificacion(a, b) || cmpText(a.cod_patrimonial, b.cod_patrimonial));
         break;
       case "ESTADO":
         arr.sort((a, b) => cmpText(a.estado_activo, b.estado_activo) || compareJerarquico(a, b));
@@ -1373,7 +1391,7 @@
     if (state.drafts[uid]) {
       delete state.drafts[uid];
       persistDrafts();
-      renderAll();
+      renderAll(true);
       showToast(sentDrafts[uid] || remotePending.has(uid)
         ? "Borrador local descartado. El envío sigue pendiente de revisión en Activos Fijos."
         : "Registro restaurado a su valor original.");
@@ -1676,6 +1694,7 @@
           <div style="font-weight:800; color:#0f172a; line-height:1.28;">${escapeHtml(it.denominacion)}</div>
           <div style="font-size:10px; color:#64748b; margin-top:3px;">${escapeHtml(it.subcategoria || "Sin subcategoría")}</div>
           <div style="font-size:10px; color:#64748b;">${escapeHtml(it.categoria || "Sin categoría")}</div>
+          ${locked ? "" : `<button type="button" class="undo-btn" data-edit-asset="${escapeHtml(it.uid)}">Editar datos</button>`}
           <div style="font-size:10px; color:#64748b; margin-top:3px; display:flex; flex-wrap:wrap; align-items:center; gap:5px;">
             ${it.placa ? `<span style="background:#fef3c7; padding:1px 5px; border-radius:4px; font-weight:800; color:#92400e; border:1px solid #fde68a;">PLACA: ${escapeHtml(it.placa)}</span>` : ""}
             ${it.propietario_manual ? `<span style="color:#4338ca; font-weight:700;">Prop: ${escapeHtml(it.propietario_manual)}</span>` : ""}
@@ -1791,6 +1810,7 @@
     const tbody = document.getElementById("tableBody");
     const scrollBox = document.getElementById("tableScroll");
     const scrollTop = scrollBox?.scrollTop || 0;
+    const scrollLeft = scrollBox?.scrollLeft || 0;
     if (scrollBox && !preserveScroll) scrollBox.scrollTop = 0;
 
     if (state.filteredCache.length === 0) {
@@ -1804,7 +1824,7 @@
     const firstChunk = state.filteredCache.slice(0, preserveScroll ? Math.max(INITIAL_CHUNK, state.renderedCount) : INITIAL_CHUNK);
     state.renderedCount = firstChunk.length;
     tbody.innerHTML = firstChunk.map((it, index) => renderRowHtml(it, buildSucOpts, buildEstOpts, index)).join("");
-    if (scrollBox && preserveScroll) scrollBox.scrollTop = scrollTop;
+    if (scrollBox && preserveScroll) scrollBox.scrollTo({ top: scrollTop, left: scrollLeft, behavior: "instant" });
     updateFooterInfo();
   }
 
@@ -1828,7 +1848,7 @@
     const idx = state.filteredCache.findIndex((x) => x.uid === uid);
     if (idx === -1 || filterItemsExcluding({}, [eff]).length === 0) {
       refreshDynamicFilters();
-      renderTable();
+      renderTable(true);
       return;
     }
     state.filteredCache[idx] = eff;
@@ -1883,7 +1903,7 @@
     if (totalCount === 0) return null;
 
     const mappedDrafts = targetDrafts.map(modificationEntry);
-    const mappedNews = targetNews.map((n) => ({
+    const mappedNews = targetNews.map(normalizeItemCategory).map((n) => ({
       uid: n.uid,
       tipo_operacion: `ALTA_${n.sub_modulo || "SOBRANTE"}`,
       sub_modulo: n.sub_modulo || "SOBRANTE",
@@ -1892,6 +1912,7 @@
       categoria: n.categoria || "",
       subcategoria: n.subcategoria || "",
       denominacion: n.denominacion || "",
+      ...(n.fecha_ingreso ? { fecha_ingreso: n.fecha_ingreso } : {}),
       id_sucursal: n.id_sucursal,
       sucursal: n.sucursal || "",
       unidad: n.unidad || "",
@@ -2775,6 +2796,11 @@
       }, 0);
     });
     tbody.addEventListener("click", (e) => {
+      const editBtn = e.target.closest("[data-edit-asset]");
+      if (editBtn) {
+        openAssetDetails(editBtn.dataset.editAsset);
+        return;
+      }
       const controlBtn = e.target.closest("[data-request-control]");
       if (controlBtn) {
         requestControl(controlBtn.dataset.requestControl);
@@ -2812,6 +2838,58 @@
         )) {
           queueSobranteDeletion(deleteSobranteBtn.dataset.deleteSobrante);
         }
+      }
+    });
+
+    const details = document.getElementById("assetDetails");
+    const category = details.querySelector("[name=categoria]");
+    const subcategory = details.querySelector("[name=cod_categoria]");
+    const denomination = details.querySelector("[name=denominacion]");
+    const entryDate = details.querySelector("[name=fecha_ingreso]");
+    let editingUid = null;
+    function fillSubcategories(selected) {
+      subcategory.replaceChildren(new Option("Seleccionar", ""), ...state.catalogos.categorias
+        .filter((entry) => entry.categoria === category.value)
+        .map((entry) => new Option(entry.subcategoria, entry.cod_categoria)));
+      subcategory.value = selected ?? "";
+    }
+    function openAssetDetails(uid) {
+      const item = findWorkingItemByUid(uid);
+      if (!item || item._isPendingDeletion || isPreviousInventoryRecord(item)) return;
+      editingUid = uid;
+      const entry = state.categoriaById.get(Number(item.cod_categoria));
+      details.querySelector("#assetDetailsCode").textContent = item.cod_patrimonial;
+      denomination.value = item.denominacion || "";
+      entryDate.value = item.fecha_ingreso || "";
+      category.replaceChildren(new Option("Seleccionar", ""), ...[...new Set(state.catalogos.categorias.map((entry) => entry.categoria))]
+        .sort((a, b) => a.localeCompare(b, "es")).map((name) => new Option(name, name)));
+      category.value = entry?.categoria || item.categoria || "";
+      fillSubcategories(entry?.cod_categoria);
+      details.showModal();
+    }
+    category.addEventListener("change", () => fillSubcategories(""));
+    details.querySelector("[data-cancel]").addEventListener("click", () => details.close());
+    details.querySelector("form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const item = findWorkingItemByUid(editingUid);
+      if (!item || item._isPendingDeletion || isPreviousInventoryRecord(item)) return;
+      const label = denomination.value.trim();
+      if (!label) {
+        showToast("Ingresa una denominación.");
+        return;
+      }
+      if (category.value && !subcategory.value) {
+        showToast("Selecciona una subcategoría.");
+        return;
+      }
+      const updates = {};
+      if (label !== item.denominacion) updates.denominacion = label.toUpperCase();
+      if (subcategory.value && Number(subcategory.value) !== Number(item.cod_categoria)) updates.cod_categoria = Number(subcategory.value);
+      if (entryDate.value && entryDate.value !== item.fecha_ingreso) updates.fecha_ingreso = entryDate.value;
+      details.close();
+      if (Object.keys(updates).length) {
+        updateField(editingUid, updates);
+        rerenderSingleRow(editingUid);
       }
     });
 
@@ -2856,22 +2934,17 @@
           }
         }
         updateField(uid, upd);
-        if (state.activeSucursalId !== "ALL" && String(newSucId || "") !== String(state.activeSucursalId)) {
-          refreshDynamicFilters();
-          renderTable();
-        } else {
-          rerenderSingleRow(uid);
-        }
+        rerenderSingleRow(uid);
       } else if (field === "unidad") {
         const ctx = getContextForSucursal(eff.id_sucursal);
-        const validPuestos = getPuestosFor(ctx, val);
+        const validPuestos = val ? getPuestosFor(ctx, val) : [];
         const upd = { unidad: val };
         if (validPuestos.length === 1) {
           upd.puesto_id = validPuestos[0].puesto_id;
           upd.puesto = validPuestos[0].puesto;
         } else {
           const currP = eff.puesto_id ? state.puestoById.get(Number(eff.puesto_id)) : null;
-          if (!currP || currP.departamento !== val) {
+          if (!val || !currP || currP.departamento !== val) {
             upd.puesto_id = null;
             upd.puesto = "";
           }
@@ -3016,7 +3089,7 @@
       document.getElementById("batchEstado").value = "";
       state.selectedUids.clear();
       refreshBatchCascadeOptions();
-      renderAll();
+      renderAll(true);
       showToast(`Cambios aplicados a ${count} bien(es).`);
     });
 
