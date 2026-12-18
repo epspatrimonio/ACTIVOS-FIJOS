@@ -1,0 +1,44 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-18T21:06:58.008Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 2,
+  "total_modificaciones": 2,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "AA25658",
+  "cambios": [
+    {
+      "uid": "REG:6033",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6033,
+      "cod_patrimonial": "630011181",
+      "denominacion": "CPU",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "EQ COMPUTO (MONITOR + CPU)"
+      },
+      "updated_at": "2026-12-18T21:06:20.796Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6050",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6050,
+      "cod_patrimonial": "630011190",
+      "denominacion": "MONITOR 22\"",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "EQ COMPUTO (MONITOR + CPU)"
+      },
+      "updated_at": "2026-12-18T21:06:47.123Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
