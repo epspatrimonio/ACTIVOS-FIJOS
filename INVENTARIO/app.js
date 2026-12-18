@@ -88,7 +88,6 @@
     filterEstado: "",
     activePill: "ALL",
     filterModified: false,
-    sortMode: "JERARQUICO",
     sortLevels: [],
     colFilters: {}, // colKey -> [val1, val2, ...]
     activeColPopoverKey: null,
@@ -1257,51 +1256,12 @@
       return arr;
     }
 
-    switch (state.sortMode) {
-      case "UNIDAD_PUESTO":
-        arr.sort((a, b) =>
-          cmpText(a.unidad, b.unidad) ||
-          cmpText(a.puesto, b.puesto) ||
-          compareClasificacion(a, b) ||
-          cmpText(a.cod_patrimonial, b.cod_patrimonial)
-        );
-        break;
-      case "RESPONSABLE":
-        arr.sort((a, b) =>
-          cmpText(responsableVisible(a), responsableVisible(b)) ||
-          cmpText(a.puesto, b.puesto) ||
-          compareClasificacion(a, b)
-        );
-        break;
-      case "CODIGO_ASC":
-        arr.sort((a, b) => cmpText(a.cod_patrimonial, b.cod_patrimonial));
-        break;
-      case "CODIGO_DESC":
-        arr.sort((a, b) => -cmpText(a.cod_patrimonial, b.cod_patrimonial));
-        break;
-      case "DENOMINACION":
-        arr.sort((a, b) => cmpText(a.denominacion, b.denominacion) || compareJerarquico(a, b));
-        break;
-      case "CLASIFICACION":
-        arr.sort((a, b) => compareClasificacion(a, b) || cmpText(a.cod_patrimonial, b.cod_patrimonial));
-        break;
-      case "ESTADO":
-        arr.sort((a, b) => cmpText(a.estado_activo, b.estado_activo) || compareJerarquico(a, b));
-        break;
-      case "MODIFICADOS":
-        arr.sort((a, b) => Number(hasPendingChanges(b)) - Number(hasPendingChanges(a)) || compareJerarquico(a, b));
-        break;
-      case "JERARQUICO":
-      default:
-        arr.sort(compareJerarquico);
-        break;
-    }
-    return arr;
+    return arr.sort(compareJerarquico);
   }
 
   function updateSortHeaderIndicators() {
-    document.getElementById("sortSelect").value = state.sortLevels.length ? "PERSONALIZADO" : state.sortMode;
     const button = document.getElementById("btnCustomSort");
+    button.classList.toggle("sort-active", state.sortLevels.length > 0);
     button.textContent = state.sortLevels.length ? `Orden personalizado (${state.sortLevels.length})` : "Orden personalizado";
     document.querySelectorAll("thead th.sortable-th").forEach((th) => {
       const ind = th.querySelector(".sort-ind");
@@ -2204,7 +2164,7 @@
     });
   }
 
-  function loadSelloBase64() {
+  function loadSelloPDF() {
     return new Promise((resolve) => {
       const img = new Image();
       img.crossOrigin = "anonymous";
@@ -2213,8 +2173,32 @@
           const c = document.createElement("canvas");
           c.width = img.naturalWidth;
           c.height = img.naturalHeight;
-          c.getContext("2d").drawImage(img, 0, 0);
-          resolve(c.toDataURL("image/png"));
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          const { data } = ctx.getImageData(0, 0, c.width, c.height);
+          let left = c.width;
+          let top = c.height;
+          let right = -1;
+          let bottom = -1;
+          for (let y = 0; y < c.height; y++) {
+            for (let x = 0; x < c.width; x++) {
+              if (!data[(y * c.width + x) * 4 + 3]) continue;
+              left = Math.min(left, x);
+              top = Math.min(top, y);
+              right = Math.max(right, x);
+              bottom = Math.max(bottom, y);
+            }
+          }
+          if (right < left) {
+            resolve(null);
+            return;
+          }
+          const width = right - left + 1;
+          const height = bottom - top + 1;
+          c.width = width;
+          c.height = height;
+          ctx.drawImage(img, left, top, width, height, 0, 0, width, height);
+          resolve({ image: c.toDataURL("image/png"), aspectRatio: height / width });
         } catch (e) {
           resolve(null);
         }
@@ -2241,13 +2225,12 @@
     const pageH = doc.internal.pageSize.getHeight();
     const marginX = 10;
 
-    const [logoData, selloData] = await Promise.all([loadLogoBase64(), loadSelloBase64()]);
-    const selloW = 36;
-    const selloH = selloW * (216 / 391);
-    const signatureGap = 2.5;
-    const sealSpace = selloData ? selloH : 0;
-    const footerMargin = 13 + sealSpace + signatureGap;
-    const tableBottomByPage = new Map();
+    const [logoData, sello] = await Promise.all([loadLogoBase64(), loadSelloPDF()]);
+    const selloW = 45;
+    const selloH = selloW * (sello?.aspectRatio ?? 0);
+    const signatureBottom = 13;
+    const sigY = pageH - signatureBottom;
+    const footerMargin = signatureBottom + selloH + 2.5;
     const sucObj = state.activeSucursalId !== "ALL" ? state.sucursalById.get(Number(state.activeSucursalId)) : null;
     const sucursales = [...new Set(filtered.map((it) => (it.sucursal || "").trim()))];
     const sucTitle = sucObj ? formatSucursalTitle(sucObj.sucursal)
@@ -2556,8 +2539,7 @@
           }
         }
       },
-      didDrawPage: (data) => {
-        tableBottomByPage.set(data.pageNumber, data.cursor.y);
+      didDrawPage: () => {
         drawPageHeader();
       },
     });
@@ -2566,19 +2548,19 @@
     const totalPages = doc.internal.getNumberOfPages();
     const sigWidth = 72;
     const x1 = marginX + 6;
+    const controlSignatureCenter = x1 + sigWidth / 2;
     const x2 = (pageW - sigWidth) / 2;
     const x3 = pageW - marginX - 6 - sigWidth;
 
     for (let i = 1; i <= totalPages; i++) {
       doc.setPage(i);
-      const sigY = tableBottomByPage.get(i) + signatureGap + sealSpace;
 
       // Sello CP sobre la firma de CONTROL PATRIMONIAL
-      if (selloData) {
-        const selloX = x1 + (sigWidth - selloW) / 2;
+      if (sello) {
+        const selloX = controlSignatureCenter - selloW / 2;
         const selloY = sigY - selloH;
         try {
-          doc.addImage(selloData, "PNG", selloX, selloY, selloW, selloH);
+          doc.addImage(sello.image, "PNG", selloX, selloY, selloW, selloH);
         } catch (e) { /* imagen no disponible */ }
       }
 
@@ -2593,7 +2575,7 @@
       doc.setFont("helvetica", "bold");
       doc.setFontSize(7.5);
       doc.setTextColor(15, 23, 42);
-      doc.text("CONTROL PATRIMONIAL", x1 + sigWidth / 2, sigY + 3.8, { align: "center" });
+      doc.text("CONTROL PATRIMONIAL", controlSignatureCenter, sigY + 3.8, { align: "center" });
       doc.text("RESPONSABLE DEL ACTIVO", x2 + sigWidth / 2, sigY + 3.8, { align: "center" });
       doc.text("JEFE O GERENTE DE ÁREA", x3 + sigWidth / 2, sigY + 3.8, { align: "center" });
 
@@ -2601,7 +2583,7 @@
       doc.setFont("helvetica", "normal");
       doc.setFontSize(6.5);
       doc.setTextColor(100, 116, 139);
-      doc.text("Nombre, Firma y Fecha", x1 + sigWidth / 2, sigY + 7.2, { align: "center" });
+      doc.text("Nombre, Firma y Fecha", controlSignatureCenter, sigY + 7.2, { align: "center" });
       doc.text("Nombre, Firma y Sello", x2 + sigWidth / 2, sigY + 7.2, { align: "center" });
       doc.text("Nombre, Firma y Sello", x3 + sigWidth / 2, sigY + 7.2, { align: "center" });
 
@@ -2729,6 +2711,7 @@
     const sortDialog = document.getElementById("customSort");
     const levelList = document.getElementById("sortLevels");
     const addLevel = document.getElementById("btnAddSortLevel");
+    const clearOrder = document.getElementById("btnClearCustomSort");
     let levels = [];
 
     function renderSortLevels() {
@@ -2757,6 +2740,7 @@
 
     document.getElementById("btnCustomSort").addEventListener("click", () => {
       levels = state.sortLevels.length ? state.sortLevels.map((level) => ({ ...level })) : [{ key: "sucursal", direction: "asc" }];
+      clearOrder.classList.toggle("hidden", state.sortLevels.length === 0);
       renderSortLevels();
       sortDialog.showModal();
     });
@@ -2796,9 +2780,9 @@
       updateSortHeaderIndicators();
       renderTable();
     });
-    document.getElementById("sortSelect").addEventListener("change", (e) => {
-      state.sortMode = e.target.value;
+    clearOrder.addEventListener("click", () => {
       state.sortLevels = [];
+      sortDialog.close();
       updateSortHeaderIndicators();
       renderTable();
     });
@@ -2835,7 +2819,6 @@
       state.filterEstado = "";
       state.activePill = "ALL";
       state.filterModified = false;
-      state.sortMode = "JERARQUICO";
       state.sortLevels = [];
       state.colFilters = {};
       closeColFilterPopover();

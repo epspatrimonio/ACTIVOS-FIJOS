@@ -357,9 +357,14 @@
     }
     .search-box {
       flex: 1;
-      min-width: 220px;
+      min-width: min(100%, 270px);
       position: relative;
     }
+    .filter-fields, .filter-actions { display: flex; align-items: center; gap: 8px; }
+    .filter-fields { flex-wrap: wrap; }
+    .filter-actions { margin-left: auto; }
+    .filter-actions .btn { min-height: 34px; white-space: nowrap; }
+    .filter-actions .sort-active { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
     .search-box input {
       width: 100%;
       height: 34px;
@@ -790,7 +795,10 @@
       .sucursal-strip { flex-wrap: nowrap; overflow-x: auto; }
       .suc-tab { flex: 0 0 auto; white-space: nowrap; }
       .search-box { flex-basis: 100%; min-width: 0; }
-      .filter-row .f-select { flex: 1 1 42%; min-width: 0; max-width: 100%; }
+      .filter-fields { flex: 1 1 100%; }
+      .filter-fields .f-select { flex: 1 1 150px; min-width: 0; max-width: 100%; }
+      .filter-actions { flex: 1 1 100%; margin-left: 0; }
+      .filter-actions .btn { flex: 1; min-height: 38px; }
       .table-scroll :is(.cell-input, .cell-select) { min-height: 38px; }
       .table-scroll input[type="checkbox"] { width: 24px; height: 24px; }
       .table-card { flex: none; }
@@ -805,7 +813,7 @@
       .modal-backdrop { align-items: start; overflow-y: auto; }
     }
     @media (max-width: 420px) {
-      .filter-row .f-select { flex-basis: 100%; }
+      .filter-actions { flex-wrap: wrap; }
     }
 
     /* Filtros de encabezado tipo Excel */
@@ -1088,29 +1096,21 @@
             <input id="searchInput" type="text" placeholder="Buscar por código, denominación, marca, modelo, serie, color, placa, responsable o puesto..." />
             <button id="searchClear" type="button" class="search-clear hidden" title="Limpiar búsqueda">✕</button>
           </div>
-          <select id="filterUnidad" class="f-select" title="Filtrar por Unidad Orgánica">
-            <option value="">Todas las Unidades Orgánicas</option>
-          </select>
-          <select id="filterPuesto" class="f-select" title="Filtrar por Puesto">
-            <option value="">Todos los Puestos</option>
-          </select>
-          <select id="filterEstado" class="f-select" title="Filtrar por Estado">
-            <option value="">Todos los Estados</option>
-          </select>
-          <select id="sortSelect" class="f-select" title="Orden de la tabla y del PDF" style="border-color:#0284c7; background:#f0f9ff; color:#00509d;">
-            <option value="JERARQUICO" selected>Orden: Sucursal → Unidad → Puesto → Resp.</option>
-            <option value="UNIDAD_PUESTO">Orden: Unidad Orgánica → Puesto</option>
-            <option value="RESPONSABLE">Orden: Responsable (A-Z) → Puesto</option>
-            <option value="CODIGO_ASC">Orden: Código Patrimonial (A-Z)</option>
-            <option value="CODIGO_DESC">Orden: Código Patrimonial (Z-A)</option>
-            <option value="DENOMINACION">Orden: Denominación (A-Z)</option>
-            <option value="CLASIFICACION">Orden: Categoría → Subcategoría → Denominación</option>
-            <option value="ESTADO">Orden: Estado</option>
-            <option value="MODIFICADOS">Orden: Modificados primero</option>
-            <option value="PERSONALIZADO" disabled>Orden personalizado activo</option>
-          </select>
-          <button id="btnCustomSort" type="button" class="btn btn-light" aria-haspopup="dialog">Orden personalizado</button>
-          <button id="btnResetFilters" type="button" class="btn btn-light">Limpiar Filtros</button>
+          <div class="filter-fields" role="group" aria-label="Filtros de inventario">
+            <select id="filterUnidad" class="f-select" aria-label="Filtrar por Unidad Orgánica">
+              <option value="">Todas las Unidades Orgánicas</option>
+            </select>
+            <select id="filterPuesto" class="f-select" aria-label="Filtrar por Puesto">
+              <option value="">Todos los Puestos</option>
+            </select>
+            <select id="filterEstado" class="f-select" aria-label="Filtrar por Estado">
+              <option value="">Todos los Estados</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button id="btnCustomSort" type="button" class="btn btn-light" aria-haspopup="dialog">Orden personalizado</button>
+            <button id="btnResetFilters" type="button" class="btn btn-light">Limpiar filtros</button>
+          </div>
         </div>
 
         <div class="quick-pills" id="quickPills">
@@ -1422,7 +1422,10 @@
       <h2 id="customSortTitle" style="margin-top:0;">Orden personalizado</h2>
       <p>El primer nivel tiene prioridad. Los siguientes ordenan los empates.</p>
       <div id="sortLevels"></div>
-      <button id="btnAddSortLevel" type="button" class="btn btn-light">Agregar nivel</button>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button id="btnAddSortLevel" type="button" class="btn btn-light">Agregar nivel</button>
+        <button id="btnClearCustomSort" type="button" class="btn btn-light hidden">Quitar orden</button>
+      </div>
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
         <button type="button" class="btn btn-light" data-sort-cancel>Cancelar</button>
         <button type="submit" class="btn btn-primary">Aplicar orden</button>
@@ -1462,6 +1465,6 @@
   <script src="./vendor/xlsx.full.min.js"></script>
   <script src="./vendor/jspdf.umd.min.js"></script>
   <script src="./vendor/jspdf.plugin.autotable.min.js"></script>
-  <script src="./app.js?v=56"></script>
+  <script src="./app.js?v=59"></script>
 </body>
 </html>
