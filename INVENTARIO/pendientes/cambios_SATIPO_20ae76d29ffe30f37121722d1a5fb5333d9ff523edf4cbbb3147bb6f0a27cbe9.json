@@ -1,0 +1,413 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-23T21:48:54.922Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 19,
+  "total_modificaciones": 19,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "AAD4",
+  "cambios": [
+    {
+      "uid": "REG:6211",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6211,
+      "cod_patrimonial": "200066000",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "L. ADUCCIÓN",
+        "puesto_id": 89,
+        "puesto": "L. ADUCCIÓN"
+      },
+      "updated_at": "2026-12-23T21:45:52.859Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6221",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6221,
+      "cod_patrimonial": "200086001",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "L. CONDUCCIÓN",
+        "puesto_id": 90,
+        "puesto": "L. CONDUCCIÓN"
+      },
+      "updated_at": "2026-12-23T21:45:57.083Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6225",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6225,
+      "cod_patrimonial": "200086013",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "L. CONDUCCIÓN",
+        "puesto_id": 90,
+        "puesto": "L. CONDUCCIÓN"
+      },
+      "updated_at": "2026-12-23T21:45:59.699Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6214",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6214,
+      "cod_patrimonial": "200086009",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "REDES DE AGUA",
+        "puesto_id": 91,
+        "puesto": "REDES DE AGUA"
+      },
+      "updated_at": "2026-12-23T21:46:02.955Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6217",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6217,
+      "cod_patrimonial": "200086003",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "REDES DE AGUA",
+        "puesto_id": 91,
+        "puesto": "REDES DE AGUA"
+      },
+      "updated_at": "2026-12-23T21:46:05.891Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6216",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6216,
+      "cod_patrimonial": "200086010",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "REDES DE AGUA",
+        "puesto_id": 91,
+        "puesto": "REDES DE AGUA"
+      },
+      "updated_at": "2026-12-23T21:46:07.755Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6219",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6219,
+      "cod_patrimonial": "200086002",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "REDES DE AGUA",
+        "puesto_id": 91,
+        "puesto": "REDES DE AGUA"
+      },
+      "updated_at": "2026-12-23T21:46:13.659Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6212",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6212,
+      "cod_patrimonial": "200086000",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "REDES DE DESAGÜE",
+        "puesto_id": 92,
+        "puesto": "REDES DE DESAGÜE"
+      },
+      "updated_at": "2026-12-23T21:46:17.651Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6215",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6215,
+      "cod_patrimonial": "200086011",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "REDES DE DESAGÜE",
+        "puesto_id": 92,
+        "puesto": "REDES DE DESAGÜE"
+      },
+      "updated_at": "2026-12-23T21:46:20.099Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6213",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6213,
+      "cod_patrimonial": "200086004",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "REDES DE DESAGÜE",
+        "puesto_id": 92,
+        "puesto": "REDES DE DESAGÜE"
+      },
+      "updated_at": "2026-12-23T21:46:25.587Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6210",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6210,
+      "cod_patrimonial": "200036001",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "REDES DE DESAGÜE",
+        "puesto_id": 92,
+        "puesto": "REDES DE DESAGÜE"
+      },
+      "updated_at": "2026-12-23T21:46:27.674Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6224",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6224,
+      "cod_patrimonial": "200086012",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "REDES DE AGUA",
+        "puesto_id": 91,
+        "puesto": "REDES DE AGUA"
+      },
+      "updated_at": "2026-12-23T21:46:29.691Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6226",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6226,
+      "cod_patrimonial": "200066001",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "REDES DE AGUA",
+        "puesto_id": 91,
+        "puesto": "REDES DE AGUA"
+      },
+      "updated_at": "2026-12-23T21:46:36.651Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6223",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6223,
+      "cod_patrimonial": "200086008",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "REDES DE AGUA",
+        "puesto_id": 91,
+        "puesto": "REDES DE AGUA"
+      },
+      "updated_at": "2026-12-23T21:46:39.954Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6227",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6227,
+      "cod_patrimonial": "200086014",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "REDES DE AGUA",
+        "puesto_id": 91,
+        "puesto": "REDES DE AGUA"
+      },
+      "updated_at": "2026-12-23T21:46:42.098Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300126001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300126001",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "REDES DE AGUA",
+        "puesto_id": 91,
+        "puesto": "REDES DE AGUA"
+      },
+      "updated_at": "2026-12-23T21:46:51.130Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6222",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6222,
+      "cod_patrimonial": "200086007",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "CAPTACIÓN",
+        "puesto_id": 88,
+        "puesto": "CAPTACIÓN"
+      },
+      "updated_at": "2026-12-23T21:48:05.171Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6218",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6218,
+      "cod_patrimonial": "200086006",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "CAPTACIÓN",
+        "puesto_id": 88,
+        "puesto": "CAPTACIÓN"
+      },
+      "updated_at": "2026-12-23T21:48:07.667Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6220",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6220,
+      "cod_patrimonial": "200086005",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "CAPTACIÓN",
+        "puesto_id": 88,
+        "puesto": "CAPTACIÓN"
+      },
+      "updated_at": "2026-12-23T21:48:08.890Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
