@@ -1,0 +1,152 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-28T17:38:55.324Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 8,
+  "total_modificaciones": 8,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "A154",
+  "cambios": [
+    {
+      "uid": "ACTIVO:310016002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310016002",
+      "denominacion": "APISONADOR TIPO CANGURO",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "APISONADORA TIPO CANGURO"
+      },
+      "updated_at": "2026-12-28T17:18:59.709Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620046019",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620046019",
+      "denominacion": "APISONADOR TIPO CANGURO",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "APISONADOR"
+      },
+      "updated_at": "2026-12-28T17:19:40.250Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300076002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300076002",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-28T17:20:03.244Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620046017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620046017",
+      "denominacion": "GENERADOR ELÉCTRICO",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "GENERADOR ELECTRICO"
+      },
+      "updated_at": "2026-12-28T17:21:04.210Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620046015",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620046015",
+      "denominacion": "MARTILLO DEMOLEDOR",
+      "campos_modificados": [
+        "modelo",
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "MARTILLO ELECTRICO",
+        "modelo": "GSH27VC"
+      },
+      "updated_at": "2026-12-28T17:22:43.901Z",
+      "modelo": "GSH 27 VC",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310016001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310016001",
+      "denominacion": "MARTILLO DEMOLEDOR",
+      "campos_modificados": [
+        "modelo",
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "MARTILLO ELÉCTRICO DE DEMOLICIÓN",
+        "modelo": "GSH 27"
+      },
+      "updated_at": "2026-12-28T17:22:42.163Z",
+      "modelo": "GSH 27 VC",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310036001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310036001",
+      "denominacion": "GENERADOR ELÉCTRICO",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "MOTOR GENERADOR ELECTRICO"
+      },
+      "updated_at": "2026-12-28T17:22:08.795Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310050001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310050001",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 97,
+        "puesto": "ALMACÉN MAQUINARIAS"
+      },
+      "updated_at": "2026-12-28T17:23:57.924Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
