@@ -1,0 +1,362 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-28T21:57:50.854Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 22,
+  "total_modificaciones": 22,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "A15452528585789",
+  "cambios": [
+    {
+      "uid": "ACTIVO:300076002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300076002",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BOTELLAS DE GLORO GAS 68KG"
+      },
+      "updated_at": "2026-12-28T21:44:59.122Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300076003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300076003",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BOTELLAS DE GLORO GAS 68KG"
+      },
+      "updated_at": "2026-12-28T21:45:02.249Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300076005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300076005",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BOTELLAS DE GLORO GAS 68KG"
+      },
+      "updated_at": "2026-12-28T21:45:05.121Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300076006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300076006",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BOTELLAS DE GLORO GAS 68KG"
+      },
+      "updated_at": "2026-12-28T21:45:08.080Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300076004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300076004",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BOTELLAS DE GLORO GAS 68KG"
+      },
+      "updated_at": "2026-12-28T21:45:11.338Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300036002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300036002",
+      "caracteristicas_accesorios": "1 HP",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "marca",
+        "denominacion"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": "",
+        "marca": "",
+        "denominacion": "ELECTROBOMBA CENTRIFUGA 1HP - PEDROLLO."
+      },
+      "updated_at": "2026-12-28T21:45:56.406Z",
+      "marca": "PEDROLLO",
+      "denominacion": "ELECTROBOMBA CENTRIFUGA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300036001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300036001",
+      "marca": "PEDROLLO",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "marca",
+        "denominacion"
+      ],
+      "valores_base": {
+        "marca": "",
+        "caracteristicas_accesorios": "",
+        "denominacion": "ELECTROBOMBA CENTRIFUGA MARCA PEDROLLO DE 1.0 HP"
+      },
+      "updated_at": "2026-12-28T21:46:12.373Z",
+      "caracteristicas_accesorios": "1 HP",
+      "denominacion": "ELECTROBOMBA CENTRIFUGA",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6851",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6851,
+      "cod_patrimonial": "SOB-333-0098",
+      "denominacion": "BALANZA DIGITAL GRAMERA",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALANZA DIGITAL"
+      },
+      "updated_at": "2026-12-28T21:49:20.128Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6850",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6850,
+      "cod_patrimonial": "SOB-333-0097",
+      "denominacion": "BALANZA DIGITAL GRAMERA",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALANZA DIGITAL"
+      },
+      "updated_at": "2026-12-28T21:49:14.098Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6849",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6849,
+      "cod_patrimonial": "SOB-333-0096",
+      "denominacion": "BALANZA DIGITAL GRAMERA",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "BALANZA DE BOLSILLO"
+      },
+      "updated_at": "2026-12-28T21:49:07.897Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:320016016",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "320016016",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "CILINDRO DE ACERO PARA CLOROGAS"
+      },
+      "updated_at": "2026-12-28T21:50:06.785Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:320016019",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "320016019",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "CILINDRO DE ACERO PARA CLORO DE 68KG"
+      },
+      "updated_at": "2026-12-28T21:50:11.817Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300076008",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300076008",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "CILINDRO DE ACERO PARA CLORO DE 68KG"
+      },
+      "updated_at": "2026-12-28T21:50:15.112Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300076007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300076007",
+      "denominacion": "CILINDRO PARA CLOROGAS DE 68KG",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "CILINDRO DE ACERO PARA CLORO DE 68KG"
+      },
+      "updated_at": "2026-12-28T21:50:18.865Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300086003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300086003",
+      "denominacion": "TURBIDIMETRO",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "TURBIDIMETRO DIGITAL  PORTATIL"
+      },
+      "updated_at": "2026-12-28T21:50:39.472Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300086002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300086002",
+      "marca": "HACH",
+      "campos_modificados": [
+        "marca",
+        "denominacion"
+      ],
+      "valores_base": {
+        "marca": "",
+        "denominacion": "COMPARADOR DE CLORO DISCO HACH"
+      },
+      "updated_at": "2026-12-28T21:52:01.456Z",
+      "denominacion": "COMPARADOR DE CLORO DISCO",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300086001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300086001",
+      "marca": "HACH",
+      "campos_modificados": [
+        "marca",
+        "denominacion"
+      ],
+      "valores_base": {
+        "marca": "",
+        "denominacion": "COMPARADOR DE CLORO DISCO HACH"
+      },
+      "updated_at": "2026-12-28T21:52:12.061Z",
+      "denominacion": "COMPARADOR DE CLORO DISCO",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6182",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6182,
+      "cod_patrimonial": "620036002",
+      "denominacion": "COLORIMETRO",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "COLORIMETRO DIGITAL"
+      },
+      "updated_at": "2026-12-28T21:52:32.912Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6173",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6173,
+      "cod_patrimonial": "200036000",
+      "denominacion": "EQUIPO DE CLORACIÓN",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "EQ. CLORINADOR"
+      },
+      "updated_at": "2026-12-28T21:56:17.657Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300076009",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300076009",
+      "denominacion": "EQUIPO DE CLORACIÓN",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "EQUIPO CLORINADOR"
+      },
+      "updated_at": "2026-12-28T21:56:21.813Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620046013",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620046013",
+      "denominacion": "EQUIPO DE CLORACIÓN",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "EQUIPO DE CLORACION"
+      },
+      "updated_at": "2026-12-28T21:56:26.441Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620046014",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620046014",
+      "denominacion": "EQUIPO DE CLORACIÓN",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "REGULADOR DE CLORO"
+      },
+      "updated_at": "2026-12-28T21:56:30.214Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
