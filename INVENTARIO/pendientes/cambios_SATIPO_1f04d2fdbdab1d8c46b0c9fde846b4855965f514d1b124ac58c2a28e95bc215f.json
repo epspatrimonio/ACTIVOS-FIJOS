@@ -1,0 +1,59 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-28T17:46:26.596Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 3,
+  "total_modificaciones": 3,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "A15452",
+  "cambios": [
+    {
+      "uid": "ACTIVO:310066001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310066001",
+      "observaciones_inventario": "NO ES ACTIVO FIJO",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-28T17:44:09.963Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310066002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310066002",
+      "observaciones_inventario": "NO ES ACTIVO FIJO",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-28T17:44:11.750Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6191",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6191,
+      "cod_patrimonial": "620066006",
+      "observaciones_inventario": "IRREPARABLE",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "MALOGRADO / IRREPARABLE"
+      },
+      "updated_at": "2026-12-28T17:46:02.395Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
