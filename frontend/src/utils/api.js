@@ -1410,11 +1410,11 @@ export async function fetchPendientesGithubCampo() {
   return response.json();
 }
 
-export async function descargarPendienteGithubCampo(path, downloadUrl = null) {
+export async function descargarPendienteGithubCampo(path, downloadUrl = null, sha = null) {
   const response = await fetch(`${API_BASE_URL}/inventario/pendientes-github/descargar`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
-    body: JSON.stringify({ path, download_url: downloadUrl }),
+    body: JSON.stringify({ path, download_url: downloadUrl, sha }),
   });
   if (!response.ok) await handleResponseError(response, 'Error al descargar paquete pendiente desde GitHub.');
   return response.json();
