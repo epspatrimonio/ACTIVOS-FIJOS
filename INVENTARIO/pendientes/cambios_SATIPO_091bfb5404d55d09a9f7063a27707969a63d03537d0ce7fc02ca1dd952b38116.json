@@ -1,0 +1,131 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-28T21:19:40.796Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 7,
+  "total_modificaciones": 6,
+  "total_reclasificaciones_control": 1,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "A1545252",
+  "cambios": [
+    {
+      "uid": "ACTIVO:610056004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610056004",
+      "cod_personal": "R046",
+      "responsable": "RAMIREZ BALTODANO TITO EDEN",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-28T21:00:54.878Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500036007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500036007",
+      "cod_personal": "R046",
+      "responsable": "RAMIREZ BALTODANO TITO EDEN",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-28T21:01:01.589Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:500036008",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "500036008",
+      "cod_personal": "R046",
+      "responsable": "RAMIREZ BALTODANO TITO EDEN",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-28T21:01:02.620Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620066012",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620066012",
+      "cod_personal": "R046",
+      "responsable": "RAMIREZ BALTODANO TITO EDEN",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-28T21:01:06.407Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6889",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6889,
+      "cod_patrimonial": "SOB-333-0100",
+      "campos_modificados": [],
+      "updated_at": "2026-12-28T21:01:27.995Z",
+      "tipo_operacion": "RECLASIFICACION_CONTROL"
+    },
+    {
+      "uid": "ACTIVO:620016004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620016004",
+      "observaciones_inventario": "USO: TOMA DE LECTURA",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-28T21:02:24.063Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620016002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620016002",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "UNIDAD OPERATIVA",
+        "puesto_id": 39,
+        "puesto": "JEFATURA UO"
+      },
+      "updated_at": "2026-12-28T21:03:34.141Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
