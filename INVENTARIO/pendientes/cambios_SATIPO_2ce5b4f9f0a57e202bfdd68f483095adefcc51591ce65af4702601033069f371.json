@@ -1,0 +1,308 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-28T15:00:23.084Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 13,
+  "total_modificaciones": 13,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "DDDA",
+  "cambios": [
+    {
+      "uid": "ACTIVO:610096003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610096003",
+      "observaciones_inventario": "INFORMATICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "id_sucursal": 60,
+        "sucursal": "SATIPO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-28T14:57:16.748Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610096002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610096002",
+      "observaciones_inventario": "INFORMATICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "id_sucursal": 60,
+        "sucursal": "SATIPO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-28T14:57:18.708Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610096001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610096001",
+      "observaciones_inventario": "INFORMATICA",
+      "campos_modificados": [
+        "id_sucursal",
+        "sucursal",
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "",
+        "id_sucursal": 60,
+        "sucursal": "SATIPO",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-28T14:57:24.204Z",
+      "id_sucursal": 1,
+      "sucursal": "SEDE CENTRAL",
+      "unidad": "",
+      "puesto_id": null,
+      "puesto": "",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610026003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610026003",
+      "caracteristicas_accesorios": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "caracteristicas_accesorios",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": "VESTIDOR - 630020329",
+        "observaciones_inventario": "",
+        "unidad": "COMERCIAL",
+        "puesto_id": 79
+      },
+      "updated_at": "2026-12-28T14:58:26.308Z",
+      "observaciones_inventario": "UBC: VESTIDOR - 630020329",
+      "unidad": "OTROS",
+      "puesto_id": 100,
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6207",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6207,
+      "cod_patrimonial": "630016020",
+      "unidad": "OTROS",
+      "puesto_id": 100,
+      "campos_modificados": [
+        "unidad",
+        "puesto_id"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79
+      },
+      "updated_at": "2026-12-28T14:58:15.261Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6205",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6205,
+      "cod_patrimonial": "630011076",
+      "unidad": "OTROS",
+      "puesto_id": 100,
+      "campos_modificados": [
+        "unidad",
+        "puesto_id"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79
+      },
+      "updated_at": "2026-12-28T14:58:18.142Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6233",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6233,
+      "cod_patrimonial": "630016023",
+      "unidad": "OTROS",
+      "puesto_id": 100,
+      "campos_modificados": [
+        "unidad",
+        "puesto_id"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79
+      },
+      "updated_at": "2026-12-28T14:58:22.836Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339106007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339106007",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-28T14:58:44.180Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339106006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339106006",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-28T14:58:46.086Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339106001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339106001",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-28T14:58:47.716Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6222",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6222,
+      "cod_patrimonial": "200086007",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "CAPTACIÓN",
+        "puesto_id": 88,
+        "puesto": "CAPTACIÓN"
+      },
+      "updated_at": "2026-12-28T15:00:05.477Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6218",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6218,
+      "cod_patrimonial": "200086006",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "CAPTACIÓN",
+        "puesto_id": 88,
+        "puesto": "CAPTACIÓN"
+      },
+      "updated_at": "2026-12-28T15:00:07.124Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6220",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6220,
+      "cod_patrimonial": "200086005",
+      "unidad": "INFRAESTRUCTURA",
+      "puesto_id": 102,
+      "puesto": "INFRAESTRUCTURA",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "CAPTACIÓN",
+        "puesto_id": 88,
+        "puesto": "CAPTACIÓN"
+      },
+      "updated_at": "2026-12-28T15:00:09.068Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
