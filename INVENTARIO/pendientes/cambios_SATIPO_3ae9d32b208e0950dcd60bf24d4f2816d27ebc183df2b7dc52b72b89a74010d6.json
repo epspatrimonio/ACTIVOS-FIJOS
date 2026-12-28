@@ -1,0 +1,164 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-28T21:39:01.108Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 9,
+  "total_modificaciones": 9,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "A154525285",
+  "cambios": [
+    {
+      "uid": "ACTIVO:610026001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610026001",
+      "marca": "SAMSUNG",
+      "campos_modificados": [
+        "marca",
+        "modelo",
+        "color",
+        "denominacion"
+      ],
+      "valores_base": {
+        "marca": "",
+        "color": "",
+        "modelo": "",
+        "denominacion": "MONITOR SANG LS24F350FHLXPE 24\""
+      },
+      "updated_at": "2026-12-28T21:36:02.023Z",
+      "color": "NEGRO",
+      "modelo": "LS24F350FHLXZS",
+      "denominacion": "MONITOR 24\"",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610026002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610026002",
+      "denominacion": "MONITOR 22\"",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "MONITOR LED DE 22\"",
+        "caracteristicas_accesorios": ""
+      },
+      "updated_at": "2026-12-28T21:36:24.637Z",
+      "caracteristicas_accesorios": "TIPO LED",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610056008",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610056008",
+      "denominacion": "IMPRESORA MULTIFUNCIONAL",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "IMPRESORA MULTIFUNCIONAL EPSON L4260"
+      },
+      "updated_at": "2026-12-28T21:36:36.678Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610056006",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610056006",
+      "denominacion": "IMPRESORA MULTIFUNCIONAL",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "IMPRESORA MULTIFUNCIONAL EPSON L4260"
+      },
+      "updated_at": "2026-12-28T21:36:45.600Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610056007",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610056007",
+      "marca": "HP",
+      "campos_modificados": [
+        "marca"
+      ],
+      "valores_base": {
+        "marca": ""
+      },
+      "updated_at": "2026-12-28T21:37:02.822Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610056005",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610056005",
+      "denominacion": "IMPRESORA DE TINTA CONTINUA",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "IMPRESORA DE TINTA CONTINUA EPSON L1300"
+      },
+      "updated_at": "2026-12-28T21:37:31.272Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610016001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610016001",
+      "caracteristicas_accesorios": "PROCESADOR:  I7",
+      "campos_modificados": [
+        "caracteristicas_accesorios",
+        "denominacion"
+      ],
+      "valores_base": {
+        "caracteristicas_accesorios": "",
+        "denominacion": "COMPUTADORAS INTEL CORE I7"
+      },
+      "updated_at": "2026-12-28T21:38:18.248Z",
+      "denominacion": "CPU",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610016002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610016002",
+      "denominacion": "CPU",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "COMPUTADORA"
+      },
+      "updated_at": "2026-12-28T21:38:25.887Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610026003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610026003",
+      "denominacion": "MONITOR 24\"",
+      "campos_modificados": [
+        "denominacion"
+      ],
+      "valores_base": {
+        "denominacion": "MONITOR TEROS 24\" FULL HD"
+      },
+      "updated_at": "2026-12-28T21:38:45.590Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
