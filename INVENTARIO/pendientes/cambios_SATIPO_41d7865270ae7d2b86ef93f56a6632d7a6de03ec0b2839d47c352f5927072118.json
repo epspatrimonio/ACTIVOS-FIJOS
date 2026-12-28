@@ -1,0 +1,74 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-28T21:41:25.765Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 3,
+  "total_modificaciones": 3,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "A15452528585",
+  "cambios": [
+    {
+      "uid": "ACTIVO:620016002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620016002",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "R046",
+        "responsable": "RAMIREZ BALTODANO TITO EDEN"
+      },
+      "updated_at": "2026-12-28T21:40:15.077Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:300076002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300076002",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "campos_modificados": [
+        "puesto_id",
+        "puesto",
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar",
+        "puesto_id": "",
+        "puesto": ""
+      },
+      "updated_at": "2026-12-28T21:41:02.109Z",
+      "puesto_id": 15,
+      "puesto": "CTO CLORACIÓN",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:310050001",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310050001",
+      "cod_personal": "R035",
+      "responsable": "ROJAS BELTRAN NILTON ALCIDES",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-28T21:40:35.501Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
