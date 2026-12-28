@@ -537,6 +537,18 @@
     return remotePendingRequest;
   }
 
+  async function fetchFreshGitHubFile(filename) {
+    if (window.location.hostname === `${GH_OWNER}.github.io`) {
+      try {
+        return await fetchGitHubFieldJson(
+          `contents/INVENTARIO/${filename}?ref=${GH_BRANCH}`,
+          "application/vnd.github.raw+json"
+        );
+      } catch (e) {}
+    }
+    return fetchJsonWithFallback(filename);
+  }
+
   async function refreshRemotePending() {
     const banner = document.getElementById("remoteChangesBanner");
     const label = document.getElementById("remoteBannerText");
@@ -546,8 +558,8 @@
           console.warn("No se pudieron consultar los envíos de GitHub:", error);
           return null;
         }),
-        fetchJsonWithFallback("catalogos_inventario.json").catch(() => null),
-        fetchJsonWithFallback("sincronizacion_campo.json").catch(() => null),
+        fetchFreshGitHubFile("catalogos_inventario.json").catch(() => null),
+        fetchFreshGitHubFile("sincronizacion_campo.json").catch(() => null),
       ]);
       const receipts = freshReceipts || acknowledgments;
       const listingAvailable = Array.isArray(files);
@@ -558,7 +570,7 @@
       const currentCutoff = Date.parse(state.catalogos.generado_en) || 0;
       const newCutoff = publishedCutoff > currentCutoff;
       const [updatedItems, packages] = await Promise.all([
-        newCutoff || receivedConfirmation ? fetchJsonWithFallback("inventario_unificado.json") : null,
+        newCutoff || receivedConfirmation ? fetchFreshGitHubFile("inventario_unificado.json") : null,
         Promise.allSettled(pending.map(async ({ name, sha }) => {
           if (!remotePackages.has(sha)) {
             const payload = await fetchGitHubFieldJson(`git/blobs/${sha}`, "application/vnd.github.raw+json");
@@ -2075,6 +2087,9 @@
       });
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
+        if (res.status === 401 || res.status === 403) {
+          throw new Error("Token de GitHub inválido, expirado o sin permiso Contents: Read & Write.");
+        }
         if (res.status !== 409 && res.status !== 422) throw new Error(errData.message || `GitHub respondió ${res.status}.`);
         const existing = await fetch(`${url}?ref=${GH_BRANCH}`, {
           headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github.raw+json" }, cache: "no-store",
