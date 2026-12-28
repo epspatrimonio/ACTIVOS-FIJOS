@@ -1,0 +1,98 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-28T22:02:57.910Z",
+  "sucursal_origen_paquete": "SATIPO",
+  "total_cambios": 4,
+  "total_modificaciones": 4,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "A15452528585789847",
+  "cambios": [
+    {
+      "uid": "ACTIVO:610026003",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610026003",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-28T22:00:32.214Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6207",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6207,
+      "cod_patrimonial": "630016020",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-28T22:00:16.310Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6205",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6205,
+      "cod_patrimonial": "630011076",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-28T22:00:19.406Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6233",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6233,
+      "cod_patrimonial": "630016023",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-28T22:00:30.014Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
