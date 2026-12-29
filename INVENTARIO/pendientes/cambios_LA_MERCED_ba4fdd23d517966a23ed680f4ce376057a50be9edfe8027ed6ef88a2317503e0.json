@@ -1,0 +1,62 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-29T17:37:02.153Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 3,
+  "total_modificaciones": 3,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "AFR52121",
+  "cambios": [
+    {
+      "uid": "ACTIVO:300051004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "300051004",
+      "cod_personal": "R045",
+      "responsable": "RAMIREZ PASSUNI ERICK HANS",
+      "campos_modificados": [
+        "cod_personal",
+        "responsable"
+      ],
+      "valores_base": {
+        "cod_personal": "",
+        "responsable": "Sin Asignar"
+      },
+      "updated_at": "2026-12-29T17:35:38.513Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6000",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6000,
+      "cod_patrimonial": "310011007",
+      "observaciones_inventario": "INOPERATIVO",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "SE ENCUENTRAN INOPERATIVOS / SUJETO A REVISIÓN TÉCNICA"
+      },
+      "updated_at": "2026-12-29T17:36:45.780Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:5999",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 5999,
+      "cod_patrimonial": "310011010",
+      "observaciones_inventario": "INOPERATIVO",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "SE ENCUENTRAN INOPERATIVOS / SUJETO A REVISIÓN TÉCNICA"
+      },
+      "updated_at": "2026-12-29T17:36:47.761Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
