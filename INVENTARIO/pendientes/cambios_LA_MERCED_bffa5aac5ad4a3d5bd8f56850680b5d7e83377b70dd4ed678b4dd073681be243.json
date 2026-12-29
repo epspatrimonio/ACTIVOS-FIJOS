@@ -1,0 +1,167 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-29T17:29:07.067Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 8,
+  "total_modificaciones": 8,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "AFR52",
+  "cambios": [
+    {
+      "uid": "ACTIVO:610061002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610061002",
+      "observaciones_inventario": "UBC: EXTERNOS",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-29T16:21:47.521Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620011015",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620011015",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto",
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS",
+        "observaciones_inventario": "UBC: UO"
+      },
+      "updated_at": "2026-12-29T17:26:32.400Z",
+      "observaciones_inventario": "UBC: EXTERIORES UO",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620011014",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620011014",
+      "unidad": "GALERÍA FILTRANTE",
+      "puesto_id": 104,
+      "puesto": "GALERÍA FILTRANTE",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-29T16:23:34.975Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:620011013",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "620011013",
+      "unidad": "PTAP",
+      "puesto_id": null,
+      "puesto": "",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "OTROS",
+        "puesto_id": 100,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-29T16:23:39.967Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101017",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101017",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-29T16:29:43.033Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:339101016",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "339101016",
+      "unidad": "UNIDAD OPERATIVA",
+      "puesto_id": 39,
+      "puesto": "JEFATURA UO",
+      "campos_modificados": [
+        "unidad",
+        "puesto_id",
+        "puesto"
+      ],
+      "valores_base": {
+        "unidad": "COMERCIAL",
+        "puesto_id": 79,
+        "puesto": "OTROS"
+      },
+      "updated_at": "2026-12-29T16:29:45.929Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "REG:6061",
+      "origen_tabla": "REGULARIZACION",
+      "id_regularizacion": 6061,
+      "cod_patrimonial": "500031027",
+      "estado_activo": "PARA BAJA",
+      "campos_modificados": [
+        "estado_activo"
+      ],
+      "valores_base": {
+        "estado_activo": "REGULAR"
+      },
+      "updated_at": "2026-12-29T17:20:51.489Z",
+      "tipo_operacion": "MODIFICACION"
+    },
+    {
+      "uid": "ACTIVO:610021004",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610021004",
+      "observaciones_inventario": "INOPERATIVO",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": ""
+      },
+      "updated_at": "2026-12-29T17:28:00.056Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
