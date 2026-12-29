@@ -1,0 +1,29 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-29T17:30:30.848Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 1,
+  "total_modificaciones": 1,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "AFR521",
+  "cambios": [
+    {
+      "uid": "ACTIVO:310011020",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "310011020",
+      "verificado": false,
+      "campos_modificados": [
+        "verificado"
+      ],
+      "valores_base": {
+        "verificado": true
+      },
+      "updated_at": "2026-12-29T17:30:18.240Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
