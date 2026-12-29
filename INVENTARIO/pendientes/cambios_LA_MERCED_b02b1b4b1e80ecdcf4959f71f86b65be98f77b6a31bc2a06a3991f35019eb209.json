@@ -1,0 +1,29 @@
+{
+  "version": "1.2",
+  "origen": "PORTAL_INVENTARIO_CAMPO",
+  "generado_en": "2026-12-29T19:50:35.227Z",
+  "sucursal_origen_paquete": "LA MERCED",
+  "total_cambios": 1,
+  "total_modificaciones": 1,
+  "total_reclasificaciones_control": 0,
+  "total_altas_nuevas": 0,
+  "total_eliminaciones_sobrantes": 0,
+  "nota_envio": "AFR521215",
+  "cambios": [
+    {
+      "uid": "ACTIVO:610061002",
+      "origen_tabla": "ACTIVO",
+      "id_regularizacion": null,
+      "cod_patrimonial": "610061002",
+      "observaciones_inventario": "UBC: EXTERNO",
+      "campos_modificados": [
+        "observaciones_inventario"
+      ],
+      "valores_base": {
+        "observaciones_inventario": "UBC: EXTERNOS"
+      },
+      "updated_at": "2026-12-29T19:49:03.559Z",
+      "tipo_operacion": "MODIFICACION"
+    }
+  ]
+}
